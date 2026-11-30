@@ -124,6 +124,7 @@ getting-started
 
 how-to/switch-study
 how-to/sensitivity-analysis
+how-to/parameter-sweeps
 CONTAINER
 ```
 
