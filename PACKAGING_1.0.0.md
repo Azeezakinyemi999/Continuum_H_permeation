@@ -604,3 +604,96 @@ Its directory, its tar and its image tag are all left as they were. The grain-bo
 change moves `micro_D_eff` and `micro_overall_factor`, so results computed under 1.2.0
 are not identical to results computed here, and 1.2.0 remains the artifact its own
 results were produced in.
+
+## 1.4.0 release record — 2026-12-01
+
+The container was built from `99da1ef`, the tip of `plots/research-style`, before that
+branch was merged. The branch was then merged into `main` as PR #15. The merge commit
+`2265068` carries the tag `v1.4.0` and the GitHub release, so the release is part of
+`main`'s history and later pull requests build on it.
+
+**Why the tag is on the merge and not on `99da1ef`.** The repository's webhook sends every
+published GitHub release to Zenodo, and the deposit is GitHub's source zip. Since `b03944f`,
+`.gitattributes` export-ignore limits that zip to `calculations/` and `LICENSE`. `99da1ef` is
+older than that rule, so a release on it would have deposited the whole repository.
+
+Under `calculations/`, the merge differs from `99da1ef` by one docstring line: `trap_occupancy`
+documents the key `'theta'`, not `'theta_T'`. Every line of code that runs is therefore the
+same in the tag and in the container. Outside `calculations/`, the merge adds `main`'s
+reference docs rebuild (#12), the 1.3.0 record above and the export-ignore rules.
+
+**The 1.3.0 record above names `0d3a12e`.** That commit is no longer on any branch, because
+history was rewritten after 1.3.0. Its rewritten twin is `0dc4df3`: the same merge of PR #7,
+with the same date and message. The two differ in 54 files, mostly in `MHI_STUDY` becoming
+`PERMEATION_STUDY`, which is why the 1.3.0 image's gate script still reads `MHI_STUDY`.
+
+| | |
+|---|---|
+| container source | `99da1ef` (`plots/research-style`, 2026-11-26), exported with `git archive` |
+| tag and release | `v1.4.0` on `2265068`, the merge into `main`; released on GitHub 2026-12-01; Zenodo's webhook accepted it (202 on `created` and `released`, then 409 "already received" on `published`). The deposit holds `calculations/` and `LICENSE` only, 27 entries, which was checked with `git archive` before publishing |
+| image id | `sha256:da313ce66a3bda65b892c1758e2d82fd3cda22298e2a91a9481e7d948917c55c` |
+| arch / user | `amd64/linux`, `User=1000:0` (unchanged) |
+| archive | 240M tar (20 members, 9 layers), sha256 `66178270f3b1774a…` |
+| package manifest | **70** files, all verified with `shasum -a 256 -c SHA256SUMS.txt` |
+| environment | lock identical to 1.3.0's; `pip freeze` byte-identical; `installed-packages.txt` hash `4e3a3d955b80…`, unchanged since 1.2.0 |
+| gates from the package | both PASSED offline (`VERIFICATION PASSED`); gate 2 also passed with `PERMEATION_STUDY` set to Fuerst and to Incoloy |
+| pinned values | the gate script differs from 1.3.0's only in the variable name, so all 39 values (13 per study x 3 studies) are 1.3.0's, and all reproduce |
+| test suite | 598 passed on the clean export of `99da1ef`, including the slow notebook-execution test (mace_env, py3.9). On the merge `2265068`: 598 tests, 8 of them failing, all in `tests/test_report.py`. `main` failed the same 8 before the merge (see "Found while packaging") |
+| round-trip | **not run as `docker rmi` + `docker load`**. Instead, the tar's `index.json` was checked to name digest `da313ce6…`, the built image. No image was removed. |
+
+### Notebooks executed inside the image
+
+Run offline, as the host uid, on an 8-core i9-9980HK: the `Guo_etal_2025` notebooks and the
+comparison.
+
+| notebook | result |
+|---|---|
+| `Proposal` | passed, 145 s, 72 files in `Proposal-results/` |
+| `Surface_proposal` | passed, 84 s |
+| `effect-of-pinholes` | passed, 232 s, including its own `J = (1-f) J_i + f J_p` assertion |
+| `effect-of-pressure` | passed, 254 s |
+| `effect-of-temperature` | passed, 303 s |
+| `effect-of-thickness` | passed, 14,893 s wall clock. The host was asleep for 14,104 s of that (`Low Power Sleep` at 3% battery, 00:06:18 to 04:01:22 in `pmset -g log`), so about 13 minutes of compute. Timed separately, the L5 three-pressure sweep takes 35 s and its figures 27 s. |
+| `Comparisons/study-comparison` | passed, 564 s, all three studies |
+
+The sensitivity and parallel-coordinates notebooks were not executed. "Notebook execution —
+measured 2026-08-24" explains why they are not a smoke-level gate.
+
+### Two edits made in the package, not in the source
+
+- **Kernelspec.** 15 of the 31 notebooks were saved under the local kernel `mace_env`, which
+  does not exist in the image. `nbconvert --execute` then fails at once with
+  `NoSuchKernel: No such kernel named mace_env`, and JupyterLab asks the user to pick a
+  kernel. 1.3.0 shipped 11 such notebooks. In the package, their `kernelspec` names
+  `python3`, and those two lines per notebook are the only difference from the commit. The
+  source still names `mace_env` in those notebooks, so the next release needs the same fix
+  unless it is made there.
+- **Scripts.** In the package, `scripts/start.sh` and `scripts/verify.sh` default to
+  `hydrogen-model:1.4.0`. The source copies in `container/scripts/` still default to `1.2.0`.
+
+### Found while packaging
+
+- **The study report's documentation pointers broke on `main`.** Seven pointers in
+  `calculations/report_text.py` name `docs/` headings that the reference docs rebuild (#12)
+  renamed. Examples are `docs/index.md` "Where to start" and `docs/theory/level1-metal.md`
+  "Temperature dependence". The report lists them as unresolved, and 8 tests in
+  `tests/test_report.py` fail. `main` already failed the same 8 before the merge: the report (#13)
+  points at the headings as they were before the rebuild, and the repository has no CI to
+  catch it.
+  No number is affected. The container cannot show the problem either way, because `docs/`
+  does not ship.
+- **`git archive` fails on the strip-outputs filter.** `.gitattributes` sends the effect-of
+  notebooks and the comparison through `filter=strip-outputs`, which is `required` and has
+  no smudge, so `git archive` dies with `smudge filter strip-outputs failed`. Export with
+  `git -c filter.strip-outputs.smudge=cat archive <commit>` instead; the result matches the
+  committed blobs byte for byte.
+- **The study variable is renamed for users.** 1.2.0 and 1.3.0 documented `$MHI_STUDY`, but
+  the source and this image use `$PERMEATION_STUDY`. A script still setting `MHI_STUDY` gets
+  no warning: the variable is ignored, and the study comes from the working directory. The
+  README's "Changes since 1.3.0" calls this out first.
+- **The study report cannot typeset in the image**, which has no TeX. It writes the `.tex`,
+  reports `LaTeX (latexmk) not found` along with the command to run, and exits 0. It reports
+  all its `docs/` pointers as missing, since `docs/` does not ship. Decided: ship it as it is
+  and say so in the README, rather than add TeX Live to the image.
+- **The 1.3.0 README listed `Application/` in its workspace tree.** That folder had been
+  withdrawn in the 1.2.0 respin and did not ship. Corrected in 1.4.0's README.
