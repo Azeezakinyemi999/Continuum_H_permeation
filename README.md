@@ -4,6 +4,8 @@ Analytical model for hydrogen permeation through oxide-coated structural alloys,
 
 Three material systems are configured, one per folder. Exactly one is loaded per process, decided by which folder you run in — see [Configuration](#configuration).
 
+Development happens at [comocheng/Continuum_H_permeation](https://github.com/comocheng/Continuum_H_permeation); open pull requests there. [Azeezakinyemi999/Continuum_H_permeation](https://github.com/Azeezakinyemi999/Continuum_H_permeation) mirrors its `main` and carries the tagged releases and their Zenodo archive.
+
 ---
 
 ## Model Hierarchy
