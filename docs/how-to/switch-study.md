@@ -1,31 +1,51 @@
-# How to switch material study
+# How to choose a study, or add one
 
-All material data, operating conditions, microstructure and defect parameters
-resolve through a single switch, so exactly one study is active at a time.
+A study is a folder at the repository root that holds its notebooks and its input file,
+`study_config.py`. That file holds the material data, operating conditions,
+microstructure, defects, sweep ranges and presets. Exactly one study is loaded per process.
 
-## The switch
+The repository holds one study: `Guo_etal_2025/`, 316L stainless / Cr₂O₃, with
+`STUDY_NAME = 'Guo_etal_2025_316L'`. The Hastelloy N (`Fuerst_et_al_2024/`) and
+Incoloy 802 (`incoloy802_cr2o3/`) studies are at tag `studies-2026-final`.
 
-Edit one line in `calculations/config/model_config.py`:
+## How the study is chosen
 
-```python
-ACTIVE_STUDY = 'Guo_etal_2025_316L'
+`calculations/config/model_config.py` takes the first of these that exists:
+
+1. `$PERMEATION_STUDY`, a path to a `study_config.py`. A relative path resolves from the
+   repository root, not from the working directory.
+2. A `study_config.py` in the working directory or one of its parents.
+
+There is no default. A run from the repository root that names no study raises, and lists
+the studies it can see. The choice is printed on stderr at import;
+`PERMEATION_STUDY_QUIET=1` silences that line.
+
+```bash
+cd Guo_etal_2025 && jupyter lab                                   # the folder's own study
+PERMEATION_STUDY=Guo_etal_2025/study_config.py python your_script.py
 ```
 
-| Value | System |
-|---|---|
-| `Guo_etal_2025_316L` | 316L stainless / Cr₂O₃ |
-| `fuerst_etal_2024_model_config` | Hastelloy N / Cr₂O₃ |
-| `incoloy802_cr2o3` | Incoloy 802 (X40 NiCrAlTi 31/19) / Cr₂O₃ |
-
-Nothing else changes. Every module in `calculations/` imports its data from
-`model_config`, which re-exports whichever study is named.
+Each notebook calls `assert_study_is_local()` in its first cell. It fails unless the study
+came from the notebook's own folder, so a kernel started in the wrong directory stops
+instead of computing another study.
 
 ```{important}
-**Restart the kernel.** The binding happens at import time — `model_config`
-imports the study module and copies its public names into its own namespace, so
-`importlib.reload` on a notebook module is not enough. A running kernel will keep
-serving the old study's data.
+**Restart the kernel after changing study.** The study is bound at import time:
+`model_config` loads the file and copies its names into its own namespace, so
+`importlib.reload` on a notebook module is not enough. A running kernel keeps serving the
+old study's data.
 ```
+
+## Add a study
+
+The full recipe is in the docstring of `calculations/config/__init__.py`. In short:
+
+1. Copy `Guo_etal_2025/` to a new folder at the repository root, notebooks included.
+2. Edit its `study_config.py`: `METALS`, `OXIDES`, `CONDITIONS`, `MICROSTRUCTURE`,
+   `OXIDE_DEFECTS`, and the sensitivity ranges and presets if they should differ.
+3. Set `STUDY_NAME` to a name of its own. It labels figures and CSVs and selects the
+   reference set in `container/model_smoke_test.py`.
+4. Validate it (next section), and add a reference set for it to the gate.
 
 ## Then validate
 
@@ -43,16 +63,9 @@ and L5L6 parameter sets agree where they overlap.
 
 ## Do not hardcode material keys
 
-The `METALS` keys are deliberately different in each study:
-
-```text
-316L_Guo_2025
-Hastelloy_N_fuerst_2024
-metal_X40_NiCrAlTi_31_19_Incoloy802_Schmidt1985
-```
-
-So a notebook containing `METALS['316L_Guo_2025']` breaks the moment you switch.
-Resolve the active names instead:
+Each study names its own `METALS` keys; the 316L study's is `316L_Guo_2025`. A notebook
+containing `METALS['316L_Guo_2025']` breaks in any other study. Resolve the active names
+instead:
 
 ```python
 from calculations.config.model_config import build_simulation_config
@@ -60,30 +73,27 @@ SIM = build_simulation_config()
 SIM['metal_name'], SIM['oxide_name']
 ```
 
-`OXIDES` is uniform — all three studies hold only `Cr2O3_sample4` — so oxide
-lookups are safe either way, but resolving through `build_simulation_config` is
-still the supported route.
+The 316L study holds one oxide, `Cr2O3_sample4`, but a new study need not, so resolve the
+oxide through `build_simulation_config` too.
 
-## Reading a non-active study without switching
+## Reading another study without making it active
 
-The property getters take an explicit registry, so you can read another study's
-data without touching `ACTIVE_STUDY`:
+`load_study` reads a study file without changing the active one, and the property getters
+take an explicit registry:
 
 ```python
-import importlib
+from calculations.config.model_config import load_study
 from calculations.oxide_permeation import get_metal_properties_at_T
 
-other = importlib.import_module(
-    'calculations.config.studies.fuerst_etal_2024_model_config')
-props = get_metal_properties_at_T('Hastelloy_N_fuerst_2024', 900.0,
+other = load_study('my_study/study_config.py')
+props = get_metal_properties_at_T(sorted(other.METALS)[0], 900.0,
                                   metals=other.METALS)
 ```
 
-This is the supported way to compare studies side by side. Note that it reads
-material properties only — the solvers still take their defaults from whichever
-study is active.
+This reads material properties only. The solvers still take their defaults from the
+active study.
 
-## When to switch
+## When another study helps
 
 The active 316L study is oxide-limited at its default operating point at Level 5: the
 1 µm Cr₂O₃ layer carries `frac_oxide = 0.59` of the rate control, the defect bypass
@@ -96,6 +106,6 @@ To make the intact oxide matter more, lower the temperature toward the validated
 Henry oxide falls behind a Sieverts metal. A thicker oxide makes the intact path a
 better barrier but hands more of the flux to the defects: at the configured 2% defect
 area, `frac_defect` already rivals `frac_oxide`. To make it matter less, do the
-opposite, or switch to a study whose oxide is not a barrier. See {doc}`../theory/equilibrium-models`
+opposite, or make a study whose oxide is not a barrier. See {doc}`../theory/equilibrium-models`
 for why the oxide's permeability depends so strongly on which level you are
 running.

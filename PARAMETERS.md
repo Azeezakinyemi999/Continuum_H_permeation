@@ -85,8 +85,8 @@ A switch, not a physical quantity. **Fixed** (never sampled).
 
 | Parameter | Value | Units | Meaning |
 |---|---|---|---|
-| `k_diss_ref` | 3.387e-10 | mol m⁻² s⁻¹ Pa⁻¹ | dissociation rate constant at `T_ref_surface` (Serra & Perujo 1997 Eq. 4, Cr₂O₃ on MANET; Incoloy 802 study: 1.802e-12, Esteban et al. 2002 Eq. 4) |
-| `E_diss` | 58383 | J/mol | dissociation activation energy (Incoloy 802 study: 40100) |
+| `k_diss_ref` | 3.387e-10 | mol m⁻² s⁻¹ Pa⁻¹ | dissociation rate constant at `T_ref_surface` (Serra & Perujo 1997 Eq. 4, Cr₂O₃ on MANET) |
+| `E_diss` | 58383 | J/mol | dissociation activation energy |
 | `K_eq_ref` | 3.64e-5 | Pa⁻¹ | Langmuir adsorption equilibrium constant (placeholder) |
 | `H_eq` | 20000 | J/mol | adsorption enthalpy |
 | `T_ref_surface` | 965 | K | reference temperature — **fixed** |

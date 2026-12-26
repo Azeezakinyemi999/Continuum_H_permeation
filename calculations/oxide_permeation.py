@@ -236,7 +236,7 @@ def get_metal_properties_at_T(metal_name, temperature_K, metals=None):
     Parameters
     ----------
     metal_name : str
-        Name of metal (e.g., 'Incoloy800')
+        Name of metal (e.g., '316L_Guo_2025')
     temperature_K : float
         Temperature in Kelvin
     metals : dict, optional

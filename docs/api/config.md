@@ -66,11 +66,10 @@ values see {doc}`../PARAMETERS`, which is generated against the active study.
 | Folder | `STUDY_NAME` | System |
 |---|---|---|
 | `Guo_etal_2025/` | `Guo_etal_2025_316L` | 316L / Cr₂O₃ |
-| `Fuerst_et_al_2024/` | `fuerst_etal_2024_model_config` | Hastelloy N / Cr₂O₃ |
-| `incoloy802_cr2o3/` | `incoloy802_cr2o3` | Incoloy 802 (X40 NiCrAlTi 31/19) / Cr₂O₃ |
 
-The files are structurally identical and define the same interface; they differ only
-in their values. `STUDY_NAME` is declared by the file rather than taken from the folder,
+The Hastelloy N (`Fuerst_et_al_2024/`) and Incoloy 802 (`incoloy802_cr2o3/`) studies are at
+tag `studies-2026-final`. Every study file defines the same interface; studies differ only in their
+values. `STUDY_NAME` is declared by the file rather than taken from the folder,
 so renaming or copying a folder cannot silently relabel a result, or lose the container
 gate's reference set for it.
 

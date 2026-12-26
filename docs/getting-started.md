@@ -109,17 +109,15 @@ wall. It no longer describes what is computed; see {doc}`theory/permeability`.
 
 ## Which material system is active
 
-All material data resolve through a single switch, so exactly one study is active
-at a time:
+A study is a folder with its own `study_config.py`, and exactly one is active per
+process: the one in the folder you run from, or the one `$PERMEATION_STUDY` names.
 
-| Study | System | Status |
-|---|---|---|
-| `Guo_etal_2025_316L` | 316L stainless / Cr₂O₃ | active |
-| `fuerst_etal_2024_model_config` | Hastelloy N / Cr₂O₃ | available |
-| `incoloy802_cr2o3` | Incoloy 802 / Cr₂O₃ | available |
+| Study | System |
+|---|---|
+| `Guo_etal_2025_316L` | 316L stainless / Cr₂O₃ |
 
-Changing it is a one-line edit followed by a validation step — see
-{doc}`how-to/switch-study`.
+The Hastelloy N and Incoloy 802 studies are at tag `studies-2026-final`. To choose a study,
+add one and validate it, see {doc}`how-to/switch-study`.
 
 ## Where to go next
 

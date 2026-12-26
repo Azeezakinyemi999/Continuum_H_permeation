@@ -13,7 +13,6 @@ extend-exclude = [
     "validation_backup",
     "plot&docs",
     "atat-sqs-gui",
-    "Fuerst_et_al_2024",
 ]
 
 [lint]

@@ -152,9 +152,7 @@ A result is reproducible when every line below can be answered.
 
 | Path | Role |
 |---|---|
-| `Guo_etal_2025/` | 316L / Cr₂O₃ — the active study. |
-| `Fuerst_et_al_2024/` | Hastelloy N / Cr₂O₃. |
-| `incoloy802_cr2o3/` | Incoloy 802 / Cr₂O₃. |
+| `Guo_etal_2025/` | 316L / Cr₂O₃ — the one study. The Hastelloy N and Incoloy 802 studies are at tag `studies-2026-final`. |
 | `container/` | The reproducible image and the smoke-test gate. |
 | `tests/` | Study resolution, operating conditions, notebook conventions. |
 

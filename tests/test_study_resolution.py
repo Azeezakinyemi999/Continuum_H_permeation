@@ -113,23 +113,44 @@ def test_incomplete_study_names_every_missing_export(tmp_path):
 # the override
 # --------------------------------------------------------------------------
 
-def test_env_var_beats_the_folder():
+@pytest.fixture
+def second_study(tmp_path):
+    """A second study, outside the repository: Guo's file under another name and metal key.
+
+    The repository holds one study since the other two were archived (tag
+    studies-2026-final), and conftest discovers studies one folder deep only, so a second
+    one for these tests is built here rather than left in the tree.
+    """
+    text = (ROOT / "Guo_etal_2025" / "study_config.py").read_text()
+    for old, new in (("STUDY_NAME = 'Guo_etal_2025_316L'", "STUDY_NAME = 'second_study'"),
+                     ("'316L_Guo_2025'", "'316L_second_study'")):
+        assert old in text, old
+        text = text.replace(old, new)
+    path = tmp_path / "second_study" / "study_config.py"
+    path.parent.mkdir()
+    path.write_text(text)
+    return path
+
+
+def test_env_var_beats_the_folder(second_study):
     got = resolved(cwd=ROOT / "Guo_etal_2025",
-                   env={"PERMEATION_STUDY": "incoloy802_cr2o3/study_config.py"})
+                   env={"PERMEATION_STUDY": str(second_study)})
     assert got["source"] == "env"
-    assert got["name"] == "incoloy802_cr2o3"
+    assert got["name"] == "second_study"
+    assert got["metal"] == "316L_second_study"
 
 
 def test_env_var_relative_path_resolves_from_the_repo_root():
     """Not from the working directory — the same value must mean the same study.
 
-    Run from inside Fuerst_et_al_2024/, a cwd-relative reading of this path would look
-    for Fuerst_et_al_2024/incoloy802_cr2o3/study_config.py and fail.
+    Run from inside Guo_etal_2025/, a cwd-relative reading of this path would look for
+    Guo_etal_2025/Guo_etal_2025/study_config.py and fail.
     """
-    got = resolved(cwd=ROOT / "Fuerst_et_al_2024",
-                   env={"PERMEATION_STUDY": "incoloy802_cr2o3/study_config.py"})
-    assert got["name"] == "incoloy802_cr2o3"
-    assert got["path"] == str(ROOT / "incoloy802_cr2o3" / "study_config.py")
+    got = resolved(cwd=ROOT / "Guo_etal_2025",
+                   env={"PERMEATION_STUDY": "Guo_etal_2025/study_config.py"})
+    assert got["source"] == "env"
+    assert got["name"] == "Guo_etal_2025_316L"
+    assert got["path"] == str(ROOT / "Guo_etal_2025" / "study_config.py")
 
 
 # --------------------------------------------------------------------------
@@ -172,17 +193,16 @@ def test_guard_rejects_the_env_var_route():
 # reading a second study without making it active
 # --------------------------------------------------------------------------
 
-def test_load_study_does_not_change_the_active_one():
+def test_load_study_does_not_change_the_active_one(second_study):
     proc = run_py(
         "from calculations.config.model_config import load_study, ACTIVE_STUDY_NAME, METALS\n"
-        "other = load_study('Fuerst_et_al_2024/study_config.py')\n"
+        f"other = load_study({str(second_study)!r})\n"
         "print(ACTIVE_STUDY_NAME, other.STUDY_NAME, sorted(METALS)[0], sorted(other.METALS)[0])",
         cwd=ROOT / "Guo_etal_2025")
     assert proc.returncode == 0, proc.stderr
     active, other, active_metal, other_metal = proc.stdout.split()
     assert (active, active_metal) == ("Guo_etal_2025_316L", "316L_Guo_2025")
-    assert (other, other_metal) == ("fuerst_etal_2024_model_config",
-                                    "Hastelloy_N_fuerst_2024")
+    assert (other, other_metal) == ("second_study", "316L_second_study")
 
 
 def test_load_study_enforces_the_same_contract(tmp_path):

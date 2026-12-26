@@ -165,7 +165,7 @@ Listed for the maintainer; the template says to ask rather than guess.
 | Q1 | `K_ox` carries different units under the Henry and Sieverts models, and one symbol serves both laws. [parameter-map.md:160](theory/parameter-map.md) calls this an unresolved problem. Rename, or document and keep? | Appendix A notation, Part II |
 | Q2 | `Application/` is excluded from releases but still on disk, still referenced by `tests/conftest.py:77` and three other tests, and holds the only tracked figure PNGs. Do the docs mention it at all? | Code map, Appendix C |
 | Q3 | The tracked figures under `Application/Proposal-results/` are the only committed figures and come from a dropped folder. Retire them, or re-track under the live study? | Figure inventory |
-| Q4 | `METALS` keys are still disjoint across study configs, which blocks a clean Fuerst switch. Document as a known limitation, or fix first? | `how-to/switch-study` |
+| Q4 | `METALS` keys are still disjoint across study configs, which blocks a clean Fuerst switch. Document as a known limitation, or fix first? *Moot since the Fuerst study was archived at tag `studies-2026-final`; `how-to/switch-study` now says not to hardcode metal keys.* | `how-to/switch-study` |
 | Q5 | The study-resolution error message offers `PERMEATION_STUDY=Application/study_config.py` as a valid choice, although `Application/` is excluded from releases. Drop it from the listing? | `how-to/switch-study` |
 
 Answered, 2026-10-09:

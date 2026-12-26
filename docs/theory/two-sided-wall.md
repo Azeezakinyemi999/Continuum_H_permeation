@@ -179,7 +179,9 @@ bypassed face hands its share to the other steps. The bypass is reported separat
 These come from `effect-of-downstream-oxide.ipynb` (Sections 3 and 7) at 873 K and 1 bar
 upstream, recomputed after the oxide solubility was split into separate Henry and
 Sieverts values and the surface kinetics were replaced (December 2026). They depend on
-placeholder data, so read them as what the model does, not as predictions.
+placeholder data, so read them as what the model does, not as predictions. The
+Hastelloy N and Incoloy 802 results come from those studies as they stood at
+tag `studies-2026-final`, where they were archived.
 
 - **Model 1.** The Levels 1–6 wall (upstream oxide only) is limited by the upstream
   oxide for 316L ($X$ = 0.65) and Incoloy 802 (0.72), and by the metal for Hastelloy N

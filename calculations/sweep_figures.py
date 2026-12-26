@@ -1,8 +1,7 @@
 """The figures of the parameter sweeps, in the house style: J and Φ_app against the swept variable.
 
 Used by the four effect-of notebooks (one alloy, at the study's operating point or at three
-temperatures or pressures) and by Comparisons/study-comparison.ipynb (one curve per alloy). Each
-notebook figure becomes one figure per panel (``flux`` and ``phi``; ``<layer>-flux`` and
+temperatures or pressures). Each notebook figure becomes one figure per panel (``flux`` and ``phi``; ``<layer>-flux`` and
 ``<layer>-phi`` where one notebook figure held several sweeps), each a ``figures.Panel`` with a LaTeX
 caption whose numbers come from the data; the notebook writes them with ``figures.save_panels``.
 

@@ -6,8 +6,9 @@ thing — material properties, operating conditions, microstructure, defects, sw
 ranges and regime presets — so editing it changes that study and nothing else::
 
     Guo_etal_2025/study_config.py        316L stainless / Cr2O3
-    Fuerst_et_al_2024/study_config.py    Hastelloy N / Cr2O3
-    incoloy802_cr2o3/study_config.py     Incoloy 802 (X40 NiCrAlTi 31/19) / Cr2O3
+
+Two more studies, Hastelloy N (``Fuerst_et_al_2024/``) and Incoloy 802 (``incoloy802_cr2o3/``),
+were archived at tag ``studies-2026-final``; check that tag out to run them.
 
 ``model_config`` resolves exactly one of them per process, from ``$PERMEATION_STUDY``, then
 from a ``study_config.py`` in the working directory or a parent — and from nothing
@@ -35,8 +36,9 @@ To add a study
    study — deliberately, since passing without one would check nothing.
 7. If the study is to ship in a container release, add its folder to the assembled
    workspace: a study folder outside the assembled set will not travel with the image.
-   As of 1.2.0 that set is ``calculations/`` plus ``Guo_etal_2025/``,
-   ``Fuerst_et_al_2024/`` and ``incoloy802_cr2o3/``. (PACKAGING_1.0.0.md describes the
+   In 1.2.0 that set was ``calculations/`` plus ``Guo_etal_2025/``,
+   ``Fuerst_et_al_2024/`` and ``incoloy802_cr2o3/``; the last two were archived at tag
+   ``studies-2026-final``. (PACKAGING_1.0.0.md describes the
    1.0.0 set, ``calculations/`` plus ``Application/``; ``Application/`` was a delivery
    copy of the Guo study and was withdrawn on 2026-09-28.)
 

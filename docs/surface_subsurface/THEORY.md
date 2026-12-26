@@ -546,8 +546,8 @@ fails if trap parameters reappear. The argument is in {doc}`../STEADY_STATE` and
 | steady $J$ and time lag, different microstructures | that traps change the time lag but not the steady flux (section 9.2) |
 
 **Use data that was not used for fitting.** The study constants were calibrated on the
-sources behind the `Guo_etal_2025`, `Fuerst_et_al_2024` and `incoloy802_cr2o3` folders,
-so reproducing those fluxes is circular. A different pressure range, wall thickness or
+sources behind the `Guo_etal_2025` folder (and the Hastelloy N and Incoloy 802 studies
+at tag `studies-2026-final`), so reproducing those fluxes is circular. A different pressure range, wall thickness or
 oxide state, or another dataset, is needed.
 
 ## 9.4 The numerical experiments as a notebook

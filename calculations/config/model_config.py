@@ -276,8 +276,8 @@ def load_study(spec):
     The supported way to read a second study — for a side-by-side comparison, or to
     pass another material registry to a property getter:
 
-    >>> other = load_study('Fuerst_et_al_2024/study_config.py')   # doctest: +SKIP
-    >>> get_metal_properties_at_T('Hastelloy_N_fuerst_2024', 900.0,
+    >>> other = load_study('my_study/study_config.py')            # doctest: +SKIP
+    >>> get_metal_properties_at_T(sorted(other.METALS)[0], 900.0,
     ...                           metals=other.METALS)            # doctest: +SKIP
 
     Parameters
