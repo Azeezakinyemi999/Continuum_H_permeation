@@ -91,8 +91,10 @@ SECTIONS = {
             ('docs/theory/level5-full-system.md', 'The assembly', 'how Levels 3 and 4 combine'),
             ('docs/theory/level5-full-system.md', 'Reading the resistance fractions', 'what the fractions and regime mean'),
             ('docs/theory/level5-full-system.md', 'Worked values at the default operating point', 'the documented values, to compare with'),
-            ('docs/caveats.md', 'Level 5 is metal-limited, so the oxide barely matters — but Level 5L6 is not',
-             'why the two full systems disagree'),
+            ('docs/caveats.md', 'Level 5 and Level 5L6 now agree at 1 bar — and only there',
+             'when the two full systems agree and when they part'),
+            ('docs/caveats.md', '`K_ox` comes in two forms, and the Henry form is a calibration, not a measurement',
+             'how the Model 1 oxide constant is calibrated'),
         ],
         'columns': [
             ('level, quantity', r'the model level and the returned quantity (\texttt{OUTPUTS.md} names them all).'),

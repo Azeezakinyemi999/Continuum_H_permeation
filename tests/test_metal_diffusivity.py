@@ -70,7 +70,7 @@ def test_level5_wrapper_without_enhancement_is_level3():
         return v * np.exp(-E / 8.314 * (1.0 / T5 - 1.0 / T_ref))
 
     oxide = {'D_ox': arr(p['D_ox_ref'], p['E_D_ox'], p['T_ref_oxide']),
-             'K_ox': arr(p['K_ox_ref'], p['H_sol_ox'], p['T_ref_oxide']),
+             'K_ox': arr(p['K_ox_henry_ref'], p['H_sol_ox_henry'], p['T_ref_oxide']),
              'thickness': p['oxide_thickness']}
     metal = {'D_metal': arr(p['D_ref'], p['E_D'], p['T_ref_metal']),
              'K_s_metal': arr(p['K_s_ref'], p['H_s'], p['T_ref_metal']),

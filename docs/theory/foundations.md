@@ -145,7 +145,7 @@ constant. The values in the configuration are:
 | 316L metal surface (`Guo_etal_2025_316L`) | 673 |
 | Hastelloy N metal surface (`fuerst_etal_2024`) | 965 |
 | Incoloy 802 metal surface (`incoloy802_cr2o3`) | 965 |
-| Cr₂O₃ oxide surface (all three studies) | 1623 |
+| Cr₂O₃ oxide surface (all three studies; Grant 1988 data) | 965 |
 
 Reference-temperature Arrhenius is used precisely because a measured value at a
 stated temperature is more trustworthy than an extrapolated pre-exponential, so

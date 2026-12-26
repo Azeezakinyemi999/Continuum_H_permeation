@@ -24,10 +24,17 @@ There are no trap or lattice-site-density parameters: hydrogen trapping does not
 
 | Parameter | Value | Units | Meaning |
 |---|---|---|---|
-| `D_ox_ref` | 7.8e-19 | m²/s | oxide diffusivity at `T_ref_oxide` |
+| `D_ox_ref` | 9.6e-19 | m²/s | oxide diffusivity at `T_ref_oxide` |
 | `E_D_ox` | 70434 | J/mol | oxide diffusion activation energy |
-| `K_ox_ref` | 0.35417 | mol m⁻³ Pa⁻⁰·⁵ | oxide solubility constant |
-| `H_sol_ox` | 163566 | J/mol | oxide heat of solution |
+| `K_ox_henry_ref` | 1.12e-3 | mol m⁻³ **Pa⁻¹** | oxide solubility, Henry form (Model 1). An equivalent constant, `K_ox_ref / sqrt(P_cal_henry)` with `P_cal_henry` = 1e5 Pa (the pressure of the Nemanič 2023 data), not a measurement; see docs/caveats.md |
+| `H_sol_ox_henry` | 89566 | J/mol | oxide heat of solution, Henry form (Model 1) |
+
+Level 5L6 replaces these two with the Sieverts pair, which is the fit to the data:
+
+| Parameter | Value | Units | Meaning |
+|---|---|---|---|
+| `K_ox_ref` | 0.35417 | mol m⁻³ Pa⁻⁰·⁵ | oxide solubility, Sieverts form (Model 2) |
+| `H_sol_ox` | 89566 | J/mol | oxide heat of solution, Sieverts form (Model 2): Q_p − E_D_ox with Q_p = 160 kJ/mol, from Nemanič 2023 (673 K) and Tanaka 2011 (1273 K) |
 | `T_ref_oxide` | 673 | K | measurement reference — **fixed** |
 
 ## C. Geometry — 2
@@ -78,11 +85,11 @@ A switch, not a physical quantity. **Fixed** (never sampled).
 
 | Parameter | Value | Units | Meaning |
 |---|---|---|---|
-| `k_diss_ref` | 9.487e-8 | mol m⁻² s⁻¹ Pa⁻¹ | dissociation rate constant at `T_ref_surface` |
-| `E_diss` | 57950 | J/mol | dissociation activation energy |
-| `K_eq_ref` | 1e-4 | Pa⁻¹ | Langmuir adsorption equilibrium constant |
+| `k_diss_ref` | 3.387e-10 | mol m⁻² s⁻¹ Pa⁻¹ | dissociation rate constant at `T_ref_surface` (Serra & Perujo 1997 Eq. 4, Cr₂O₃ on MANET; Incoloy 802 study: 1.802e-12, Esteban et al. 2002 Eq. 4) |
+| `E_diss` | 58383 | J/mol | dissociation activation energy (Incoloy 802 study: 40100) |
+| `K_eq_ref` | 3.64e-5 | Pa⁻¹ | Langmuir adsorption equilibrium constant (placeholder) |
 | `H_eq` | 20000 | J/mol | adsorption enthalpy |
-| `T_ref_surface` | 1623 | K | reference temperature — **fixed** |
+| `T_ref_surface` | 965 | K | reference temperature — **fixed** |
 
 ## I. Metal surface kinetics (Level 6) — 5
 
@@ -151,7 +158,7 @@ file: `model_config.py` supplies the fallback shown.
 | Parameter | Fallback | Source in `study_config.py` | Meaning |
 |---|---|---|---|
 | `oxide_thickness_dn` | 0 (bare face) | `CONDITIONS['L_oxide_downstream']` | downstream oxide thickness, m |
-| `D_ox_ref_dn`, `E_D_ox_dn`, `K_ox_ref_dn`, `H_sol_ox_dn`, `T_ref_oxide_dn` | upstream oxide | `OXIDES[OXIDE_DOWNSTREAM]` | downstream oxide transport |
+| `D_ox_ref_dn`, `E_D_ox_dn`, `K_ox_ref_dn`, `H_sol_ox_dn`, `K_ox_henry_ref_dn`, `H_sol_ox_henry_dn`, `T_ref_oxide_dn` | upstream oxide | `OXIDES[OXIDE_DOWNSTREAM]` | downstream oxide transport |
 | `f_pinhole_dn`, `f_crack_dn`, `f_gb_defect_dn`, `crack_thickness_factor_dn`, `gb_diffusivity_factor_dn` | upstream defects | `OXIDE_DEFECTS_DOWNSTREAM` | downstream oxide defects |
 | `k_diss_ref_dn`, `E_diss_dn`, `K_eq_ref_dn`, `H_eq_dn`, `T_ref_surface_dn` | upstream oxide | `OXIDES[OXIDE_DOWNSTREAM]['surface_kinetics']` | downstream oxide surface (Model 2) |
 | `downstream_recombination` | `'finite'` | `MODEL_OPTIONS` | `'instant'` = the Levels 1–6 boundary |

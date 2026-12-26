@@ -94,12 +94,13 @@ a mixed wall — and it moves as pressure shifts which step controls. This makes
 independent check on `classify_regime`: if the two disagree, one of them is wrong.
 ```
 
-Sweeping $P_{up}$ over five decades on a pristine bilayer:
+Sweeping $P_{up}$ over five decades ($10^2$ to $10^7$ Pa) on a pristine Model 1 bilayer
+(316L, 873 K, $L = L_m + L_{ox}$), with the oxide's $D_{ox}$ scaled to put each layer in control:
 
 | control | $J L/\Delta\sqrt{P}$ | $J L/\Delta P$ |
 |---|---|---|
-| metal-limited | 1.16e-11 → 1.37e-11 (18%) | varies 3 decades |
-| oxide-limited | 4.0e-15 → 1.26e-12 (**2.5 decades**) | **4.0e-16, constant** |
+| metal-limited ($D_{ox}\times10^5$) | 1.36e-11 → 1.37e-11 (1%) | 1.4e-12 → 4.3e-15 (2.5 decades) |
+| oxide-limited ($D_{ox}\times10^{-2}$) | 7.5e-17 → 2.4e-14 (**2.5 decades**) | **7.53e-18, constant** |
 
 Neither normalisation works for both, because the wall's effective $n$ slides
 between 1/2 and 1 as control passes between the layers.
@@ -258,14 +259,18 @@ interface pressure.
 
 | $R_{ox}/R_m$ | lumped / true |
 |---|---|
-| 3.4 | **1.005** |
+| 3.4 | 1.005 |
 | 3.4e2 | 1.68 |
+| 1.8e4 (default) | **57.5** |
 | 3.4e4 | ~1e2 |
 | 3.4e6 | up to 1.07e4 |
 
-At the default operating point — which is metal-limited — lumping a pinhole is
-accurate to 0.5%. It degrades only as the oxide takes over, which is exactly
-where oxide defects become the interesting lever. So the coupled case ships with
+Lumping is accurate to 0.5% at $R_{ox}/R_m = 3.4$ and degrades as the oxide takes
+over, which is exactly where oxide defects become the interesting lever. The default
+operating point is far past that: the oxide carries almost all of the intact path's rate
+control and a lumped pinhole overstates the flux 58×. (That rests on Model 1's equivalent Henry
+`K_ox`, matched to Sieverts-form data at $P_{cal} = 10^5$ Pa; see
+{doc}`../caveats`.) So the coupled case ships with
 its validity condition attached, separately from the oxide-only closed form above.
 
 ### Contrast, not area fraction, is the lever

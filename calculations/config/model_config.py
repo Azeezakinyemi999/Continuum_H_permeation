@@ -358,6 +358,24 @@ _SA_M  = METALS[ACTIVE_METAL]
 
 _SA_O  = OXIDES[ACTIVE_OXIDE]
 
+
+def _henry_solubility(oxide, name):
+    """(K_ox_henry_ref, H_sol_ox_henry) of an OXIDES entry -- Model 1's oxide solubility.
+
+    Model 1 (Henry, C = K P, mol/m³/Pa) and Model 2 (Sieverts, C = K sqrt(P),
+    mol/m³/Pa^0.5) need different constants; ``K_ox_ref``/``H_sol_ox`` are the Sieverts
+    pair. There is no safe default for the Henry pair, so a missing one is an error.
+    """
+    missing = [k for k in ('K_ox_henry_ref', 'H_sol_ox_henry') if k not in oxide]
+    if missing:
+        raise KeyError(
+            f"OXIDES[{name!r}] has no {' or '.join(missing)}. Model 1 needs the oxide's "
+            f"Henry-form solubility (mol/m³/Pa), separate from the Sieverts K_ox_ref "
+            f"(mol/m³/Pa^0.5). To match the Sieverts permeability at a calibration "
+            f"pressure P_cal, set K_ox_henry_ref = K_ox_ref / sqrt(P_cal) and "
+            f"H_sol_ox_henry = H_sol_ox. See docs/caveats.md.")
+    return oxide['K_ox_henry_ref'], oxide['H_sol_ox_henry']
+
 _SA_MS = _SA_M['surface_kinetics']          # metal surface kinetics
 
 _SA_OS = _SA_O['surface_kinetics']          # oxide surface kinetics
@@ -386,8 +404,9 @@ DEFAULT_PARAMS_LEVEL5 = {
     # Oxide transport  (OXIDES[ACTIVE_OXIDE])
     'D_ox_ref':    _SA_O['D_ox_ref'],   # m²/s
     'E_D_ox':      _SA_O['E_D_ox'],     # J/mol
-    'K_ox_ref':    _SA_O['K_ox_ref'],   # mol/m³/Pa^0.5
-    'H_sol_ox':    _SA_O['H_sol_ox'],   # J/mol
+    # Model 1 oxide solubility: Henry form, molecular H2 (see _henry_solubility)
+    'K_ox_henry_ref': _henry_solubility(_SA_O, ACTIVE_OXIDE)[0],   # mol/m³/Pa
+    'H_sol_ox_henry': _henry_solubility(_SA_O, ACTIVE_OXIDE)[1],   # J/mol
     'T_ref_oxide': _SA_O['T_ref'],      # K
 
     # Geometry — both layers from CONDITIONS, which describes the wall being simulated.
@@ -424,11 +443,17 @@ DEFAULT_PARAMS_LEVEL5 = {
 # -----------------------------------------------------------------------------
 # LEVEL 5L6 defaults — adds oxide + metal surface dissociation/recombination.
 # Inherits every Level 5 parameter via **DEFAULT_PARAMS_LEVEL5, which is what
-# keeps the two levels sharing one set of values for everything they have in common.
+# keeps the two levels sharing one set of values for everything they have in common --
+# except the oxide solubility, which is Henry-form in Model 1 and Sieverts-form here.
 # -----------------------------------------------------------------------------
 
+_HENRY_KEYS = ('K_ox_henry_ref', 'H_sol_ox_henry')
+
 DEFAULT_PARAMS_LEVEL5L6 = {
-    **DEFAULT_PARAMS_LEVEL5,
+    **{k: v for k, v in DEFAULT_PARAMS_LEVEL5.items() if k not in _HENRY_KEYS},
+    # Oxide solubility in Sieverts form (atomic H, Model 2) in place of Level 5's Henry form
+    'K_ox_ref':    _SA_O['K_ox_ref'],   # mol/m³/Pa^0.5
+    'H_sol_ox':    _SA_O['H_sol_ox'],   # J/mol
     # Oxide surface kinetics — OXIDES[ACTIVE_OXIDE]['surface_kinetics'] (Grant 1988)
     'k_diss_ref':    _SA_OS['k_diss_ref'],   # mol/m²/s/Pa
     'E_diss':        _SA_OS['E_diss'],       # J/mol
@@ -471,12 +496,17 @@ _SA_DCD = OXIDE_DEFECTS_DOWNSTREAM['components']
 
 DEFAULT_PARAMS_TWO_SIDED = {
     **DEFAULT_PARAMS_LEVEL5L6,
+    # Upstream oxide, Henry form: read only with model=1 (Model 2 reads K_ox_ref, H_sol_ox)
+    'K_ox_henry_ref': DEFAULT_PARAMS_LEVEL5['K_ox_henry_ref'],
+    'H_sol_ox_henry': DEFAULT_PARAMS_LEVEL5['H_sol_ox_henry'],
     # Downstream oxide: transport  (OXIDES[OXIDE_DOWNSTREAM])
     'oxide_thickness_dn': CONDITIONS.get('L_oxide_downstream', 0.0),   # m; 0 = bare
     'D_ox_ref_dn':    _SA_OD['D_ox_ref'],
     'E_D_ox_dn':      _SA_OD['E_D_ox'],
     'K_ox_ref_dn':    _SA_OD['K_ox_ref'],
     'H_sol_ox_dn':    _SA_OD['H_sol_ox'],
+    'K_ox_henry_ref_dn': _henry_solubility(_SA_OD, OXIDE_DOWNSTREAM)[0],   # model=1
+    'H_sol_ox_henry_dn': _henry_solubility(_SA_OD, OXIDE_DOWNSTREAM)[1],
     'T_ref_oxide_dn': _SA_OD['T_ref'],
     # Downstream oxide: defects  (OXIDE_DEFECTS_DOWNSTREAM)
     'f_pinhole_dn':   _SA_DCD.get('pinholes', 0.0),

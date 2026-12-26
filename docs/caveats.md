@@ -16,21 +16,25 @@ a workflow.
 
 Source: {doc}`getting-started`
 
-### Level 5 is metal-limited, so the oxide barely matters — but Level 5L6 is not
+### Level 5 and Level 5L6 now agree at 1 bar — and only there
 
 ```{warning}
-**Level 5 is metal-limited, so the oxide barely matters — but Level 5L6 is not.**
-With the 1 µm Cr₂O₃ layer on 316L at 873 K, Level 5 gives `frac_oxide = 5.3e-3` and
-`PRF ≈ 1.005`: the coating is almost invisible. Under the Level 6 family the same wall
-is **oxide-limited** (`frac_oxide = 0.74`), because dissociation at the gas/oxide
-surface sends atomic H through the oxide under Sieverts rather than intact H₂ under
-Henry, and thickness then bites.
+**Level 5 and Level 5L6 now agree at 1 bar, and only there.**
+With the 1 µm Cr₂O₃ layer on 316L at 873 K and 1 bar, Level 5 gives `frac_oxide = 0.59`
+(with the defect bypass at 0.41) and `PRF ≈ 35`, and the Level 6 family gives
+`frac_oxide = 0.87`: both say the oxide controls the wall. That agreement is built in. Model 1's oxide constant is an *equivalent*
+Henry constant, matched to the Sieverts data at $P_{cal} = 10^5$ Pa, the pressure the data were
+taken at (see the `K_ox` section below), so the two oxide fluxes agree at 1 bar by construction.
 
-Do not carry a conclusion from one model to the other; see
-{doc}`theory/equilibrium-models` and {doc}`theory/two-models`. If you are trying to
-see oxide or defect physics under Level 5, this operating point will show you almost
-nothing — switch to a study or thickness where the oxide is actually a barrier. See
-{doc}`how-to/switch-study`.
+Away from 1 bar they part company. The Henry oxide flux scales as $P$ and the Sieverts
+one as $\sqrt{P}$, so Model 1's oxide is $\sqrt{P/P_{cal}}$ times as permeable as Model 2's:
+1000× less at 0.1 Pa, 10× more at 100 bar. Do not carry a conclusion from one model to the other; see
+{doc}`theory/equilibrium-models` and {doc}`theory/two-models`.
+
+Before this calibration, Level 5 read the Sieverts number as a Henry constant. That made
+the oxide 316× too permeable at 1 bar, and Level 5 reported a metal-limited wall with
+`PRF ≈ 1.005`. Results produced before the split, including committed notebook outputs,
+carry that error.
 ```
 
 ### Both materials are extrapolated at the default operating point
@@ -111,43 +115,51 @@ operating point — switching study changes them, and
 
 Source: {doc}`theory/equilibrium-models`
 
-### `K_ox` serves both the Henry and Sieverts forms, which cannot share units
+### `K_ox` comes in two forms, and the Henry form is a calibration, not a measurement
 
 ```{warning}
-**One numerical consequence is unresolved.** Both forms currently read the same
-configured constant, `K_ox_ref`, but a Henry constant and a Sieverts constant
-cannot share units:
+A Henry constant and a Sieverts constant cannot share units, so the configuration
+carries one of each:
 
-| Form | Required units of $K_{ox}$ |
-|---|---|
-| Henry, $C = K_{ox}P$ | mol m⁻³ Pa⁻¹ |
-| Sieverts, $C = K_{ox}\sqrt{P}$ | mol m⁻³ Pa⁻⁰·⁵ |
+| Form | Model | Config keys | Units of $K_{ox}$ |
+|---|---|---|---|
+| Henry, $C = K_{ox}P$ | 1 (L2–L5, two-sided `model=1`) | `K_ox_henry_ref`, `H_sol_ox_henry` | mol m⁻³ Pa⁻¹ |
+| Sieverts, $C = K_{ox}\sqrt{P}$ | 2 (L6 family, two-sided `model=2`) | `K_ox_ref`, `H_sol_ox` | mol m⁻³ Pa⁻⁰·⁵ |
 
-The configuration declares `K_ox_ref = 0.35417` as **mol m⁻³ Pa⁻⁰·⁵**, and
-`H_sol_ox` is derived as $Q_p - E_D$, which is the Sieverts decomposition
-$\Phi = D K_s$. Both point at the Sieverts calibration. The Henry path therefore
-uses a Sieverts-calibrated number, which rescales its flux by a factor of
-$\sqrt{P}$ — at 1 bar, a factor of 316.
+**Only the Sieverts pair is a fit to data.** The Cr₂O₃ data are permeation measurements
+reduced in Sieverts form: $D_{ox}$, $K_{ox}$ and $\Phi_{ox}$ at 673 K from Nemanič et al.
+2023 (Table 3, Sample 4), and the activation energy $Q_p$ = 160 kJ/mol from a two-point fit
+through that value and Tanaka et al. 2011 at 1273 K. (Stöver et al. 1986 report apparent
+activation energies of 100–234 kJ/mol for oxidised Cr; the configuration used to take the
+234 kJ/mol maximum, which overshoots Tanaka 500×.) Stöver et al. report that
+"the transport mechanism seems to be of an atomic nature". Tanaka et al. (2011) measure a
+½-power pressure dependence through dense Cr₂O₃. DFT (Chen et al. 2010; Connétable et al.
+2025) finds interstitial atomic H, with molecular H₂ negligible. No measured solubility of
+molecular H₂ in Cr₂O₃ was found. Where oxidised Cr or chromia-scaled alloys show flux
+linear in $P$ (Nemanič et al. 2023, Fig. 5; Strehlow & Savage 1974; the INL Incoloy 800H data),
+the authors attribute it to surface reactions or to defects, not to molecular dissolution.
+In this model's terms that is Model 2 with a slow surface step.
 
-At the default operating point:
+So the Henry pair is an **equivalent** constant. It is chosen so that Model 1's intact oxide
+passes the same flux as the Sieverts fit at a calibration pressure $P_{cal}$:
 
-| Oxide flux at 873 K, 1 bar → 0, through the 1 µm layer | value [mol/m²/s] |
-|---|---|
-| Henry form, as the code computes it | 4.001663e-04 |
-| Sieverts form, same constant | 1.265437e-06 |
+$$K^{H}_{ox,\mathrm{ref}} = \frac{K^{S}_{ox,\mathrm{ref}}}{\sqrt{P_{cal}}}, \qquad
+\Delta H^{H}_{sol} = \Delta H^{S}_{sol}$$
 
-For the active study this does not change the Level 5 conclusion — the 1 µm oxide is
-non-limiting under Henry, so `regime` is `metal` and `PRF ≈ 1.005`. Under the Level 6
-family the same wall is oxide-limited, which is the clearest demonstration that the
-two models are not refinements of each other. It *would* matter for a thicker or less
-permeable oxide, and it means a Level 3 defect result is not directly comparable
-against a Level 5L6 one.
+$D_{ox}$ is shared, and only $D_{ox}K_{ox}$ enters a steady-state flux, so matching $K$
+matches the permeability at every temperature.
 
-**The fix is to split the symbol** into two separately calibrated constants —
-one Henry, one Sieverts — rather than to change either flux law. That requires a
-calibration decision (what is the molecular solubility of H₂ in Cr₂O₃?) which is
-not recoverable from the current configuration, so it is recorded here rather
-than guessed at.
+**$P_{cal} = 10^5$ Pa is the pressure of the data.** Nemanič et al. measured at 25–1000 mbar,
+but after oxidation only the ~1 bar point rose above background, and their oxide permeabilities
+(Table 3) are that flux normalised by $\sqrt{p}$. This gives
+$K^{H}_{ox,\mathrm{ref}} = 1.12\times10^{-3}$ mol m⁻³ Pa⁻¹ at 673 K. The Level 5 SA range for
+`K_ox_henry_ref` still spans $P_{cal}$ from $10^3$ to $10^5$ Pa. That keeps room for a different
+source and for the sample-to-sample scatter, which Nemanič et al. put at a factor of 5 in
+oxide permeability (Samples 3 and 4).
+
+The evidence favours atomic transport, so for Cr₂O₃ Model 2 is the physically preferred
+description. Model 1 remains useful as a limiting case and for comparison with the legacy
+Levels 1–5 results.
 ```
 
 ## Level 1 — the perfect metal
@@ -164,11 +176,14 @@ Ks_ref` — but the values do not satisfy it:
 | | stored $\Phi_{\text{ref}}$ | $D_{\text{ref}}K_{\text{ref}}$ | disagreement |
 |---|---|---|---|
 | 316L metal | 1.0000e-12 | 1.0920e-12 | 9.2% |
-| Cr₂O₃ oxide | 3.4000e-19 | 2.7625e-19 | 18.7% |
+
+The oxide used to disagree too (18.7%), because its diffusivity was taken from a
+different sample (Nemanič 2023 Sample 3) than its permeability (Sample 4). It now uses
+Sample 4 throughout, and $D_{\text{ref}}K_{\text{ref}} = \Phi_{\text{ref}}$ = 3.4e-19.
 
 The activation energies, by contrast, satisfy their derived relations *exactly*:
 $Q_p = E_D + \Delta H_s$ (61750 = 52102 + 9648) and
-$Q_{p,ox} = E_{D,ox} + \Delta H_{sol,ox}$ (234000). The energies were obtained by
+$Q_{p,ox} = E_{D,ox} + \Delta H_{sol,ox}$ (160000 = 70434 + 89566). The energies were obtained by
 arithmetic; the pre-factors were taken from separately reported and independently
 rounded measurements.
 

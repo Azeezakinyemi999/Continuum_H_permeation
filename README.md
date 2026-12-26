@@ -285,7 +285,8 @@ pinned reference values through the real solvers and is study-aware.
 | Schmidt et al. 1985 | Incoloy 802 diffusivity and solubility |
 | Nemanic et al. 2023 | Cr₂O₃ transport properties |
 | Stover 1986 | Cr₂O₃ activation energies |
-| Grant et al. 1988 | Surface dissociation rate constants |
+| Grant et al. 1988 | Metal surface dissociation rate constants (Hastelloy N) |
+| Serra & Perujo 1997; Esteban et al. 2002 | Oxide surface rate constants (Esteban also the Incoloy 802 metal surface) |
 | Zhu et al. 2021 | Grain size (EBSD) |
 | Oriani 1970 | Local-equilibrium trapping; why it leaves steady flux unchanged ([STEADY_STATE.md](STEADY_STATE.md)) |
 | Strehlow & Savage 1974 | Parallel-path transport through defective coatings |

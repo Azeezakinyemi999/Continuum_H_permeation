@@ -61,7 +61,7 @@ points are:
 | `level5_model_wrapper` | canonical — takes a parameter dict, used by the SA |
 | `calculate_parallel_path_flux_defective_metal` | direct call with explicit props |
 
-The wrapper and the direct call agree exactly (`4.304753e-06` from both), so use
+The wrapper and the direct call agree exactly (`1.243205e-07` from both), so use
 whichever is convenient; the wrapper is preferable because it resolves every
 input from the active study rather than requiring you to assemble props dicts
 correctly.
@@ -80,36 +80,38 @@ product is off by **+9.7%**, because both changes act through the interface
 pressure and are therefore coupled, not independent.
 ```
 
-Level 3 gave `4.304704e-06`. Level 4 gave a diffusivity enhancement factor
+Level 3 gave `1.243200e-07`. Level 4 gave a diffusivity enhancement factor
 $\eta = 1.000011492$. If the two were independent, Level 5 would be their
 product.
 
 | Quantity | Value |
 |---|---|
-| Level 5 flux / Level 3 flux | 1.000011431 |
+| Level 5 flux / Level 3 flux | 1.000004042 |
 | Level 4 `enhancement_ratio` | 1.000011492 |
-| ratio | 0.999999939 |
+| ratio | 0.999992550 |
 
-The 6e-8 discrepancy is tiny but it is not noise, and its origin is the one
+The 7e-6 discrepancy is tiny but it is not noise, and its origin is the one
 Figure 13 shows at full size: **changing the metal's diffusivity changes where the
 interface pressure settles.** A faster metal drains hydrogen away a little faster,
 lowering $P_{\text{int}}$ slightly, which shifts a little more of the driving force
-onto the oxide. Level 3's interface pressure was `9.892438e+04` Pa; Level 5's is
-`9.892437e+04` Pa.
+onto the oxide. Level 3's interface pressure was `3.022567e+01` Pa; Level 5's is
+`3.022497e+01` Pa.
 
 So the levels are genuinely coupled through the interface solve, not merely
-composed. For this study the coupling is invisible, because the grain-boundary
-correction it acts on is itself only 0.001% — but in an oxide-limited system, or with
-a metal correction of real size, the same mechanism is much stronger.
+composed. In this oxide-controlled wall the coupling swallows most of the metal
+correction: the metal speeds up by 0.0011%, the wall by only 0.0004%, and almost all of
+that through the pinholes, where the metal is the only layer. It stays
+invisible here because the grain-boundary correction is itself so small; with a metal
+correction of real size the same mechanism matters.
 
 ### Reading the resistance fractions
 
 Level 5 reports three fractions which sum to exactly 1:
 
 ```text
-frac_oxide    5.298543e-03
-frac_metal    0.974600
-frac_defect   0.020101
+frac_oxide    0.592728
+frac_metal    0.000358
+frac_defect   0.406913
 sum           1.000000000
 ```
 
@@ -140,9 +142,10 @@ form at the upstream pressure instead, so the two diagnostics should not be
 expected to agree numerically.
 ```
 
-For the active study `frac_metal = 0.97`, which is the whole story of this
-configuration in one number: the metal carries essentially all the resistance,
-so `regime = metal`.
+For the active study `frac_oxide = 0.59`: the oxide carries most of the rate control, so
+`regime = oxide`. But the defect bypass is close behind at 41%, and the metal keeps only
+0.04%. The oxide is so good a barrier at 873 K that 2% of defect area carries 41% of the
+flux, and a modestly larger defect population would tip the label to `defect`.
 
 ### PRF at Level 5 isolates the coating
 
@@ -156,8 +159,8 @@ This matters for interpretation. Because both sides of
 $$\mathrm{PRF} = \frac{J_{\text{bare, microstructured}}}{J_{\text{coated, microstructured}}}$$
 
 use the same metal diffusivity, the ratio measures **the coating alone**, not coating
-plus microstructure. A PRF of 1.005318 therefore says the oxide does almost nothing —
-it says nothing about the microstructure, whose effect (here +0.001%) sits in both
+plus microstructure. A PRF of 34.81040 therefore says the oxide cuts the flux by a
+factor of 35 — it says nothing about the microstructure, whose effect (here +0.001%) sits in both
 numerator and denominator and is visible only in `modification_factor`.
 
 ## Checks and failure modes
@@ -169,9 +172,9 @@ physics is switched off. All three hold exactly:
 
 | Limit | Should recover | Result |
 |---|---|---|
-| `enable_gb_enhancement=False` | Level 3 | `4.304704e-06` — exact |
-| the above **and** defect fractions → 0 | Level 2b | `4.304261e-06` — exact |
-| defect fractions → 0, microstructure on | Level 2b + Level 4 | `4.304310e-06` |
+| `enable_gb_enhancement=False` | Level 3 | `1.243200e-07` — exact |
+| the above **and** defect fractions → 0 | Level 2b | `7.523759e-08` — exact |
+| defect fractions → 0, microstructure on | Level 2b + Level 4 | `7.523759e-08` (+7e-9 relative) |
 | `level5_model_wrapper` vs direct call | each other | agree to machine precision |
 
 These are the checks worth re-running after touching either parent module,
@@ -189,30 +192,33 @@ figures in this chapter use the Example Wall instead and are study-independent.
 ```
 
 ```text
-flux                  4.304753e-06  mol/m²/s
-flux_intact           4.218224e-06
-flux_defect           8.652956e-08     (intact + defect = flux, exact)
+flux                  1.243205e-07  mol/m²/s
+flux_intact           7.373283e-08
+flux_defect           5.058771e-08     (intact + defect = flux, exact)
 flux_bare_metal       4.327648e-06
-PRF                   1.005318
-P_interface           9.892437e+04  Pa
+PRF                   34.81040
+P_interface           3.022497e+01  Pa
 D_metal               2.363871e-10  m²/s
 D_eff                 2.363898e-10  m²/s
 modification_factor   1.000011
-defect_enhancement    1.000103
-permeability          1.362644e-11
-permeance             1.361283e-08
-regime                metal
+defect_enhancement    1.652373
+permeability          3.935292e-13
+permeance             3.931361e-10
+regime                oxide
 ```
 
 `permeability` is the *apparent* permeability $J L_{\text{tot}}/\Delta\sqrt{P}$,
 backed out of the flux above, so it agrees with `flux` and `regime` instead of
-contradicting them. Note where it lands: $1.362644\times10^{-11}$ against a bare
-metal $\Phi_m = 1.368507\times10^{-11}$, a ratio of $0.996$ — close to
-`modification_factor` $= 1.000011$, but not equal to it. The gap is the coating: at
-1 µm the oxide carries `frac_oxide` $= 5.3\times10^{-3}$ of the rate control, so the
-wall does not quite reduce to $D_{\text{eff}}K_s$. The number still reads
-metal-controlled, just as `regime` does. It is not a material constant; see
-{doc}`permeability`.
+contradicting them. Note where it lands: $3.935292\times10^{-13}$ against a bare
+metal $\Phi_m = 1.368507\times10^{-11}$, a ratio of $0.0288$ — far from
+`modification_factor` $= 1.000011$. The gap is the coating: at 1 µm the oxide carries
+`frac_oxide` $= 0.59$ of the rate control and the defects most of the rest, so the wall is nowhere near
+$D_{\text{eff}}K_s$. The number reads oxide-controlled, just as `regime` does. It is
+not a material constant; see {doc}`permeability`.
+
+The oxide's `K_ox` here is Model 1's equivalent Henry constant, matched to the
+Sieverts-form data at $P_{cal} = 10^5$ Pa, the pressure of the data (see
+{doc}`../caveats`); these numbers move with that calibration.
 
 ```{note}
 An earlier version of this block was computed at a **48 nm** coating, where the oxide
@@ -223,6 +229,14 @@ that older geometry.
 A later version still applied a trap-reduced diffusivity to the metal, which
 double-counted trapping (see {doc}`../STEADY_STATE`). A flux of `3.182694e-06`, a PRF
 of 1.003924 or a `modification_factor` of 0.738 is from before that was removed.
+
+Most recently: until the oxide solubility was split into a Henry and a Sieverts
+constant, Level 5 read the Sieverts `K_ox` as a Henry constant, which at 1 bar made the
+oxide about 316× more permeable than the Sieverts data imply. A flux of `4.304753e-06`, a PRF of 1.005318 or `regime = metal` is from before
+that split. After the split, two corrections to the Cr₂O₃ data followed: $D_{ox}$ from
+the same Nemanič sample as $\Phi_{ox}$ (Sample 4), and an oxide activation energy of
+160 kJ/mol (Nemanič 2023 at 673 K with Tanaka 2011 at 1273 K) in place of Stöver's
+234 kJ/mol. A flux of `1.228872e-06` or a PRF of 3.52 is from between those changes.
 ```
 
 `PRF` is finite here but becomes `nan` at Level 5L6, so prefer the Level 5 value

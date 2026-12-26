@@ -133,10 +133,15 @@ SUGGESTED_RANGES_LEVEL5 = {
   
 
     # Oxide transport (Cr2O3_sample4)
-    'D_ox_ref':     [7.800e-21, 7.800e-17],
+    # 1e-4..1e2 x default. The floor reaches the dense 2-4 um scales grown in situ at
+    # 923-1173 K (Schaefer 1984: ~1000x less permeable than the thin-film data the
+    # default rests on); see CHECKLIST.
+    'D_ox_ref':     [9.600e-23, 9.600e-17],
     'E_D_ox':       [69000, 71000],
-    'K_ox_ref':     [0.08, 0.4],
-    'H_sol_ox':     [20000, 170000],
+    # Model 1 oxide solubility is the equivalent Henry constant: the Sieverts range
+    # divided by sqrt(P_cal), for a calibration pressure anywhere in 1e3-1e5 Pa.
+    'K_ox_henry_ref': [0.08 / 1e5**0.5, 0.4 / 1e3**0.5],
+    'H_sol_ox_henry': [20000, 170000],
 
     # Geometry and operating point — from CONDITIONS
     'metal_thickness': list(CONDITIONS['L_metal_range']),
@@ -163,10 +168,20 @@ SUGGESTED_RANGES_LEVEL5 = {
 # Inherits all 19 Level 5 ranges and adds the surface-kinetics parameters.
 # -----------------------------------------------------------------------------
 SUGGESTED_RANGES_LEVEL5L6 = {
-    **SUGGESTED_RANGES_LEVEL5,
-    # Oxide surface kinetics (Cr2O3)
-    'k_diss_ref':          [9.487e-10, 9.487e-6],
-    'E_diss':              [40000, 70000],
+    # The Level 5 ranges, with the oxide solubility in Sieverts form (Model 2)
+    # in place of the Henry form (Model 1).
+    **{k: v for k, v in SUGGESTED_RANGES_LEVEL5.items()
+       if k not in ('K_ox_henry_ref', 'H_sol_ox_henry')},
+    'K_ox_ref':            [0.08, 0.4],
+    'H_sol_ox':            [20000, 170000],
+    # Oxide surface kinetics (Cr2O3). The default is Grant 1988 (oxidised 316) at 965 K.
+    # Cr2O3 films whose flux goes as p imply a far slower surface: J/p ~ 2e-14 at 673 K
+    # (Nemanic 2023), ~1e-11 to 3e-11 at 823-923 K (T. Tanaka 2017), so the floor is
+    # 1e-14 at 965 K. E_diss reaches 150 kJ/mol: DFT puts the step to the stable 2 OH
+    # state at 133 kJ/mol (Luo 2022), and good scales show apparent Q of 130-180
+    # kJ/mol (Buchkremer 1984).
+    'k_diss_ref':          [1e-14, 9.487e-6],
+    'E_diss':              [40000, 150000],
     'K_eq_ref':            [1e-6, 1e-2],
     'H_eq':                [5000, 50000],
     # Metal surface kinetics, centred on the 316L defaults (2.63e-11 mol/m2/s/Pa,
@@ -176,8 +191,9 @@ SUGGESTED_RANGES_LEVEL5L6 = {
     'K_eq_metal_ref':      [1e-5, 1e-1],
     'H_eq_metal':          [5000, 40000],
 }
-# The floor is the sensitivity range's floor times 1e-5.
-CONDITIONS['k_diss_sweep_range'] = (SUGGESTED_RANGES_LEVEL5L6['k_diss_ref'][0] * 1e-5,
+# The sweep spans the sensitivity range. Its floor (1e-14) is already surface-limited, so
+# it needs no extension (the old floor, 9.5e-10, was extended x1e-5 to reach that).
+CONDITIONS['k_diss_sweep_range'] = (SUGGESTED_RANGES_LEVEL5L6['k_diss_ref'][0],
                                     SUGGESTED_RANGES_LEVEL5L6['k_diss_ref'][1])
 
 
@@ -205,7 +221,7 @@ def _sa_ranges_with(base, overrides):
 
 # thick, slow oxide -> the oxide is the bottleneck
 _SA_SLOW_OXIDE    = {'oxide_thickness': [1e-7, 1e-5],
-                     'D_ox_ref':        [7.8e-21, 7.8e-20]}
+                     'D_ox_ref':        [9.6e-21, 9.6e-20]}
 
 # thin, fast metal -> the metal is NOT limiting
 _SA_FAST_METAL    = {'metal_thickness': [5e-5, 5e-4],
@@ -227,7 +243,7 @@ _SA_FAST_SURFACE  = {'P_upstream':  [1e4, 1e7],
 
 # L5L6 only — slow surface (low pressure + slow dissociation on oxide and metal)
 _SA_SLOW_SURFACE  = {'P_upstream':       [1e-7, 1e1],
-                     'k_diss_ref':       [9.5e-12, 9.5e-9],
+                     'k_diss_ref':       [1e-14, 1e-10],   # the Cr2O3-like low end
                      'k_diss_metal_ref': [2.6e-15, 2.6e-12]}  # 1e-4..1e-1 x default
 
 REGIME_PRESETS = {
@@ -289,7 +305,7 @@ REGIME_PRESETS_TWO_SIDED = {
                                   {**_mirror_dn(_SA_DEFECTS_OFF), **_SA_FAST_METAL,
                                    'P_upstream': [1e3, 1e7],
                                    'oxide_thickness_dn': [1e-9, 1e-8],
-                                   'D_ox_ref_dn': [7.8e-18, 7.8e-17],
+                                   'D_ox_ref_dn': [9.6e-18, 9.6e-17],
                                    'k_diss_ref_dn': [9.487e-14, 9.487e-11]}),
 }
 
@@ -355,19 +371,41 @@ OXIDES = {
         'Cr2O3_sample4': {
         # ---- Reference conditions ----
         'T_ref':       673,        # K (400 °C)
-        'D_ox_ref':    7.800e-19,  # m²/s 
+        'D_ox_ref':    9.600e-19,  # m²/s  Nemanič 2023 Table 3, Sample 4 (48 nm), as Phi_ox_ref and K_ox_ref
         'K_ox_ref':    0.35417,      # mol/m³/Pa^0.5 
         # ---- Activation energies ----
-        'E_D_ox':      70434,      # J/mol (1.24 eV) 
-        'H_sol_ox':    163566,      # J/mol — Q_p − E_D 
+        'E_D_ox':      70434,      # J/mol (0.73 eV; DFT, Chen et al. 2010) 
+        # Q_p = E_D_ox + H_sol_ox = 160 kJ/mol: a two-point Arrhenius fit of the oxide
+        # permeability through Nemanic 2023 Sample 4 (3.4e-19 at 673 K) and Tanaka 2011
+        # (dense Cr2O3 scale, Phi_H 1.3-2.2e-10 mol H/m/s at a_H2 = 1, i.e. 2.1-3.5e-13
+        # mol H2/m/s/Pa^0.5 at 1273 K), giving 158-164 kJ/mol. With it, a 366 nm film on
+        # 0.5 mm 316L at 873 K has PRF ~43, against 58 measured by He 2014; the earlier
+        # 234 kJ/mol (Stover 1986's highest apparent value, the "almost undamaged" limit
+        # of a 100-234 kJ/mol spread) gave ~3 there and overshoots Tanaka 500x.
+        'H_sol_ox':    89566,      # J/mol — Q_p − E_D = 160000 − 70434
+        # K_ox_ref / H_sol_ox above are the SIEVERTS constants (atomic H), read by Model 2
+        # (the L6 family, and the two-sided wall with model=2).
+
+        # ---- Henry form, for Model 1 (L2-L5, two-sided model=1) ----
+        # Model 1 dissolves molecular H2 in the oxide, C = K P. No molecular solubility
+        # of H2 in Cr2O3 has been measured: the data are Sieverts-form, and Stover 1986
+        # and Tanaka 2011 find atomic transport. So this is an EQUIVALENT Henry constant,
+        # matched to the Sieverts permeability at P_cal_henry, where the two oxide fluxes
+        # agree (D_ox is shared, so the match is made on K). P_cal is the pressure of the
+        # source data: Nemanic 2023 derived the oxide permeability from the flux at ~1 bar
+        # (their Eq. 1, Table 3); oxidised Cr there shows j linear in p, attributed to
+        # surface reactions.
+        'P_cal_henry':    1e5,                       # Pa
+        'K_ox_henry_ref': 0.35417 / 1e5**0.5,        # mol/m³/Pa  (= 1.12e-3)
+        'H_sol_ox_henry': 89566,                     # J/mol, as the Sieverts fit
 
         # ---- Pre-exponential factors (Sieverts, Pa^0.5) ----
         'D_ox_0':      2.813e-13,   # m²/s
-        'K_ox_0':      1.757e+12,   # mol/m³/Pa^0.5
+        'K_ox_0':      3.17e+06,    # mol/m³/Pa^0.5  = K_ox_ref exp(H_sol_ox / R T_ref)
 
         # ---- Permeability at T_ref (Sieverts, Pa^0.5) ----
-        'Phi_ox_ref':  3.4e-19,  # mol/m/s/Pa^0.5
-        'Q_p_ox_J_per_mol': 234000,
+        'Phi_ox_ref':  3.4e-19,  # mol/m/s/Pa^0.5  = D_ox_ref * K_ox_ref
+        'Q_p_ox_J_per_mol': 160000,   # Nemanic 2023 (673 K) + Tanaka 2011 (1273 K)
 
 
         # ---- Provenance, NOT geometry ----
@@ -384,17 +422,26 @@ OXIDES = {
         #   k_recomb  = k_diss / K_eq  (derived)
         # ---------------------------------------------------------------
         'surface_kinetics': {
-            'T_ref':       1623,        # K — same as transport T_ref
-            'k_diss_ref':  9.487e-08,       # mol/m²/s/Pa at T_ref
-            'E_diss':      57950,       # J/mol
-            'K_eq_ref':    1e-4,       # Pa⁻¹ at T_ref PLACEHOLDER. Changed from 1e-10 to 1e-4
+            # k_diss is Serra & Perujo 1997, J. Nucl. Mater. 240:215, doi:10.1016/S0022-3115(96)00679-4, Eq. 4:
+            # sigma_k1 = 4.9e-7 exp(-58383/RT)
+            # mol/m²/s/Pa, D2 on 25-30 nm Cr2O3 (XPS) grown on MANET steel in wet H2, 574-746 K,
+            # 3 Pa-1 bar, surface-limited (flux ~ p, independent of membrane thickness).
+            # The law is evaluated at 965 K so the SA ranges keep their reference temperature.
+            # It replaces Grant 1988 Eq. 16 (316 oxidised in air), which Grant's thesis reads
+            # as molecular flow through a 0.4 um oxide, 1e2-1e4x faster than measured Cr-oxide
+            # surfaces. See CHECKLIST.
+            'T_ref':       965,         # K (reference only; see above)
+            'k_diss_ref':  3.3873e-10,    # mol/m²/s/Pa at T_ref
+            'E_diss':      58383,       # J/mol
+            # PLACEHOLDER. 3.64e-5 at 965 K keeps K_eq(T) as it was (1e-4 at 1623 K).
+            'K_eq_ref':    3.64e-5,     # Pa⁻¹ at T_ref
             'H_eq':        20000,       # J/mol PLACEHOLDER
-            'reference':   'Grant et al. 1988: Grant DM, Cummings DL, Blackburn DA	J. Nuclear Materials 152	1988	DOI: 10.1016/0022-3115(88)90128-7	316 steel H₂ transport. ONLY source with full surface kinetics k1 (3 conditions).	Oxide Surface Kinetics',
+            'reference':   'Serra & Perujo 1997, J. Nucl. Mater. 240:215, doi:10.1016/S0022-3115(96)00679-4, Eq. 4',
         },
 
         # ---- Metadata ----
         'reference': (
-            "Nemanic et al. 2023 (Phi, D), Stover 1986 (Q_p) and Chen 2011 (E_D): Undamaged chromia limit from Stover 1986 Fig.7 (sample Cr2)"
+            "Nemanic et al. 2023 Table 3 Sample 4 (Phi, D at 673 K), Tanaka et al. 2011 (Phi at 1273 K, with Nemanic giving Q_p) and Chen et al. 2011 (E_D, DFT)"
         ),
         # Validity range of the Nemanic/Stover data
         'temperature_range':  [473, 773],

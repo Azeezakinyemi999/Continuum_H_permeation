@@ -403,9 +403,15 @@ def model1_bilayer_closed_form(Phi_ox, L_ox, Phi_m, L_m, P_up, P_down=0.0):
     """
     alpha, beta = Phi_ox / L_ox, Phi_m / L_m
     sd = np.sqrt(max(P_down, 0.0))
-    sqrt_P_int = (-beta + np.sqrt(beta**2 + 4.0 * alpha * (alpha * P_up + beta * sd))) / (2.0 * alpha)
-    return {'flux': beta * (sqrt_P_int - sd),
-            'P_interface': sqrt_P_int**2,
+    # The same root in the cancellation-free form u = sqrt(P_int) - sqrt(P_down)
+    # = 2 alpha dP / (b + sqrt(b^2 + 4 alpha^2 dP)), b = beta + 2 alpha sqrt(P_down).
+    # The textbook form above loses digits when beta >> alpha sqrt(P_up), i.e. when
+    # the oxide controls the wall.
+    dP = P_up - max(P_down, 0.0)
+    b = beta + 2.0 * alpha * sd
+    u = 2.0 * alpha * dP / (b + np.sqrt(b * b + 4.0 * alpha * alpha * dP))
+    return {'flux': beta * u,
+            'P_interface': (sd + u)**2,
             'alpha': alpha, 'beta': beta}
 
 

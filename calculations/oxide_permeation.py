@@ -5,7 +5,7 @@ import numpy as np
 # from model_config and then from fuerst_etal_2024_model_config — so the second
 # silently shadowed the first and MATERIALS held only the Fuerst alloy. That made
 # model_config's own active metal unreachable by name.
-from calculations.config.model_config import CONDITIONS, METALS, OXIDES
+from calculations.config.model_config import CONDITIONS, METALS, OXIDES, _henry_solubility
 from calculations.utils import arrhenius
 
 def molecular_diffusion_flux(D_ox, K_ox, oxide_thickness, P_up, P_down):
@@ -174,7 +174,12 @@ def _warn_if_extrapolating(material_data, temperature_K):
 
 def get_oxide_properties_at_T(oxide_name, temperature_K, oxides=None):
     """
-    Calculate temperature-dependent oxide properties.
+    Calculate temperature-dependent oxide properties for MODEL 1 (Levels 2-5).
+
+    ``K_ox`` is the Henry-form solubility of molecular H2, mol/m³/Pa, from
+    ``K_ox_henry_ref``/``H_sol_ox_henry``. It is not the Sieverts ``K_ox_ref`` that
+    Model 2 reads (``surface_kinetics.get_all_properties``): the two constants have
+    different units and are calibrated separately (see docs/caveats.md).
 
     Uses reference-temperature Arrhenius format:
         k(T) = k_ref × exp((-E/R) × (1/T - 1/T_ref))
@@ -192,7 +197,7 @@ def get_oxide_properties_at_T(oxide_name, temperature_K, oxides=None):
     Returns
     -------
     dict
-        Contains D_ox, K_ox, thickness at specified temperature
+        D_ox [m²/s] and K_ox [mol/m³/Pa, Henry] at the specified temperature
     """
     oxides = OXIDES if oxides is None else oxides
     if oxide_name not in oxides:
@@ -208,13 +213,9 @@ def get_oxide_properties_at_T(oxide_name, temperature_K, oxides=None):
     _warn_if_extrapolating(oxide_data, temperature_K)
     
     # Calculate temperature-dependent properties
-    # D_ox = oxide_data['D_ox_0'] * np.exp(-oxide_data['E_D_ox'] / (R * temperature_K))
-    # K_ox = oxide_data['K_ox_0'] * np.exp(-oxide_data['H_sol_ox'] / (R * temperature_K))
-    
-    # D_ox = oxide_data['D_ox_ref'] * np.exp((-oxide_data['E_D_ox'] / R) * (1/temperature_K - 1/T_ref))
-    # K_ox = oxide_data['K_ox_ref'] * np.exp((-oxide_data['H_sol_ox'] / R) * (1/temperature_K - 1/T_ref))
+    K_henry_ref, H_henry = _henry_solubility(oxide_data, oxide_name)
     D_ox = arrhenius(oxide_data['D_ox_ref'], oxide_data['E_D_ox'], temperature_K, T_ref)
-    K_ox = arrhenius(oxide_data['K_ox_ref'], oxide_data['H_sol_ox'], temperature_K, T_ref)
+    K_ox = arrhenius(K_henry_ref, H_henry, temperature_K, T_ref)
 
     return {
         'D_ox': D_ox,

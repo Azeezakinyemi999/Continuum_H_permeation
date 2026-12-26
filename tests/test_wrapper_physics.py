@@ -129,7 +129,9 @@ def test_zero_driving_force_gives_zero_flux_L5L6():
 # version of the test below skipped itself unless the nominal point happened to be
 # metal-limited, and every mutation that broke Sieverts' law also moved the regime — so
 # the guard silently skipped the test instead of failing it.
-BARE_METAL = dict(oxide_thickness=1e-9, f_pinhole=0.0, f_crack=0.0, f_gb_defect=0.0)
+# 1e-11 m, not 1 nm: with the Cr2O3 Q_p of 160 kJ/mol even a 1 nm oxide carries ~3% of the
+# rate control at 873 K and bends the exponent to 0.53.
+BARE_METAL = dict(oxide_thickness=1e-11, f_pinhole=0.0, f_crack=0.0, f_gb_defect=0.0)
 
 
 def test_the_forced_bare_metal_limit_really_is_metal_limited():

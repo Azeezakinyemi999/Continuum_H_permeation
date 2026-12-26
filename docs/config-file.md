@@ -207,7 +207,10 @@ as a *list*, e.g. `[5e-3]` — and is not the wall. The wall comes from
 
 Same shape as `METALS`, one entry per oxide, with `D_ox_ref` / `E_D_ox` /
 `K_ox_ref` / `H_sol_ox` in place of the metal quartet, and the same
-`temperature_range` validity window.
+`temperature_range` validity window. It also needs a Henry-form pair,
+`K_ox_henry_ref` [mol/m³/Pa] / `H_sol_ox_henry`, which Model 1 reads; an oxide entry
+without them raises a `KeyError` that says how to add them. `P_cal_henry` records the
+pressure the Henry pair was matched at, and nothing reads it.
 
 Its `sample_thickness` is a scalar rather than a list — the single coupon the
 oxide data came from, e.g. `4.8e-08` — and, as for the metal, it is provenance and
@@ -220,10 +223,11 @@ As with the metal, `D_ox_0`, `K_ox_0`, `Phi_ox_ref` and `Q_p_ox_J_per_mol` are
 recorded but never read.
 
 ```{note}
-`K_ox_ref` means different things in the two models — a Henry constant under
-Model 1 and a Sieverts constant under the Level 6 family — and the two cannot
-share units. The config carries one entry for both. See
-{doc}`theory/equilibrium-models`.
+A Henry constant (Model 1) and a Sieverts constant (the Level 6 family) cannot
+share units, so the config carries both: `K_ox_henry_ref` for Model 1 and `K_ox_ref`
+for Model 2. For Cr₂O₃ only the Sieverts pair is fitted to data. The Henry pair is
+`K_ox_ref / sqrt(P_cal_henry)`, which matches the two at one pressure. See
+{doc}`caveats` and {doc}`theory/equilibrium-models`.
 ```
 
 ### `surface_kinetics` (nested in both)

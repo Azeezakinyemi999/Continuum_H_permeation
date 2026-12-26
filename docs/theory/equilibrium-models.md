@@ -70,7 +70,10 @@ linear in the pressure *difference*.
 $$C = K_{ox}P \qquad\Longrightarrow\qquad
 J_{ox} = \frac{D_{ox}K_{ox}}{L_{ox}}\left(P_{\text{up}} - P_{\text{int}}\right)$$
 
-This is `molecular_diffusion_flux`, used by Levels 2a, 2b and 3.
+This is `molecular_diffusion_flux`, used by Levels 2a, 2b and 3. Its $K_{ox}$ comes from
+`K_ox_henry_ref` (mol m⁻³ Pa⁻¹). For Cr₂O₃ that is an equivalent constant, matched to the
+Sieverts fit at a calibration pressure, because no molecular solubility of H₂ in Cr₂O₃ has
+been measured; see {doc}`../caveats`.
 
 Once Level 6 is switched on, the gas-facing surface dissociates H₂ explicitly, so
 what enters the oxide is **atomic hydrogen**. Transport then takes the Sieverts
@@ -80,7 +83,8 @@ $$C = K_{ox}\sqrt{P} \qquad\Longrightarrow\qquad
 J_{ox} = \alpha\left(\sqrt{P_{\text{eff}}} - \sqrt{P_{\text{int}}}\right),
 \qquad \alpha \equiv \frac{D_{ox}K_{ox}}{L_{ox}}$$
 
-This is `oxide_flux`, used by every Level 6 combination, with
+This is `oxide_flux`, used by every Level 6 combination, with $K_{ox}$ from `K_ox_ref`
+(mol m⁻³ Pa⁻⁰·⁵) and
 $\sqrt{P_{\text{eff}}} = g(\theta)$ from {doc}`foundations`.
 
 The species assumption is a deliberate consequence of what the level models. It

@@ -54,8 +54,8 @@ the step that controls the wall.
 
 Neither is a mistake. A model with no dissociation step has no atomic hydrogen to
 transport, and one with a dissociation step has no intact molecules left. See
-{doc}`equilibrium-models` for the full argument and for the unresolved `K_ox`
-calibration that follows from it.
+{doc}`equilibrium-models` for the full argument, and {doc}`../caveats` for how the
+two oxide constants are calibrated.
 
 ## Which model each level belongs to
 
@@ -136,6 +136,7 @@ one quantity in two unit systems, they are two quantities.
 |---|---|---|---|
 | metal solubility | $K_s$ | mol m⁻³ Pa⁻⁰·⁵ | mol m⁻³ Pa⁻⁰·⁵ |
 | oxide solubility | $K_{ox}$ | mol m⁻³ **Pa⁻¹** | mol m⁻³ **Pa⁻⁰·⁵** |
+| its config keys | | `K_ox_henry_ref`, `H_sol_ox_henry` | `K_ox_ref`, `H_sol_ox` |
 | metal permeability | $\Phi_m = D_mK_s$ | mol m⁻¹ s⁻¹ Pa⁻⁰·⁵ | mol m⁻¹ s⁻¹ Pa⁻⁰·⁵ |
 | oxide permeability | $\Phi_{ox} = D_{ox}K_{ox}$ | mol m⁻¹ s⁻¹ **Pa⁻¹** | mol m⁻¹ s⁻¹ **Pa⁻⁰·⁵** |
 | oxide permeance | $\alpha = \Phi_{ox}/L_{ox}$ | mol m⁻² s⁻¹ **Pa⁻¹** | mol m⁻² s⁻¹ **Pa⁻⁰·⁵** |
@@ -151,9 +152,11 @@ Any expression that adds, averages or harmonically combines them is therefore
 valid at most in Model 2 — and only with thickness weighting. This is exactly the
 defect that made the old `permeability` column unreadable; see {doc}`permeability`.
 
-The configuration declares `K_ox_ref` in mol m⁻³ Pa⁻⁰·⁵, which is right for
-Model 2 and wrong for Model 1. That is a known, recorded issue with a stated fix
-— see {doc}`../caveats`.
+The configuration therefore carries two oxide solubilities: `K_ox_henry_ref`
+(mol m⁻³ Pa⁻¹) for Model 1 and `K_ox_ref` (mol m⁻³ Pa⁻⁰·⁵) for Model 2. For Cr₂O₃
+only the Sieverts one is fitted to data. The Henry one is matched to it at a
+calibration pressure, so the two models agree at that pressure and nowhere else;
+see {doc}`../caveats`.
 ```
 
 ## Where to go next
@@ -161,6 +164,6 @@ Model 2 and wrong for Model 1. That is a known, recorded issue with a stated fix
 - {doc}`foundations` — chemical potential, coverage, and why a $\sqrt{P}$
   driving force is legitimate
 - {doc}`equilibrium-models` — Sieverts, Henry and Langmuir, where each is
-  enforced, and the `K_ox` calibration problem
+  enforced
 - {doc}`permeability` — what a permeability means in each model, and the four
   tiers that follow

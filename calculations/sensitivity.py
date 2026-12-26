@@ -483,7 +483,8 @@ def level5_model_wrapper(params_dict, return_full_record=False):
         D_metal   = full_params['D_ref']    * np.exp((-full_params['E_D']      / R) * inv_m)
         K_s_metal = full_params['K_s_ref']  * np.exp((-full_params['H_s']      / R) * inv_m)
         D_ox      = full_params['D_ox_ref'] * np.exp((-full_params['E_D_ox']   / R) * inv_ox)
-        K_ox      = full_params['K_ox_ref'] * np.exp((-full_params['H_sol_ox'] / R) * inv_ox)
+        # Model 1: Henry-form oxide solubility (mol/m³/Pa), not the Sieverts K_ox_ref
+        K_ox      = full_params['K_ox_henry_ref'] * np.exp((-full_params['H_sol_ox_henry'] / R) * inv_ox)
 
         oxide_props = {
             'D_ox':      D_ox,
@@ -988,12 +989,16 @@ def _two_sided_inputs(full_params, model):
                  'K_eq': arrhenius(p['K_eq_metal_ref'], p['H_eq_metal'], T,
                                    p['T_ref_surface_metal'])}
 
+    # Model 1 reads the Henry-form oxide solubility, Model 2 the Sieverts form
+    K_name, H_name = (('K_ox_henry_ref', 'H_sol_ox_henry') if model == 1
+                      else ('K_ox_ref', 'H_sol_ox'))
+
     def face(sfx):
         L = p['oxide_thickness' + sfx]
         ox = None
         if L > 0:
             ox = {'D_ox': arrhenius(p['D_ox_ref' + sfx], p['E_D_ox' + sfx], T, p['T_ref_oxide' + sfx]),
-                  'K_ox': arrhenius(p['K_ox_ref' + sfx], p['H_sol_ox' + sfx], T, p['T_ref_oxide' + sfx]),
+                  'K_ox': arrhenius(p[K_name + sfx], p[H_name + sfx], T, p['T_ref_oxide' + sfx]),
                   'thickness': L}
         kin = {'k_diss': arrhenius(p['k_diss_ref' + sfx], p['E_diss' + sfx], T, p['T_ref_surface' + sfx]),
                'K_eq': arrhenius(p['K_eq_ref' + sfx], p['H_eq' + sfx], T, p['T_ref_surface' + sfx])}
@@ -1155,6 +1160,7 @@ LINEAR_SAMPLED_PARAMS = frozenset({
     'temperature',
     'E_D', 'H_s',                 # metal diffusion / solution
     'E_D_ox', 'H_sol_ox',         # oxide diffusion / solution
+    'H_sol_ox_henry', 'H_sol_ox_henry_dn',   # Model 1 (Henry-form) oxide solution
     'E_diss', 'H_eq',             # oxide surface kinetics
     'E_diss_metal', 'H_eq_metal', # metal surface kinetics
     'E_D_ox_dn', 'H_sol_ox_dn',   # downstream oxide (two-sided wall)
@@ -1595,6 +1601,7 @@ PARAM_LABELS = {
     "D_ref": r"Metal $D_\mathrm{ref}$", "E_D": r"Metal $E_D$", "K_s_ref": r"Metal $K_{s,\mathrm{ref}}$",
     "H_s": r"Metal $\Delta H_s$", "D_ox_ref": r"Oxide $D_\mathrm{ref}$", "E_D_ox": r"Oxide $E_D$",
     "K_ox_ref": r"Oxide $K_\mathrm{ref}$", "H_sol_ox": r"Oxide $\Delta H_\mathrm{sol}$",
+    "K_ox_henry_ref": r"Oxide $K_\mathrm{H,ref}$", "H_sol_ox_henry": r"Oxide $\Delta H_\mathrm{sol,H}$",
     "metal_thickness": "Metal thickness", "oxide_thickness": "Oxide thickness", "P_upstream": "Upstream pressure",
     "f_pinhole": "Pinhole fraction", "f_crack": "Crack fraction", "f_gb_defect": "Oxide GB fraction",
     "crack_thickness_factor": "Crack width factor", "gb_diffusivity_factor": "GB diffusivity factor",
@@ -1610,7 +1617,7 @@ PARAM_UNITS = {"D_ref": r"m$^2$ s$^{-1}$", "D_ox_ref": r"m$^2$ s$^{-1}$", "P_ups
                "metal_thickness": "m", "oxide_thickness": "m", "grain_size": "m", "gb_thickness": "m",
                "temperature": "K"}
 for _p in PARAM_LABELS:
-    if _p in ("E_D", "E_D_ox", "H_s", "H_sol_ox", "E_diss", "H_eq", "E_diss_metal", "H_eq_metal") or _p.endswith("_E_b"):
+    if _p in ("E_D", "E_D_ox", "H_s", "H_sol_ox", "H_sol_ox_henry", "E_diss", "H_eq", "E_diss_metal", "H_eq_metal") or _p.endswith("_E_b"):
         PARAM_UNITS.setdefault(_p, r"J mol$^{-1}$")
 METRIC_LABELS = {"flux": r"Flux $J$ (mol m$^{-2}$ s$^{-1}$)",
                  "permeability": r"$\Phi_\mathrm{app}$ (mol m$^{-1}$ s$^{-1}$ Pa$^{-1/2}$)",

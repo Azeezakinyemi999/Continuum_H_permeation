@@ -53,7 +53,8 @@ Adding sideways conductance can only raise the flux, so
 Units: SI throughout (Pa, m, mol/m²/s). In Model 1 the oxide permeance
 :math:`A = D_{ox}K_{ox}/L_{ox}` is in mol/m²/s/Pa (Henry). In Model 2,
 :math:`\alpha = D_{ox}K_{ox}/L_{ox}` is in mol/m²/s/Pa^½ (Sieverts). The same
-``K_ox`` value cannot be right in both: see ``docs/theory/two-models.md``.
+``K_ox`` value cannot be right in both, so the configuration carries two:
+``K_ox_henry_ref`` (Model 1) and ``K_ox_ref`` (Model 2). See ``docs/theory/two-models.md``.
 """
 
 import math

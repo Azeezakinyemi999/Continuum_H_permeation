@@ -24,7 +24,8 @@ defined rather than breaking; the fix is usually to change what you asked for.
 
 | Symptom | Cause | Fix |
 |---|---|---|
-| The coating appears to do nothing — `PRF ≈ 1`, `frac_oxide ≈ 0.008` | At Level 5 this wall genuinely is metal-limited. | Expected. Under the L6 family the same wall is oxide-limited. See {doc}`theory/two-models`, and do not carry a conclusion across the fork. |
+| Level 5 numbers moved a long way (default PRF 1.005 → 34.8, `regime` metal → oxide) | Three changes to the oxide: Model 1 now reads its own Henry-form solubility, `K_ox_henry_ref` (an equivalent constant matched to the Sieverts data at $P_{cal} = 10^5$ Pa, the pressure of the data); $D_{ox}$ now comes from the same Nemanič sample as $\Phi_{ox}$; and the oxide activation energy is 160 kJ/mol (Nemanič 2023 + Tanaka 2011), not Stöver's 234. | Expected. Results from before these changes are not comparable; see {doc}`caveats`. |
+| The coating appears to do nothing — `PRF ≈ 1`, small `frac_oxide` | The oxide is not limiting at this point: a thin coating, high pressure (a Henry oxide's flux rises as $P$, the metal's as $\sqrt{P}$), or a fast oxide. | Not wrong, just uninformative about the oxide. Check `frac_oxide` and the regime before reading the defect or oxide sensitivities. See {doc}`theory/two-models`, and do not carry a conclusion across the fork. |
 | `PRF` is `nan` from the Level 5L6 wrapper but finite from Level 5 | Known, recorded in {doc}`caveats`. | Use the Level 5 value, or compute the ratio you actually want from the fluxes. |
 | Two permeabilities that should match, differ | They are different **tiers**. There is no single system permeability under Model 1. | Read {doc}`theory/permeability`; compare like with like, Figure 15. |
 | `UnitMismatchError` from `combine_series` | Model 1's oxide and metal permeabilities are not commensurable. | This is the physics refusing, not a bug. Figure 5. |

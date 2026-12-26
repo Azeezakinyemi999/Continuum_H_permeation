@@ -215,7 +215,9 @@ def test_limits_bare_metal_and_intact_oxide():
     T, P = POINTS[1]
     ox, me = layers(T)
     P_down = SIM['P_downstream']
-    tiny = {'type': 'pinhole', 'area_fraction': 1e-15}
+    # Small enough to vanish even at 1e-7 Pa, where a metal-only pinhole carries ~1e6x
+    # the flux per area of a Henry oxide calibrated at 1 bar.
+    tiny = {'type': 'pinhole', 'area_fraction': 1e-24}
     wall = calculate_parallel_path_flux(P, P_down, ox, me, tiny)
     from calculations.interface_solver import calculate_oxide_metal_system
     alone = wall_model1('L2b', calculate_oxide_metal_system(P, P_down, ox, me))

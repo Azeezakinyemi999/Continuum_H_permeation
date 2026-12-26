@@ -163,12 +163,14 @@ def report() -> str:
 
     # Model 2 decomposition on the pristine bilayer
     sk_ox = OXIDES[SIM["oxide_name"]]["surface_kinetics"]
-    from calculations.surface_kinetics import solve_steady_state_flux_direct
+    from calculations.surface_kinetics import get_all_properties, solve_steady_state_flux_direct
+    # Model 2 reads the Sieverts-form oxide solubility, not op's Henry-form K_ox
+    K_ox_2 = get_all_properties(SIM["oxide_name"], SIM["metal_name"], T)["K_ox"]
     r2 = solve_steady_state_flux_direct(
         PU, PD, LM, sk_ox["k_diss_ref"], sk_ox["K_eq_ref"],
-        op["D_ox"], op["K_ox"], LOX, mp["D_metal"], mp["K_s_metal"])
+        op["D_ox"], K_ox_2, LOX, mp["D_metal"], mp["K_s_metal"])
     t3 = pmod.transport_permeability(
-        op["D_ox"] * op["K_ox"], LOX,
+        op["D_ox"] * K_ox_2, LOX,
         mp["D_metal"] * mp["K_s_metal"], LM, pmod.MODEL_2)
     eta = pmod.surface_efficiency(r2["theta"], sk_ox["K_eq_ref"], PU, PD)
     app = pmod.apparent_permeability(r2["J_ss"], PU, PD, LOX + LM)
@@ -176,7 +178,7 @@ def report() -> str:
     w(f"  Model 2 eta_surf           {eta:.6f}")
     w(f"  tier 4 Phi_app             {app:.6e}")
     w(f"  Phi_transport * eta_surf   {t3['permeability'] * eta:.6e}  (must equal Phi_app)")
-    Phi_ox_v = op["D_ox"] * op["K_ox"]
+    Phi_ox_v = op["D_ox"] * K_ox_2
     Phi_m_v  = mp["D_metal"] * mp["K_s_metal"]
     old_val  = 1.0 / (1.0 / Phi_ox_v + 1.0 / Phi_m_v)
     w(f"  old unweighted harmonic    {old_val:.6e}")

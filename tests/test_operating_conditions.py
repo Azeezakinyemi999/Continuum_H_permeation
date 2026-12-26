@@ -75,16 +75,16 @@ def test_one_point_count_not_eight(folder):
 
 @pytest.mark.parametrize("folder", STUDY_IDS)
 def test_kinetics_sweep_derives_from_the_sensitivity_range(folder):
-    """The floor carries a measured factor; the ceiling needs none.
+    """The sweep spans the sensitivity range, with no extension at either end.
 
-    At the sensitivity range's ceiling the flux is already within 0.04% of the
-    Sieverts limit, so the fast end needs no extension. At its floor the system is
-    still metal-limited, so the slow end does — x1e-5, where the surface becomes
-    limiting. x1e-20 puts brentq beyond bracketing and the notebook raises.
+    At the range's ceiling the flux is already within 0.04% of the Sieverts limit.
+    Since 2026-11-29 the floor (1e-14, the Cr2O3-like surfaces of Nemanic 2023 and
+    Tanaka 2017) is already surface-limited, so the old x1e-5 extension of the floor
+    is gone; extending further invites the brentq bracketing failure seen at x1e-20.
     """
     text = (ROOT / folder / "study_config.py").read_text()
     assert "CONDITIONS['k_diss_sweep_range']" in text
-    assert "SUGGESTED_RANGES_LEVEL5L6['k_diss_ref'][0] * 1e-5" in text
+    assert "SUGGESTED_RANGES_LEVEL5L6['k_diss_ref'][0]," in text
     assert "SUGGESTED_RANGES_LEVEL5L6['k_diss_ref'][1]" in text
 
 

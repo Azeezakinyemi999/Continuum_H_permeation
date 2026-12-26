@@ -65,19 +65,22 @@ For the active study this prints:
 
 ```text
 Guo_etal_2025_316L
-flux         4.304753...e-06
-regime       metal
-PRF          1.005318...
-frac_oxide   0.005298...
-frac_metal   0.974600...
-frac_defect  0.020100...
+flux         1.243205...e-07
+regime       oxide
+PRF          34.81039...
+frac_oxide   0.592728...
+frac_metal   0.000358...
+frac_defect  0.406913...
 ```
 
-Read that as: 4.3 µmol/m²/s of hydrogen crosses the wall; the metal carries 97%
-of the resistance; and the coating reduces the flux by a factor of 1.005, which
-is to say **almost not at all** — at Level 5. Level 5L6, which dissociates at the
-gas/oxide surface and sends atomic H through the oxide, is oxide-limited at the same
-operating point. See {doc}`theory/equilibrium-models`.
+Read that as: 0.12 µmol/m²/s of hydrogen crosses the wall; the oxide carries 59%
+of the rate control and the defect bypass 41%, leaving the metal almost none; and the
+coating reduces the flux by a factor of 35. Level 5L6,
+which dissociates at the gas/oxide surface and sends atomic H through the oxide, is
+oxide-limited at the same operating point too. The agreement is partly built in:
+Level 5's oxide constant is an *equivalent* Henry constant, matched to the
+Sieverts-form data at $P_{cal} = 10^5$ Pa, the pressure the data were taken at (see {doc}`caveats`). See
+{doc}`theory/equilibrium-models`.
 
 ## Read these caveats before trusting a number
 
@@ -85,10 +88,12 @@ Three behaviours will mislead you if you meet them without warning. None is a bu
 all are consequences of how the model is defined, and each is written up in
 {doc}`caveats`:
 
-- **Level 5 is metal-limited, so the oxide barely matters — but Level 5L6 is
-  not.** The same wall is oxide-limited under the Level 6 family, because
-  dissociation sends atomic H through the oxide under Sieverts rather than intact
-  H₂ under Henry. Do not carry a conclusion from one model to the other.
+- **Level 5 and Level 5L6 are different models, even where they agree.** Level 5
+  sends intact H₂ through the oxide under Henry's law; the Level 6 family dissociates
+  at the surface and sends atomic H under Sieverts. Both are oxide-limited at the
+  default point, but only because Level 5's oxide constant is matched to the Sieverts
+  data at 1 bar; at other pressures they part. Do not carry a conclusion from one
+  model to the other.
 - **Both materials are extrapolated at the default operating point**, and the
   sensitivity analysis extrapolates much further — with the canonical wrappers
   silent about it.

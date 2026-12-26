@@ -80,8 +80,44 @@ overrides the geometry.
 - [ ] **Pinhole size and spacing.** Where `spread_ratio` is large (Model 2, Hastelloy N and
       Incoloy 802 with defects: 4-7x), the flux depends on defect geometry the model does not
       have. A spreading-resistance model (pinhole radius r_p) is the next step if those walls matter.
-- [ ] **One K_ox for two oxides.** Known issue #2 (one `K_ox_ref` used as both a Henry and a
-      Sieverts constant) now applies to the downstream oxide as well.
+- [x] **One K_ox for two oxides.** Split (branch `split-oxide-solubility`): Model 1 reads
+      `K_ox_henry_ref`/`H_sol_ox_henry`, Model 2 reads `K_ox_ref`/`H_sol_ox`, on both faces.
+- [x] **Check the Henry calibration pressure.** Nemanič et al. 2023 derived the oxide
+      permeability from the ~1 bar flux (Eq. 1, Table 3), so `P_cal_henry` = 1e5 Pa is right.
+- [x] **`D_ox_ref` was from the wrong sample.** 7.8e-19 m²/s was Sample 3 in Nemanič 2023
+      Table 3, while Phi, K, D_ox_0 and the 48 nm thickness are Sample 4. Now 9.6e-19 (Sample 4),
+      so D_ox_ref * K_ox_ref = Phi_ox_ref = 3.4e-19. SA range and presets rescaled with it.
+- [x] **Oxide Q_p.** 234 kJ/mol was Stöver 1986's highest apparent value (range 100-234,
+      read as the "almost undamaged" limit). It overshoots Tanaka 2011 (1273 K) 500x and gives a
+      PRF of ~3 where He 2014 measured 58 (316L, 873 K). Now 160 kJ/mol, a two-point fit through
+      Nemanič 2023 (673 K) and Tanaka 2011 (1273 K): `H_sol_ox` = 89566 J/mol.
+- [x] **Oxide surface T_ref (2026-11-29).** `k_diss_ref` = 9.487e-8 is Grant 1988 Eq. 16 at 965 K,
+      but was labelled T_ref = 1623 K, so k_diss at 873 K was 19× too slow (2.4e-9, not 4.4e-8).
+      T_ref is now 965 K; `K_eq_ref` rescaled to 3.64e-5 so K_eq(T) is unchanged. The default
+      L5L6 flux moves 0.15% (the surface step is not limiting there). Grant DOI corrected to
+      10.1016/0022-3115(88)90319-4.
+- [x] **Oxide surface kinetics from Cr-oxide measurements (2026-11-29).** Grant 1988 Eq. 16 (316
+      oxidised in air) is, by Grant's own thesis, molecular flow through a 0.4 um oxide, so it
+      double-counted the oxide in Model 2 and is 1e2-1e4x faster than measured Cr-oxide surfaces.
+      Now Serra & Perujo 1997 Eq. 4 (25-30 nm Cr2O3 on MANET, D2, 574-746 K) for 316L and
+      Hastelloy N, and Esteban et al. 2002 Eq. 4 (oxidised Incoloy 800, D2, 680-780 K) for
+      Incoloy 802, whose metal surface is now Esteban Eq. 6 (bare Incoloy 800; 11-130x slower than
+      Grant Eq. 14 over 673-1073 K). Effect at the defaults (873 K, 1 bar): Guo L5L6 flux -2%;
+      Incoloy L5L6 1.08e-7 -> 5.7e-8, oxide-limited -> metal (pinholes), surface share 0 -> 0.29.
+      Still open: all are D2 data; K_eq/H_eq remain placeholders; Hastelloy N's metal surface is
+      still Grant Eq. 14 (316). Measured E_diss are 40-58 kJ/mol, below DFT's 133 (Luo 2022).
+      SA ranges (widened earlier the same day) cover all of these: `k_diss_ref` [1e-14, 9.5e-6]
+      at 965 K, `E_diss` [40, 150] kJ/mol.
+- [ ] **Good thick scales beat the oxide Φ by ~1000×.** Schaefer 1984 measured impeding factors
+      of 500-2500 for 2-4 µm in-situ Cr₂O₃ on 1 cm Incoloy 802 (923-1173 K), rising with T.
+      The current Φ_ox (Nemanič + Tanaka 2011) predicts 2-10 there, falling with T. Thin or
+      early scales (Nemanič 48 nm, Kurokawa ~100 nm, Tanaka 2011) agree with the Φ fit;
+      dense scales grown at high T do not. Buchkremer reads those as surface-controlled. So
+      the oxide "quality" sets the answer to ~3 decades. This matters for the Incoloy study
+      and for what MHI's real scales look like.
+      SA range for `D_ox_ref` widened 2026-11-29 to [9.6e-23, 9.6e-17] (1e-4..1e2 x default).
+- [ ] **Oxide data window.** `temperature_range` stays [473, 773] (the Nemanič/Stöver window), so
+      873 K still warns, although the Q_p fit spans 673-1273 K. Decide whether to widen it.
 
 ## Known defects, not yet scheduled
 

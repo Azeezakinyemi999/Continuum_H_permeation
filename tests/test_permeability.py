@@ -33,7 +33,7 @@ def m1():
         'D_m':  _arr(P5['D_ref'],    P5['E_D'],      T, P5['T_ref_metal']),
         'K_s':  _arr(P5['K_s_ref'],  P5['H_s'],      T, P5['T_ref_metal']),
         'D_ox': _arr(P5['D_ox_ref'], P5['E_D_ox'],   T, P5['T_ref_oxide']),
-        'K_ox': _arr(P5['K_ox_ref'], P5['H_sol_ox'], T, P5['T_ref_oxide']),
+        'K_ox': _arr(P5['K_ox_henry_ref'], P5['H_sol_ox_henry'], T, P5['T_ref_oxide']),
         'L_m':  P5['metal_thickness'], 'L_ox': P5['oxide_thickness'],
         'P_up': P5['P_upstream'], 'P_down': P5['P_downstream'],
     }
@@ -123,10 +123,12 @@ def test_03_oxide_only_rejects_pinhole(m1):
 
 
 def test_03b_lumped_validity_flag(m1):
-    Phi_ox, Phi_m = m1['D_ox'] * m1['K_ox'], m1['D_m'] * m1['K_s']
+    # A fast oxide, so the wall is metal-dominated whatever the study's calibration.
+    Phi_m = m1['D_m'] * m1['K_s']
+    Phi_ox = 10.0 * Phi_m * 1e-6 / m1['L_m']       # R_ox/R_m = 0.1 for L_ox = 1 um
     # metal-dominated -> lumping a pinhole is allowed
     ok = pm.lumped_oxide_permeability(Phi_ox, 1e-6, Phi_m, m1['L_m'], f_pinhole=1e-6)
-    assert ok['R_ox_over_R_m'] < 10.0          # 3.42 -> measured error 0.5%
+    assert ok['R_ox_over_R_m'] < 10.0
     # oxide-dominated -> refused
     bad = pm.lumped_oxide_permeability(Phi_ox * 1e-6, 1e-6, Phi_m, m1['L_m'], f_pinhole=1e-6)
     assert ok['valid'] is True and bad['valid'] is False
@@ -170,7 +172,10 @@ def test_06_transport_permeability_is_pressure_invariant(m2):
                                       pm.MODEL_2)['permeability']
             for _ in range(3)]
     assert max(vals) / min(vals) - 1.0 < 1e-12
-    rows = [pm.level2b_L6(p, m2['P_down'], m2['L_m'], m2['k_diss'], m2['K_eq'],
+    # A slow surface (k_diss / 100), so the surface step matters at some of the pressures
+    # and the apparent value has something to vary with; at the study's own k_diss the
+    # wall can be transport-limited throughout.
+    rows = [pm.level2b_L6(p, m2['P_down'], m2['L_m'], m2['k_diss'] * 1e-2, m2['K_eq'],
                           m2['D_ox'], m2['K_ox'], m2['L_ox'], m2['D_m'], m2['K_s'])
             for p in (1e2, 1e5, 1e7)]
     pt = [r['Phi_transport'] for r in rows]

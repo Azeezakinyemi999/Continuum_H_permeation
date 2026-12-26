@@ -140,41 +140,43 @@ Combining surface kinetics with the defective oxide and defective metal gives
 the most complete configuration available:
 
 ```text
-flux               9.860237e-07  mol/m²/s
-theta              0.622488
-frac_surface       1.856848e-02
-frac_oxide         7.391910e-01
-frac_metal         2.422405e-01
+flux               8.645070e-08  mol/m²/s
+theta              0.622033
+frac_surface       6.096484e-02
+frac_oxide         8.474463e-01
+frac_metal         9.158887e-02
 sum                1.000000000
 regime             oxide
 PRF                nan
-k_diss  (oxide)    2.370190e-09
+k_diss  (oxide)    1.573278e-10
 k_diss_metal       2.498430e-10
-K_eq    (oxide)    2.798918e-05
+K_eq    (oxide)    2.799050e-05
 K_eq_metal         3.349488e-03
 ```
 
-Against Level 5's `4.304753e-06`, surface kinetics cut the flux by **77%** here — a
-factor of 4.4. Note also that `regime` is now **`oxide`**, where Level 5 on the same
-wall reported `metal`: the limiting step has changed, not merely weakened. Note the two
-separate kinetic pairs as well — the oxide surface and the bare metal exposed at
-pinholes have their own constants, as {doc}`equilibrium-models` describes.
+Against Level 5's `1.243205e-07`, the Level 6 wall passes **30%** less here — a
+factor of 1.44. `regime` is **`oxide`**, as it is at Level 5 on the same wall; the
+oxide surface takes only 6.1% of the rate control. Most of the gap comes from the bare
+metal exposed at the pinholes, which carry 41% of Level 5's flux: making the metal-surface
+kinetics 1000× faster brings Level 5L6 to `1.189493e-07`, close to Level 5, while making
+the oxide surface 1000× faster changes the flux by only 2.2%. Note the two separate kinetic pairs as
+well — the oxide surface and the bare metal exposed at pinholes have their own
+constants, as {doc}`equilibrium-models` describes.
 
 ```{important}
-**`frac_oxide` jumps by a factor of 140 between Level 5 and Level 5L6** — from
-`5.298543e-03` to `7.391910e-01` — even though the oxide's thickness and material
-properties are unchanged. That is enough to flip the wall from metal-limited to
-oxide-limited.
+**The two models now agree on the controlling step, but that is a calibration choice,
+not a convergence.** `frac_oxide` is `5.927281e-01` at Level 5 and `8.664089e-01` at
+Level 5L6 (whose fractions have no separate defect term). Before the oxide solubility was split, Level 5 read the Sieverts-calibrated
+`K_ox` as a Henry constant, its oxide came out about 316× more permeable at 1 bar, and
+`frac_oxide` jumped by a factor of 140 between the two models.
 
-This is the Henry/Sieverts split of {doc}`equilibrium-models` showing up in the
-numbers. Without Level 6 the oxide transports intact molecules under Henry's law
-and, with the Sieverts-calibrated `K_ox`, comes out extremely permeable. With
-Level 6 the species entering the oxide is atomic, transport becomes Sieverts, and
-the oxide's share of the resistance rises by more than two orders of magnitude.
-
-The jump is therefore expected given the model structure, but its *size* is
-inflated by the unresolved `K_ox` units issue. Do not read it as a physical
-finding about Cr₂O₃ until that constant is split.
+Model 1 now reads its own `K_ox_henry_ref`, an *equivalent* Henry constant matched to
+the Sieverts-form data at $P_{cal} = 10^5$ Pa, so the two oxides pass the same flux at
+1 bar by construction. Away from 1 bar they part again: the Henry oxide's flux scales
+as $P$, the Sieverts oxide's as $\sqrt{P}$. The difference between L5 and L5L6 still
+mixes a change of surface model with a change of oxide sorption law, so it is still not
+a measurement of what surface kinetics cost (compare L1 with L1+L6 for that). At any
+other pressure the two models part; see {doc}`../caveats`.
 ```
 
 `PRF` is `nan` from this wrapper at default parameters. Use the Level 5 value

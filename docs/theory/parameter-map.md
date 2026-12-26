@@ -135,14 +135,17 @@ genuinely different numbers, and no present naming makes that visible.
   - Henry (Model 1) or Sieverts (Model 2) constant at T
   - `K_ox` — already uniform
 * - `oxide_solubility_ref`
-  - same, at reference T
+  - Sieverts constant (Model 2) at reference T
   - `K_ox_ref`
+* - `oxide_henry_solubility_ref`
+  - Henry constant (Model 1) at reference T; matched to `K_ox_ref` at `P_cal_henry`
+  - `K_ox_henry_ref`
 * - `oxide_solubility_prefactor`
   - derived
   - `K_ox_0`
 * - `oxide_solution_enthalpy`
   - enthalpy of solution
-  - `H_sol_ox`
+  - `H_sol_ox` (Sieverts) · `H_sol_ox_henry` (Henry)
 * - `oxide_permeability_ref`
   - Φ_ox at reference T
   - `Phi_ox_ref`
@@ -157,9 +160,9 @@ genuinely different numbers, and no present naming makes that visible.
   - `T_ref` (in OXIDES) · `T_ref_oxide`
 ```
 
-Which model the oxide is in decides the *units* of its solubility, not its name —
-see {doc}`two-models`. A single symbol serving both laws is an unresolved problem
-in its own right, recorded in {doc}`../caveats`.
+Which model the oxide is in decides the *units* of its solubility — see
+{doc}`two-models`. At temperature both are called `K_ox`; the reference values have
+separate names, because one number cannot serve both laws (see {doc}`../caveats`).
 
 ## C. Operating point and sweep ranges
 
