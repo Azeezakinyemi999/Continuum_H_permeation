@@ -73,7 +73,7 @@ operating point.
 
 | | formula | units | value at 873 K |
 |---|---|---|---|
-| oxide | $D_{ox}K_{ox}$ | mol/m/s/**Pa** | 4.0017e-15 |
+| oxide | $D_{ox}K_{ox}$ | mol/m/s/**Pa** | 7.5260e-19 |
 | metal | $D_mK_s$ | mol/m/s/**Pa^0.5** | 1.3685e-11 |
 
 These cannot be combined arithmetically. Not by a harmonic mean, not by a
@@ -107,9 +107,10 @@ between 1/2 and 1 as control passes between the layers.
 
 **A physical corollary worth stating on its own.** Because the oxide is linear in
 $P$ and the metal goes as $\sqrt{P}$, **the rate-limiting layer is
-pressure-dependent**. The oxide carries ~16% of the resistance at 100 Pa and
-essentially none at 10 MPa, on identical material. An oxide that is an excellent
-barrier at low pressure can be irrelevant at high pressure.
+pressure-dependent**. The default 316L oxide takes essentially all of the rate
+control at 100 Pa and still 94% at 10 MPa. Make the oxide 100× more permeable and the
+same pressure range takes its share from 99% to 3%, on identical material. An oxide
+that is an excellent barrier at low pressure can be irrelevant at high pressure.
 
 ### The bilayer is still analytic
 
@@ -145,11 +146,11 @@ Checked against `solve_steady_state_flux_direct` over five decades of pressure:
 ### Tier 3 — a genuine stack permeability
 
 $$\Phi_{\text{transport}} = \frac{L_{ox}+L_m}{L_{ox}/\Phi_{ox}+L_m/\Phi_m}
-= 1.1756\times10^{-11}\ \text{mol/m/s/Pa}^{0.5}$$
+= 2.3416\times10^{-13}\ \text{mol/m/s/Pa}^{0.5}$$
 
-Exactly pressure-independent. Note it is **86% of the bare metal's**
-$\Phi_m = 1.3685\times10^{-11}$ — the oxide adds only 14% of the resistance.
-This wall is decisively metal-controlled, in agreement with the regime
+Exactly pressure-independent. Note it is only **1.7% of the bare metal's**
+$\Phi_m = 1.3685\times10^{-11}$ — the 1 µm oxide carries 98% of the transport
+resistance. This wall is decisively oxide-controlled, in agreement with the regime
 classifier.
 
 ### The surface is a driving force, not a resistance
@@ -164,14 +165,14 @@ Swept on the pristine bilayer, `L2b+L6`:
 
 | $P_{up}$ | $\eta_{\text{surf}}$ | $n = \mathrm{d}\ln J/\mathrm{d}\ln P$ |
 |---|---|---|
-| 100 Pa | 0.767 | 0.617 |
-| 1 bar | 0.949 | 0.494 |
-| 100 bar | 0.838 | 0.443 |
+| 100 Pa | 0.922 | 0.537 |
+| 1 bar | 0.984 | 0.498 |
+| 100 bar | 0.937 | 0.474 |
 
-$\eta_{\text{surf}}$ is non-monotonic and $n$ leaves the $[0.5,1]$ interval in
-*both* directions: it rises toward 1 at low pressure where the surface rate
-limits, and falls below 0.5 at high pressure where coverage saturation makes
-$g(\theta)$ grow more slowly than $\sqrt{P}$.
+$\eta_{\text{surf}}$ is non-monotonic, and $n$ is not the Sieverts 0.5: it is above
+0.5 at low pressure, where the surface rate limits and pushes $n$ toward 1, and below
+0.5 at high pressure, where coverage saturation makes $g(\theta)$ grow more slowly
+than $\sqrt{P}$.
 
 This formalises an observation already recorded in
 {doc}`level6-surface-kinetics`: *"the surface suppresses pressure, not flux
@@ -218,11 +219,11 @@ with $\gamma = L_{crack}/L_{ox}$ and $\beta = D_{gb}/D_{ox}$. Checked against
 
 | $f_{cr}$ | $f_{gb}$ | $\Phi_{\text{eff}}/\Phi_{ox}$ | flux |
 |---|---|---|---|
-| 0 | 0 | 1.000 | 4.0017e-04 |
-| 1e-3 | 0 | 1.009 | 4.0377e-04 |
-| 0 | 1e-3 | 1.009 | 4.0377e-04 |
-| 1e-2 | 1e-2 | 1.180 | 4.7220e-04 |
-| 5e-2 | 5e-2 | 1.900 | 7.6032e-04 |
+| 0 | 0 | 1.000 | 7.5260e-08 |
+| 1e-3 | 0 | 1.009 | 7.5938e-08 |
+| 0 | 1e-3 | 1.009 | 7.5938e-08 |
+| 1e-2 | 1e-2 | 1.180 | 8.8807e-08 |
+| 5e-2 | 5e-2 | 1.900 | 1.4299e-07 |
 
 This is a proper tier-2 quantity: pressure-independent, and dependent only on the
 *ratio* $\gamma$ rather than on $L_{ox}$ itself. It is also not a new model — it
@@ -308,10 +309,13 @@ this one is shaped like the first while being read as the second.
 **The thickness weighting.** Permeation resistance is $L/\Phi$, not $1/\Phi$. For
 Model 2, where the harmonic-mean *structure* is correct, this is the whole bug:
 weighting by thickness turns the expression into exactly
-$\Phi_{\text{transport}}$. Unweighted it returns **4.0005e-15** where the correct
-value is **1.1756e-11** — understating by a factor of **2,939**, and pinning the
-result to $\Phi_{ox}$ so the wall reads oxide-limited when it is metal-limited by
-a factor of seven. That is the reported contradiction, quantified.
+$\Phi_{\text{transport}}$. Unweighted it returns **2.3799e-16** where the correct
+value is **2.3416e-13** — understating by a factor of **984**, because it pins the
+result to $\Phi_{ox}$ as if the 1 µm oxide were as thick as the 1 mm metal. With the
+current data the wall is in fact oxide-limited, so the label it implies happens to be
+right, but the number is still three orders of magnitude off. (Before the oxide
+solubility was split, the same formula called a metal-limited wall oxide-limited. That
+was the reported contradiction.)
 
 **The missing defect branch.** `f_pinhole`, `f_crack`, `f_gb_defect` and every
 surface-kinetics parameter are absent from those three lines, even though at L5

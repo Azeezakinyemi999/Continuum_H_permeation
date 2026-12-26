@@ -454,14 +454,14 @@ DEFAULT_PARAMS_LEVEL5L6 = {
     # Oxide solubility in Sieverts form (atomic H, Model 2) in place of Level 5's Henry form
     'K_ox_ref':    _SA_O['K_ox_ref'],   # mol/m³/Pa^0.5
     'H_sol_ox':    _SA_O['H_sol_ox'],   # J/mol
-    # Oxide surface kinetics — OXIDES[ACTIVE_OXIDE]['surface_kinetics'] (Grant 1988)
+    # Oxide surface kinetics — OXIDES[ACTIVE_OXIDE]['surface_kinetics'] (source: its 'reference')
     'k_diss_ref':    _SA_OS['k_diss_ref'],   # mol/m²/s/Pa
     'E_diss':        _SA_OS['E_diss'],       # J/mol
     'K_eq_ref':      _SA_OS['K_eq_ref'],     # Pa⁻¹
     'H_eq':          _SA_OS['H_eq'],         # J/mol
     'T_ref_surface': _SA_OS['T_ref'],        # K
 
-    # Metal surface kinetics — METALS[ACTIVE_METAL]['surface_kinetics'] (Grant 1988)
+    # Metal surface kinetics — METALS[ACTIVE_METAL]['surface_kinetics'] (source: its 'reference')
     'k_diss_metal_ref':    _SA_MS['k_diss_metal_ref'],  # mol/m²/s/Pa
     'E_diss_metal':        _SA_MS['E_diss_metal'],      # J/mol
     'K_eq_metal_ref':      _SA_MS['K_eq_metal_ref'],    # Pa⁻¹

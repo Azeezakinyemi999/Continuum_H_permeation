@@ -32,23 +32,28 @@ reciprocity (swap the sides and J changes sign) holds by construction.
 Two ways of combining defects
 -----------------------------
 Defects on the two faces need not line up, so the wall is no longer a set of
-independent one-dimensional paths. Two limits bracket the truth:
+independent one-dimensional paths. Two limits stand in for the unknown sideways
+diffusion in the metal:
 
-``combine='columns'`` (lower bound, the primary result)
+``combine='columns'`` (no sideways diffusion; the primary result)
     No sideways diffusion in the metal. The wall is divided into columns, one for each
     pairing of an upstream path type with a downstream one, and each column is a 1-D
     series stack. With the defects on the two faces placed independently, the column
     (u, d) covers area :math:`f_{u,up} f_{d,dn}`. When there is no downstream oxide
     this is exactly the Level 3/5 parallel-path model.
 
-``combine='mixed'`` (upper bound)
+``combine='mixed'`` (infinitely fast sideways diffusion)
     Sideways diffusion in the metal is infinitely fast, so each face presents one
     concentration :math:`s` and its paths act in parallel at that :math:`s`. There is
     no constriction (spreading) resistance, so in Model 1 any pinhole short-circuits
     its face: the face sits at :math:`\sqrt{P_{gas}}`, whatever the oxide.
 
-Adding sideways conductance can only raise the flux, so
-:math:`J_{columns} \le J_{true} \le J_{mixed}`.
+They are limits, not guaranteed bounds. Adding a conductance can only raise the flux
+of a *linear* network (Rayleigh's monotonicity law), but the face steps here are not
+linear in :math:`s`. In Model 1 no wall has yet been found with
+:math:`J_{mixed} < J_{columns}` (tests/test_two_sided.py samples random ones). In
+Model 2 such walls exist: :math:`J_{mixed}` can fall a few per cent below
+:math:`J_{columns}`, and the test suite keeps one as a regression case.
 
 Units: SI throughout (Pa, m, mol/m²/s). In Model 1 the oxide permeance
 :math:`A = D_{ox}K_{ox}/L_{ox}` is in mol/m²/s/Pa (Henry). In Model 2,
@@ -371,7 +376,7 @@ def solve_stack(path_up, path_dn, b):
 
 
 # =============================================================================
-# Combining the paths: columns (lower bound) and mixed (upper bound)
+# Combining the paths: the columns limit and the mixed limit
 # =============================================================================
 
 def column_weights(fr_up, fr_dn, overlap='independent'):
@@ -415,7 +420,7 @@ def column_weights(fr_up, fr_dn, overlap='independent'):
 
 
 def solve_columns(gas_up, gas_dn, face_up, face_dn, metal, model=1, overlap='independent'):
-    r"""Two-sided wall with no sideways diffusion in the metal (lower bound on flux).
+    r"""Two-sided wall with no sideways diffusion in the metal (the primary result).
 
     :math:`J = \sum_u\sum_d w_{ud}\,J_{stack}(u, d)`, with the column areas
     :math:`w_{ud}` from :func:`column_weights`. The degree of rate control of each
@@ -469,7 +474,7 @@ def solve_columns(gas_up, gas_dn, face_up, face_dn, metal, model=1, overlap='ind
 
 
 def solve_mixed(gas_up, gas_dn, face_up, face_dn, metal, model=1):
-    r"""Two-sided wall with infinitely fast sideways diffusion in the metal (upper bound).
+    r"""Two-sided wall with infinitely fast sideways diffusion in the metal (the mixed limit).
 
     Each face presents one metal concentration s and its paths act in parallel:
     :math:`J_{face}(s) = \sum_k f_k\,j_k(s)`. A pinned path (a Model 1 pinhole or bare
@@ -479,6 +484,13 @@ def solve_mixed(gas_up, gas_dn, face_up, face_dn, metal, model=1):
 
     Solved as one bracketed root on :math:`s_{up}`: the metal then gives
     :math:`s_{dn} = s_{up} - J_{up}/b`, and the downstream face must carry it out.
+
+    Precision: the flux is read back from the root (``J_up(s_up)``, or
+    ``b*(s_up - s_dn)`` when a face is pinned), so its relative error is the root's
+    error times the steepness of :math:`J_{up}(s)`. That is enough for
+    ``spread_ratio``, but it is looser than :func:`solve_stack`, which solves on J
+    directly. Solving on J here as well (bracketing between the per-path inverses
+    :math:`s(J)`) is listed in CHECKLIST.md.
 
     Returns
     -------
@@ -543,8 +555,9 @@ def solve_two_sided_wall(gas_up, gas_dn, face_up, face_dn, metal, model=1,
     """Dispatch to :func:`solve_columns` or :func:`solve_mixed`.
 
     ``combine='both'`` returns the columns result with ``flux_mixed`` and
-    ``spread_ratio = flux_mixed / flux`` added: the most that sideways diffusion in
-    the metal could raise the flux.
+    ``spread_ratio = flux_mixed / flux`` added: how far apart the two limits of
+    sideways diffusion in the metal are. Near 1, the defect geometry does not matter.
+    It is not a bound and can fall below 1 in Model 2 (see the module docstring).
     """
     if combine == 'columns':
         return solve_columns(gas_up, gas_dn, face_up, face_dn, metal, model, overlap)

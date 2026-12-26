@@ -872,13 +872,17 @@ with $t=\theta/(1-\theta)$, $a=\kdiss P$, $c=\kdiss/\Keq$,
   \label{eq:twosidedsurf}
 \end{equation}
 and a pinhole has $g = s$ with the metal's own kinetics. Each gas is its H$_2$
-partial pressure only; other gases are not modelled. Defects on the two faces bracket the flux:
+partial pressure only; other gases are not modelled. With defects on both faces the
+model gives two limits, no sideways diffusion in the metal (columns, the primary result)
+and infinitely fast sideways diffusion (mixed):
 \begin{equation}
-  J_{\mathrm{columns}} = \sum_{u,d} f_{u,\mathrm{up}} f_{d,\mathrm{dn}}\,J_{\mathrm{stack}}(u,d)
-  \;\le\; J \;\le\;
+  J_{\mathrm{columns}} = \sum_{u,d} f_{u,\mathrm{up}} f_{d,\mathrm{dn}}\,J_{\mathrm{stack}}(u,d),
+  \qquad
   J_{\mathrm{mixed}}:\ \ \sum_k f_k\,j_k(s_1) = \beta(s_1-s_2) = -\sum_k f_k\,j_k(s_2).
   \label{eq:twosidedbounds}
 \end{equation}
+They are limits, not guaranteed bounds: the steps are not linear in $s$, and in Model~2
+$J_{\mathrm{mixed}}$ can fall a few per cent below $J_{\mathrm{columns}}$.
 Degrees of rate control: $X_i = r_i/\sum r$ with $r_{\mathrm{face}} = -\,ds/dJ$
 and $r_{\mathrm{metal}} = 1/\beta$, flux-weighted over the columns.
 

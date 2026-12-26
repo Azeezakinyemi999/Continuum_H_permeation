@@ -3,8 +3,10 @@
 Every limit in which the two-sided wall is an existing level must reproduce that level:
 no downstream oxide is Level 2b / 3 / 5 (Model 1) and L2b+L6 / L3+L6 / L5L6 (Model 2,
 with instant downstream recombination); no oxide at all is Level 1. Beyond the limits:
-reciprocity, the columns <= mixed bound, the pinhole-overlap ordering, and degrees of rate control that sum to 1 and match
-d ln J / d ln k by finite differences.
+reciprocity (reversed flow solves the original wall's own equations; near equilibrium
+the wall conducts the same both ways), the columns <= mixed order in Model 1 and a Model 2
+wall where it fails, the pinhole-overlap ordering, and degrees of rate control that sum to
+1 and match d ln J / d ln k by finite differences.
 """
 import math
 
@@ -141,28 +143,88 @@ def test_fast_metal_gives_two_henry_layers_in_series():
         assert r['flux'] == pytest.approx(P / (1 / A + 1 / A2), rel=1e-6)
 
 
+RECIP_UP = {'oxide': OX, 'kinetics': KIN, 'metal_kinetics': MKIN, 'defects': DEFECTS}
+RECIP_DN = {'oxide': OX_THIN, 'kinetics': {'k_diss': 1e-9, 'K_eq': 1e-2},
+            'metal_kinetics': MKIN, 'defects': {'pinhole': 0.003}}
+
+
+def _balance_errors(J, s_up, s_dn, paths_up, paths_dn, b):
+    """Relative misfit of J against each of the wall's three balance equations.
+
+    ``paths_*`` are ``[(fraction, FacePath)]`` of the ORIGINAL wall. A pinned face
+    (Model 1 pinhole) has no J(s); it must sit at sqrt(P) instead.
+    """
+    err = [abs(b * (s_up - s_dn) / J - 1)]
+    for paths, s, sign in ((paths_up, s_up, 1.0), (paths_dn, s_dn, -1.0)):
+        pinned = [p for _, p in paths if p.pinned]
+        if pinned:
+            err.append(abs(s - pinned[0].sqrtP) / pinned[0].sqrtP)
+        else:
+            err.append(abs(sign * sum(f * p.J_of_s(s) for f, p in paths) / J - 1))
+    return err
+
+
+@pytest.mark.parametrize("model", [1, 2])
+def test_reversed_flow_solves_the_original_walls_equations(model):
+    """Flow from the downstream gas to the upstream one is solved as the mirror image.
+
+    The mirror is checked against the ORIGINAL wall's face functions, not against a
+    second call of the same mirror: every column, and the mixed wall, must satisfy
+    J = j_up(s_up) = b (s_up - s_dn) = -j_dn(s_dn) with J < 0.
+    """
+    from calculations.two_sided import _metal_permeance
+    g_up, g_dn = gas(10.0), gas(1e5)
+    b = _metal_permeance(METAL)
+    pu = face_paths(RECIP_UP, g_up, model)
+    pd = face_paths(RECIP_DN, g_dn, model)
+    by_u = {k: p for k, _, p in pu}
+    by_d = {k: p for k, _, p in pd}
+
+    c = solve_columns(g_up, g_dn, RECIP_UP, RECIP_DN, METAL, model)
+    assert c['flux'] < 0
+    for col in c['columns']:
+        J = col['flux_per_area']
+        assert J < 0
+        err = _balance_errors(J, col['s_up'], col['s_dn'], [(1.0, by_u[col['up']])],
+                              [(1.0, by_d[col['dn']])], b)
+        assert max(err) < 1e-8, (col['up'], col['dn'], err)
+
+    m = solve_mixed(g_up, g_dn, RECIP_UP, RECIP_DN, METAL, model)
+    assert m['flux'] < 0
+    err = _balance_errors(m['flux'], m['s_up'], m['s_dn'], [(f, p) for _, f, p in pu],
+                          [(f, p) for _, f, p in pd], b)
+    assert max(err) < 1e-8, err
+
+
 @pytest.mark.parametrize("model", [1, 2])
 @pytest.mark.parametrize("combine", ['columns', 'mixed'])
-def test_reciprocity(model, combine):
-    up = {'oxide': OX, 'kinetics': KIN, 'metal_kinetics': MKIN, 'defects': DEFECTS}
-    dn = {'oxide': OX_THIN, 'kinetics': {'k_diss': 1e-9, 'K_eq': 1e-2},
-          'metal_kinetics': MKIN, 'defects': {'pinhole': 0.003}}
-    fwd = solve_two_sided_wall(gas(1e5), gas(10.0), up, dn, METAL, model, combine)['flux']
-    rev = solve_two_sided_wall(gas(10.0), gas(1e5), dn, up, METAL, model, combine)['flux']
-    assert fwd > 0
-    assert rev == pytest.approx(-fwd, rel=1e-10)
+@pytest.mark.parametrize("P", [1e-2, 1e2, 1e5])
+def test_near_equilibrium_the_wall_conducts_the_same_both_ways(model, combine, P):
+    """Detailed balance: a small pressure difference either way gives equal and opposite
+    fluxes, linear in the difference, and exactly zero at equal pressures.
+
+    The reversed case goes through the mirror with the faces swapped, so this compares
+    two different solves. A face function that breaks detailed balance at equilibrium,
+    or a sign slip, shows up as an O(1) error; the true deviation is O(eps).
+    """
+    eps = 1e-5
+    def J(P_dn):
+        return solve_two_sided_wall(gas(P), gas(P_dn), RECIP_UP, RECIP_DN, METAL,
+                                    model, combine)['flux']
+    fwd, rev, fwd2 = J(P * (1 - eps)), J(P * (1 + eps)), J(P * (1 - 2 * eps))
+    assert fwd > 0 > rev
+    assert rev / fwd == pytest.approx(-1.0, abs=1e-3)
+    assert fwd2 / fwd == pytest.approx(2.0, abs=1e-3)
+    assert J(P) == 0.0
 
 
-def test_equal_pressures_give_no_flux():
-    up = {'oxide': OX, 'kinetics': KIN}
-    r = solve_two_sided_wall(gas(100.0), gas(100.0), up, {'oxide': OX_THIN}, METAL, 2, 'both')
-    assert r['flux'] == 0.0 and r['flux_mixed'] == 0.0
-
-
-@pytest.mark.parametrize("model", [1, 2])
-def test_columns_never_exceed_mixed(model):
+def test_model1_columns_never_exceed_mixed():
+    """In Model 1 no wall has been found with J_mixed < J_columns (none of 16,000 random
+    walls; this samples 200). Not a theorem: Rayleigh monotonicity is for linear
+    networks, and the Henry oxide is quadratic in s. Model 2 does break it; see below."""
+    model = 1
     rng = np.random.default_rng(1)
-    for _ in range(40):
+    for _ in range(200):
         def face():
             f = rng.uniform(0, 0.3, 3) * (rng.uniform(size=3) < 0.7)
             return {'oxide': {'D_ox': 10 ** rng.uniform(-20, -15), 'K_ox': 0.2,
@@ -174,6 +236,33 @@ def test_columns_never_exceed_mixed(model):
         r = solve_two_sided_wall(gas(P), gas(0.0), face(), face(), METAL, model, 'both')
         assert r['flux'] > 0
         assert r['flux_mixed'] >= r['flux'] * (1 - 1e-9)
+
+
+def test_model2_mixed_can_fall_below_columns():
+    """Columns and mixed are limits, not bounds. This Model 2 wall (the worst of 16,000
+    random ones) has J_mixed 4% below J_columns, while its mixed solution satisfies the
+    three balance equations to better than 1e-10, so it is the model and not round-off.
+    The shipped 316L study shows it too (pinhole map, effect-of-downstream-oxide.ipynb). If this
+    starts failing, the order has changed and the docs' 'limits, not bounds' wording
+    (docs/theory/two-sided-wall.md) needs revisiting."""
+    from calculations.two_sided import _metal_permeance
+    up = {'oxide': {'D_ox': 7.366e-17, 'K_ox': 0.2, 'thickness': 7.522e-8},
+          'defects': {'crack': 0.2869},
+          'kinetics': {'k_diss': 1.869e-12, 'K_eq': 0.02567},
+          'metal_kinetics': {'k_diss': 2.288e-10, 'K_eq': 1.647e-5}}
+    dn = {'oxide': {'D_ox': 3.039e-19, 'K_ox': 0.2, 'thickness': 4.248e-6},
+          'defects': {'pinhole': 0.1148},
+          'kinetics': {'k_diss': 6.894e-9, 'K_eq': 1.918e-4},
+          'metal_kinetics': {'k_diss': 8.932e-12, 'K_eq': 0.04162}}
+    g_up, g_dn = gas(4.136e6), gas(0.0)
+    r = solve_two_sided_wall(g_up, g_dn, up, dn, METAL, 2, 'both')
+    assert r['spread_ratio'] == pytest.approx(0.95989, rel=1e-4)
+    m = solve_mixed(g_up, g_dn, up, dn, METAL, 2)
+    err = _balance_errors(m['flux'], m['s_up'], m['s_dn'],
+                          [(f, p) for _, f, p in face_paths(up, g_up, 2)],
+                          [(f, p) for _, f, p in face_paths(dn, g_dn, 2)],
+                          _metal_permeance(METAL))
+    assert max(err) < 1e-9, err
 
 
 def test_columns_equal_mixed_without_defects():
@@ -311,7 +400,7 @@ def test_wrapper_record_is_complete_and_consistent():
     for k in SCAN_OUTPUT_FIELDS_TWO_SIDED:
         assert np.isfinite(rec[k]), k
     assert sum(rec[f'frac_{k}'] for k in LAYERS) == pytest.approx(1.0)
-    assert rec['spread_ratio'] >= 1.0 - 1e-9
+    assert rec['spread_ratio'] == pytest.approx(rec['flux_mixed'] / rec['flux'], rel=1e-12)
     assert rec['PRF'] == pytest.approx(rec['flux_bare_metal'] / rec['flux'])
     assert '/' in rec['dominant_column']
 

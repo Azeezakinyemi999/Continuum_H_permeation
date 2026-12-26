@@ -16,26 +16,26 @@ These are the two top-level entry points the sensitivity analysis calls. **Verif
 
 | Key | Example | Units | Meaning |
 |---|---|---|---|
-| `flux` | 4.305e-06 | mol m⁻² s⁻¹ | **total permeation flux** |
-| `permeability` | 1.363e-11 | mol m⁻¹ s⁻¹ Pa⁻⁰·⁵ | apparent permeability, $J L_{tot}/\Delta\sqrt{P}$ |
-| `permeance` | 1.361e-08 | mol m⁻² s⁻¹ Pa⁻⁰·⁵ | $J/\Delta\sqrt{P}$ |
-| `PRF` | 1.005 | – | permeation reduction factor |
+| `flux` | 1.243e-07 | mol m⁻² s⁻¹ | **total permeation flux** |
+| `permeability` | 3.935e-13 | mol m⁻¹ s⁻¹ Pa⁻⁰·⁵ | apparent permeability, $J L_{tot}/\Delta\sqrt{P}$ |
+| `permeance` | 3.931e-10 | mol m⁻² s⁻¹ Pa⁻⁰·⁵ | $J/\Delta\sqrt{P}$ |
+| `PRF` | 34.81 | – | permeation reduction factor |
 | `D_eff` | 2.364e-10 | m²/s | metal diffusivity with grain-boundary enhancement |
 | `D_modification` | 1.000011 | – | $D_{eff}/D_{lattice}$, ≥ 1 |
 | `modification_factor` | 1.000011 | – | duplicate of `D_modification` |
-| `P_interface` | 9.892e+04 | Pa | pressure at the oxide/metal interface |
-| `flux_intact` | 4.218e-06 | mol m⁻² s⁻¹ | flux through intact oxide |
-| `flux_defect` | 8.653e-08 | mol m⁻² s⁻¹ | flux through defect paths |
+| `P_interface` | 30.22 | Pa | pressure at the oxide/metal interface |
+| `flux_intact` | 7.373e-08 | mol m⁻² s⁻¹ | flux through intact oxide |
+| `flux_defect` | 5.059e-08 | mol m⁻² s⁻¹ | flux through defect paths |
 | `flux_bare_metal` | 4.328e-06 | mol m⁻² s⁻¹ | reference flux, no oxide |
-| `defect_enhancement` | 1.000103 | – | defect path enhancement |
-| `frac_oxide` | 5.299e-03 | – | oxide's degree of rate control (share of total) |
-| `frac_metal` | 0.9746 | – | fraction in metal |
-| `frac_defect` | 0.0201 | – | fraction in defect paths |
-| `regime` | `'metal'` | – | **argmax regime label** |
+| `defect_enhancement` | 1.652 | – | defect path enhancement |
+| `frac_oxide` | 0.5927 | – | oxide's degree of rate control (share of total) |
+| `frac_metal` | 3.584e-04 | – | fraction in metal |
+| `frac_defect` | 0.4069 | – | fraction in defect paths |
+| `regime` | `'oxide'` | – | **argmax regime label** |
 | `D_metal` | 2.364e-10 | m²/s | lattice diffusivity at T |
 | `K_s_metal` | 0.05789 | mol m⁻³ Pa⁻⁰·⁵ | Sieverts constant at T |
-| `D_ox` | 1.395e-17 | m²/s | oxide diffusivity at T |
-| `K_ox` | 286.9 | mol m⁻³ Pa⁻⁰·⁵ | oxide solubility at T |
+| `D_ox` | 1.717e-17 | m²/s | oxide diffusivity at T |
+| `K_ox` | 0.04384 | mol m⁻³ Pa⁻¹ | oxide solubility at T: Henry (`K_ox_henry_ref`) in L5; Sieverts (`K_ox_ref`, mol m⁻³ Pa⁻⁰·⁵) in L5L6, where it is 13.86 |
 | `temperature` | 873 | K | echo of input |
 
 With `return_full_record=True`, adds 2 more: `regime_hierarchy`, `dominant_path`.
@@ -44,22 +44,22 @@ With `return_full_record=True`, adds 2 more: `regime_hierarchy`, `dominant_path`
 
 [`sensitivity.py`](https://github.com/Azeezakinyemi999/Continuum_H_permeation/blob/main/calculations/sensitivity.py) — `level5L6_model_wrapper`
 
-Same as above except: **no** `flux_bare_metal`, `frac_defect`, `defect_enhancement`, `modification_factor`; **adds** these 8:
+Same as above except: **no** `flux_bare_metal`, `frac_defect`, `defect_enhancement`, `modification_factor`; **adds** these 8. The shared keys take their own values (e.g. `flux` 8.645e-08, `frac_oxide` 0.8474, `frac_metal` 0.09159, `regime` `'oxide'`).
 
 | Key | Example | Units | Meaning |
 |---|---|---|---|
-| `frac_surface` | 1.857e-02 | – | surface step's degree of rate control |
-| `theta` | 0.6225 | – | **Langmuir surface coverage** |
-| `Phi_transport` | 3.099e-12 | mol m⁻¹ s⁻¹ Pa⁻⁰·⁵ | tier-3 transport permeability |
-| `eta_surf` | 0.9856 | – | surface efficiency, $\Phi_{app}/\Phi_{transport}$ |
-| `k_diss` | 2.37e-09 | mol m⁻² s⁻¹ Pa⁻¹ | oxide dissociation rate at T |
+| `frac_surface` | 6.096e-02 | – | surface step's degree of rate control |
+| `theta` | 0.6220 | – | **Langmuir surface coverage** |
+| `Phi_transport` | 2.342e-13 | mol m⁻¹ s⁻¹ Pa⁻⁰·⁵ | tier-3 transport permeability |
+| `eta_surf` | 0.9837 | – | surface efficiency, $\Phi_{app}/\Phi_{transport}$ |
+| `k_diss` | 1.573e-10 | mol m⁻² s⁻¹ Pa⁻¹ | oxide dissociation rate at T |
 | `K_eq` | 2.799e-05 | Pa⁻¹ | oxide adsorption equilibrium at T |
 | `k_diss_metal` | 2.498e-10 | mol m⁻² s⁻¹ Pa⁻¹ | metal dissociation rate at T |
 | `K_eq_metal` | 3.349e-03 | Pa⁻¹ | metal adsorption equilibrium at T |
 
 With `return_full_record=True`, adds 2 more: `system_rate_limiting`, `dominant_path`.
 
-> ⚠️ Two things the verification run surfaced. `PRF` returns **NaN** from the L5L6 wrapper at default parameters (it is finite from L5). And `T_operating = 873 K` sits just below the GB-enhancement data range `[873.1, 1273.2] K`, so every default L5/L5L6 call emits an extrapolation warning from [`gb_enhancement_factor`](https://github.com/Azeezakinyemi999/Continuum_H_permeation/blob/main/calculations/defective_metal.py).
+> ⚠️ Two things the verification run surfaced. `PRF` returns **NaN** from the L5L6 wrapper at default parameters (it is finite from L5). And `T_operating = 873 K` sits above the 316L diffusion data range `[468.0, 823.0] K`, so every default L5/L5L6 call emits an extrapolation warning from [`gb_enhancement_factor`](https://github.com/Azeezakinyemi999/Continuum_H_permeation/blob/main/calculations/defective_metal.py).
 
 ### `two_sided_model_wrapper(params_dict, model=1|2)` → 20 keys
 
@@ -67,9 +67,9 @@ With `return_full_record=True`, adds 2 more: `system_rate_limiting`, `dominant_p
 
 | Key | Units | Meaning |
 |---|---|---|
-| `flux` | mol m⁻² s⁻¹ | columns flux: no sideways diffusion in the metal (lower bound) |
-| `flux_mixed` | mol m⁻² s⁻¹ | mixed flux: infinitely fast sideways diffusion (upper bound) |
-| `spread_ratio` | – | `flux_mixed / flux`, the width of the bracket |
+| `flux` | mol m⁻² s⁻¹ | columns flux: no sideways diffusion in the metal (the primary result) |
+| `flux_mixed` | mol m⁻² s⁻¹ | mixed flux: infinitely fast sideways diffusion (the other limit) |
+| `spread_ratio` | – | `flux_mixed / flux`: how far apart the two limits are. Not a bound; it can fall below 1 in Model 2 |
 | `permeability`, `permeance` | as L5 | apparent, over metal + both oxides |
 | `PRF`, `flux_bare_metal` | –, mol m⁻² s⁻¹ | same wall and gases with both oxides removed |
 | `frac_surface_up`, `frac_oxide_up`, `frac_metal`, `frac_oxide_dn`, `frac_surface_dn` | – | degrees of rate control (sum to 1) |

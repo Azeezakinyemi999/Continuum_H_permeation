@@ -29,7 +29,7 @@
 | Esteban et al. (2002), *J. Nucl. Mater.* 300, 1, doi:10.1016/S0022-3115(01)00715-2 | **oxide and metal surface defaults (Incoloy 802)**: D₂, Incoloy 800, 427–780 K. Oxidised face (~100 nm Mn–Cr oxide) σk₁ = 2.67e-10 exp(−40.1 kJ/RT) (Eq. 4); bare face 4.14e-6 exp(−44.3 kJ/RT) (Eq. 6). The abstract swaps the two labels; the body is consistent |
 | Perujo et al. (2000), *J. Nucl. Mater.* 283–287, 1292, doi:10.1016/S0022-3115(00)00180-X | Incoloy 800 oxidised by moisture: PRF ~100 (electropolished, Fe oxides) to ~1000 (chemically cleaned, Cr–Mn spinel ~100 nm), up to 1e4 at 485 °C. Printed σk₁ law contradicts its Fig. 4, which shows ~2–5e-12, flat over 525–770 K |
 | Chikada et al. (2019), *Fusion Eng. Des.* 146, 450, doi:10.1016/j.fusengdes.2018.12.089 | 100 nm Cr₂O₃ on F82H: n = 0.87–0.99 and PRF ~10 at first, n = 0.58–0.73 and PRF up to 150 after growing to 150 nm; degrades to Fe₂O₃/spinel in breeder-like gas |
-| Chen, Yu & Zheng (2010), *Sci. China Tech. Sci.* 53, 88, doi:10.1007/s11431-010-4112-3 | DFT: interstitial atomic H in Cr₂O₃; $E_D$ = 0.73 eV (70.3 kJ/mol) |
+| Chen, Yu & Zheng (2011), *Sci. China Tech. Sci.* 54, 88 (online 2010), doi:10.1007/s11431-010-4112-3 | DFT: interstitial atomic H in Cr₂O₃; $E_D$ = 0.73 eV (70.3 kJ/mol) |
 
 ## Species of hydrogen in Cr₂O₃ (the `K_ox` calibration, {doc}`caveats`)
 

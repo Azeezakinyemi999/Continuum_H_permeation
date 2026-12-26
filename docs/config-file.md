@@ -372,9 +372,11 @@ overridden, composed from named building blocks (`_SA_SLOW_OXIDE`,
 `_SA_SLOW_SURFACE`) so that the parts both models share are defined exactly
 once and cannot drift apart.
 
-Targeting is not a convenience. Over the default ranges the full model yields
-essentially no surface-limited samples and is overwhelmingly metal-limited —
-one regime, nothing to stratify. The presets are what create the study. See
+The presets were written when the default ranges gave essentially one regime
+(metal-limited) and nothing to stratify. Since the oxide solubility was split into
+Henry and Sieverts values (December 2026) that is no longer so: untargeted samples
+over the default ranges now mix all three regimes in every study. The presets'
+yields have fallen and they are due to be re-tuned (see `CHECKLIST.md`). See
 {doc}`how-to/sensitivity-analysis`.
 
 ### `DEFAULT_SWEEP_TEMPERATURES`

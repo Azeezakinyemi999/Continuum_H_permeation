@@ -15,12 +15,14 @@ each side is set independently. The two-sided wall is
 
 $$\text{gas}_{up}\;|\;\text{face}_{up}\;|\;\text{metal}\;|\;\text{face}_{dn}\;|\;\text{gas}_{dn}$$
 
-Each face is described independently: oxide or none, its thickness, its defects
-(pinholes, cracks, oxide grain boundaries), and its surface kinetics. Each gas is its
-H₂ partial pressure only.
+Each face has its own oxide or none, its thickness, its defects (pinholes, cracks,
+oxide grain boundaries), and its oxide's surface kinetics. One exception: the metal's
+own surface kinetics, used for a pinhole or a bare face, come from the metal and are
+the same on both faces in `two_sided_model_wrapper`. (`solve_two_sided_wall` itself
+takes a separate `metal_kinetics` per face.) Each gas is its H₂ partial pressure only.
 
 **What it cannot tell you.** The model has no constriction (spreading) resistance around
-a defect, so it gives two bounds rather than one answer whenever there are defects (see
+a defect, so it gives two limits rather than one answer whenever there are defects (see
 below). Gases other than H₂ are outside it, apart from diluting the H₂ (see
 [Other gases](#other-gases-not-modelled-yet)).
 
@@ -29,7 +31,7 @@ below). Gases other than H₂ are outside it, apart from diluting the H₂ (see
 | | |
 |---|---|
 | **Inputs** | per face: oxide $(D_{ox}, K_{ox}, L_{ox})$ or none, defect fractions, $k_{diss}$, $K_{eq}$ (Model 2); per side: $P_{H_2}$; the metal $(D, K_s, L_m)$ |
-| **Outputs** | `flux`, `X` (degree of rate control of each step), `regime`, `frac_defect_up`/`_dn`, `columns`; `solve_mixed` gives the upper bound |
+| **Outputs** | `flux`, `X` (degree of rate control of each step), `regime`, `frac_defect_up`/`_dn`, `columns`; `solve_mixed` gives the other limit (`flux_mixed`, `spread_ratio`) |
 | **Code** | [`two_sided`](../api/two_sided), wrapper `two_sided_model_wrapper` in [`sensitivity`](../api/sensitivity) |
 | **Solver** | closed-form inverse per face + one bracketed `brentq` on J per column |
 | **Notebooks** | `effect-of-downstream-oxide.ipynb`, `sensitivity_regime_two_sided.ipynb` in each study |
@@ -79,14 +81,14 @@ L5L6, which fixes $s_2 = \sqrt{P_{dn}}$. Passing `kinetics=None` (or
 `downstream_recombination='instant'` to the wrapper) restores the L5L6 boundary, which
 is how the limit test reproduces L5L6.
 
-## Two faces of defects: two bounds
+## Two faces of defects: two limits
 
 Defects on the two faces need not line up, so the wall is no longer a set of independent
 1-D paths. How much hydrogen moves *sideways* in the metal, from under an upstream
 pinhole to a downstream one, decides the flux, and a 1-D model cannot compute that.
-Two limits bracket it.
+The model gives the two limits instead.
 
-**Columns: the lower bound and the primary result.** There is no sideways diffusion.
+**Columns: the primary result.** There is no sideways diffusion.
 Each pairing of an upstream path $u$ with a downstream path $d$ is a column, solved as a
 1-D stack:
 
@@ -99,7 +101,7 @@ cells are refilled so that each face keeps its own fractions. With no downstream
 this is exactly the Level 3/5 parallel-path model, and the test suite checks it against
 `calculate_parallel_path_flux` and `calculate_full_model_flux_L346_v2`.
 
-**Mixed: the upper bound.** Sideways diffusion is infinitely fast, so each face presents
+**Mixed: the other limit.** Sideways diffusion is infinitely fast, so each face presents
 one $s$ and its paths act in parallel:
 
 $$J_{face}(s) = \sum_k f_k\,j_k(s)$$
@@ -107,16 +109,30 @@ $$J_{face}(s) = \sum_k f_k\,j_k(s)$$
 In Model 1 any pinhole then fixes its face at $\sqrt{P_{gas}}$ and the oxide on that face
 stops mattering. That is the correct *limit*, not a best estimate: a real pinhole has a
 spreading resistance (a disc of radius $r$ feeding a half-space conducts $4rD$), which
-the limit sets to zero. In Model 2 the metal's surface kinetics keep every pinhole finite.
+the limit sets to zero. In Model 2 the metal's surface kinetics keep a pinhole's face
+finite, except on the downstream face under `downstream_recombination='instant'`, where a
+downstream pinhole pins that face at $\sqrt{P_{dn}}$ as in Model 1.
 
-Adding sideways conductance can only raise the flux, so
+**Limits, not bounds.** For a network of linear conductances, adding a conductance can
+only raise the flux (Rayleigh's monotonicity law), so $J_{columns} \le J_{mixed}$ would
+follow. The steps here are not linear in $s$: the Henry oxide goes as $s^2$, and the
+surface steps are second order and saturate. The order is therefore not guaranteed, and
+it does fail:
 
-$$J_{columns} \le J_{true} \le J_{mixed}$$
+- **Model 1.** No wall has been found with $J_{mixed} < J_{columns}$: none of 16,000
+  random walls did, and the test suite checks 200 more on every run.
+- **Model 2.** Some walls do. In the same 16,000 random walls, 33 had
+  $J_{mixed} < J_{columns}$, the worst by 4 %. The test suite keeps that wall as a
+  regression case. Its mixed solution satisfies all three balance equations to better
+  than $10^{-10}$, so this is the model, not round-off. It happens in a shipped study
+  too: in the 316L pinhole map of `effect-of-downstream-oxide.ipynb` (Section 5, 1 µm of
+  oxide on each face), 78 of 289 cells have `spread_ratio` below 1, down to 0.990.
 
-which the test suite checks on random walls. The wrapper reports
-`spread_ratio` $= J_{mixed}/J_{columns}$. Where it is near 1, the defect geometry does not
-matter. Where it is large, the answer depends on how big the defects are and how they are
-spaced, and the next step would be a spreading-resistance model with a pinhole radius.
+Neither limit is guaranteed to bound the true flux either, since the model does not
+compute the true flux. The wrapper reports `spread_ratio` $= J_{mixed}/J_{columns}$.
+Where it is near 1, the defect geometry does not matter. Where it is far from 1 (either
+way, in Model 2), the answer depends on how big the defects are and how they are spaced,
+and the next step would be a spreading-resistance model with a pinhole radius.
 
 ## Other gases: not modelled yet
 
@@ -160,32 +176,61 @@ bypassed face hands its share to the other steps. The bypass is reported separat
 
 ## What the shipped studies show (at their operating points)
 
-These come from `effect-of-downstream-oxide.ipynb`, Section 7, and depend on placeholder
-data, so read them as what the model does, not as predictions.
+These come from `effect-of-downstream-oxide.ipynb` (Sections 3 and 7) at 873 K and 1 bar
+upstream, recomputed after the oxide solubility was split into separate Henry and
+Sieverts values and the surface kinetics were replaced (December 2026). They depend on
+placeholder data, so read them as what the model does, not as predictions.
 
-- **Model 1.** All three walls are metal-limited at 873 K and 1 bar, so a second 1 µm oxide
-  lowers the flux by only 8–20 %. Moving a fixed amount of oxide from the upstream face to
-  the downstream face matters most at intermediate pressures (about 30 % at 1 Pa for 316L).
-  This is because a Henry layer's resistance depends on the pressure it sees.
+- **Model 1.** The Levels 1–6 wall (upstream oxide only) is limited by the upstream
+  oxide for 316L ($X$ = 0.65) and Incoloy 802 (0.72), and by the metal for Hastelloy N
+  (0.72). Adding a second 1 µm oxide, with the same defects, on the downstream face cuts
+  the flux to 0.31 (316L), 0.14 (Hastelloy N) and 0.35 (Incoloy 802) of the one-oxide
+  value.
+- **Model 1, where the oxide sits.** Moving a defect-free oxide from the upstream face to
+  the downstream face changes nothing at low pressure, where the oxide alone limits. It
+  matters at high pressure, where the metal takes part of the drop: at 10 MPa the flux
+  falls by 22 % (316L), 7 % (Hastelloy N) and 27 % (Incoloy 802). A Henry layer's
+  resistance falls as the pressure it sees rises, and the downstream face sees less.
 - **Model 2, 316L (Guo).** With finite recombination, the bare downstream 316L surface
-  limits the Levels 1–6 wall (`surface_dn` ≈ 0.99): the flux is 15× below the L5L6
-  value. A downstream Cr₂O₃ layer *raises* the flux, because its recombination (with the
-  placeholder oxide $K_{eq}$) is much faster than the metal's. The result hangs on two
-  surface parameters that nobody has measured, which is reason to measure them.
-- **Model 2, Hastelloy N and Incoloy 802.** A second oxide roughly halves the flux, and the
-  columns/mixed band is wide (4–7×) when the oxides have pinholes. Defect geometry matters
-  for these walls.
+  is the largest resistance in the Levels 1–6 wall (`surface_dn` 0.56, upstream oxide
+  0.43). The flux is 1.6× below L5L6, which assumes instant recombination. Moving the
+  1 µm oxide to the downstream face leaves the flux unchanged at 1 bar (0.999). Putting
+  a 1 µm oxide on both faces cuts it to 0.68. A downstream oxide only 0.1 µm thick
+  *raises* it, by 1.24×: with the configured kinetics, the oxide surface releases
+  hydrogen faster than the bare 316L surface, and a layer that thin adds little
+  diffusion resistance. For the same reason, at 10 MPa moving a defect-free oxide
+  wholly to the downstream face raises the flux 4.2×, and splitting it between the two
+  faces raises it 9.1× whatever the proportions: neither surface is then bare 316L, and
+  the flux no longer depends on where the oxide sits. All of this hangs on the kinetics
+  of the two surfaces, which is reason to measure them.
+- **Model 2, Hastelloy N and Incoloy 802.** Finite recombination changes the Levels 1–6
+  wall by only 2–5 % from L5L6. A second 1 µm oxide cuts the flux to 0.14 (Hastelloy N)
+  and 0.17 (Incoloy 802). For Incoloy 802 the downstream surface then limits
+  (`surface_dn` 0.52).
+- **Defect geometry.** With the study defects in both oxides the two limits are far
+  apart in Model 1, where a pinhole short-circuits its face in the mixed limit
+  (`spread_ratio` 78–495), and in Model 2 for Hastelloy N (101) and Incoloy 802 (10).
+  With one face defect-free they come closer (about 1.4–3). There, how the defects are
+  sized and spaced matters. 316L in Model 2 is the exception: the limits stay within
+  7 % (1.06 with defects on both faces, 1.02–1.04 with one face defect-free).
 
 ### What the two-sided sensitivity analysis shows
 
+```{warning}
+These results were computed before the oxide solubility was split and the surface
+kinetics were replaced (December 2026), and have not been re-run. The defaults now sit
+in different regimes (see above), so the numbers below are likely out of date. They will
+be replaced when the studies are redone.
+```
+
 `sensitivity_regime_two_sided.ipynb` (Model 2, isothermal at 873 K, 32 sampled
-parameters, 3,150–3,500 rows per regime cluster) gives the same picture in all three
+parameters, 3,150–3,500 rows per regime cluster) gave the same picture in all three
 studies:
 
-- Inside the `oxide_dn` and `surface_dn` clusters, a downstream parameter is the top
+- Inside the `oxide_dn` and `surface_dn` clusters, a downstream parameter was the top
   driver of log flux: `oxide_thickness_dn` at 3.2–4.4× the dummy-parameter noise floor,
   and `k_diss_ref_dn` at 5.5–6.7×. Once a downstream step limits the wall, that step's
   own properties set the flux, as they would for an upstream step.
-- In the untargeted `metal` preset, downstream parameters only just clear the noise floor
-  (at most 1.2×). Over the default ranges, the downstream face matters only when a
-  downstream step becomes the slow one.
+- In the untargeted `metal` preset, downstream parameters only just cleared the noise
+  floor (at most 1.2×). Over the default ranges, the downstream face mattered only when a
+  downstream step became the slow one.

@@ -13,10 +13,11 @@ lattice. Level 4 puts that fast path in: it replaces the lattice diffusivity
 $D_L$ with a grain-boundary-enhanced metal diffusivity $D_{metal} \ge D_L$, and
 then runs Level 1 with it.
 
-For the active study this matters more than any other level in principle, because
-the wall is metal-limited: the layer that Levels 1–3 model most crudely is the one
-carrying 97% of the resistance. In practice, as the worked values below show, the
-correction on this alloy is a thousandth of a per cent.
+In principle this matters most when the metal controls the wall. In the active study
+it does not: at Level 5 (316L under 1 µm of Cr₂O₃, 873 K, 1 bar) the metal takes 0.04%
+of the rate control, and the oxide and its defects take the rest. And in practice, as
+the worked values below show, the correction on this alloy is a thousandth of a per
+cent anyway.
 
 **What it cannot tell you.** See the closing section — in short, it is a
 parallel-path model with no concentration dependence, it has no trapping, and it
