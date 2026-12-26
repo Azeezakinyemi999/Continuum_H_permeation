@@ -764,3 +764,48 @@ def test_a_preset_pinning_an_unknown_parameter_is_caught(monkeypatch):
 
     with pytest.raises(ValueError, match="silently ignored"):
         sa.check_against_config(verbose=False)
+
+
+def test_a_study_without_the_optional_names_gets_the_fallbacks(tmp_path):
+    """A study written before the two-sided wall still loads, with a bare downstream face.
+
+    The study here is Guo's with every OPTIONAL_EXPORTS name removed, and with
+    CONDITIONS['L_oxide_downstream'] and MODEL_OPTIONS['downstream_recombination']
+    taken out too. model_config must fill each one in, and the two-sided wrapper must run.
+    """
+    from calculations.config.model_config import OPTIONAL_EXPORTS
+    base = ROOT / "Guo_etal_2025" / "study_config.py"
+    study = tmp_path / "study_config.py"
+    study.write_text(
+        "import importlib.util as _u\n"
+        f"_spec = _u.spec_from_file_location('_guo_base', r'{base}')\n"
+        "_m = _u.module_from_spec(_spec)\n"
+        "_spec.loader.exec_module(_m)\n"
+        f"_drop = set({sorted(OPTIONAL_EXPORTS)!r})\n"
+        "_names = getattr(_m, '__all__', [n for n in dir(_m) if not n.startswith('_')])\n"
+        "globals().update({n: getattr(_m, n) for n in _names if n not in _drop})\n"
+        "__all__ = [n for n in _names if n not in _drop]\n"
+        "CONDITIONS = {k: v for k, v in CONDITIONS.items() if k != 'L_oxide_downstream'}\n"
+        "MODEL_OPTIONS = {k: v for k, v in MODEL_OPTIONS.items()\n"
+        "                 if k != 'downstream_recombination'}\n"
+    )
+    proc = run_py(
+        "import json, math\n"
+        "import calculations.config.model_config as m\n"
+        "from calculations.sensitivity import two_sided_model_wrapper\n"
+        "r = two_sided_model_wrapper({})\n"
+        "print(json.dumps({\n"
+        "  'oxide_dn_is_active': m.OXIDE_DOWNSTREAM == m.ACTIVE_OXIDE,\n"
+        "  'defects_dn_are_upstream': m.OXIDE_DEFECTS_DOWNSTREAM == m.OXIDE_DEFECTS,\n"
+        "  'ranges': m.SUGGESTED_RANGES_TWO_SIDED, 'presets': m.REGIME_PRESETS_TWO_SIDED,\n"
+        "  'L_dn': m.DEFAULT_PARAMS_TWO_SIDED['oxide_thickness_dn'],\n"
+        "  'recomb': m.DEFAULT_PARAMS_TWO_SIDED['downstream_recombination'],\n"
+        "  'keys_removed': 'L_oxide_downstream' not in m.CONDITIONS\n"
+        "                  and 'downstream_recombination' not in m.MODEL_OPTIONS,\n"
+        "  'flux_ok': math.isfinite(r['flux']) and r['flux'] > 0}))",
+        env={"PERMEATION_STUDY": str(study)})
+    assert proc.returncode == 0, proc.stderr
+    got = json.loads(proc.stdout.strip().splitlines()[-1])
+    assert got == {'oxide_dn_is_active': True, 'defects_dn_are_upstream': True,
+                   'ranges': {}, 'presets': {}, 'L_dn': 0.0, 'recomb': 'finite',
+                   'keys_removed': True, 'flux_ok': True}

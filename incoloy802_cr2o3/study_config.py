@@ -171,7 +171,9 @@ SUGGESTED_RANGES_LEVEL5L6 = {
        if k not in ('K_ox_henry_ref', 'H_sol_ox_henry')},
     'K_ox_ref':            [0.08, 0.4],
     'H_sol_ox':            [20000, 170000],
-    # Oxide surface kinetics (Cr2O3). The default is Grant 1988 (oxidised 316) at 965 K.
+    # Oxide surface kinetics (Cr2O3). The default is Esteban et al. 2002 Eq. 4 (D2 on oxidised Incoloy 800),
+    # referred to 965 K. The top of the range, 9.487e-6, is 100x Grant 1988's oxidised-316
+    # value, the default before December 2026.
     # Cr2O3 films whose flux goes as p imply a far slower surface: J/p ~ 2e-14 at 673 K
     # (Nemanic 2023), ~1e-11 to 3e-11 at 823-923 K (T. Tanaka 2017), so the floor is
     # 1e-14 at 965 K. E_diss reaches 150 kJ/mol: DFT puts the step to the stable 2 OH
@@ -181,7 +183,6 @@ SUGGESTED_RANGES_LEVEL5L6 = {
     'E_diss':              [40000, 150000],
     'K_eq_ref':            [1e-6, 1e-2],
     'H_eq':                [5000, 50000],
-    # Metal surface kinetics (Grant 1988)
     # Metal surface kinetics, 1e-2..1e2 x the Esteban 2002 default; E_diss_metal reaches
     # Grant 1988's 82 kJ/mol.
     'k_diss_metal_ref':    [1.6557e-10, 1.6557e-06],
@@ -199,9 +200,12 @@ CONDITIONS['k_diss_sweep_range'] = (SUGGESTED_RANGES_LEVEL5L6['k_diss_ref'][0],
 # -----------------------------------------------------------------------------
 # REGIME-TARGETED SAMPLING PRESETS   ** TUNE ME **
 #
-# Targeting is not a convenience: over the default ranges L5L6 yields essentially
-# no surface-limited rows, and L5 is ~98% metal-limited with max frac_defect 0.415
-# — a single regime, nothing to stratify. The presets are what create the study.
+# These presets were tuned when the default ranges gave a single regime (L5 ~98%
+# metal-limited). Since the oxide solubility was split into Henry and Sieverts
+# values (December 2026) that is no longer so: an untargeted N=300 LHS (seed 7)
+# over the default ranges gives L5 defect 51%, metal 27%, oxide 22% and
+# L5L6 metal 41%, surface 38%, oxide 21%. The presets' yields have fallen;
+# re-tune them before the next study (CHECKLIST.md).
 #
 # Each preset = the base ranges with ONLY the regime-controlling parameters
 # overridden, left as broad as possible so the per-regime sensitivity reflects
@@ -268,7 +272,7 @@ REGIME_PRESETS_L5 = {
 # TWO-SIDED WALL — SA ranges and regime presets   ** TUNE ME **
 #
 # The Level 5L6 ranges for everything the faces share and for the upstream face, plus
-# the downstream oxide (suffix _dn) and the water partial pressure on each side.
+# the downstream oxide (suffix _dn).
 # The rest of the downstream oxide (E_D_ox_dn, K_ox_ref_dn, ...) stays at its default.
 # P_downstream stays at CONDITIONS['P_downstream']: log sampling cannot reach 0.
 # Regimes are the five series steps: surface_up, oxide_up, metal, oxide_dn, surface_dn.
@@ -380,7 +384,7 @@ OXIDES = {
         'D_ox_ref':    9.600e-19,  # m²/s  Nemanič 2023 Table 3, Sample 4 (48 nm), as Phi_ox_ref and K_ox_ref
         'K_ox_ref':    0.35417,      # mol/m³/Pa^0.5 
         # ---- Activation energies ----
-        'E_D_ox':      70434,      # J/mol (0.73 eV; DFT, Chen et al. 2010) 
+        'E_D_ox':      70434,      # J/mol (0.73 eV; DFT, Chen et al. 2011) 
         # Q_p = E_D_ox + H_sol_ox = 160 kJ/mol: a two-point Arrhenius fit of the oxide
         # permeability through Nemanic 2023 Sample 4 (3.4e-19 at 673 K) and Tanaka 2011
         # (dense Cr2O3 scale, Phi_H 1.3-2.2e-10 mol H/m/s at a_H2 = 1, i.e. 2.1-3.5e-13

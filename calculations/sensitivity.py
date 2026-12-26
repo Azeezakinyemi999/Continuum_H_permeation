@@ -115,8 +115,9 @@ SCAN_OUTPUT_FIELDS_TWO_SIDED = [
     'frac_defect_up', 'frac_defect_dn', 'P_interface_up', 'P_interface_dn', 'D_eff',
 ]
 SCAN_LABEL_FIELDS_TWO_SIDED = ['regime', 'dominant_column']
-# spread_ratio is the width of the columns/mixed bracket: how much sideways
-# diffusion in the metal could matter.
+# spread_ratio = flux_mixed / flux: how far apart the no-sideways-diffusion (columns)
+# and infinitely-fast (mixed) limits are, i.e. how much the defect geometry could
+# matter. Not a bound: in Model 2 it can fall below 1.
 REGIME_SA_METRICS_TWO_SIDED = ['flux', 'PRF', 'spread_ratio']
 LOG_METRICS_TWO_SIDED       = ('flux', 'PRF', 'spread_ratio')
 
@@ -306,7 +307,7 @@ def check_against_config(raise_on_fail=True, verbose=True):
             problems.append(f"two-sided: {k} is swept but has no default")
             continue
         v = DEFAULT_PARAMS_TWO_SIDED[k]
-        # a default of 0 (no downstream oxide, no water) is a valid switch-off
+        # a default of 0 (no downstream oxide) is a valid switch-off
         # that a log range cannot contain, so it is not a problem
         if isinstance(v, (int, float)) and not isinstance(v, bool) and v != 0:
             if not (lo <= v <= hi):
@@ -783,7 +784,7 @@ def level5L6_model_wrapper(params_dict, return_full_record=False):
         T_ref_m  = full_params['T_ref_metal']          # metal transport
         T_ref_ox = full_params['T_ref_oxide']          # oxide transport
         T_ref_s  = full_params['T_ref_surface']        # oxide surface kinetics
-        T_ref_sm = full_params['T_ref_surface_metal']  # metal surface kinetics (Grant 1988)
+        T_ref_sm = full_params['T_ref_surface_metal']  # metal surface kinetics
 
         inv_m  = 1.0 / T - 1.0 / T_ref_m
         inv_ox = 1.0 / T - 1.0 / T_ref_ox
@@ -802,7 +803,7 @@ def level5L6_model_wrapper(params_dict, return_full_record=False):
         k_diss = full_params['k_diss_ref'] * np.exp((-full_params['E_diss'] / R_gas) * inv_s)
         K_eq   = full_params['K_eq_ref']   * np.exp((-full_params['H_eq']   / R_gas) * inv_s)
 
-        # Metal surface kinetics (pinholes) — own T_ref from Grant 1988 (965 K)
+        # Metal surface kinetics (pinholes) — own T_ref, from the metal's surface entry
         k_diss_metal = full_params['k_diss_metal_ref'] * np.exp((-full_params['E_diss_metal'] / R_gas) * inv_sm)
         K_eq_metal   = full_params['K_eq_metal_ref']   * np.exp((-full_params['H_eq_metal']   / R_gas) * inv_sm)
 
@@ -1026,9 +1027,10 @@ def two_sided_model_wrapper(params_dict, return_full_record=False, model=2,
     Wrapper for the TWO-SIDED wall: an oxide (or none) on each face, a gas on each side.
 
     Defects are combined as independent columns, with no sideways diffusion in the
-    metal (:func:`calculations.two_sided.solve_columns`, the lower bound on flux). With
-    ``mixed=True`` the upper bound, infinitely fast sideways diffusion
-    (:func:`calculations.two_sided.solve_mixed`), is solved too.
+    metal (:func:`calculations.two_sided.solve_columns`, the primary result). With
+    ``mixed=True`` the other limit, infinitely fast sideways diffusion
+    (:func:`calculations.two_sided.solve_mixed`), is solved too. The two are limits,
+    not guaranteed bounds (see :mod:`calculations.two_sided`).
 
     Parameters
     ----------
@@ -1043,8 +1045,8 @@ def two_sided_model_wrapper(params_dict, return_full_record=False, model=2,
     overlap : {'independent', 'never', 'aligned'}
         How the pinholes of the two faces line up (see ``column_weights``).
     mixed : bool
-        Also solve the mixed (upper-bound) wall: outputs ``flux_mixed`` and
-        ``spread_ratio`` = flux_mixed / flux.
+        Also solve the mixed limit (infinitely fast sideways diffusion): outputs
+        ``flux_mixed`` and ``spread_ratio`` = flux_mixed / flux.
 
     Returns
     -------

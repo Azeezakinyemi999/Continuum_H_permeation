@@ -165,7 +165,7 @@ constants, as {doc}`equilibrium-models` describes.
 
 ```{important}
 **The two models now agree on the controlling step, but that is a calibration choice,
-not a convergence.** `frac_oxide` is `5.927281e-01` at Level 5 and `8.664089e-01` at
+not a convergence.** `frac_oxide` is `5.927281e-01` at Level 5 and `8.474463e-01` at
 Level 5L6 (whose fractions have no separate defect term). Before the oxide solubility was split, Level 5 read the Sieverts-calibrated
 `K_ox` as a Henry constant, its oxide came out about 316× more permeable at 1 bar, and
 `frac_oxide` jumped by a factor of 140 between the two models.

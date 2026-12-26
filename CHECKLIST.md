@@ -73,13 +73,33 @@ overrides the geometry.
       (`Hydrogen-Surface-kinetics`) as an effective `k_diss`, once it covers a surface the
       continuum model uses (Cr2O3, or the alloy at pinholes). A Langmuir placeholder was
       tried and removed on 2026-11-29.
-- [ ] **Downstream recombination decides Model 2 for 316L.** With finite recombination, the
-      bare 316L back face limits the Guo wall (flux 15x below L5L6), and a downstream Cr2O3
-      raises the flux because its placeholder `K_eq` recombines faster. Both surface data sets
-      need checking before this is reported.
-- [ ] **Pinhole size and spacing.** Where `spread_ratio` is large (Model 2, Hastelloy N and
-      Incoloy 802 with defects: 4-7x), the flux depends on defect geometry the model does not
-      have. A spreading-resistance model (pinhole radius r_p) is the next step if those walls matter.
+- [ ] **Downstream recombination matters in Model 2 for 316L.** With finite recombination, the
+      bare 316L back face is the largest resistance in the Guo wall (`surface_dn` 0.56; flux
+      1.6x below L5L6, was 15x before the December 2026 data changes). A 0.1 um downstream
+      Cr2O3 raises the flux 1.24x because the oxide surface releases faster than bare 316L.
+      Both surface data sets need checking before this is reported.
+- [ ] **Pinhole size and spacing.** Where `spread_ratio` is far from 1 (both oxides with
+      pinholes: 101 for Hastelloy N and 10 for Incoloy 802 in Model 2, 78-495 in Model 1), the
+      flux depends on defect geometry the model does not have. A spreading-resistance model
+      (pinhole radius r_p) is the next step if those walls matter.
+- [x] **Columns and mixed are limits, not bounds (2026-12-26).** The docs claimed
+      J_columns <= J_true <= J_mixed. Rayleigh monotonicity only holds for linear networks; in
+      Model 2, 33 of 16,000 random walls have J_mixed < J_columns (worst 4%, balance residuals
+      below 1e-10), as do 78 of 289 cells of the 316L Model 2 pinhole map (down to 0.990).
+      Docs, docstrings and notebooks now say "limits"; `test_two_sided.py` keeps the
+      worst wall as a regression case and checks the order only for Model 1 (no counterexample
+      in 16,000; not proven).
+- [ ] **`solve_mixed` loses precision.** It roots on s_up and reads the flux back as
+      `J_up(s_up)` (or `b*(s1 - s2)` when a face is pinned), so the flux error is the root error
+      times dJ/ds. Solve on J instead, as `solve_stack` does: invert each face's paths and
+      bracket the inner root between the per-path `s_of_J` values.
+- [ ] **`solve_columns` divides by zero at P_up = P_dn = 0 (Model 2).** `_r_surface` divides
+      by a + c*t, which is 0 there. `solve_mixed` returns 0 through its equal-pressure branch.
+      Return J = 0 with undefined X (or skip the resistances) when both pressures are 0.
+- [ ] **A Model 1 two-sided SA would sample inert parameters.** `SUGGESTED_RANGES_TWO_SIDED`
+      includes the Sieverts `K_ox_ref`/`H_sol_ox` and every surface-kinetics input, which
+      Model 1 ignores, while the Henry `K_ox_henry_ref` is not sampled. Give Model 1 its own
+      ranges (or drop these with `presets_without`) before running one.
 - [x] **One K_ox for two oxides.** Split (branch `split-oxide-solubility`): Model 1 reads
       `K_ox_henry_ref`/`H_sol_ox_henry`, Model 2 reads `K_ox_ref`/`H_sol_ox`, on both faces.
 - [x] **Check the Henry calibration pressure.** Nemanič et al. 2023 derived the oxide
@@ -118,8 +138,35 @@ overrides the geometry.
       SA range for `D_ox_ref` widened 2026-11-29 to [9.6e-23, 9.6e-17] (1e-4..1e2 x default).
 - [ ] **Oxide data window.** `temperature_range` stays [473, 773] (the Nemanič/Stöver window), so
       873 K still warns, although the Q_p fit spans 673-1273 K. Decide whether to widen it.
+- [ ] **Derive the Henry constants instead of storing them.** Each study stores
+      `K_ox_henry_ref` (1.12e-3 at 673 K) as a literal, although it is `K_ox_ref / sqrt(P_cal)`
+      by definition. Compute it in `model_config.py` from `K_ox_ref` and `P_cal_henry` so the
+      two cannot drift apart when either changes.
+- [ ] **Incoloy 802 `E_diss` sits on its range floor.** The Esteban 2002 default, 40.1 kJ/mol,
+      is 0.1 kJ/mol above the SA floor of 40 kJ/mol. The report recommends 40-150. Decide
+      (owner's call) whether to lower the floor so the default is not at the edge.
+- [ ] **Isotope basis of the surface constants.** Serra & Perujo 1997 and Esteban 2002 measured
+      D2. The model uses their sigma*k1 for H2 unchanged. Confirm that sigma*k1 is per D2, and
+      whether a D2 -> H2 correction (e.g. sqrt(2) for a rate going as 1/sqrt(m)) is intended.
 
 ## Known defects, not yet scheduled
+
+- [ ] **The regime presets were tuned for a model that no longer exists.** Since the oxide
+      solubility split (December 2026) untargeted LHS over the default ranges mixes the regimes
+      (N=300, seed 7: 316L L5 defect 58%, oxide 22%, metal 20%; L5L6 surface 49%, metal 26%,
+      oxide 25%; Hastelloy N and Incoloy 802 alike), and preset yields have fallen. Re-tune
+      the presets, and revise the pages that say the default ranges give one regime:
+      `docs/sensitivity/index.md`, `01-validate.md`, `02-scan.md`, `04-target.md`,
+      `docs/practical.md`, `docs/how-to/sensitivity-analysis.md`, figure 18
+      (`docs/figures/make_figures.py`, `captions.md`) and the `sensitivity_regime_L5L6.ipynb`
+      markdown. The two-sided SA findings in `docs/theory/two-sided-wall.md` also predate the
+      split and need re-running.
+- [ ] **Audit every number quoted in the docs.** `worked_values.py` protects only the canonical
+      wrapper outputs. The December 2026 review found stale numbers in `OUTPUTS.md`,
+      `permeability.md`, `level4-microstructure.md`, `level6-surface-kinetics.md`,
+      `caveats.md` and `two-sided-wall.md` (fixed), and `latex/Model_Equations.tex`'s parameter
+      section still describes one Incoloy configuration with Grant 1988 surface kinetics and
+      E_D,ox = 1.24 eV (not fixed). Audit the rest, or generate the quoted numbers.
 
 - [x] **Four SA defaults lie outside their own sweep ranges** — `D_ref`,
       `k_diss_metal_ref`, `E_diss_metal`, in the 316L study only. The sensitivity analysis
