@@ -52,7 +52,7 @@ The PNGs matched pixel for pixel, and the captions and tables matched byte for b
 - **Regime maps:** Incoloy 802, Type 2 with defects (`L3L6`).
 - **Report figures:** the permeability check (three metals and its table), the pinhole panels (Type 1
   and Type 2), the Röhrig check (four figures and its table), and the four schematics.
-- **Slides:** 19, 20 and 21, with their notes.
+- **Slides:** 19, 20 and 21, and the notes that 19 and 21 write.
 - **Posters:** C10a to C10d, C13, H2, H7, H9, and M6 to M8.
 
 The software was Python 3.10, matplotlib 3.10.3, numpy 1.26.4, scipy 1.15.2 and pandas 2.3.1. For
