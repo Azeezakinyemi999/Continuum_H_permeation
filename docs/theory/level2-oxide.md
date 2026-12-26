@@ -17,8 +17,8 @@ be solved for.
 unbroken. Real oxides crack, contain pinholes and have grain boundaries, and because the
 intact oxide is such a good barrier in most systems, those defects tend to dominate
 transport even at tiny area fractions. That is Level 3. It also assumes the metal is a
-**perfect lattice**, with no grain-boundary fast paths — Level 4. Finally
-it assumes dissociation at the gas-facing surface is infinitely fast, so the surface
+**perfect lattice**, with no grain-boundary fast paths; every level keeps that
+assumption. Finally it assumes dissociation at the gas-facing surface is infinitely fast, so the surface
 imposes no resistance at all — Level 6.
 
 ## At a glance
@@ -242,7 +242,7 @@ flux        7.526033e-08  mol/m²/s
 Against Level 1's `4.327598e-06` for the same conditions, the oxide taken alone passes
 **58× less hydrogen than the metal**. A 1 µm Cr₂O₃ layer at this temperature is a strong
 barrier under Model 1, and the oxide takes most of the rate control from here through
-Level 5. (The oxide's activation energy, $Q_p = E_{D,ox} + \Delta H_{sol,ox}$ = 160 kJ/mol,
+Level 3. (The oxide's activation energy, $Q_p = E_{D,ox} + \Delta H_{sol,ox}$ = 160 kJ/mol,
 comes from a two-point fit through Nemanič et al. 2023 at 673 K and Tanaka et al. 2011 at
 1273 K; $D_{ox}$, $K_{ox}$ and $\Phi_{ox}$ at 673 K are all Nemanič's Sample 4.)
 

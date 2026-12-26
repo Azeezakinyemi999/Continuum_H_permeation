@@ -3,9 +3,9 @@
 %
 % Complete equation catalogue for the hierarchical hydrogen permeation
 % model. Section A documents Model A (bulk transport hierarchy, levels
-% L1-L5, driven by Application/Proposal.ipynb). Section B documents Model B
+% L1-L3, driven by Guo_etal_2025/Proposal.ipynb). Section B documents Model B
 % (surface-kinetics extension, level L6 combined with the bulk levels,
-% driven by Application/Surface_proposal.ipynb).
+% driven by Guo_etal_2025/Surface_proposal.ipynb).
 %
 % Every equation is transcribed from the Python calculation modules in
 % calculations/ (the code is the source of truth). Code locations are given
@@ -32,12 +32,10 @@
 \newcommand{\Keq}{K_{\mathrm{eq}}}
 \newcommand{\Dm}{D_{\mathrm{m}}}
 \newcommand{\Dox}{D_{\mathrm{ox}}}
-\newcommand{\Deff}{D_{\mathrm{eff}}}
 \newcommand{\Lm}{L_{\mathrm{m}}}
 \newcommand{\Lox}{L_{\mathrm{ox}}}
 \newcommand{\kdiss}{k_{\mathrm{diss}}}
 \newcommand{\krec}{k_{\mathrm{recomb}}}
-\newcommand{\fgb}{f_{\mathrm{gb}}}
 \newcommand{\Rsurf}{R_{\mathrm{surface}}}
 \newcommand{\Rox}{R_{\mathrm{oxide}}}
 \newcommand{\Rmet}{R_{\mathrm{metal}}}
@@ -45,7 +43,7 @@
 \newcommand{\code}[1]{\texttt{#1}}
 
 \title{Equations of the Hierarchical Hydrogen Permeation Model\\
-\large Model A: Bulk Transport Hierarchy (L1--L5) \quad
+\large Model A: Bulk Transport Hierarchy (L1--L3) \quad
 Model B: Surface-Kinetics Extension (L6)}
 \author{Azeez Akinyemi}
 \date{\today}
@@ -59,18 +57,27 @@ Model B: Surface-Kinetics Extension (L6)}
 \section{Introduction and notation}
 % ============================================================================
 
+\begin{sloppypar}
 The permeation model is built as a hierarchy of physical fidelity. \textbf{Model
-A} (Section~\ref{sec:modelA}, notebook \code{Application/Proposal.ipynb})
+A} (Section~\ref{sec:modelA}, notebook \code{Guo\_etal\_2025/Proposal.ipynb})
 assumes that surface processes are infinitely fast, so transport is always
 limited by bulk diffusion through the oxide and/or metal layers. It progresses
-from a perfect metal membrane (L1) through a perfect oxide (L2a), the coupled
-oxide--metal bilayer (L2b), a defective oxide with parallel leakage paths (L3),
-a defective metal with grain-boundary fast paths (L4), up to the
-full defective system (L5). \textbf{Model B} (Section~\ref{sec:modelB},
-notebook \code{Application/Surface\_proposal.ipynb}) relaxes the fast-surface
+from a perfect metal membrane (L1) through a perfect oxide (L2a) and the coupled
+oxide--metal bilayer (L2b) to a defective oxide with parallel leakage paths ---
+pinholes, cracks and oxide grain boundaries --- on a perfect metal (L3), the
+highest level. \textbf{Model B} (Section~\ref{sec:modelB},
+notebook \code{Guo\_etal\_2025/Surface\_proposal.ipynb}) relaxes the fast-surface
 assumption: a finite Langmuir--Hinshelwood dissociation/recombination step (L6)
-is placed in series with each bulk configuration, and the steady state is found
-by enforcing flux continuity through all layers.
+is placed in series with each bulk configuration (L1+L6, L2a+L6, L2+L6 and
+L3+L6), and the steady state is found by enforcing flux continuity through all
+layers. At every level the metal is a perfect lattice: hydrogen atoms diffuse
+through it with the lattice diffusivity $\Dm$, and grain boundaries in the metal
+are not modelled. Grain boundaries in the \emph{oxide} remain, as one of the L3
+defect paths. Earlier versions of the model had two further levels for a metal
+with grain-boundary fast paths (Levels~4 and~5) and their surface-kinetics
+counterparts; they have been removed, and the last release that contains them is
+v1.4.0.
+\end{sloppypar}
 
 All equations below are transcribed directly from the Python modules in
 \code{calculations/}; the code location column in the summary tables gives
@@ -78,7 +85,7 @@ All equations below are transcribed directly from the Python modules in
 global symbols. Throughout, $R = 8.314\;\mathrm{J\,mol^{-1}\,K^{-1}}$ is the
 gas constant and $T$ the absolute temperature in K.
 
-\begin{table}[h]
+\begin{table}[ht]
 \centering
 \caption{Global notation and units.}
 \label{tab:notation}
@@ -96,7 +103,6 @@ $\Kox$ & oxide solubility constant (Henry form in A, & $\mathrm{mol\,m^{-3}\,Pa^
  & \quad Sieverts form in B; \S\ref{sec:oxideconvention}) & $\mathrm{mol\,m^{-3}\,Pa^{-1/2}}$ (B) & \\
 $\Lm,\,\Lox$ & metal / oxide thickness & m & Eq.~\eqref{eq:L1flux} \\
 $\Phi$ & metal permeability $\Dm\Ks$ & $\mathrm{mol\,m^{-1}\,s^{-1}\,Pa^{-1/2}}$ & Eq.~\eqref{eq:permeability} \\
-$\Deff$ & metal diffusivity with grain-boundary enhancement & $\mathrm{m^2\,s^{-1}}$ & Eq.~\eqref{eq:metalD} \\
 $\theta$ & surface coverage (fraction of occupied sites) & -- & Eq.~\eqref{eq:ads} \\
 $\kdiss$ & dissociative adsorption rate constant & $\mathrm{mol\,m^{-2}\,s^{-1}\,Pa^{-1}}$ & Eq.~\eqref{eq:ads} \\
 $\Keq$ & surface equilibrium constant $\kdiss/\krec$ & $\mathrm{Pa^{-1}}$ & Eq.~\eqref{eq:des} \\
@@ -108,7 +114,7 @@ $E_D,\,H_s,\,E$ & activation / solution energies & $\mathrm{J\,mol^{-1}}$ & Eq.~
 \end{table}
 
 % ============================================================================
-\section{Model A: bulk transport hierarchy (L1--L5)}
+\section{Model A: bulk transport hierarchy (L1--L3)}
 \label{sec:modelA}
 % ============================================================================
 
@@ -153,17 +159,6 @@ Eq. & Name & Formula & Code location & Ref. \\
 \eqref{eq:crack} & Crack path & $\Lox^{\mathrm{crack}} = \gamma\,\Lox$ & \code{parallel\_oxide\_defect\_paths.py}\newline \code{calculate\_defect\_path\_flux} & \citet{strehlow1974} \\
 \eqref{eq:gbdefect} & Oxide-GB path & $\Dox^{\mathrm{gb}} = \delta_D\,\Dox$ & \code{parallel\_oxide\_defect\_paths.py}\newline \code{calculate\_defect\_path\_flux} & \\
 \eqref{eq:mixed} & Mixed defects & $J_{\mathrm{def}} = \sum_i w_i J_i$ & \code{parallel\_oxide\_defect\_paths.py}\newline \code{calculate\_defect\_path\_flux} & \\
-\midrule
-\multicolumn{5}{@{}l}{\emph{L4 --- defective metal (grain boundaries)}}\\
-\eqref{eq:fgb} & GB volume fraction & $\fgb = 3\delta/d$ & \code{defective\_metal.py}\newline \code{calculate\_gb\_enhanced\_}\newline\code{diffusivity} & \citet{underwood1970,palumbo1990} \\
-\eqref{eq:gbenh} & GB enhancement & $\alpha_{\mathrm{gb}}(T) = A\exp\!\left[\frac{Q_{\mathrm{bulk}}-Q_{\mathrm{gb}}}{RT}\right]$ & \code{defective\_metal.py}\newline \code{gb\_enhancement\_factor} & \citet{tsuru1982,brass1996} \\
-\eqref{eq:gbparallel} & GB parallel model & $D_{\mathrm{gb\text{-}enh}} = (1-\fgb)D + \fgb\,\alpha_{\mathrm{gb}}D$ & \code{defective\_metal.py}\newline \code{calculate\_gb\_enhanced\_}\newline\code{diffusivity} & \\
-\eqref{eq:hart} & Hart equation & see text & \code{defective\_metal.py}\newline \code{calculate\_gb\_enhanced\_}\newline\code{diffusivity} & \citet{hart1957} \\
-\eqref{eq:metalD} & Metal diffusivity & $\Deff = D_{\mathrm{gb\text{-}enh}}$, or $D$ with enhancement off & \code{defective\_metal.py}\newline \code{metal\_diffusivity} & \\
-\eqref{eq:L4flux} & L4 flux & $J_{\mathrm{L4}} = \frac{\Deff\Ks}{\Lm}(\sqrt{\Pup}-\sqrt{\Pdown})$ & \code{permeation\_calc.py}\newline \code{calculate\_defective\_}\newline\code{metal\_flux} & \\
-\midrule
-\multicolumn{5}{@{}l}{\emph{L5 --- full system}}\\
-\eqref{eq:closureL5} & Coupled closure & $J_{\mathrm{ox}}(\Pint) = J_{\mathrm{L4}}(\Pint;\Deff)$ & \code{parallel\_oxide\_defect\_paths.py}\newline \code{calculate\_parallel\_path\_}\newline\code{flux\_defective\_metal} & \\
 \midrule
 \multicolumn{5}{@{}l}{\emph{Shared temperature dependence}}\\
 \eqref{eq:arrhenius} & Arrhenius (reference form) & $k(T) = k_{\mathrm{ref}}\exp\!\left[-\frac{E}{R}\!\left(\frac1T-\frac1{T_{\mathrm{ref}}}\right)\right]$ & \code{utils.py}\newline \code{arrhenius} & \\
@@ -228,6 +223,21 @@ $\sqrt{P}$ driving force, so it is \emph{not} directly comparable to the
 oxide resistance of Eq.~\eqref{eq:Rox} without linearisation
 (Eq.~\eqref{eq:Rmetal}).
 
+\paragraph{The metal is a perfect lattice at every level.} $\Dm$ is the lattice
+diffusivity of atomic hydrogen; no level adds grain-boundary fast paths in the metal.
+Hydrogen trapping is excluded for a physical reason. Traps (dislocations, vacancies,
+grain boundaries, precipitates) hold hydrogen but do not carry it: only lattice
+hydrogen is mobile, so $J = -D_L\,\partial C_L/\partial x$. Under local equilibrium
+\citep{oriani1970} trapping slows the approach to steady state through an effective
+diffusivity $D_L/(1 + \mathrm{d}C_T/\mathrm{d}C_L)$, and kinetic trapping
+\citep{mcnabb1963} does the same; but at steady state the traps exchange no net
+hydrogen and $J = D_L\,\Delta C_L/\Lm$ whatever the trap density, binding energy or
+occupancy. The steady-state permeation flux is therefore independent of trapping,
+and trapping is not part of this model. (Earlier versions applied the Oriani
+diffusivity to the lattice concentration difference, which counts trapping twice.)
+Trapping governs the time lag and the hydrogen inventory, which are outside the
+scope of a steady-state permeation model; see \code{STEADY\_STATE.md}.
+
 % ----------------------------------------------------------------------------
 \subsection{L2a: perfect oxide}
 % ----------------------------------------------------------------------------
@@ -253,9 +263,11 @@ the oxide thickness $\Lox$:
 with $\Dox$ the molecular diffusivity of $\mathrm{H_2}$ in the oxide
 [$\mathrm{m^2\,s^{-1}}$] \citep{strehlow1974,hollenberg1995}. The flux is
 linear in $\Delta P$ (log--log slope $1.0$), the L2a validation criterion.
-The $\mathrm{Cr_2O_3}$ transport parameters themselves come from
-\citet{nemanic2023} ($\Phi_{\mathrm{ox}}$, $\Dox$), \citet{stover1986}
-($Q_{p,\mathrm{ox}}$), and \citet{chen2011} ($E_{D,\mathrm{ox}}$ from DFT).
+In the 316L study the $\mathrm{Cr_2O_3}$ transport parameters come from
+\citet{nemanic2023} ($\Phi_{\mathrm{ox}}$, $\Dox$ at 673\,K), a two-point
+Arrhenius fit through \citet{nemanic2023} and Tanaka et al.\ (2011) for
+$Q_{p,\mathrm{ox}}$, and \citet{chen2011} ($E_{D,\mathrm{ox}}$ from DFT); see
+Table~\ref{tab:paramsA}.
 
 \paragraph{Oxide resistance.} Because transport is linear, a genuine
 pressure-independent resistance exists:
@@ -389,109 +401,6 @@ types can coexist; their contribution is the normalised weighted sum
 with $w_i$ the component area fractions within the defective region.
 
 % ----------------------------------------------------------------------------
-\subsection{L4: defective metal (grain boundaries)}
-% ----------------------------------------------------------------------------
-
-\paragraph{Grain-boundary volume fraction.} From stereology of a random
-polycrystal \citep{underwood1970}, the GB surface area per volume is
-$S_v = s/d$ and the GB volume fraction is
-\begin{equation}
-  \fgb = \frac{s\,\delta}{d}, \qquad
-  s = \begin{cases} 3 & \text{equiaxed grains}\\ 2 & \text{columnar}\\ 1 & \text{planar/lamellar}, \end{cases}
-  \label{eq:fgb}
-\end{equation}
-where $\delta$ is the GB thickness [m] (default $0.5\;\mathrm{nm}$), $d$ the
-mean grain diameter [m], and $s$ the dimensionality shape factor [--]. The
-code uses the equiaxed value, $\fgb = 3\delta/d$.
-
-\paragraph{Grain-boundary enhancement factor.} GBs are fast diffusion paths
-because their activation energy is lower ($Q_{\mathrm{gb}} \approx
-0.6\,Q_{\mathrm{bulk}}$):
-\begin{equation}
-  \alpha_{\mathrm{gb}}(T) = \frac{D_{\mathrm{gb}}}{D_{\mathrm{bulk}}}
-  = A \exp\!\left[\frac{Q_{\mathrm{bulk}} - Q_{\mathrm{gb}}}{RT}\right],
-  \label{eq:gbenh}
-\end{equation}
-where $A$ is the pre-exponential ratio $D_{0,\mathrm{gb}}/D_{0,\mathrm{bulk}}$
-[--] and $Q$ are activation energies [$\mathrm{J\,mol^{-1}}$]
-\citep{tsuru1982,brass1996}. In the code the factor is interpolated
-log-linearly in $1/T$ from tabulated austenitic-steel data
-($\alpha_{\mathrm{gb}} \approx 500$ at $600\,^\circ$C down to $\approx 20$ at
-$1000\,^\circ$C), then scaled by GB character (HAGB $1.0$, LAGB $0.1$, twin
-$0.05$, special $0.3$).
-
-\paragraph{GB-enhanced diffusivity.} Treating lattice and GB as independent
-parallel channels:
-\begin{equation}
-  D_{\mathrm{gb\text{-}enh}}
-  = (1-\fgb)\,D_{\mathrm{bulk}} + \fgb\,\alpha_{\mathrm{gb}} D_{\mathrm{bulk}}
-  = D_{\mathrm{bulk}}\bigl[1 + \fgb(\alpha_{\mathrm{gb}}-1)\bigr].
-  \label{eq:gbparallel}
-\end{equation}
-For larger GB fractions ($\fgb \gtrsim 0.01$), where network connectivity
-matters, the Hart equation \citep{hart1957} is available instead:
-\begin{equation}
-  \frac{\Deff}{D_{\mathrm{bulk}}}
-  = 1 + \frac{\dfrac{\fgb}{1-\fgb}\,( \alpha_{\mathrm{gb}} - 1)}
-             {1 + \dfrac{2(\alpha_{\mathrm{gb}}-1)\,\fgb}{3(1-\fgb)}}.
-  \label{eq:hart}
-\end{equation}
-
-\paragraph{Metal diffusivity.} The grain-boundary enhancement depends on
-temperature, grain size and boundary character but not on the hydrogen
-concentration, so a wall has one metal diffusivity,
-\begin{equation}
-  \Deff = \begin{cases} D_{\mathrm{gb\text{-}enh}} & \text{enhancement on (default)}\\
-                       D_{\mathrm{bulk}} & \text{enhancement off,} \end{cases}
-  \qquad \Deff \ge D_{\mathrm{bulk}},
-  \label{eq:metalD}
-\end{equation}
-computed once (\code{defective\_metal.py} $\rightarrow$ \code{metal\_diffusivity}) and
-used in place of $\Dm$ by every L4 and L5 solver.
-
-\paragraph{L4 permeation flux.} The membrane flux keeps the Sieverts boundary
-conditions (solubility is a bulk thermodynamic property, unchanged by
-microstructure) but replaces $D$ with $\Deff$:
-\begin{equation}
-  J_{\mathrm{L4}} = \frac{\Deff \Ks}{\Lm}\left(\sqrt{\Pup} - \sqrt{\Pdown}\right).
-  \label{eq:L4flux}
-\end{equation}
-This is the L1 flux, Eq.~\eqref{eq:L1flux}, with $\Dm \rightarrow \Deff$.
-
-\paragraph{Why hydrogen trapping is excluded.} Traps (dislocations, vacancies,
-grain boundaries, precipitates) hold hydrogen but do not carry it: only lattice
-hydrogen is mobile, so $J = -D_L\,\partial C_L/\partial x$. Under local equilibrium
-\citep{oriani1970} trapping slows the approach to steady state through an effective
-diffusivity $D_L/(1 + \mathrm{d}C_T/\mathrm{d}C_L)$, and kinetic trapping
-\citep{mcnabb1963} does the same; but at steady state the traps exchange no net
-hydrogen and $J = D_L\,\Delta C_L/\Lm$ whatever the trap density, binding energy or
-occupancy. The steady-state permeation flux is therefore independent of trapping,
-and trapping is not part of this model. (Earlier versions applied the Oriani
-diffusivity to the lattice concentration difference, which counts trapping twice.)
-Trapping governs the time lag and the hydrogen inventory, which are outside the
-scope of a steady-state permeation model; see \code{STEADY\_STATE.md}.
-
-% ----------------------------------------------------------------------------
-\subsection{L5: full system (defective oxide + defective metal)}
-% ----------------------------------------------------------------------------
-
-L5 has no separate physics: it composes the L3 oxide description with the L4
-metal description through the same flux-continuity closure as L2b, with the
-metal diffusivity of Eq.~\eqref{eq:metalD}:
-\begin{equation}
-  \frac{\Dox\Kox}{\Lox}\bigl(\Pup - \Pint\bigr)
-  =
-  \frac{\Deff\,\Ks}{\Lm}\bigl(\sqrt{\Pint} - \sqrt{\Pdown}\bigr).
-  \label{eq:closureL5}
-\end{equation}
-Since $\Deff$ does not depend on $\Pint$, this is the L2b closure with
-$\Dm \rightarrow \Deff$, solved once by Brent's method with no outer iteration. The
-defective-oxide variant applies this closure per parallel path of
-Eq.~\eqref{eq:L3parallel} (\code{parallel\_oxide\_defect\_paths.py} $\rightarrow$
-\code{calculate\_parallel\_path\_flux\_defective\_metal}). Regime
-classification reuses Eq.~\eqref{eq:chi} with $\Rmet$ evaluated at $\Deff$.
-
-% ----------------------------------------------------------------------------
 \subsection{Shared temperature dependence}
 % ----------------------------------------------------------------------------
 
@@ -514,13 +423,14 @@ far outside the fitted range. The permeability inherits
   \exp\!\left[-\frac{Q_\Phi}{R}\left(\frac1T - \frac1{T_{\mathrm{ref}}}\right)\right],
   \label{eq:QPhi}
 \end{equation}
-so an Arrhenius plot of measured permeation flux yields $Q_\Phi$ directly ---
+\begin{sloppypar}
+\noindent so an Arrhenius plot of measured permeation flux yields $Q_\Phi$ directly ---
 the basis of the Arrhenius validation panels in both notebooks. Material
 parameters ($D_{\mathrm{ref}}$, $E_D$, $K_{s,\mathrm{ref}}$, $H_s$, oxide
-analogues, surface kinetics) live in \code{calculations/config/model\_config.py}
-and \code{data/}; Section~\ref{sec:parameters} lists every value with its
-default, sensitivity range, and literature source
-\citep{schmidt1985,nemanic2023,stover1986,chen2011,grant1988,zhu2021}.
+analogues, surface kinetics) are set by the active study file and read through
+\code{calculations/config/model\_config.py}; Section~\ref{sec:parameters} lists
+the values of the 316L study with their sensitivity ranges and sources.
+\end{sloppypar}
 
 % ============================================================================
 \section{Model B: surface-kinetics extension (L6 and combinations)}
@@ -528,7 +438,10 @@ default, sensitivity range, and literature source
 % ============================================================================
 
 Model B inserts a finite dissociation/recombination step at the gas--solid
-interface, in series with the Model A bulk layers. All of Model B lives in
+interface, in series with the Model A bulk layers. It has four levels, one per
+Model A wall: L1+L6 (perfect metal), L2a+L6 (perfect oxide alone), L2+L6 (perfect
+oxide on perfect metal, called L2bL6 in the notebooks) and L3+L6 (defective oxide
+on perfect metal). All of Model B lives in
 \code{calculations/surface\_kinetics.py}; the bulk equations
 \eqref{eq:sieverts}--\eqref{eq:QPhi} are reused unchanged.
 
@@ -558,9 +471,9 @@ Eq. & Name & Formula & Code location & Ref. \\
 \eqref{eq:Jsurf} & Net surface flux & $J_{\mathrm{surf}} = \kdiss\bigl[P(1-\theta)^2 - \theta^2/\Keq\bigr]$ & \code{surface\_flux} & \citet{andrew1992} \\
 \eqref{eq:langmuir} & Langmuir isotherm & $\theta_{\mathrm{eq}} = \frac{\sqrt{\Keq P}}{1+\sqrt{\Keq P}}$ & implicit ($J_{\mathrm{surf}}=0$) & \citet{langmuir1918} \\
 \eqref{eq:gtheta} & Coverage conversion & $g(\theta) = \frac{\theta}{(1-\theta)\sqrt{\Keq}}$ & \code{g\_theta} & \\
-\eqref{eq:Rsurface} & Surface resistance & $\Rsurf \approx \frac{1}{\kdiss \Pup (1-\theta)^2}$ & \code{smooth\_surface\_}\newline\code{resistance} & \\
+\eqref{eq:Rsurface} & Surface resistance & $\Rsurf = \frac{\mathrm{d}g/\mathrm{d}\theta}{-\mathrm{d}J_{\mathrm{surf}}/\mathrm{d}\theta}$ & \code{surface\_resistance} & \\
 \eqref{eq:permeances} & Permeances & $\alpha = \frac{\Dox\Kox}{\Lox}$, $\beta = \frac{\Dm\Ks}{\Lm}$ & \code{compute\_permeances} & \\
-\eqref{eq:KsKeq} & Sieverts--Langmuir link & $\Ks = \sqrt{\kdiss/\krec}\;N_{\mathrm{surf}}/N_L$ & \code{data/surface\_}\newline\code{kinetics\_data.py} & \citet{pick1985} \\
+\eqref{eq:KsKeq} & Sieverts--Langmuir link & $\Ks = \sqrt{\kdiss/\krec}\;N_{\mathrm{surf}}/N_L$ & consistency relation; not used by the solvers & \citet{pick1985} \\
 \midrule
 \multicolumn{5}{@{}l}{\emph{L1+L6 --- metal + surface}}\\
 \eqref{eq:JmL1L6} & Metal flux & $J_{\mathrm{m}} = \beta\bigl(g(\theta) - \sqrt{\Pdown}\bigr)$ & \code{metal\_flux\_L1} & \\
@@ -577,13 +490,7 @@ Eq. & Name & Formula & Code location & Ref. \\
 \multicolumn{5}{@{}l}{\emph{L3+L6 --- defective oxide + surface}}\\
 \eqref{eq:alphapaths} & Path permeances & $\alpha_{\mathrm{crack}} = \alpha/\gamma$, $\alpha_{\mathrm{gb}} = \delta_D\alpha$, $\alpha_{\mathrm{pin}} = \infty$ & \code{calculate\_parallel\_}\newline\code{path\_flux\_L6} & \citet{strehlow1974} \\
 \eqref{eq:L3L6total} & Multi-path total & $J_{\mathrm{tot}} = f_{\mathrm{int}}J_{\mathrm{int}} + \sum_i f_i J_i$ & \code{calculate\_mixed\_}\newline\code{defect\_flux\_L6} & \\
-\midrule
-\multicolumn{5}{@{}l}{\emph{L2+L4+L6 --- oxide + defective metal + surface}}\\
-\eqref{eq:betaeff} & Effective permeance & $\beta_{\mathrm{eff}} = \Deff\Ks/\Lm$ & \code{calculate\_defective\_}\newline\code{metal\_flux\_L6} & \\
-\eqref{eq:profile} & Concentration profile & $C(x) = \Ks\bigl[\sqrt{\Pint} - (\sqrt{\Pint}-\sqrt{\Pdown})\frac{x}{\Lm}\bigr]$ & \code{calculate\_defective\_}\newline\code{metal\_flux\_L6} & \\
-\midrule
-\multicolumn{5}{@{}l}{\emph{L3+L4+L6 --- full model}}\\
-\eqref{eq:L346} & Full-model total & $J_{\mathrm{tot}} = f_{\mathrm{int}}J_{\mathrm{int}} + \sum_i f_i J_i$ & \code{calculate\_full\_model\_}\newline\code{flux\_L346\_v2} & \\
+\eqref{eq:L3L6fractions} & Flux-weighted fractions & $F_j = \sum_p (f_p J_p/J_{\mathrm{tot}})\,f_{j,p}$ & \code{calculate\_mixed\_}\newline\code{defect\_flux\_L6} & \\
 \end{longtable}
 }
 
@@ -603,12 +510,11 @@ where $\theta \in [0,1]$ is the surface coverage (fraction of occupied
 sites) [--], $\kdiss$ the dissociation rate constant
 [$\mathrm{mol\,m^{-2}\,s^{-1}\,Pa^{-1}}$], and $P$ the local $\mathrm{H_2}$
 pressure [Pa] \citep{pick1985,baskes1980}. $\kdiss$ follows
-Eq.~\eqref{eq:arrhenius} with activation energy $E_{\mathrm{diss}}$; the
-numerical rate constants for both the oxide surface and the clean metal
-surface (used for pinhole paths) are taken from the 316-steel measurements of
-\citet{grant1988}, the only literature source providing the full dissociation
-constant $k_1$ under clean, partially cleaned, and oxidised surface
-conditions.
+Eq.~\eqref{eq:arrhenius} with activation energy $E_{\mathrm{diss}}$. The
+rate constants are set by the study: in the 316L study the oxide surface takes
+Serra \& Perujo (1997, Eq.~4; $\mathrm{D_2}$ on a thin $\mathrm{Cr_2O_3}$ film)
+and the clean metal surface, used for pinhole paths, takes the 316L values of
+Guo et al.\ (2025) (Table~\ref{tab:paramsC}).
 
 \paragraph{Recombinative desorption.} The reverse step,
 $2\mathrm{H(ads)} \rightarrow \mathrm{H_2(g)} + 2S$, is second-order in
@@ -639,9 +545,11 @@ equilibrium coverage
 \end{equation}
 which grows as $\sqrt{P}$ at low pressure and saturates at
 $\theta_{\mathrm{eq}} \to 1$ \citep{langmuir1918}. When the surface is fast
-($\theta \to \theta_{\mathrm{eq}}$) Model B collapses onto Model A --- this
-limit is used as a verification test in
-\code{Application/Surface\_proposal.ipynb}.
+($\theta \to \theta_{\mathrm{eq}}$) L1+L6 collapses onto L1, which
+\code{Guo\_etal\_2025/Surface\_proposal.ipynb} uses as a verification test. The
+levels with an oxide do not collapse onto their Model A counterparts in this limit,
+because the oxide still carries atomic H under Sieverts' law
+(\S\ref{sec:oxideconvention}; Section~\ref{sec:crossmodel}).
 
 \paragraph{Coverage-to-driving-force conversion.} Inverting
 Eq.~\eqref{eq:langmuir} defines the effective $\sqrt{P}$ that a coverage
@@ -662,16 +570,21 @@ with bulk solubility requires
 with $N_{\mathrm{surf}} \approx 10^{19}\;\mathrm{m^{-2}}$ the surface site
 density \citep{pick1985}.
 
-\paragraph{Surface resistance and permeances.} Linearising
-Eq.~\eqref{eq:Jsurf} gives the surface resistance used for regime
-classification,
+\paragraph{Surface resistance and permeances.} The surface hands the layers
+behind it the driving force $g(\theta)$ (Eq.~\eqref{eq:gtheta}). Its resistance
+on the same $\sqrt{P}$ scale as the bulk layers is how much $g$ falls per unit
+of extra flux drawn through the surface, $-\mathrm{d}g/\mathrm{d}J_{\mathrm{surf}}$;
+differentiating Eqs.~\eqref{eq:Jsurf} and \eqref{eq:gtheta} in $\theta$ gives
 \begin{equation}
-  \Rsurf \approx \frac{1}{\kdiss\,\Pup\,(1-\theta)^2}
+  \Rsurf = \frac{\mathrm{d}g/\mathrm{d}\theta}{-\mathrm{d}J_{\mathrm{surf}}/\mathrm{d}\theta}
+  = \frac{1}{2\,\kdiss\sqrt{\Keq}\,(1-\theta)^2\left[\Pup(1-\theta) + \theta/\Keq\right]}
   \qquad [\mathrm{Pa^{1/2}\,s\,m^{2}\,mol^{-1}}],
   \label{eq:Rsurface}
 \end{equation}
-which blows up as the surface saturates ($\theta \to 1$) or as $\kdiss\Pup$
-becomes small --- the two routes to surface limitation. The bulk layers are
+which blows up as the surface saturates ($\theta \to 1$) or as $\kdiss$
+becomes small --- the two routes to surface limitation. The reciprocal forward
+rate $1/[\kdiss\Pup(1-\theta)^2]$ is not a substitute: its units are
+$\mathrm{m^2\,s\,mol^{-1}}$, so it cannot be added to the bulk resistances. The bulk layers are
 condensed into the permeances
 \begin{equation}
   \alpha = \frac{\Dox\Kox}{\Lox},
@@ -773,8 +686,10 @@ contributions
   i \in \{\text{surface},\, \text{oxide},\, \text{metal}\},
   \label{eq:fractions}
 \end{equation}
-and the step with $f_i > 0.5$ is declared rate-limiting (otherwise
-\emph{mixed}). The pressure-exponent signatures --- surface-limited
+and the step with $f_i > 0.5$ is declared rate-limiting. When no step exceeds
+one half, the per-path solver of L3+L6 (\code{calculate\_path\_flux\_L6})
+reports \emph{mixed}, while \code{solve\_steady\_state\_flux} reports the
+metal. The pressure-exponent signatures --- surface-limited
 $J \propto P^{1.0}$, oxide- or metal-limited $J \propto P^{0.5}$ under
 Model B's $g(\theta)$ formulation --- are used in the notebook's regime maps
 over $(\Pup, T, \kdiss)$.
@@ -805,48 +720,23 @@ The total is the area-weighted sum over intact plus all defect types,
   \qquad f_{\mathrm{intact}} = 1 - \sum_i f_i,
   \label{eq:L3L6total}
 \end{equation}
-with $f_i$ the area fraction of defect type $i$ [--].
+with $f_i$ the area fraction of defect type $i$ [--]
+(\code{calculate\_mixed\_defect\_flux\_L6}). A path whose coverage solve fails
+is left out of the sum and listed in the returned \code{failed\_paths}.
 
-% ----------------------------------------------------------------------------
-\subsection{L2+L4+L6: oxide + defective metal + surface kinetics}
-% ----------------------------------------------------------------------------
-
-The L2+L6 solver is run with the metal diffusivity of Eq.~\eqref{eq:metalD}.
-The metal permeance becomes
+\paragraph{Which step controls the wall.} Each path $p$ has its own resistance
+fractions $f_{j,p}$ (Eq.~\eqref{eq:fractions}, $j \in \{$surface, oxide,
+metal$\}$; a pinhole has no oxide term). The wall-level fractions weight them by
+the share of the total flux each path carries,
 \begin{equation}
-  \beta_{\mathrm{eff}} = \frac{\Deff \Ks}{\Lm},
-  \label{eq:betaeff}
+  F_j = \sum_p \frac{f_p\,J_p}{J_{\mathrm{total}}}\; f_{j,p},
+  \qquad \sum_j F_j = 1,
+  \label{eq:L3L6fractions}
 \end{equation}
-with $\Deff$ from Eq.~\eqref{eq:metalD}. Because $\Deff$ does not depend on the
-concentration, no self-consistency loop is needed. The lattice concentration falls
-linearly in $\sqrt{P}$-space through the metal,
-\begin{equation}
-  C(x) = \Ks\left[\sqrt{\Pint} - \bigl(\sqrt{\Pint} - \sqrt{\Pdown}\bigr)\frac{x}{\Lm}\right],
-  \qquad 0 \le x \le \Lm,
-  \label{eq:profile}
-\end{equation}
-and Eq.~\eqref{eq:tripleflux} is solved once with $\beta_{\mathrm{eff}}$ in place of
-$\beta$. Outputs include the modification factor
-$M = \Deff/D_{\mathrm{lattice}}$ and the resistance fractions of
-Eq.~\eqref{eq:fractions} evaluated with $\beta_{\mathrm{eff}}$.
-
-% ----------------------------------------------------------------------------
-\subsection{L3+L4+L6: full model}
-% ----------------------------------------------------------------------------
-
-The most complete configuration composes everything: each oxide path of
-Eq.~\eqref{eq:alphapaths} is solved as an L2+L4+L6 problem (surface kinetics
-$\rightarrow$ path-specific $\alpha$ $\rightarrow$ defective metal with
-$\Deff$), then area-weighted:
-\begin{equation}
-  J_{\mathrm{total}} = f_{\mathrm{intact}}\,J_{\mathrm{intact}}^{\mathrm{L2+L4+L6}}
-                     + \sum_i f_i\, J_i^{\mathrm{L2+L4+L6}}.
-  \label{eq:L346}
-\end{equation}
-Each path carries its own $\theta_i$ and $\Pint{}_{,i}$, and shares one $\Deff$; the
-system-level rate-limiting step is taken from the path that dominates the
-total flux (or reported as \emph{mixed} if no path contributes more than
-70\%).
+returned as \code{flux\_weighted\_resistances}; these are what the L3+L6
+sensitivity analysis labels its regimes with. The rate-limiting step reported for
+the wall is that of the path carrying the largest share of the flux, provided the
+share is at least 70\%; otherwise it is reported as \emph{mixed}.
 
 % ----------------------------------------------------------------------------
 \subsection{Two-sided wall: an oxide on each face}
@@ -891,19 +781,21 @@ and $r_{\mathrm{metal}} = 1/\beta$, flux-weighted over the columns.
 \label{sec:parameters}
 % ============================================================================
 
-Both models are driven by a single unified configuration,
-\code{calculations/config/model\_config.py}: the metal is X40 NiCrAlTi 31/19
-(Incoloy~802) with transport data from \citet{schmidt1985}, the oxide is
-$\mathrm{Cr_2O_3}$ (``sample~4'', the undamaged-chromia limit) assembled from
-\citet{nemanic2023,stover1986,chen2011}, surface kinetics are the 316-steel
-measurements of \citet{grant1988}, and the metal microstructure (grain size)
-is parameterised for Hastelloy-N-class Ni alloys from \citet{zhu2021}. Tables~\ref{tab:paramsA}--\ref{tab:paramsC}
-list every parameter with its default, the range explored in the sensitivity
-analyses (\code{data/sensitivity\_parameters.csv}), the source, and why that
-range was chosen. Entries marked \textsc{placeholder} have no literature
-measurement; their defaults are assumptions and their ranges are deliberately
-wide. Primary-source raw data are archived in the literature-database
-workbook \code{permeation\_literature\_database\_v3.xlsx} in \code{data/}.
+\begin{sloppypar}
+The parameter values belong to a study, not to the model. Each study is a folder
+holding a \code{study\_config.py}, which \code{calculations/config/model\_config.py}
+reads; this section lists the values of the one study in this repository, 316L
+stainless steel with a $\mathrm{Cr_2O_3}$ scale (\code{Guo\_etal\_2025/study\_config.py}).
+The metal is 316L with transport and surface data from Guo et al.\ (2025); the oxide is
+$\mathrm{Cr_2O_3}$ ``sample~4'' of \citet{nemanic2023}, with $E_{D,\mathrm{ox}}$ from
+\citet{chen2011}; the oxide surface takes the $\mathrm{D_2}$/$\mathrm{Cr_2O_3}$ law of
+Serra \& Perujo (1997). Tables~\ref{tab:paramsA}--\ref{tab:paramsC} give each default
+and the range the sensitivity analysis samples (\code{SUGGESTED\_RANGES\_LEVEL3} and
+\code{SUGGESTED\_RANGES\_LEVEL3L6}); the study file records the reasoning behind each
+range in its comments. Entries marked \textsc{placeholder} have no measurement behind
+them. Every value below was read from the study through \code{model\_config}; reference
+temperatures are fixed, not sampled.
+\end{sloppypar}
 
 % ----------------------------------------------------------------------------
 \subsection{Bulk transport and operating conditions}
@@ -911,72 +803,71 @@ workbook \code{permeation\_literature\_database\_v3.xlsx} in \code{data/}.
 
 {\footnotesize
 \setlength{\tabcolsep}{4pt}
-\begin{longtable}{@{}l l l >{\raggedright\arraybackslash}p{5.2cm}@{}}
-\caption{Bulk transport parameters and operating conditions (used by both
-models). Defaults from \code{model\_config.py}; ranges from the sensitivity
-configuration.}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{2.95cm} l l >{\raggedright\arraybackslash}p{4.65cm}@{}}
+\caption{Bulk transport parameters and operating conditions of the 316L study.
+Defaults from \code{METALS}, \code{OXIDES} and \code{CONDITIONS}; ranges from
+\code{SUGGESTED\_RANGES\_LEVEL3} (Model A) and \code{SUGGESTED\_RANGES\_LEVEL3L6}
+(Model B).}
 \label{tab:paramsA}\\
 \toprule
-Parameter & Default & Range & Source and range justification \\
+Parameter & Default & Range & Source and range \\
 \midrule
 \endfirsthead
 \toprule
-Parameter & Default & Range & Source and range justification \\
+Parameter & Default & Range & Source and range \\
 \midrule
 \endhead
 \bottomrule
 \endfoot
-\multicolumn{4}{@{}l}{\emph{Metal (Incoloy~802) --- $\Dm$, $\Ks$ in Eqs.~\eqref{eq:sieverts}, \eqref{eq:L1flux}}}\\
-$D_{\mathrm{ref}}$ \code{D\_ref} & $4.285\times10^{-9}\;\mathrm{m^2\,s^{-1}}$ & $[4.3\times10^{-11},\,4.3\times10^{-7}]$ & \citet{schmidt1985}: $\mathrm{T_2}$ permeation, X40 NiCrAlTi 31/19, 750--950\,$^\circ$C, 5\,mm plate. $\pm2$ decades covers alloy-to-alloy scatter across the Ni--Cr family. \\
-$E_D$ \code{E\_D} & $72\,200\;\mathrm{J\,mol^{-1}}$ & $[60,\,80]\;\mathrm{kJ\,mol^{-1}}$ & \citet{schmidt1985}. Window brackets reported diffusion activation energies for austenitic Ni--Cr alloys. \\
-$K_{s,\mathrm{ref}}$ \code{K\_s\_ref} & $0.05093\;\mathrm{mol\,m^{-3}\,Pa^{-1/2}}$ & $[10^{-4},\,10^{-1}]$ & \citet{schmidt1985}. Three-decade window spans reported Sieverts constants for austenitic alloys. \\
-$H_s$ \code{H\_s} & $7\,200\;\mathrm{J\,mol^{-1}}$ & $[1,\,50]\;\mathrm{kJ\,mol^{-1}}$ & \citet{schmidt1985}. Solution enthalpy is small and weakly constrained; wide window for endothermic dissolvers. \\
-$T_{\mathrm{ref}}$ (metal) & $1223\;\mathrm{K}$ & $[600,\,1400]\;\mathrm{K}$ & \citet{schmidt1985} measurement reference (950\,$^\circ$C). \\
+\multicolumn{4}{@{}l}{\emph{Metal (316L) --- $\Dm$, $\Ks$ in Eqs.~\eqref{eq:sieverts}, \eqref{eq:L1flux}}}\\
+$D_{\mathrm{ref}}$\newline\code{D\_ref} & $2.8\times10^{-11}\;\mathrm{m^2\,s^{-1}}$ & $[2.8\times10^{-13},\,2.8\times10^{-9}]$ & Guo et al.\ (2025). Range $\pm2$ decades about the default. \\
+$E_D$\newline\code{E\_D} & $52\,102\;\mathrm{J\,mol^{-1}}$ & $[37,\,67]\;\mathrm{kJ\,mol^{-1}}$ & Guo et al.\ (2025). Range $\pm15\;\mathrm{kJ\,mol^{-1}}$ about the default. \\
+$K_{s,\mathrm{ref}}$\newline\code{K\_s\_ref} & $0.039\;\mathrm{mol\,m^{-3}\,Pa^{-1/2}}$ & $[10^{-4},\,10^{-1}]$ & Guo et al.\ (2025). \\
+$H_s$\newline\code{H\_s} & $9\,648\;\mathrm{J\,mol^{-1}}$ & $[1,\,50]\;\mathrm{kJ\,mol^{-1}}$ & Guo et al.\ (2025). \\
+$T_{\mathrm{ref}}$ (metal) & $673\;\mathrm{K}$ & fixed & Reference temperature of the metal data. \\
 \midrule
 \multicolumn{4}{@{}l}{\emph{Oxide ($\mathrm{Cr_2O_3}$ sample~4) --- $\Dox$, $\Kox$ in Eqs.~\eqref{eq:henry}, \eqref{eq:L2aflux}}}\\
-$D_{\mathrm{ox,ref}}$ \code{D\_ox\_ref} & $7.80\times10^{-19}\;\mathrm{m^2\,s^{-1}}$ & $[7.8\times10^{-21},\,7.8\times10^{-17}]$ & \citet{nemanic2023} ($\Phi_{\mathrm{ox}}$, $D$); \citet{stover1986} ($Q_p$, Fig.~7 sample Cr2); \citet{chen2011} ($E_D$). Undamaged-chromia limit; $\pm2$ decades for oxide quality/porosity variation. \\
-$E_{D,\mathrm{ox}}$ \code{E\_D\_ox} & $70\,434\;\mathrm{J\,mol^{-1}}$ & $[69,\,71]\;\mathrm{kJ\,mol^{-1}}$ & \citet{chen2011} DFT (1.24\,eV), consistent with \citet{stover1986}. Tight range: theory and experiment agree. \\
-$K_{\mathrm{ox,ref}}$ \code{K\_ox\_ref} & $0.35417\;\mathrm{mol\,m^{-3}\,Pa^{-1/2}}$ & $[0.08,\,0.4]$ & \citet{nemanic2023} + \citet{stover1986}: derived as $\Phi_{\mathrm{ox}}/\Dox$ at $T_{\mathrm{ref}}=673$\,K (Sieverts form, \S\ref{sec:oxideconvention}). \\
-$H_{\mathrm{sol,ox}}$ \code{H\_sol\_ox} & $163\,566\;\mathrm{J\,mol^{-1}}$ & $[20,\,170]\;\mathrm{kJ\,mol^{-1}}$ & $Q_{p,\mathrm{ox}} - E_{D,\mathrm{ox}}$ from \citet{stover1986} and \citet{nemanic2023}; wide range because $Q_p$ measurements for chromia scatter strongly. \\
-$T_{\mathrm{ref}}$ (oxide) & $673\;\mathrm{K}$ & $[600,\,1400]\;\mathrm{K}$ & \citet{nemanic2023} measurement reference (400\,$^\circ$C). \\
+$D_{\mathrm{ox,ref}}$\newline\code{D\_ox\_ref} & $9.6\times10^{-19}\;\mathrm{m^2\,s^{-1}}$ & $[9.6\times10^{-23},\,9.6\times10^{-17}]$ & \citet{nemanic2023}, Table~3, sample~4 (48\,nm film) at 673\,K. Range $10^{-4}$ to $10^{2}$ times the default; the floor reaches dense micrometre scales grown in situ. \\
+$E_{D,\mathrm{ox}}$\newline\code{E\_D\_ox} & $70\,434\;\mathrm{J\,mol^{-1}}$ & $[69,\,71]\;\mathrm{kJ\,mol^{-1}}$ & \citet{chen2011}, DFT (0.73\,eV). \\
+$K_{\mathrm{ox,ref}}$\newline\code{K\_ox\_ref} & $0.35417\;\mathrm{mol\,m^{-3}\,Pa^{-1/2}}$ & $[0.08,\,0.4]$ & Model B (Sieverts form, \S\ref{sec:oxideconvention}): $\Phi_{\mathrm{ox,ref}}/D_{\mathrm{ox,ref}}$ with $\Phi_{\mathrm{ox,ref}} = 3.4\times10^{-19}\;\mathrm{mol\,m^{-1}\,s^{-1}\,Pa^{-1/2}}$ from \citet{nemanic2023}. \\
+$H_{\mathrm{sol,ox}}$\newline\code{H\_sol\_ox} & $89\,566\;\mathrm{J\,mol^{-1}}$ & $[20,\,170]\;\mathrm{kJ\,mol^{-1}}$ & $Q_{p,\mathrm{ox}} - E_{D,\mathrm{ox}}$ with $Q_{p,\mathrm{ox}} = 160\;\mathrm{kJ\,mol^{-1}}$, a two-point Arrhenius fit through \citet{nemanic2023} (673\,K) and Tanaka et al.\ (2011) (1273\,K). \\
+$K_{\mathrm{ox,ref}}^{\mathrm{Henry}}$\newline\code{K\_ox\_henry\_ref} & $1.120\times10^{-3}\;\mathrm{mol\,m^{-3}\,Pa^{-1}}$ & $[2.53\times10^{-4},\,1.265\times10^{-2}]$ & Model A (Henry form): $K_{\mathrm{ox,ref}}/\sqrt{P_{\mathrm{cal}}}$ with $P_{\mathrm{cal}} = 10^{5}\;\mathrm{Pa}$, an equivalent constant that matches the Sieverts permeability at $P_{\mathrm{cal}}$; no molecular solubility of $\mathrm{H_2}$ in $\mathrm{Cr_2O_3}$ has been measured. Range: the Sieverts range divided by $\sqrt{P_{\mathrm{cal}}}$ for $P_{\mathrm{cal}}$ between $10^{3}$ and $10^{5}\;\mathrm{Pa}$. \\
+$H_{\mathrm{sol,ox}}^{\mathrm{Henry}}$\newline\code{H\_sol\_ox\_henry} & $89\,566\;\mathrm{J\,mol^{-1}}$ & $[20,\,170]\;\mathrm{kJ\,mol^{-1}}$ & As the Sieverts fit. \\
+$T_{\mathrm{ref}}$ (oxide) & $673\;\mathrm{K}$ & fixed & \citet{nemanic2023} measurement temperature (400\,$^\circ$C). \\
 \midrule
 \multicolumn{4}{@{}l}{\emph{Geometry and operating conditions --- $\Lm$, $\Lox$, $\Pup$, $T$}}\\
-$\Lm$ \code{L\_metal} & $10^{-3}\;\mathrm{m}$ & $[5\times10^{-4},\,5\times10^{-3}]$ & Model default (\code{CONDITIONS}): 1\,mm plate; range spans practical component wall thicknesses. \\
-$\Lox$ \code{thickness} & $4.8\times10^{-8}\;\mathrm{m}$ & $[10^{-10},\,10^{-5}]$ & Model default: sample-4 nominal 48\,nm scale; range spans native film to thick thermally grown scale. \\
-$\Pup$ \code{P\_upstream} & $10^{5}\;\mathrm{Pa}$ & $[10^{-7},\,10^{7}]$ & Model default (\code{CONDITIONS}); range covers vacuum-facing to pressurised service. \\
-$T$ \code{T\_operating} & $873\;\mathrm{K}$ & $[573,\,1273]\;\mathrm{K}$ & Model default (\code{CONDITIONS}, 600\,$^\circ$C); range spans the validated windows of the metal and oxide datasets. \\
+$\Lm$\newline\code{L\_metal} & $10^{-3}\;\mathrm{m}$ & $[10^{-4},\,5\times10^{-3}]$ & \code{CONDITIONS}. \\
+$\Lox$\newline\code{L\_oxide} & $10^{-6}\;\mathrm{m}$ & $[10^{-9},\,10^{-5}]$ & \code{CONDITIONS}; the simulated coating, not the 48\,nm specimen the oxide data were measured on. \\
+$\Pup$\newline\code{P\_upstream} & $10^{5}\;\mathrm{Pa}$ & $[10^{-7},\,10^{7}]$ & \code{CONDITIONS}; $\Pdown = 0$. \\
+$T$\newline\code{T\_operating} & $873\;\mathrm{K}$ & $[573,\,1273]\;\mathrm{K}$ & \code{CONDITIONS}. The data were measured over 468--823\,K (316L) and 473--773\,K ($\mathrm{Cr_2O_3}$), so the default extrapolates both. \\
 \end{longtable}
 }
 
 % ----------------------------------------------------------------------------
-\subsection{Oxide defects (L3) and metal microstructure (L4)}
+\subsection{Oxide defects (L3)}
 % ----------------------------------------------------------------------------
 
 {\footnotesize
 \setlength{\tabcolsep}{4pt}
-\begin{longtable}{@{}l l l >{\raggedright\arraybackslash}p{5.2cm}@{}}
-\caption{Defect and microstructure parameters.}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{2.95cm} l l >{\raggedright\arraybackslash}p{4.65cm}@{}}
+\caption{Oxide-defect parameters of the 316L study.}
 \label{tab:paramsB}\\
 \toprule
-Parameter & Default & Range & Source and range justification \\
+Parameter & Default & Range & Source and range \\
 \midrule
 \endfirsthead
 \toprule
-Parameter & Default & Range & Source and range justification \\
+Parameter & Default & Range & Source and range \\
 \midrule
 \endhead
 \bottomrule
 \endfoot
 \multicolumn{4}{@{}l}{\emph{Oxide defects (L3) --- $f_i$, $\gamma$, $\delta_D$ in Eqs.~\eqref{eq:L3parallel}--\eqref{eq:mixed}}}\\
-$f_{\mathrm{pinhole}}$ & $0.01$ & $[10^{-5},\,0.1]$ & Model default (\code{OXIDE\_DEFECTS}); range from trace porosity to heavily damaged scale. \\
-$f_{\mathrm{crack}}$ & $0.005$ & $[10^{-5},\,0.1]$ & Model default (\code{OXIDE\_DEFECTS}). \\
-$f_{\mathrm{gb,defect}}$ & $0.005$ & $[10^{-5},\,0.1]$ & Model default (\code{OXIDE\_DEFECTS}). \\
-$\gamma$ \code{thickness\_factor} & $0.1$ & $[0.01,\,0.5]$ & Model default: crack retains 10\% of oxide thickness (Eq.~\eqref{eq:crack}); range from near-through-crack to half-thickness. \\
-$\delta_D$ \code{diffusivity\_factor} & $10$ & $[1,\,100]$ & Model default: oxide-GB fast path (Eq.~\eqref{eq:gbdefect}); bounded by no enhancement and the fast-path limit. \\
-\midrule
-\multicolumn{4}{@{}l}{\emph{Metal microstructure (L4) --- $d$, $\delta$ in Eqs.~\eqref{eq:fgb}--\eqref{eq:metalD}}}\\
-$d$ \code{grain\_size} & $10^{-4}\;\mathrm{m}$ & $[10^{-5},\,5\times10^{-4}]$ & \citet{zhu2021}: Hastelloy-N equiaxed grains 50--150\,$\mu$m (EBSD); default is the midpoint, range extends to fine-grained condition. \\
-$\delta$ \code{gb\_thickness} & $5\times10^{-10}\;\mathrm{m}$ & $[3\times10^{-10},\,10^{-9}]$ & Nominal high-angle boundary width; no Hastelloy-N measurement available. \\
+$f_{\mathrm{pinhole}}$ & $0.01$ & $[10^{-5},\,0.1]$ & \code{OXIDE\_DEFECTS}; range from trace porosity to heavily damaged scale. \\
+$f_{\mathrm{crack}}$ & $0.005$ & $[10^{-5},\,0.1]$ & \code{OXIDE\_DEFECTS}. \\
+$f_{\mathrm{gb,defect}}$ & $0.005$ & $[10^{-5},\,0.1]$ & \code{OXIDE\_DEFECTS}. \\
+$\gamma$\newline\code{thickness\_factor} & $0.1$ & $[0.01,\,0.5]$ & \code{OXIDE\_DEFECTS}: a crack retains 10\% of the oxide thickness (Eq.~\eqref{eq:crack}); range from near-through-crack to half-thickness. \\
+$\delta_D$\newline\code{diffusivity\_factor} & $10$ & $[1,\,100]$ & \code{OXIDE\_DEFECTS}: oxide grain-boundary fast path (Eq.~\eqref{eq:gbdefect}); bounded by no enhancement and the fast-path limit. \\
 \end{longtable}
 }
 
@@ -986,44 +877,44 @@ $\delta$ \code{gb\_thickness} & $5\times10^{-10}\;\mathrm{m}$ & $[3\times10^{-10
 
 {\footnotesize
 \setlength{\tabcolsep}{4pt}
-\begin{longtable}{@{}l l l >{\raggedright\arraybackslash}p{4.1cm}@{}}
-\caption{Surface-kinetics parameters (Model B). Both parameter sets derive
-from \citet{grant1988}, the only literature source reporting the full
-dissociation constant $k_1$; the oxidised-foil condition proxies the
-$\mathrm{Cr_2O_3}$ surface and the clean condition the bare metal (pinhole
-paths).}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{2.95cm} l l >{\raggedright\arraybackslash}p{3.55cm}@{}}
+\caption{Surface-kinetics parameters of the 316L study (Model B). The oxide
+surface takes the $\mathrm{Cr_2O_3}$ law of Serra \& Perujo (1997); the clean
+metal surface, used for pinhole paths, takes the 316L values of Guo et al.\
+(2025).}
 \label{tab:paramsC}\\
 \toprule
-Parameter & Default & Range & Source and range justification \\
+Parameter & Default & Range & Source and range \\
 \midrule
 \endfirsthead
 \toprule
-Parameter & Default & Range & Source and range justification \\
+Parameter & Default & Range & Source and range \\
 \midrule
 \endhead
 \bottomrule
 \endfoot
 \multicolumn{4}{@{}l}{\emph{Oxide surface (gas--$\mathrm{Cr_2O_3}$) --- $\kdiss$, $\Keq$ in Eqs.~\eqref{eq:ads}--\eqref{eq:Jsurf}}}\\
-$k_{\mathrm{diss,ref}}$ \code{k\_diss\_ref} & $9.487\times10^{-8}\;\mathrm{mol\,m^{-2}\,s^{-1}\,Pa^{-1}}$ & $[9.5\times10^{-10},\,9.5\times10^{-6}]$ & \citet{grant1988}: oxidised 316 foil, $k_1 = 9.2\times10^{-8}$ at 965\,K, re-referenced to $T_{\mathrm{ref}}=1623$\,K; $\pm2$ decades because 316 oxide is a proxy for $\mathrm{Cr_2O_3}$. \\
-$E_{\mathrm{diss}}$ \code{E\_diss} & $57\,950\;\mathrm{J\,mol^{-1}}$ & $[40,\,70]\;\mathrm{kJ\,mol^{-1}}$ & \citet{grant1988}: oxidised-both-surfaces condition ($E_{k_1} = 59\,861\;\mathrm{J\,mol^{-1}}$; default shifted slightly by the re-referencing). \\
-$K_{\mathrm{eq,ref}}$ \code{K\_eq\_ref} & $10^{-4}\;\mathrm{Pa^{-1}}$ & $[10^{-14},\,10^{-2}]$ & \textsc{placeholder}: no gas--$\mathrm{Cr_2O_3}$ surface equilibrium constant in the literature; deliberately wide window bracketing the working default ($\pm2$ decades above, extending down to the historical sweep floor). \\
-$H_{\mathrm{eq}}$ \code{H\_eq} & $20\,000\;\mathrm{J\,mol^{-1}}$ & $[5,\,50]\;\mathrm{kJ\,mol^{-1}}$ & \textsc{placeholder}: no measured surface equilibrium enthalpy for $\mathrm{Cr_2O_3}$. \\
-$T_{\mathrm{ref}}$ (oxide surface) & $1623\;\mathrm{K}$ & $[600,\,1800]\;\mathrm{K}$ & Configuration choice: matches the $\mathrm{Cr_2O_3}$ transport reference temperature. \\
+$k_{\mathrm{diss,ref}}$\newline\code{k\_diss\_ref} & $3.3873\times10^{-10}\;\mathrm{mol\,m^{-2}\,s^{-1}\,Pa^{-1}}$ & $[10^{-14},\,9.487\times10^{-6}]$ & Serra \& Perujo (1997), Eq.~4: $\mathrm{D_2}$ on a 25--30\,nm $\mathrm{Cr_2O_3}$ film, 574--746\,K, evaluated at 965\,K. The top of the range is 100 times the oxidised-316 value of \citet{grant1988}; the floor reflects $\mathrm{Cr_2O_3}$ films whose flux goes as $p$. \\
+$E_{\mathrm{diss}}$\newline\code{E\_diss} & $58\,383\;\mathrm{J\,mol^{-1}}$ & $[40,\,150]\;\mathrm{kJ\,mol^{-1}}$ & Serra \& Perujo (1997). The range reaches the apparent activation energies of good scales. \\
+$K_{\mathrm{eq,ref}}$\newline\code{K\_eq\_ref} & $3.64\times10^{-5}\;\mathrm{Pa^{-1}}$ & $[10^{-6},\,10^{-2}]$ & \textsc{placeholder}: no gas--$\mathrm{Cr_2O_3}$ surface equilibrium constant has been measured. \\
+$H_{\mathrm{eq}}$\newline\code{H\_eq} & $20\,000\;\mathrm{J\,mol^{-1}}$ & $[5,\,50]\;\mathrm{kJ\,mol^{-1}}$ & \textsc{placeholder}: no measured surface equilibrium enthalpy for $\mathrm{Cr_2O_3}$. \\
+$T_{\mathrm{ref}}$ (oxide surface) & $965\;\mathrm{K}$ & fixed & The temperature at which the rate law is evaluated, so the ranges keep their reference temperature. \\
 \midrule
 \multicolumn{4}{@{}l}{\emph{Metal surface (pinhole paths, L1+L6) --- $\kdiss^{\mathrm{m}}$, $\Keq^{\mathrm{m}}$}}\\
-$k_{\mathrm{diss,ref}}^{\mathrm{m}}$ \code{k\_diss\_metal\_ref} & $1.346\times10^{-6}\;\mathrm{mol\,m^{-2}\,s^{-1}\,Pa^{-1}}$ & $[1.3\times10^{-8},\,1.3\times10^{-4}]$ & \citet{grant1988}: clean 316 surface, $k_1$ at 965\,K; $\pm2$ decades for surface-condition uncertainty. \\
-$E_{\mathrm{diss}}^{\mathrm{m}}$ \code{E\_diss\_metal} & $81\,560\;\mathrm{J\,mol^{-1}}$ & $[70,\,100]\;\mathrm{kJ\,mol^{-1}}$ & \citet{grant1988}: clean-surface activation energy. \\
-$K_{\mathrm{eq,ref}}^{\mathrm{m}}$ \code{K\_eq\_metal\_ref} & $10^{-3}\;\mathrm{Pa^{-1}}$ & $[10^{-10},\,10^{-3}]$ & \textsc{placeholder}: no direct surface equilibrium measurement for Incoloy~802. \\
-$H_{\mathrm{eq}}^{\mathrm{m}}$ \code{H\_eq\_metal} & $15\,000\;\mathrm{J\,mol^{-1}}$ & $[5,\,40]\;\mathrm{kJ\,mol^{-1}}$ & \textsc{placeholder}: no direct measurement. \\
-$T_{\mathrm{ref}}$ (metal surface) & $965\;\mathrm{K}$ & $[600,\,1100]\;\mathrm{K}$ & \citet{grant1988} experimental reference temperature (692\,$^\circ$C). \\
+$k_{\mathrm{diss,ref}}^{\mathrm{m}}$\newline\code{k\_diss\_metal\_ref} & $2.6287\times10^{-11}\;\mathrm{mol\,m^{-2}\,s^{-1}\,Pa^{-1}}$ & $[2.6287\times10^{-13},\,2.6287\times10^{-9}]$ & Guo et al.\ (2025). Range $\pm2$ decades about the default. \\
+$E_{\mathrm{diss}}^{\mathrm{m}}$\newline\code{E\_diss\_metal} & $54\,996\;\mathrm{J\,mol^{-1}}$ & $[40,\,70]\;\mathrm{kJ\,mol^{-1}}$ & Guo et al.\ (2025). \\
+$K_{\mathrm{eq,ref}}^{\mathrm{m}}$\newline\code{K\_eq\_metal\_ref} & $1.52\times10^{-3}\;\mathrm{Pa^{-1}}$ & $[10^{-5},\,10^{-1}]$ & Guo et al.\ (2025). \\
+$H_{\mathrm{eq}}^{\mathrm{m}}$\newline\code{H\_eq\_metal} & $19\,297\;\mathrm{J\,mol^{-1}}$ & $[5,\,40]\;\mathrm{kJ\,mol^{-1}}$ & Guo et al.\ (2025). \\
+$T_{\mathrm{ref}}$ (metal surface) & $673\;\mathrm{K}$ & fixed & Reference temperature of the metal data. \\
 \end{longtable}
 }
 
 % ============================================================================
 \section{Cross-model equation map}
+\label{sec:crossmodel}
 % ============================================================================
 
-\begin{table}[h]
+\begin{table}[ht]
 \centering
 \caption{Which equations are shared between the two models and which are
 specific. Shared equations are implemented once and imported by Model B.}
@@ -1037,7 +928,6 @@ Fick's law \eqref{eq:fick} & \checkmark & \checkmark & unchanged bulk transport 
 Henry's law \eqref{eq:henry} & \checkmark & replaced & oxide carries atomic H --- Sieverts-form $\Kox$, $\sqrt{P}$ driving force (\S\ref{sec:oxideconvention}) \\
 Arrhenius form \eqref{eq:arrhenius} & \checkmark & \checkmark & also applied to $\kdiss$, $\Keq$ \\
 Parallel paths \eqref{eq:L3parallel} & \checkmark & \checkmark & per-path L2+L6 solves \eqref{eq:L3L6total} \\
-GB enhancement \eqref{eq:gbparallel} & \checkmark & \checkmark & sets $\beta_{\mathrm{eff}}$ \eqref{eq:betaeff} \\
 Interface closure \eqref{eq:closureL2b} & \checkmark & replaced & analytic $\sqrt{\Pint}(\theta)$ \eqref{eq:PintTheta} \\
 Regime ratio $\chi$ \eqref{eq:chi} & \checkmark & generalised & three-way fractions \eqref{eq:fractions} \\
 Surface kinetics \eqref{eq:ads}--\eqref{eq:Rsurface} & --- & \checkmark & the new series element \\
@@ -1047,13 +937,22 @@ $g(\theta)$ conversion \eqref{eq:gtheta} & --- & \checkmark & reduces system to 
 \end{table}
 
 The essential difference is the closure variable: Model A solves for the
-interface pressure $\Pint$ (Brent's method on
-Eq.~\eqref{eq:closureL2b}/\eqref{eq:closureL5}), while Model B solves for the
-surface coverage $\theta$ (Brent's method on Eq.~\eqref{eq:tripleflux}), with
-$\Pint$ recovered analytically from Eq.~\eqref{eq:PintTheta}. In the
-fast-surface limit ($\kdiss \to \infty$, $\theta \to \theta_{\mathrm{eq}}$)
-every Model B level reduces to its Model A counterpart, which is the
-consistency test used throughout \code{Application/Surface\_proposal.ipynb}.
+interface pressure $\Pint$ (Brent's method on Eq.~\eqref{eq:closureL2b}, once per
+path in L3), while Model B solves for the surface coverage $\theta$ (Brent's method
+on Eq.~\eqref{eq:tripleflux}), with $\Pint$ recovered analytically from
+Eq.~\eqref{eq:PintTheta}.
+
+The two models are not one refinement of the other. In the fast-surface limit
+($\kdiss \to \infty$, $\theta \to \theta_{\mathrm{eq}}$) L1+L6 reduces to L1,
+because without an oxide both models dissolve atomic H into the metal under
+Sieverts' law. With an oxide they do not converge: Model A puts intact
+$\mathrm{H_2}$ through the oxide under Henry's law, Model B puts atomic H through
+it under Sieverts' law, and that difference survives a fast surface. For the oxide
+alone with $\Pdown = 0$, the fast-surface limit of L2a+L6 gives
+$J_{\mathrm{B}}/J_{\mathrm{A}} = \sqrt{P_{\mathrm{cal}}/\Pup}$, so the two agree
+only at the pressure at which the Henry-form $\Kox$ was matched to the Sieverts
+form (Table~\ref{tab:paramsA}). A result therefore does not carry from a Model A
+level to its Model B counterpart.
 
 % ============================================================================
 \bibliographystyle{plainnat}

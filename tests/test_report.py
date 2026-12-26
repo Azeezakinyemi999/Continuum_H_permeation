@@ -52,15 +52,15 @@ def study(d, sensitivity=True):
     tiny_png(os.path.join(d, 'Proposal-results', 'Level1_Perfect_Metal.png'))
     tiny_png(os.path.join(d, 'Surface_proposal-results', 'L1L6_core_validation.png'))
     tiny_png(os.path.join(d, 'effect-of-temperature-results', 'L1_arrhenius.png'))
-    tiny_png(os.path.join(d, 'effect-of-temperature-results', 'L5L6_arrhenius.png'))
+    tiny_png(os.path.join(d, 'effect-of-temperature-results', 'L3L6_arrhenius.png'))
     write_csv(os.path.join(d, 'effect-of-temperature-results', 'L1_arrhenius_fits.csv'), FIT_HEAD,
               [['J', '1e5 Pa', 'single fit', '573–1273', 40, 61.75, 0.1, 'mol/m^2/s']])
-    write_csv(os.path.join(d, 'effect-of-temperature-results', 'L5L6_arrhenius_fits.csv'), FIT_HEAD,
+    write_csv(os.path.join(d, 'effect-of-temperature-results', 'L3L6_arrhenius_fits.csv'), FIT_HEAD,
               [['J', '1e5 Pa', 'single fit', '573–1273', 40, 136.2, 57.3, 'mol/m^2/s'],
                ['J', '1e5 Pa', 'Pinholes dominant: metal-diffusion controlled', '573–717', 9, 88.8, 0.0058, 'mol/m^2/s'],
                ['J', '1e5 Pa', 'Intact oxide dominant: oxide-diffusion controlled', '730–900', 14, 210.0, 1e3, 'mol/m^2/s']])
-    tiny_png(os.path.join(d, 'effect-of-pressure-results', 'L5L6_pressure.png'))
-    write_csv(os.path.join(d, 'effect-of-pressure-results', 'L5L6_pressure_fits.csv'), P_HEAD,
+    tiny_png(os.path.join(d, 'effect-of-pressure-results', 'L3L6_pressure.png'))
+    write_csv(os.path.join(d, 'effect-of-pressure-results', 'L3L6_pressure_fits.csv'), P_HEAD,
               [['J', '873 K', 'net (whole range)', '1.0e-07–1.0e+07', 40, 0.7588, ''],
                ['J', '873 K', 'Intact oxide dominant: oxide-surface controlled (H$_2$ dissociation on the oxide)', '1.0e-07–6.6e-01', 20, 0.991, 2.1e-9],
                ['J', '873 K', 'Intact oxide dominant: oxide-diffusion controlled', '3.5e+00–1.0e+07', 19, 0.513, 2.5e-9]])
@@ -87,17 +87,17 @@ def study(d, sensitivity=True):
                   [['metal', 'D_ref', 1.4, 1.3, 1.4], ['metal', 'K_s_ref', 0.5, 0.6, 0.6], ['surface', 'k_diss_metal_ref', 2.2, 2.0, 2.2]])
         write_csv(os.path.join(d, 'sa_results', 'master_clusters.csv'), ['D_ref', 'regime', 'temperature_K'],
                   [[1, 'metal', 773], [2, 'metal', 1073], [3, 'surface', 773]])
-        tiny_png(os.path.join(d, 'sensitivity_regime_L5L6-results', 'comparison_heatmap_773K.png'))
+        tiny_png(os.path.join(d, 'sensitivity_regime_L3L6-results', 'comparison_heatmap_773K.png'))
     data = os.path.join(d, 'report', 'data')
     write_csv(os.path.join(data, 'operating_point.csv'), ['level', 'quantity', 'value', 'units', 'source'],
               [['L1', 'flux', 4.3e-6, 'mol m-2 s-1', 'x'], ['L2b', 'flux', 4.2e-6, 'mol m-2 s-1', 'x'],
-               ['L2b', 'resistance_ratio', 0.005, '-', 'x'], ['L5', 'flux', 3.2e-6, 'mol m-2 s-1', 'x'],
-               ['L5', 'regime', 'metal', '', 'x'], ['L5L6', 'flux', 9.1e-7, 'mol m-2 s-1', 'x'],
-               ['L5L6', 'regime', 'oxide', '', 'x'], ['L5L6', 'PRF', '', '-', 'x']])
+               ['L2b', 'resistance_ratio', 0.005, '-', 'x'], ['L3', 'flux', 3.2e-6, 'mol m-2 s-1', 'x'],
+               ['L3', 'regime', 'metal', '', 'x'], ['L3L6', 'flux', 9.1e-7, 'mol m-2 s-1', 'x'],
+               ['L3L6', 'regime', 'oxide', '', 'x'], ['L3L6', 'PRF', '', '-', 'x']])
     with open(os.path.join(data, 'study_facts.json'), 'w') as fh:
         json.dump({'study_name': 'Toy_study', 'conditions': {'T_operating': 873, 'P_upstream': 1e5,
                                                              'T_range': [573, 1273]},
-                   'config_problems': ['L5: default D_ref=2.8e-11 lies OUTSIDE its sweep range'],
+                   'config_problems': ['L3: default D_ref=2.8e-11 lies OUTSIDE its sweep range'],
                    'model_warnings': ['Warning: Temperature 873K outside validated range [468, 823]K'],
                    'computed_at': '2026-11-05T12:00:00'}, fh)
     return d
@@ -141,11 +141,11 @@ def test_github_slug(heading, anchor):
 
 # ── helpers ─────────────────────────────────────────────────────────────────
 def test_level_of():
-    assert report.level_of('L5L6_arrhenius_3P') == 'L5L6'
+    assert report.level_of('L3L6_arrhenius_3P') == 'L3L6'
     assert report.level_of('L2aL6_core_validation') == 'L2aL6'
     assert report.level_of('Level2b_Oxide_Metal') == 'L2b'
     assert report.level_of('regime_geometry_oxide') is None
-    assert report.level_sort(['L5L6', 'L1', 'L2b', 'L1L6']) == ['L1', 'L2b', 'L1L6', 'L5L6']
+    assert report.level_sort(['L3L6', 'L1', 'L2b', 'L1L6']) == ['L1', 'L2b', 'L1L6', 'L3L6']
 
 
 def test_paths_segments_split_the_sweep_by_regime():
@@ -158,9 +158,9 @@ def test_paths_segments_split_the_sweep_by_regime():
 # ── building ────────────────────────────────────────────────────────────────
 def test_study_folder_gives_its_sections(tmp_path):
     body = build_tex(study(str(tmp_path / 'Toy_study')))
-    for name in ('levels', 'surface', 'temperature', 'pressure', 'thickness', 'pinholes', 'sensitivity_L5L6'):
+    for name in ('levels', 'surface', 'temperature', 'pressure', 'thickness', 'pinholes', 'sensitivity_L3L6'):
         assert r'\label{sec:' + name + '}' in body, name
-    for name in ('sensitivity_L5', 'regimes'):
+    for name in ('sensitivity_L3', 'regimes'):
         assert r'\label{sec:' + name + '}' not in body, name
     assert body.count(r'\paragraph{Where to read more.}') == 7 + 1        # + the run summary
     # no R² anywhere; the pressure sweep's whole-range value is the net n; thickness has one figure per layer
@@ -172,12 +172,12 @@ def test_study_folder_gives_its_sections(tmp_path):
         assert f'(L2b, {sweep}.)' in body, sweep
     assert 'Pointers that did not resolve' not in body
     # key numbers from the tables, and the caveats from the facts
-    assert r'Single-fit $E_a$ of the flux from $61.8$ kJ/mol (L1) to $136$ kJ/mol (L5L6)' in body
-    assert 'The regime changes inside the sweep for L5L6' in body
+    assert r'Single-fit $E_a$ of the flux from $61.8$ kJ/mol (L1) to $136$ kJ/mol (L3L6)' in body
+    assert 'The regime changes inside the sweep for L3L6' in body
     assert r'pinholes carry half the flux at $f_{1/2}$ = $0.667$' in body and r'passes \emph{less} than intact oxide' in body
     assert r'metal: 1 of 2 parameters above the dummy floor' in body
     assert 'lies OUTSIDE its sweep range' in body and 'outside validated range' in body
-    assert 'Level 5 and Level 5 + surface name different regimes' in body
+    assert 'Level 3 and Level 3 + surface name different regimes' in body
 
 
 def test_without_the_operating_point_the_report_says_so(tmp_path):
@@ -203,7 +203,7 @@ def test_operating_point_of_a_real_study(tmp_path):
     with open(tmp_path / 'operating_point.csv', newline='') as fh:
         rows = list(csv.DictReader(fh))
     flux = {r['level']: float(r['value']) for r in rows if r['quantity'] == 'flux'}
-    assert set(flux) == {'L1', 'L2b', 'L1L6', 'L5', 'L5L6'}
+    assert set(flux) == {'L1', 'L2b', 'L1L6', 'L3', 'L3L6'}
     assert all(v > 0 for v in flux.values())
     assert flux['L2b'] <= flux['L1']                  # an oxide cannot raise the flux of the bare metal
     facts = json.load(open(tmp_path / 'study_facts.json'))

@@ -26,7 +26,7 @@ operating conditions, sweep ranges and presets live there, not in the package.
 The study file is executed by path and its public names copied across by hand,
 because a star import's module path is resolved at compile time and cannot be a
 variable. `_load_active_study` reproduces star-import semantics exactly, then
-validates the result against a 13-name `REQUIRED_EXPORTS` frozenset — raising
+validates the result against a 12-name `REQUIRED_EXPORTS` frozenset — raising
 `ValueError` naming both the study and the gap, rather than letting a missing export
 surface as an `ImportError` from deep inside `calculations.sensitivity`. `load_study`
 applies the same check, so reading a second study cannot enforce a weaker contract.

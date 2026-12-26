@@ -1,7 +1,7 @@
 """
 calculations/classify_regime.py
 
-Hierarchical regime classification utilities used by the Level 2-4 models.
+Hierarchical regime classification utilities used by the Level 2-3 models.
 
 What "regime" means here
 ------------------------

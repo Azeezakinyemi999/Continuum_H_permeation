@@ -41,7 +41,7 @@ def config_of(folder):
 
 #: What VALIDATION used to state separately, now named once in CONDITIONS.
 ABSORBED_ENTRIES = ("defect_fractions_compare", "defect_fraction_range",
-                    "defect_limit_check", "f_gb_max", "k_diss_sweep_range",
+                    "defect_limit_check", "k_diss_sweep_range",
                     "n_points")
 
 #: The eight names that meant "how many points".

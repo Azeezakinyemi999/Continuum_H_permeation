@@ -2,11 +2,11 @@
 
 Every input required to run the model, extracted from [`calculations/`](https://github.com/Azeezakinyemi999/Continuum_H_permeation/tree/main/calculations/) and the active study config. Generated against `ACTIVE_STUDY = 'Guo_etal_2025_316L'`; values change per study, names and units do not.
 
-**The authoritative flat set is `DEFAULT_PARAMS_LEVEL3L6` — 35 parameters.** `DEFAULT_PARAMS_LEVEL3` is the same set minus the 10 surface-kinetics entries (25 parameters).
+**The authoritative flat set is `DEFAULT_PARAMS_LEVEL3L6` — 30 parameters.** `DEFAULT_PARAMS_LEVEL3` is the same set minus the 10 surface-kinetics entries, with the Henry-form oxide solubility pair (`K_ox_henry_ref`, `H_sol_ox_henry`) in place of the Sieverts pair (20 parameters).
 
-Counts: **35 total** = 27 with a range in the L5L6 SA + 8 never sampled.
+Counts: **30 total** = 25 with a range in the L3L6 SA + 5 never sampled.
 
-There are no trap or lattice-site-density parameters: hydrogen trapping does not change the steady-state flux and was removed from the model (see [STEADY_STATE.md](STEADY_STATE.md)).
+The metal is a perfect lattice at every level, so it has only lattice-transport parameters. There are no trap or lattice-site-density parameters: hydrogen trapping does not change the steady-state flux and was removed from the model (see [STEADY_STATE.md](STEADY_STATE.md)). There are no metal grain-boundary parameters either; grain boundaries appear only in the oxide, as a defect path (section E).
 
 ---
 
@@ -29,7 +29,7 @@ There are no trap or lattice-site-density parameters: hydrogen trapping does not
 | `K_ox_henry_ref` | 1.12e-3 | mol m⁻³ **Pa⁻¹** | oxide solubility, Henry form (Model 1). An equivalent constant, `K_ox_ref / sqrt(P_cal_henry)` with `P_cal_henry` = 1e5 Pa (the pressure of the Nemanič 2023 data), not a measurement; see docs/caveats.md |
 | `H_sol_ox_henry` | 89566 | J/mol | oxide heat of solution, Henry form (Model 1) |
 
-Level 5L6 replaces these two with the Sieverts pair, which is the fit to the data:
+Level 3L6 (Model 2) replaces these two with the Sieverts pair, which is the fit to the data:
 
 | Parameter | Value | Units | Meaning |
 |---|---|---|---|
@@ -64,24 +64,7 @@ Level 5L6 replaces these two with the Sieverts pair, which is the fit to the dat
 | `crack_thickness_factor` | 0.1 | – | $L_{crack} = f \times L_{oxide}$ |
 | `gb_diffusivity_factor` | 10 | – | $D_{gb} = f \times D_{oxide}$ |
 
-## F. Metal grain structure (Level 4) — 4
-
-| Parameter | Value | Units | Meaning |
-|---|---|---|---|
-| `grain_size` | 1e-4 | m | mean grain diameter (100 µm) |
-| `gb_thickness` | 5e-10 | m | grain-boundary width |
-| `grain_shape` | `'equiaxed'` | – | stereology model — **fixed** |
-| `gb_type` | `'LAGB'` | – | selects GB enhancement data — **fixed** |
-
-## G. Model options — 1
-
-A switch, not a physical quantity. **Fixed** (never sampled).
-
-| Parameter | Value | Meaning |
-|---|---|---|
-| `enable_gb_enhancement` | `True` | enable GB short-circuit diffusion path |
-
-## H. Oxide surface kinetics (Level 6) — 5
+## F. Oxide surface kinetics (Level 6) — 5
 
 | Parameter | Value | Units | Meaning |
 |---|---|---|---|
@@ -91,7 +74,7 @@ A switch, not a physical quantity. **Fixed** (never sampled).
 | `H_eq` | 20000 | J/mol | adsorption enthalpy |
 | `T_ref_surface` | 965 | K | reference temperature — **fixed** |
 
-## I. Metal surface kinetics (Level 6) — 5
+## G. Metal surface kinetics (Level 6) — 5
 
 | Parameter | Value | Units | Meaning |
 |---|---|---|---|
@@ -103,17 +86,17 @@ A switch, not a physical quantity. **Fixed** (never sampled).
 
 ---
 
-## J. Never sampled in the SA — 8
+## H. Never sampled in the SA — 5
 
-`T_ref_metal`, `T_ref_oxide`, `P_downstream`, `grain_shape`, `gb_type`, `enable_gb_enhancement`, `T_ref_surface`, `T_ref_surface_metal`
+`T_ref_metal`, `T_ref_oxide`, `P_downstream`, `T_ref_surface`, `T_ref_surface_metal`
 
-Reference temperatures are measurement anchors (varying them is meaningless), `P_downstream` is 0 by construction, and the rest are switches or categorical choices.
+Reference temperatures are measurement anchors (varying them is meaningless), and `P_downstream` is 0 by construction.
 
-`temperature` **is** in `SUGGESTED_RANGES_*` but is removed before sampling by `presets_without(REGIME_PRESETS, 'temperature')` and pinned via `fixed_params` — see [`sensitivity.py`](https://github.com/Azeezakinyemi999/Continuum_H_permeation/blob/main/calculations/sensitivity.py). So the L5L6 SA samples **26** parameters, not 27 (and the L5 SA 18, not 19).
+`temperature` **is** in `SUGGESTED_RANGES_*` but is removed before sampling by `presets_without(REGIME_PRESETS, 'temperature')` and pinned via `fixed_params` — see [`sensitivity.py`](https://github.com/Azeezakinyemi999/Continuum_H_permeation/blob/main/calculations/sensitivity.py). So the L3L6 SA samples **24** parameters, not 25 (and the L3 SA 16, not 17).
 
 ---
 
-## K. Additional inputs not in the flat dict
+## I. Additional inputs not in the flat dict
 
 These live in structured config dicts or as function defaults, and never appear in `DEFAULT_PARAMS_*`.
 
@@ -131,8 +114,6 @@ These live in structured config dicts or as function defaults, and never appear 
 |---|---|---|
 | `n_profile_points` | 100 | [`calculate_concentration_profile`](https://github.com/Azeezakinyemi999/Continuum_H_permeation/blob/main/calculations/interface_solver.py) |
 | `rule`, `threshold` | `'argmax'`, 0.5 | [`assign_regime`](https://github.com/Azeezakinyemi999/Continuum_H_permeation/blob/main/calculations/sensitivity.py) |
-| `temperature_unit` | `'K'` | [`gb_enhancement_factor`](https://github.com/Azeezakinyemi999/Continuum_H_permeation/blob/main/calculations/defective_metal.py) |
-| `data_source` | `'default'` | [`gb_enhancement_factor`](https://github.com/Azeezakinyemi999/Continuum_H_permeation/blob/main/calculations/defective_metal.py) |
 | `method` | `'brentq'` | [`solve_interface_pressure`](https://github.com/Azeezakinyemi999/Continuum_H_permeation/blob/main/calculations/interface_solver.py) |
 
 ### Sweep and SA controls
@@ -149,9 +130,9 @@ These live in structured config dicts or as function defaults, and never appear 
 
 ---
 
-## K2. Two-sided wall (`two_sided_model_wrapper`)
+## I2. Two-sided wall (`two_sided_model_wrapper`)
 
-Everything in A–J, plus the downstream face. The upstream oxide keeps the names above; the
+Everything in A–H, plus the downstream face. The upstream oxide keeps the names above; the
 downstream oxide has the same names with suffix `_dn`. All of these are optional in a study
 file: `model_config.py` supplies the fallback shown.
 
@@ -161,7 +142,7 @@ file: `model_config.py` supplies the fallback shown.
 | `D_ox_ref_dn`, `E_D_ox_dn`, `K_ox_ref_dn`, `H_sol_ox_dn`, `K_ox_henry_ref_dn`, `H_sol_ox_henry_dn`, `T_ref_oxide_dn` | upstream oxide | `OXIDES[OXIDE_DOWNSTREAM]` | downstream oxide transport |
 | `f_pinhole_dn`, `f_crack_dn`, `f_gb_defect_dn`, `crack_thickness_factor_dn`, `gb_diffusivity_factor_dn` | upstream defects | `OXIDE_DEFECTS_DOWNSTREAM` | downstream oxide defects |
 | `k_diss_ref_dn`, `E_diss_dn`, `K_eq_ref_dn`, `H_eq_dn`, `T_ref_surface_dn` | upstream oxide | `OXIDES[OXIDE_DOWNSTREAM]['surface_kinetics']` | downstream oxide surface (Model 2) |
-| `downstream_recombination` | `'finite'` | `MODEL_OPTIONS` | `'instant'` = the Levels 1–6 boundary |
+| `downstream_recombination` | `'finite'` | `MODEL_OPTIONS` | `'instant'` = the one-sided wall's boundary |
 
 Each side's gas is its H₂ partial pressure only (`P_upstream`, `P_downstream`); other
 gases are not modelled. Ranges and regime presets:
@@ -169,17 +150,17 @@ gases are not modelled. Ranges and regime presets:
 
 ---
 
-## L. Outputs — not inputs
+## J. Outputs — not inputs
 
 Do not supply these; the model computes them.
 
-$D_{eff}$ (the grain-boundary-enhanced metal diffusivity), `enhancement_ratio`, $\theta$ (surface coverage), $\Phi$, `PRF`, `flux`, `permeability`, `C_up`/`C_down`/`C_array`, `P_interface`, `regime` / `regime_hierarchy`, `frac_surface`/`frac_oxide`/`frac_metal`/`frac_defect`.
+$\theta$ (surface coverage), $\Phi$, `PRF`, `flux`, `permeability`, `C_up`/`C_down`/`C_array`, `P_interface`, `regime` / `regime_hierarchy`, `frac_surface`/`frac_oxide`/`frac_metal`/`frac_defect`.
 
 Also derived, not independent: `D_0`, `K_s0`, `Phi_0`, `Phi_ref`, `Q_p` in `METALS`, and `D_ox_0`, `K_ox_0`, `Phi_ox_ref`, `Q_p_ox_J_per_mol` in `OXIDES`. These are alternate Arrhenius parameterisations of the same transport data — the model reads the `*_ref` + `E_*`/`H_*` form.
 
 ---
 
-## M. Minimum set per level
+## K. Minimum set per level
 
 | Level | Needs | Count |
 |---|---|---|
@@ -187,6 +168,4 @@ Also derived, not independent: `D_0`, `K_s0`, `Phi_0`, `Phi_ref`, `Q_p` in `META
 | L2a — perfect oxide | B + C(oxide) + D | 9 |
 | L2b — oxide + metal series | A + B + C + D | 15 |
 | L3 — defective oxide | + E | 20 |
-| L4 — defective metal | A + C(metal) + D + F + G | 14 |
-| L5 — full system | A–G | 25 |
-| L5L6 — + surface kinetics | A–I | 35 |
+| L3L6 — + surface kinetics | A–G, with the Sieverts oxide pair | 30 |

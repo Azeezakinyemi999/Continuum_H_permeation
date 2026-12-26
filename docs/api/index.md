@@ -1,6 +1,6 @@
 # API Reference
 
-Thirteen modules; one class (`two_sided.FacePath`). Ordered by model Level rather than alphabetically, to
+Twelve modules; one class (`two_sided.FacePath`). Ordered by model Level rather than alphabetically, to
 match the hierarchy described in {doc}`../getting-started`.
 
 ```{toctree}
@@ -11,7 +11,6 @@ permeation_calc
 oxide_permeation
 interface_solver
 parallel_oxide_defect_paths
-defective_metal
 surface_kinetics
 two_sided
 classify_regime

@@ -11,9 +11,9 @@ Each invariant here is one the model must satisfy for any study, not a property 
 which asserts a half-power only because the active study is metal-limited — it checks
 the regime first and says so.
 
-Deliberately NOT tested: that L5L6 collapses onto L5 as the surface becomes fast. The
-two are different models rather than refinements of one another — L5 puts intact H2
-through the oxide under Henry's law and L5L6 puts atomic H through it under Sieverts —
+Deliberately NOT tested: that L3L6 collapses onto L3 as the surface becomes fast. The
+two are different models rather than refinements of one another — L3 puts intact H2
+through the oxide under Henry's law and L3L6 puts atomic H through it under Sieverts —
 so they do not converge, and asserting they should would pin a bug in place. See
 docs/theory/two-models.md.
 """
@@ -29,8 +29,8 @@ from calculations.sensitivity import level3_model_wrapper, level3L6_model_wrappe
 # (label, wrapper, its default parameters). Parametrising on this pair keeps every
 # invariant that applies to both models written exactly once.
 MODELS = [
-    ("L5", level3_model_wrapper, DEFAULT_PARAMS_LEVEL3),
-    ("L5L6", level3L6_model_wrapper, DEFAULT_PARAMS_LEVEL3L6),
+    ("L3", level3_model_wrapper, DEFAULT_PARAMS_LEVEL3),
+    ("L3L6", level3L6_model_wrapper, DEFAULT_PARAMS_LEVEL3L6),
 ]
 IDS = [m[0] for m in MODELS]
 
@@ -116,10 +116,10 @@ def test_zero_driving_force_gives_zero_flux():
 
 
 @pytest.mark.xfail(strict=True, reason=(
-    "L5L6 returns nan rather than 0 when P_upstream == P_downstream. The surface "
+    "L3L6 returns nan rather than 0 when P_upstream == P_downstream. The surface "
     "solve cannot bracket a root at zero driving force. Recorded in CHECKLIST.md; "
     "flip this to a plain assertion when it is fixed."))
-def test_zero_driving_force_gives_zero_flux_L5L6():
+def test_zero_driving_force_gives_zero_flux_L3L6():
     assert flux(level3L6_model_wrapper, DEFAULT_PARAMS_LEVEL3L6,
                 P_upstream=DEFAULT_PARAMS_LEVEL3L6["P_downstream"]) == 0.0
 
@@ -158,7 +158,7 @@ def test_metal_limited_flux_follows_a_square_root_in_pressure():
 def test_prf_is_at_least_one():
     """A coating cannot make the wall more permeable than the bare metal.
 
-    Level 5 only: `PRF` is nan from the Level 5L6 wrapper at default parameters, which
+    Level 3 only: `PRF` is nan from the Level 3L6 wrapper at default parameters, which
     is a known defect rather than a value to assert on.
     """
     result = run(level3_model_wrapper, DEFAULT_PARAMS_LEVEL3)

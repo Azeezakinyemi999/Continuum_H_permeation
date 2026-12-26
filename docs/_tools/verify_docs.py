@@ -86,7 +86,7 @@ def config_names() -> set[str]:
     from calculations.config import model_config as mc
     names = set()
     for attr in ("DEFAULT_PARAMS_LEVEL3", "DEFAULT_PARAMS_LEVEL3L6",
-                 "METALS", "OXIDES", "CONDITIONS", "MICROSTRUCTURE",
+                 "METALS", "OXIDES", "CONDITIONS",
                  "OXIDE_DEFECTS"):
         v = getattr(mc, attr, None)
         if isinstance(v, dict):

@@ -7,7 +7,7 @@ import a module that no longer exists, or divide by a value that has become zero
 whole suite would stay green. Both of those have happened: a quote-nesting fix produced a
 ``SyntaxError`` that only executing the notebook revealed.
 
-This is deliberately one notebook, not all 24. ``Proposal.ipynb`` covers levels 1-5 and
+This is deliberately one notebook, not all 24. ``Proposal.ipynb`` covers levels 1-3 and
 is self-contained; the ``sensitivity_regime_*`` notebooks run full sampling scans, and the
 ``regime_parallel_coords*`` notebooks only read scan CSVs that are gitignored and cannot be
 regenerated without running the scans first. One honest end-to-end run is worth more than
@@ -30,8 +30,8 @@ from conftest import ROOT
 
 NOTEBOOK = "Proposal.ipynb"
 STUDY = "Guo_etal_2025"
-# Level 1 through Level 5, one figure per level with 2a and 2b separate.
-EXPECTED_FIGURES = 6           # Levels 1, 2a, 2b, 3, 4 and 5
+# Level 1 through Level 3, one figure per level with 2a and 2b separate.
+EXPECTED_FIGURES = 4           # Levels 1, 2a, 2b and 3
 PANELS_PER_FIGURE = 4         # each old 2 x 2 figure is four figures, <figure>-<panel>
 
 

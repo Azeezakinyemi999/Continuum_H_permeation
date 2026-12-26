@@ -1,14 +1,15 @@
 # The two-sided wall
 
 ```{note}
-**Both models.** The two-sided wall is built for Model 1 (Henry oxide, Levels 1–5) and
+**Both models.** The two-sided wall is built for Model 1 (Henry oxide, Levels 1–3) and
 for Model 2 (surface kinetics, the L6 family). The fork described in {doc}`two-models`
 applies unchanged: do not compare a Model 1 number with a Model 2 number.
 ```
 
 ## Purpose
 
-Levels 1–6 put an oxide on the upstream face only. The downstream metal surface is held
+The one-sided wall — Levels 1–3, with or without the Level 6 surface kinetics — puts an
+oxide on the upstream face only. The downstream metal surface is held
 at $K_s\sqrt{P_{dn}}$, which in Model 2 means instant recombination. A real component,
 though, can oxidise on both faces, the two oxides can differ, and the H₂ pressure on
 each side is set independently. The two-sided wall is
@@ -44,10 +45,11 @@ flux $J$ through three steps:
 
 $$
 J = j_{up}(s_1),\qquad J = \beta\,(s_1 - s_2),\qquad J = -\,j_{dn}(s_2),
-\qquad \beta = \frac{D_{eff}K_s}{L_m}
+\qquad \beta = \frac{D_mK_s}{L_m}
 $$
 
-$j(s)$ is the flux **into** the metal from that face's own gas. One function therefore
+$D_m$ is the metal's lattice diffusivity, as at every level. $j(s)$ is the flux **into**
+the metal from that face's own gas. One function therefore
 serves both faces, and the minus sign turns uptake into release. Reciprocity (swap the
 gases and the faces, and $J$ changes sign) holds by construction and is tested.
 
@@ -77,9 +79,9 @@ inverse. These are exactly the Level 6 expressions (`surface_flux`, `g_theta`).
 
 **Downstream recombination.** The downstream face uses the same equations with
 $P = P_{dn}$. At $P_{dn} = 0$ recombination is finite, so $s_2 > 0$. This differs from
-L5L6, which fixes $s_2 = \sqrt{P_{dn}}$. Passing `kinetics=None` (or
-`downstream_recombination='instant'` to the wrapper) restores the L5L6 boundary, which
-is how the limit test reproduces L5L6.
+L3L6, which fixes $s_2 = \sqrt{P_{dn}}$. Passing `kinetics=None` (or
+`downstream_recombination='instant'` to the wrapper) restores the L3L6 boundary, which
+is how the limit test reproduces L3L6.
 
 ## Two faces of defects: two limits
 
@@ -98,8 +100,9 @@ With the defects on the two faces placed independently, $w_{ud} = f_{u,up}f_{d,d
 The `overlap` option changes only the pinhole/pinhole area: `'never'` gives
 $\max(0, f_{up} + f_{dn} - 1)$ and `'aligned'` gives $\min(f_{up}, f_{dn})$. The other
 cells are refilled so that each face keeps its own fractions. With no downstream oxide,
-this is exactly the Level 3/5 parallel-path model, and the test suite checks it against
-`calculate_parallel_path_flux` and `calculate_full_model_flux_L346_v2`.
+this is exactly the Level 3 parallel-path model, and the test suite checks it against
+`calculate_parallel_path_flux` (Model 1) and `calculate_mixed_defect_flux_L6` (Model 2,
+L3L6).
 
 **Mixed: the other limit.** Sideways diffusion is infinitely fast, so each face presents
 one $s$ and its paths act in parallel:
@@ -183,7 +186,7 @@ placeholder data, so read them as what the model does, not as predictions. The
 Hastelloy N and Incoloy 802 results come from those studies as they stood at
 tag `studies-2026-final`, where they were archived.
 
-- **Model 1.** The Levels 1–6 wall (upstream oxide only) is limited by the upstream
+- **Model 1.** The one-sided wall (upstream oxide only) is limited by the upstream
   oxide for 316L ($X$ = 0.65) and Incoloy 802 (0.72), and by the metal for Hastelloy N
   (0.72). Adding a second 1 µm oxide, with the same defects, on the downstream face cuts
   the flux to 0.31 (316L), 0.14 (Hastelloy N) and 0.35 (Incoloy 802) of the one-oxide
@@ -194,8 +197,8 @@ tag `studies-2026-final`, where they were archived.
   falls by 22 % (316L), 7 % (Hastelloy N) and 27 % (Incoloy 802). A Henry layer's
   resistance falls as the pressure it sees rises, and the downstream face sees less.
 - **Model 2, 316L (Guo).** With finite recombination, the bare downstream 316L surface
-  is the largest resistance in the Levels 1–6 wall (`surface_dn` 0.56, upstream oxide
-  0.43). The flux is 1.6× below L5L6, which assumes instant recombination. Moving the
+  is the largest resistance in the one-sided wall (`surface_dn` 0.56, upstream oxide
+  0.43). The flux is 1.6× below L3L6, which assumes instant recombination. Moving the
   1 µm oxide to the downstream face leaves the flux unchanged at 1 bar (0.999). Putting
   a 1 µm oxide on both faces cuts it to 0.68. A downstream oxide only 0.1 µm thick
   *raises* it, by 1.24×: with the configured kinetics, the oxide surface releases
@@ -205,8 +208,8 @@ tag `studies-2026-final`, where they were archived.
   faces raises it 9.1× whatever the proportions: neither surface is then bare 316L, and
   the flux no longer depends on where the oxide sits. All of this hangs on the kinetics
   of the two surfaces, which is reason to measure them.
-- **Model 2, Hastelloy N and Incoloy 802.** Finite recombination changes the Levels 1–6
-  wall by only 2–5 % from L5L6. A second 1 µm oxide cuts the flux to 0.14 (Hastelloy N)
+- **Model 2, Hastelloy N and Incoloy 802.** Finite recombination changes the one-sided
+  wall by only 2–5 % from the same wall with instant recombination. A second 1 µm oxide cuts the flux to 0.14 (Hastelloy N)
   and 0.17 (Incoloy 802). For Incoloy 802 the downstream surface then limits
   (`surface_dn` 0.52).
 - **Defect geometry.** With the study defects in both oxides the two limits are far

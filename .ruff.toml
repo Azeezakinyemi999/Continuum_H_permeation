@@ -35,7 +35,7 @@ select = [
 [lint.flake8-tidy-imports.banned-api]
 # These are GUI/stdlib-tkinter modules. python:*-slim has no tkinter, so an
 # accidental IDE-autocomplete import (we shipped `from turtle import mode` in
-# defective_metal.py for a while) becomes an ImportError only inside the
+# a module of calculations/ for a while) becomes an ImportError only inside the
 # container — after the image is built and handed over. Ban them at lint time.
 "turtle".msg  = "GUI module; unavailable in python:slim. Almost certainly an accidental autocomplete import."
 "tkinter".msg = "GUI module; unavailable in python:slim. Use a headless matplotlib backend instead."

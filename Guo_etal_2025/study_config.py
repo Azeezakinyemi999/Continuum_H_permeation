@@ -55,7 +55,6 @@ CONDITIONS = {
     'defect_fractions_compare': [0.0, 0.001, 0.01, 0.1],   # the curves a comparison draws
     'defect_fraction_range':    (1e-5, 0.5),               # swept axis, dimensionless
     'defect_limit_check':       1e-100,                    # f -> 0: L3 must collapse onto L2b
-    'f_gb_max':                 0.5,                       # cap on GB volume fraction 3*d_gb/d
 
     # ---- sweep resolution: a plotting choice, not a condition ----
     'n_points':       40,
@@ -93,9 +92,9 @@ OXIDE_DEFECTS = {
 # =============================================================================
 # TWO-SIDED WALL (calculations/two_sided.py)
 #
-# Levels 1-6 put an oxide on the upstream face only. These keys describe the
-# downstream face. All are optional: without them model_config gives a bare
-# downstream face, which is the Levels 1-6 wall. Each gas is its H2 partial pressure
+# The levels (1-3, with or without the Level 6 surface kinetics) put an oxide on the
+# upstream face only. These keys describe the downstream face. All are optional: without
+# them model_config gives a bare downstream face, which is the one-sided wall. Each gas is its H2 partial pressure
 # only (P_upstream, P_downstream).
 # =============================================================================
 # Downstream oxide thickness, m. 0 = bare downstream face; e.g. 1e-6 for oxide on both faces.
@@ -113,7 +112,7 @@ OXIDE_DEFECTS_DOWNSTREAM = {
 
 # Model 2 downstream surface. 'finite': H recombines and leaves at the rate set by the
 # downstream surface's own kinetics (metal, or downstream oxide). 'instant': the
-# Levels 1-6 boundary, C = K_s sqrt(P_downstream), i.e. infinitely fast recombination.
+# one-sided wall's boundary, C = K_s sqrt(P_downstream), i.e. infinitely fast recombination.
 MODEL_OPTIONS['downstream_recombination'] = 'finite'
 
 
@@ -196,12 +195,25 @@ CONDITIONS['k_diss_sweep_range'] = (SUGGESTED_RANGES_LEVEL3L6['k_diss_ref'][0],
 # -----------------------------------------------------------------------------
 # REGIME-TARGETED SAMPLING PRESETS   ** TUNE ME **
 #
-# These presets were tuned when the default ranges gave a single regime (L3 ~98%
-# metal-limited). Since the oxide solubility was split into Henry and Sieverts
-# values (December 2026) that is no longer so: an untargeted N=300 LHS (seed 7)
-# over the default ranges gives L3 defect 58%, oxide 22%, metal 20% and
-# L3L6 surface 49%, metal 26%, oxide 25%. The presets' yields have fallen;
-# re-tune them before the next study (CHECKLIST.md).
+# The presets were tuned when the default ranges gave essentially one regime. They no
+# longer do. Measured on 2026-12-26 on L3 and L3L6 (a defective oxide on a perfect
+# metal), an untargeted N=300 LHS (seed 7) over the default ranges, temperature
+# sampled over T_range, gives L3 defect 58%, oxide 22%, metal 20% and L3L6 surface
+# 48%, metal 27%, oxide 25%. With temperature pinned at 773 / 1073 / 1273 K, as the
+# SA notebooks pin it:
+#   L3    defect 63/48/41%, oxide 25/26/26%, metal 12/27/33%
+#   L3L6  surface 44/47/48%, oxide 32/24/18%, metal 23/28/34%
+# In-regime yield of each preset's scan in the SA notebooks (seed 42; 773 / 1073 /
+# 1273 K), same date and model:
+#   L3    oxide 27/49/55%, metal 12/27/34%, defect 99/94/89%
+#   L3L6  surface 91/95/95%, oxide 93/98/94%, metal 23/26/29%
+# Every preset lands in its own regime by the test run_targeted_regime_scans applies:
+# a non-zero probe yield, and a sized scan under n_max = 200,000 draws (the largest
+# was 41,072, the L3 metal preset at 773 K). The metal presets are the default
+# ranges, so their yield is the untargeted metal share. The L3 oxide preset is the
+# weakest: at 773 K 73% of its draws take the defect bypass, because the slow oxide
+# it imposes is so impermeable that a defect area of 1e-7 to 1e-5 still carries most
+# of the flux. Suppressing the defects further would raise its yield.
 #
 # Each preset = the base ranges with ONLY the regime-controlling parameters
 # overridden, left as broad as possible so the per-regime sensitivity reflects
@@ -267,7 +279,7 @@ REGIME_PRESETS_L3 = {
 # -----------------------------------------------------------------------------
 # TWO-SIDED WALL — SA ranges and regime presets   ** TUNE ME **
 #
-# The Level 5L6 ranges for everything the faces share and for the upstream face, plus
+# The Level 3L6 ranges for everything the faces share and for the upstream face, plus
 # the downstream oxide (suffix _dn).
 # The rest of the downstream oxide (E_D_ox_dn, K_ox_ref_dn, ...) stays at its default.
 # P_downstream stays at CONDITIONS['P_downstream']: log sampling cannot reach 0.
@@ -325,7 +337,7 @@ DEFAULT_SWEEP_TEMPERATURES = (773.0, 1073.0, 1273.0)
 # ==============================================================================
 
 # =============================================================================
-# METAL PROPERTIES (Level 1, 4)
+# METAL PROPERTIES (every level: the metal is a perfect lattice)
 # =============================================================================
 METALS = {
         '316L_Guo_2025': {

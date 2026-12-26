@@ -36,7 +36,7 @@ from calculations import report_text as RT
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 SECTION_ORDER = ['levels', 'surface', 'temperature', 'pressure', 'thickness', 'pinholes',
-                 'sensitivity_L5', 'sensitivity_L5L6', 'regimes']
+                 'sensitivity_L3', 'sensitivity_L3L6', 'regimes']
 
 # the folders of each section; a section is written when one of them has files
 SECTION_FOLDERS = {
@@ -46,9 +46,9 @@ SECTION_FOLDERS = {
     'pressure': ['effect-of-pressure-results'],
     'thickness': ['effect-of-thickness-results'],
     'pinholes': ['effect-of-pinholes-results'],
-    'sensitivity_L5': ['sensitivity_regime_L5-results', 'sa_results_L5'],
-    'sensitivity_L5L6': ['sensitivity_regime_L5L6-results', 'sa_results'],
-    'regimes': ['regime_parallel_coords-results', 'regime_parallel_coords_L5-results'],
+    'sensitivity_L3': ['sensitivity_regime_L3-results', 'sa_results_L3'],
+    'sensitivity_L3L6': ['sensitivity_regime_L3L6-results', 'sa_results'],
+    'regimes': ['regime_parallel_coords_L3L6-results', 'regime_parallel_coords_L3-results'],
 }
 # the effect-of sweeps: section -> (results folder, the word in the file names, figure variants)
 SWEEPS = {
@@ -60,7 +60,7 @@ SWEEPS = {
 LEVEL_NAMES = dict(RT.LEVELS)
 LEVEL_RANK = {lv: i for i, (lv, _) in enumerate(RT.LEVELS)}
 PROPOSAL_STEMS = {'L1': 'Level1_Perfect_Metal', 'L2a': 'Level2a_Perfect_Oxide', 'L2b': 'Level2b_Oxide_Metal',
-                  'L3': 'Level3_Defective_Oxide', 'L4': 'Level4_Defective_Metal', 'L5': 'Level5_Full_System'}
+                  'L3': 'Level3_Defective_Oxide'}
 NEAR = 0.05                         # |slope - ideal| within this reads as the ideal value
 
 
@@ -74,7 +74,7 @@ def num(x):
 
 
 def level_of(stem):
-    """'L5L6_arrhenius_3P' -> 'L5L6'; 'Level2b_Oxide_Metal' -> 'L2b'; else None."""
+    """'L3L6_arrhenius_3P' -> 'L3L6'; 'Level2b_Oxide_Metal' -> 'L2b'; else None."""
     m = re.match(r'Level(\d[ab]?)_', stem)
     if m:
         return 'L' + m.group(1)
@@ -313,7 +313,7 @@ def run_summary(rep):
     return '\n\n'.join(out)
 
 
-# ── Levels 1-5 and Level 6 ───────────────────────────────────────────────────
+# ── Levels 1-3 and Level 6 ───────────────────────────────────────────────────
 def op_rows(rep, levels):
     return [r for r in rep.op if r['level'] in levels]
 
@@ -330,7 +330,7 @@ def op_table(rep, levels, caption):
 def section_levels(rep):
     figs = rep.figures('Proposal-results')
     keys = []
-    l1, l2b, l5 = op_num(rep, 'L1', 'flux'), op_num(rep, 'L2b', 'flux'), op_num(rep, 'L5', 'flux')
+    l1, l2b, l3 = op_num(rep, 'L1', 'flux'), op_num(rep, 'L2b', 'flux'), op_num(rep, 'L3', 'flux')
     if l1 is not None:
         keys.append(f'Level 1, the bare metal: $J$ = {L.tex_num(l1)} mol\\,m$^{{-2}}$\\,s$^{{-1}}$.')
     if l2b is not None:
@@ -340,26 +340,22 @@ def section_levels(rep):
                     + f'; interface pressure {op_text(rep, "L2b", "P_interface")} Pa; oxide-to-metal resistance ratio '
                     + (L.tex_num(rr) + (' (the metal controls)' if rr is not None and rr < 1 else ' (the oxide controls)')
                        if rr is not None else '--') + '.')
-    if l5 is not None:
-        keys.append(f'Level 5, the full system: $J$ = {L.tex_num(l5)}, PRF = {op_text(rep, "L5", "PRF")}; regime '
-                    f'{L.tex_file(rep.op_value("L5", "regime") or "--")} '
-                    f'({L.tex_file(rep.op_value("L5", "regime_hierarchy") or "--")}), dominant path '
-                    f'{L.tex_file(rep.op_value("L5", "dominant_path") or "--")}; resistance split oxide '
-                    f'{op_text(rep, "L5", "frac_oxide")}, metal {op_text(rep, "L5", "frac_metal")}, defects '
-                    f'{op_text(rep, "L5", "frac_defect")}.')
-        dm = op_num(rep, 'L5', 'D_modification')
-        if dm is not None:
-            keys.append(f'The microstructure (Level 4, inside Level 5) changes the diffusivity by a factor '
-                        f'{L.tex_num(dm)}: $D_\\mathrm{{eff}}$ = {op_text(rep, "L5", "D_eff")} m$^2$/s.')
+    if l3 is not None:
+        keys.append(f'Level 3, the defective oxide on the metal: $J$ = {L.tex_num(l3)}, PRF = {op_text(rep, "L3", "PRF")}; '
+                    f'regime {L.tex_file(rep.op_value("L3", "regime") or "--")} '
+                    f'({L.tex_file(rep.op_value("L3", "regime_hierarchy") or "--")}), dominant path '
+                    f'{L.tex_file(rep.op_value("L3", "dominant_path") or "--")}; resistance split oxide '
+                    f'{op_text(rep, "L3", "frac_oxide")}, metal {op_text(rep, "L3", "frac_metal")}, defects '
+                    f'{op_text(rep, "L3", "frac_defect")}.')
     parts = [('What was computed', 'The levels one at a time, each against pressure, temperature and its own parameter, '
               'with a limit check against a lower level; and, for this report, each level at the operating point.'),
              ('Key numbers', L.bullets(keys) or 'The operating-point table was not computed.'),
-             ('At the operating point', op_table(rep, ('L1', 'L2b', 'L5'), 'Levels 1, 2b and 5 at the operating point.'))]
+             ('At the operating point', op_table(rep, ('L1', 'L2b', 'L3'), 'Levels 1, 2b and 3 at the operating point.'))]
     for lv, stem in PROPOSAL_STEMS.items():
         if stem in figs:
             parts.append(('figure', lv, figs[stem]))
     for stem in sorted(set(figs) - set(PROPOSAL_STEMS.values())):
-        parts.append(('figure', 'L5', figs[stem], f'({L.tex_escape(stem)}.)'))
+        parts.append(('figure', 'L3', figs[stem], f'({L.tex_escape(stem)}.)'))
     return rep.section('levels', RT.SECTIONS['levels'], parts)
 
 
@@ -373,24 +369,24 @@ def section_surface(rep):
                     + f'; coverage $\\theta$ = {op_text(rep, "L1L6", "theta")}; interface pressure '
                     f'{op_text(rep, "L1L6", "P_interface")} Pa; rate-limiting '
                     f'{L.tex_file(rep.op_value("L1L6", "rate_limiting") or "--")}.')
-    l5l6, l5 = op_num(rep, 'L5L6', 'flux'), op_num(rep, 'L5', 'flux')
-    if l5l6 is not None:
-        keys.append(f'Level 5 + surface, the full Model 2 system: $J$ = {L.tex_num(l5l6)}'
-                    + (f' ({L.tex_num(l5 / l5l6)} times below Level 5)' if l5 and l5l6 else '')
-                    + f'; regime {L.tex_file(rep.op_value("L5L6", "regime") or "--")}, system rate-limiting '
-                    f'{L.tex_file(rep.op_value("L5L6", "system_rate_limiting") or "--")}; resistance split surface '
-                    f'{op_text(rep, "L5L6", "frac_surface")}, oxide {op_text(rep, "L5L6", "frac_oxide")}, metal '
-                    f'{op_text(rep, "L5L6", "frac_metal")}; $\\theta$ = {op_text(rep, "L5L6", "theta")}.')
-        if rep.op_value('L5', 'regime') and rep.op_value('L5', 'regime') != rep.op_value('L5L6', 'regime'):
-            keys.append('Level 5 and Level 5 + surface name different regimes. The difference mixes the surface step '
+    l3l6, l3 = op_num(rep, 'L3L6', 'flux'), op_num(rep, 'L3', 'flux')
+    if l3l6 is not None:
+        keys.append(f'Level 3 + surface, the full Model 2 system: $J$ = {L.tex_num(l3l6)}'
+                    + (f' ({L.tex_num(l3 / l3l6)} times below Level 3)' if l3 and l3l6 else '')
+                    + f'; regime {L.tex_file(rep.op_value("L3L6", "regime") or "--")}, system rate-limiting '
+                    f'{L.tex_file(rep.op_value("L3L6", "system_rate_limiting") or "--")}; resistance split surface '
+                    f'{op_text(rep, "L3L6", "frac_surface")}, oxide {op_text(rep, "L3L6", "frac_oxide")}, metal '
+                    f'{op_text(rep, "L3L6", "frac_metal")}; $\\theta$ = {op_text(rep, "L3L6", "theta")}.')
+        if rep.op_value('L3', 'regime') and rep.op_value('L3', 'regime') != rep.op_value('L3L6', 'regime'):
+            keys.append('Level 3 and Level 3 + surface name different regimes. The difference mixes the surface step '
                         'with the change of oxide law between the two models (the caveat linked above).')
-        if op_num(rep, 'L5L6', 'PRF') is None:
-            keys.append(r'PRF of Level 5 + surface is not defined by its wrapper (\texttt{nan}; the caveat linked above).')
+        if op_num(rep, 'L3L6', 'PRF') is None:
+            keys.append(r'PRF of Level 3 + surface is not defined by its wrapper (\texttt{nan}; the caveat linked above).')
     parts = [('What was computed', 'One core-validation figure per level with the surface step: flux, coverage (or the '
-              'microstructure effect) and the rate-limiting step against pressure, and a limit check against a simpler '
-              'level; and Level 1 + surface and Level 5 + surface at the operating point.'),
+              'defect fraction) and the rate-limiting step against pressure, and a limit check against a simpler '
+              'level; and Level 1 + surface and Level 3 + surface at the operating point.'),
              ('Key numbers', L.bullets(keys) or 'The operating-point table was not computed.'),
-             ('At the operating point', op_table(rep, ('L1L6', 'L5L6'), 'The surface-kinetics levels at the operating point.'))]
+             ('At the operating point', op_table(rep, ('L1L6', 'L3L6'), 'The surface-kinetics levels at the operating point.'))]
     by_level = {}
     for stem, f in figs.items():
         by_level.setdefault(level_of(stem) or 'other', []).append((stem, f))
@@ -723,8 +719,8 @@ def appendix_docs(rep):
 # The order matters: the parallel-coordinates notebooks read the scans the sensitivity
 # notebooks write (docs/caveats.md, "Run the SA notebooks before the parallel-coordinates ones").
 NOTEBOOK_ORDER = ['Proposal', 'Surface_proposal', 'effect-of-temperature', 'effect-of-pressure',
-                  'effect-of-thickness', 'effect-of-pinholes', 'sensitivity_regime_L5', 'sensitivity_regime_L5L6',
-                  'regime_parallel_coords_L5', 'regime_parallel_coords']
+                  'effect-of-thickness', 'effect-of-pinholes', 'sensitivity_regime_L3', 'sensitivity_regime_L3L6',
+                  'regime_parallel_coords_L3', 'regime_parallel_coords_L3L6']
 
 
 def kernel_for(python):

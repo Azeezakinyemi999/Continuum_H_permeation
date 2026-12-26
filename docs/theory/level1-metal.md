@@ -8,18 +8,19 @@ the Henry/Sieverts fork of {doc}`two-models` does not bite.
 ## Purpose
 
 A bare metal wall of thickness $L$, with hydrogen gas at $P_{\text{up}}$ on one side and
-$P_{\text{down}}$ on the other. No oxide, no defects, no microstructure, no surface
-resistance. Hydrogen dissolves into the metal at both faces, diffuses down its
+$P_{\text{down}}$ on the other. No oxide, no defects, no surface resistance. Hydrogen dissolves into the metal at both faces, diffuses down its
 concentration gradient, and leaves.
 
 This is the floor of the hierarchy. Every later level is a correction to it, and the
 ratio of a later flux to the Level 1 flux is the standard way this project measures how
-much a coating or a microstructure actually did.
+much a coating actually did.
 
 **What it cannot tell you.** By construction it has no oxide, so it cannot describe a
-coating; no defects, so it cannot describe a breached one; no grain boundaries, so it predicts a
-diffusivity that is a pure lattice property; and no surface resistance, so it assumes
-dissociation is infinitely fast. Each of those becomes a later level.
+coating; no defects, so it cannot describe a breached one; and no surface resistance, so
+it assumes dissociation is infinitely fast. Each of those becomes a later level. Its
+metal is a perfect lattice, with a diffusivity that is a pure lattice property, and
+that stays true at every level: no level adds grain boundaries or other fast paths to
+the metal.
 
 ## At a glance
 
@@ -107,6 +108,23 @@ A metal that dissolves a lot of hydrogen but holds it tightly can have the same
 permeability as one that dissolves little but lets it move freely. This is why
 literature tabulates $\Phi$, and why the configuration stores `Phi_ref` alongside
 `D_ref` and `K_s_ref` as an alternate parameterisation of the same data.
+
+### Why there is no trapping
+
+The metal is a perfect lattice: dissolved hydrogen atoms sit in interstitial sites and
+hop between them, and that hop is the only route through the metal at every level of
+this model. Real alloys also hold hydrogen at grain boundaries, vacancies, dislocations
+and carbides, which bind it more strongly than an interstitial site does. At steady
+state those traps are full to their equilibrium occupancy and exchange no net hydrogen
+with the lattice, so only lattice hydrogen carries flux, and $J = D\,\Delta C_L/L$
+whatever the trap density, binding energy or saturation. Trapping sets the time lag and
+the hydrogen inventory, which a steady-state permeation model does not predict. The
+argument, and what an earlier double-counting of traps did to the numbers, is in
+{doc}`../STEADY_STATE`.
+
+Grain boundaries can also be fast paths rather than traps. The metal has no such path
+here: its diffusivity is the lattice value at every level. Grain boundaries in the
+*oxide* are modelled, as one of the defect paths of {doc}`level3-defective-oxide`.
 
 ### The resistance analogy, and where it breaks
 

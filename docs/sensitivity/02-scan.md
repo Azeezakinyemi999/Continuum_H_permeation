@@ -24,7 +24,7 @@ independent random draws at the same `N`.
 **Log-uniform sampling of scale parameters.** Most ranges span several decades
 (`f_pinhole` 1e-5 to 0.1, `P_upstream` 1e-7 to 1e7 Pa). The hypercube is laid out in
 log10 for every positive scale quantity — pre-exponentials, thicknesses, pressures,
-area fractions, ratios, grain size — so each decade of the stated range receives the
+area fractions, ratios — so each decade of the stated range receives the
 same number of draws. Activation energies, heats of solution and temperature, which
 already sit inside an exponential, are drawn linearly; they are listed in
 `LINEAR_SAMPLED_PARAMS`. A uniform draw in linear space over [1e-5, 0.1] would put

@@ -1,7 +1,7 @@
 # How to read the parameter sweeps
 
 Four notebooks in each study folder sweep one parameter at a time through every level
-of both models, L1 to L5 and L1L6 to L5L6, and fit the result. This page says what
+of both models, L1 to L3 and L1L6 to L3L6, and fit the result. This page says what
 each one fits, how to read its figures and tables, and in particular the difference
 between the two pressure exponents the tables report: the **regime $n$** and the
 **net $n$**.
@@ -125,7 +125,7 @@ Three sweeps, each its own figure, flux on the left and $\Phi_{app}$ on the righ
 2. **metal thickness** over `L_metal_range`, the oxide fixed at `L_oxide`;
 3. **the whole wall scaled**: both layers multiplied by one factor, the ratio fixed.
 
-A level gets only the sweeps of the layers it has. A one-layer level, L1, L4 and L1L6
+A level gets only the sweeps of the layers it has. A one-layer level, L1 and L1L6
 (metal) or L2a and L2aL6 (oxide), gets just its own layer, because scaling its whole wall
 would repeat that sweep exactly.
 

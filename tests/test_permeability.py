@@ -4,7 +4,8 @@ Numbered to match the criteria in the issue that motivated the module. The
 criteria worth reading twice are 8 (Model 1 has no tier 3, and asking for one
 must fail loudly), 11 (L3 and L3L6 permeability must differ wherever their
 fluxes differ -- the regression the module exists to fix) and 14 (no flux
-changes). Criterion 2 (the effective metal, D_eff*K_s) went with Level 4.
+changes). Criterion 2 (the effective metal, D_eff*K_s) went with the metal's grain
+boundaries: the metal is a perfect lattice at every level.
 """
 
 import os, sys

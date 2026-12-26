@@ -2,7 +2,7 @@
 
 A study is a folder at the repository root that holds its notebooks and its input file,
 `study_config.py`. That file holds the material data, operating conditions,
-microstructure, defects, sweep ranges and presets. Exactly one study is loaded per process.
+oxide defects, sweep ranges and presets. Exactly one study is loaded per process.
 
 The repository holds one study: `Guo_etal_2025/`, 316L stainless / Cr₂O₃, with
 `STUDY_NAME = 'Guo_etal_2025_316L'`. The Hastelloy N (`Fuerst_et_al_2024/`) and
@@ -44,8 +44,8 @@ old study's data.
 The full recipe is in the docstring of `calculations/config/__init__.py`. In short:
 
 1. Copy `Guo_etal_2025/` to a new folder at the repository root, notebooks included.
-2. Edit its `study_config.py`: `METALS`, `OXIDES`, `CONDITIONS`, `MICROSTRUCTURE`,
-   `OXIDE_DEFECTS`, and the sensitivity ranges and presets if they should differ.
+2. Edit its `study_config.py`: `METALS`, `OXIDES`, `CONDITIONS`, `OXIDE_DEFECTS`,
+   and the sensitivity ranges and presets if they should differ.
 3. Set `STUDY_NAME` to a name of its own. It labels figures and CSVs and selects the
    reference set in `container/model_smoke_test.py`.
 4. Validate it (next section), and add a reference set for it to the gate.
@@ -61,8 +61,8 @@ check_against_config()
 ```
 
 It verifies that every swept parameter has a default, that defaults are finite
-and scalar, that each default lies inside its own sweep range, and that the L5
-and L5L6 parameter sets agree where they overlap.
+and scalar, that each default lies inside its own sweep range, and that the L3
+and L3L6 parameter sets agree where they overlap.
 
 ## Do not hardcode material keys
 
@@ -98,17 +98,18 @@ active study.
 
 ## When another study helps
 
-The active 316L study is oxide-limited at its default operating point at Level 5: the
+The active 316L study is oxide-limited at its default operating point at Level 3: the
 1 µm Cr₂O₃ layer carries `frac_oxide = 0.59` of the rate control, the defect bypass
 `frac_defect = 0.41`, and `PRF ≈ 35`. That rests on Model 1's equivalent Henry constant
 for the oxide, matched to the Sieverts-form data at $P_{cal} = 10^5$ Pa, and on the oxide's
 160 kJ/mol activation energy (see {doc}`../caveats`).
 
-To make the intact oxide matter more, lower the temperature toward the validated
-[473, 773] K window where the oxide is less permeable, or lower `P_upstream`, where a
-Henry oxide falls behind a Sieverts metal. A thicker oxide makes the intact path a
-better barrier but hands more of the flux to the defects: at the configured 2% defect
-area, `frac_defect` already rivals `frac_oxide`. To make it matter less, do the
+To make the intact oxide a better barrier, lower the temperature toward the validated
+[473, 773] K window where the oxide is less permeable, lower `P_upstream`, where a
+Henry oxide falls behind a Sieverts metal, or thicken the oxide. Each of these hands
+more of the flux to the defects: at the configured 2% defect area `frac_defect` already
+rivals `frac_oxide`, and at 773 K, or at 10³ Pa upstream, Level 3 labels the wall
+`defect` (`frac_defect` = 0.78 and 0.86). To make it matter less, do the
 opposite, or make a study whose oxide is not a barrier. See {doc}`../theory/equilibrium-models`
 for why the oxide's permeability depends so strongly on which level you are
 running.

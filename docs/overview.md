@@ -68,12 +68,12 @@ The levels are cumulative — each adds one physical effect to the one before �
 do not form a single ladder.
 
 ```{figure} figures/fig-02-level-fork.svg
-:alt: The level hierarchy drawn as two branches, Levels 1 to 5 under Model 1 and the L6 family under Model 2.
+:alt: The level hierarchy drawn as two branches, Levels 1, 2a, 2b and 3 under Model 1 and L1L6, L2aL6, L2bL6 and L3L6 under Model 2.
 :width: 100%
 
-**Figure 2.** Two branches, not one ladder. Look at the dashed branch: adding surface
-kinetics does not simply add a resistance, it changes which sorption law the oxide
-obeys. A result does not carry across that fork.
+**Figure 2.** Two models of four levels each, not one ladder. Look at the dashed branch:
+adding surface kinetics does not simply add a resistance, it changes which sorption law
+the oxide obeys. A result does not carry across that fork.
 ```
 
 ### 1.3.1 Level by level
@@ -83,14 +83,13 @@ obeys. A result does not carry across that fork.
 | 1 | Bulk metal: Fick with Sieverts boundaries | $D_m, K_s, L_m, P_{up}, P_{down}$ | `flux`, `permeability` | [`permeation_calc`](api/permeation_calc) |
 | 2a | A perfect oxide, molecular (Henry) transport | $D_{ox}, K_{ox}, L_{ox}$ | `flux`, `R_oxide` | [`oxide_permeation`](api/oxide_permeation) |
 | 2b | Oxide and metal in series | both layers | `flux`, `P_interface`, `regime` | [`interface_solver`](api/interface_solver) |
-| 3 | Defects short-circuiting the oxide | $f_d$, defect type | `flux_total`, `PRF`, `dominant_path` | [`parallel_oxide_defect_paths`](api/parallel_oxide_defect_paths) |
-| 4 | Metal microstructure: grain-boundary fast paths | $d$, $\delta$, boundary type | `D_eff`, `enhancement_ratio` | [`defective_metal`](api/defective_metal) |
-| 5 | The full wall — defective oxide over defective metal | all of the above | `flux`, `frac_*`, `regime` | all of the above |
+| 3 | Defects short-circuiting the oxide: pinholes, cracks, oxide grain boundaries | $f_d$, defect type | `flux_total`, `PRF`, `dominant_path`; from the wrapper `frac_*`, `regime` | [`parallel_oxide_defect_paths`](api/parallel_oxide_defect_paths) |
 | 6 | Finite-rate dissociation, Langmuir coverage | $k_{diss}, K_{eq}$ | `theta`, `P_int`, `J_ss` | [`surface_kinetics`](api/surface_kinetics) |
 
-Level 6 composes with the others rather than sitting on top of them, which is why
-combinations are written `L1L6`, `L2aL6`, `L5L6`. `L5L6` is the most complete
-configuration.
+The metal is a perfect lattice at every level. Level 3 — a defective oxide on a perfect
+metal — is the highest level. Level 6 composes with the others rather than sitting on
+top of them, which is why combinations are written `L1L6`, `L2aL6`, `L2bL6`, `L3L6`.
+`L3L6` is the most complete configuration.
 
 ### 1.3.2 What is in series and what is in parallel
 
@@ -126,8 +125,8 @@ result will mislead if the assumption does not hold.
 Two limits bite more often than the rest. **Extrapolation** beyond the measured
 temperature window happens silently, and the sensitivity analysis extrapolates much
 further than a single run does. And **the fork** between Model 1 and Model 2 is not a
-refinement: the same wall can be metal-limited under Level 5 and oxide-limited under
-Level 5L6. Both are written up in {doc}`caveats`.
+refinement: the active study's wall at 10³ Pa upstream is defect-dominated under Level 3
+and oxide-limited under L3L6. Both are written up in {doc}`caveats`.
 ```
 
 ---
@@ -159,8 +158,8 @@ are machine-checked rather than trusted:
 
 | Tool | Fails when |
 |---|---|
-| `docs/figures/check_equations.py` | An equation in Part II disagrees with the code — 42 checks |
-| `docs/figures/make_figures.py` | A figure cannot be regenerated — 20 figures |
+| `docs/figures/check_equations.py` | An equation in Part II disagrees with the code — 39 checks |
+| `docs/figures/make_figures.py` | A figure cannot be regenerated — 18 figures |
 | `docs/_tools/verify_docs.py` | A page names a function, module or parameter that does not exist |
 | `docs/_tools/worked_values.py --check` | A quoted real number has drifted from what the model now returns |
 | `make html` | A docstring section is malformed or a cross-reference is broken |

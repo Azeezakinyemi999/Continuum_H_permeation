@@ -6,7 +6,7 @@
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-10-09T12:17:14.352487</dc:date>
+    <dc:date>2026-12-26T17:09:52.494040</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -40,7 +40,7 @@ Q 19.6992 62.539529 19.6992 67.418249
 L 19.6992 190.361993 
 Q 19.6992 195.240713 28.6272 195.240713 
 z
-" clip-path="url(#p3eae13ef4e)" style="fill: #fdf6f0; stroke: #eb6834; stroke-width: 1.6; stroke-linejoin: miter"/>
+" clip-path="url(#pde4ce4efa4)" style="fill: #fdf6f0; stroke: #eb6834; stroke-width: 1.6; stroke-linejoin: miter"/>
    </g>
    <g id="patch_3">
     <path d="M 269.6832 195.240713 
@@ -53,20 +53,20 @@ Q 260.7552 62.539529 260.7552 67.418249
 L 260.7552 190.361993 
 Q 260.7552 195.240713 269.6832 195.240713 
 z
-" clip-path="url(#p3eae13ef4e)" style="fill: #f0f4fd; stroke: #4a3aa7; stroke-width: 1.6; stroke-linejoin: miter"/>
+" clip-path="url(#pde4ce4efa4)" style="fill: #f0f4fd; stroke: #4a3aa7; stroke-width: 1.6; stroke-linejoin: miter"/>
    </g>
    <g id="line2d_1">
     <path d="M 212.544 138.647561 
 L 248.256 119.132681 
-" clip-path="url(#p3eae13ef4e)" style="fill: none; stroke: #b3261e; stroke-width: 3; stroke-linecap: round"/>
+" clip-path="url(#pde4ce4efa4)" style="fill: none; stroke: #b3261e; stroke-width: 3; stroke-linecap: round"/>
    </g>
    <g id="line2d_2">
     <path d="M 212.544 119.132681 
 L 248.256 138.647561 
-" clip-path="url(#p3eae13ef4e)" style="fill: none; stroke: #b3261e; stroke-width: 3; stroke-linecap: round"/>
+" clip-path="url(#pde4ce4efa4)" style="fill: none; stroke: #b3261e; stroke-width: 3; stroke-linecap: round"/>
    </g>
    <g id="text_1">
-    <text style="fill: #eb6834; font: 700 10.5px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="109.872" y="80.102921" transform="rotate(-0 109.872 80.102921)">Model 1  (L1–L5)</text>
+    <text style="fill: #eb6834; font: 700 10.5px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="109.872" y="80.102921" transform="rotate(-0 109.872 80.102921)">Model 1  (L1–L3)</text>
    </g>
    <g id="text_2">
     <text style="fill: #4a3aa7; font: 700 10.5px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="350.928" y="80.102921" transform="rotate(-0 350.928 80.102921)">Model 2  (L6 family)</text>
@@ -197,7 +197,7 @@ z
   </g>
  </g>
  <defs>
-  <clipPath id="p3eae13ef4e">
+  <clipPath id="pde4ce4efa4">
    <rect x="7.2" y="21.558281" width="446.4" height="243.936"/>
   </clipPath>
  </defs>

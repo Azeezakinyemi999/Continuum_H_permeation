@@ -98,14 +98,14 @@ input file:
 ```
 <study>/
 ├── study_config.py                 THE INPUT FILE — every number this study runs on
-├── Proposal.ipynb                  levels 1-5, self-contained
-├── Surface_proposal.ipynb          surface kinetics (level 6), self-contained
-├── sensitivity_regime_L5.ipynb     regime sensitivity analysis
-├── sensitivity_regime_L5L6.ipynb   regime sensitivity incl. surface
-├── regime_parallel_coords.ipynb    visualises sensitivity_regime_L5L6 output
-├── regime_parallel_coords_L5.ipynb visualises sensitivity_regime_L5 output
-├── sa_results/                     scan CSVs land here (starts empty)
-└── sa_results_L5/                  scan CSVs land here (starts empty)
+├── Proposal.ipynb                    levels 1, 2a, 2b and 3, self-contained
+├── Surface_proposal.ipynb            the same levels with surface kinetics (level 6), self-contained
+├── sensitivity_regime_L3.ipynb       regime sensitivity analysis, level 3
+├── sensitivity_regime_L3L6.ipynb     regime sensitivity incl. surface, level 3L6
+├── regime_parallel_coords_L3L6.ipynb visualises sensitivity_regime_L3L6 output
+├── regime_parallel_coords_L3.ipynb   visualises sensitivity_regime_L3 output
+├── sa_results/                       L3L6 scan CSVs land here (starts empty)
+└── sa_results_L3/                    L3 scan CSVs land here (starts empty)
 ```
 
 A notebook picks up the `study_config.py` in its own folder by virtue of running
@@ -128,12 +128,12 @@ regenerate them. **No precomputed results are shipped**, so run the producer
 first:
 
 ```
-sensitivity_regime_L5.ipynb    ──>  regime_parallel_coords_L5.ipynb
-sensitivity_regime_L5L6.ipynb  ──>  regime_parallel_coords.ipynb
+sensitivity_regime_L3.ipynb    ──>  regime_parallel_coords_L3.ipynb
+sensitivity_regime_L3L6.ipynb  ──>  regime_parallel_coords_L3L6.ipynb
 ```
 
 Running a `parallel_coords` notebook first fails with
-`FileNotFoundError: sa_results_L5/master_clusters.csv`. That is expected, not a
+`FileNotFoundError: sa_results_L3/master_clusters.csv`. That is expected, not a
 fault — run its producer.
 
 The sensitivity notebooks run a large parameter scan and take a while. Once they

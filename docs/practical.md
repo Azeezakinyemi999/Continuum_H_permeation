@@ -24,12 +24,11 @@ defined rather than breaking; the fix is usually to change what you asked for.
 
 | Symptom | Cause | Fix |
 |---|---|---|
-| Level 5 numbers moved a long way (default PRF 1.005 → 34.8, `regime` metal → oxide) | Three changes to the oxide: Model 1 now reads its own Henry-form solubility, `K_ox_henry_ref` (an equivalent constant matched to the Sieverts data at $P_{cal} = 10^5$ Pa, the pressure of the data); $D_{ox}$ now comes from the same Nemanič sample as $\Phi_{ox}$; and the oxide activation energy is 160 kJ/mol (Nemanič 2023 + Tanaka 2011), not Stöver's 234. | Expected. Results from before these changes are not comparable; see {doc}`caveats`. |
+| Model 1 numbers differ a long way from earlier versions (the Level 3 default wall is now `oxide`-limited, `PRF` 34.8) | Three changes to the oxide: Model 1 now reads its own Henry-form solubility, `K_ox_henry_ref` (an equivalent constant matched to the Sieverts data at $P_{cal} = 10^5$ Pa, the pressure of the data); $D_{ox}$ now comes from the same Nemanič sample as $\Phi_{ox}$; and the oxide activation energy is 160 kJ/mol (Nemanič 2023 + Tanaka 2011), not Stöver's 234. | Expected. The first change alone is large: reading the Sieverts constant as a Henry constant, as earlier versions did, makes the same Level 3 wall metal-limited with `PRF` ≈ 1.09. Results from before these changes are not comparable; see {doc}`caveats`. |
 | The coating appears to do nothing — `PRF ≈ 1`, small `frac_oxide` | The oxide is not limiting at this point: a thin coating, high pressure (a Henry oxide's flux rises as $P$, the metal's as $\sqrt{P}$), or a fast oxide. | Not wrong, just uninformative about the oxide. Check `frac_oxide` and the regime before reading the defect or oxide sensitivities. See {doc}`theory/two-models`, and do not carry a conclusion across the fork. |
-| `PRF` is `nan` from the Level 5L6 wrapper but finite from Level 5 | Known, recorded in {doc}`caveats`. | Use the Level 5 value, or compute the ratio you actually want from the fluxes. |
+| `PRF` is `nan` from the L3L6 wrapper but finite from Level 3 | Known, recorded in {doc}`caveats`. | Use the Level 3 value, or compute the ratio you actually want from the fluxes. |
 | Two permeabilities that should match, differ | They are different **tiers**. There is no single system permeability under Model 1. | Read {doc}`theory/permeability`; compare like with like, Figure 15. |
 | `UnitMismatchError` from `combine_series` | Model 1's oxide and metal permeabilities are not commensurable. | This is the physics refusing, not a bug. Figure 5. |
-| Multiplying the oxide-defect correction by the metal correction does not give Level 5 | The two corrections are coupled through $P_{int}$. | Expected — Figure 13 quantifies the error. Solve the full level. |
 | A tiny change in a parameter flips the regime label | The label puts a hard boundary on a smooth curve. | Expected near the 0.5 line — Figure 7A. Read the fractions, not only the label. |
 | Flux changes when you switch studies, by a lot | Each study is a different material system. | Expected. `METALS` keys are disjoint across studies, so nothing carries over. |
 
@@ -39,8 +38,6 @@ defined rather than breaking; the fix is usually to change what you asked for.
 |---|---|---|
 | `converged: False` with $P_{int} \approx P_{down}$ | $P_{up}$ is at or below `min_pressure` (`1e-20` Pa); the solve was approximated, not performed. | Raise $P_{up}$, or treat the result as a limit rather than a solution. |
 | `ValueError: The truth value of an array ... is ambiguous` from `arrhenius` | `arrhenius()` validates with a bare `if temperature <= 0`, so it takes **scalars only**. | Map over the array. Not documented in its docstring — see `docs/CHECKPOINT.md`, finding F2. |
-| `warn`: GB volume fraction > 10% | Ultrafine grains; the grain-boundary network percolates and the parallel-path rule is past its range. | Use `model='hart'`, or check `grain_size` is in metres. |
-| `warn`: overall enhancement > 100× | Grain-boundary enhancement implausibly large. | Check grain size, boundary type and temperature. |
 | Matplotlib refuses to save: image above 2¹⁶ px | `bbox_inches="tight"` sizes from the **artists**, so one annotation on a near-flat log axis can demand thousands of inches. It has reached 7415. | Widen the axis limits to a readable minimum, or drop the annotation. |
 | Extrapolation beyond the measured temperature window, silently | The canonical wrappers do not re-raise the warning. | Check the data range yourself before trusting a number; {doc}`caveats`. |
 
@@ -48,13 +45,13 @@ defined rather than breaking; the fix is usually to change what you asked for.
 
 | Symptom | Cause | Fix |
 |---|---|---|
-| A regime has almost no samples | An unaimed LHS over the default ranges lands almost entirely in one regime. | Use the presets. Figure 18 — this is what makes the sampling aimed. |
+| A regime has too few samples | An unaimed LHS fills each regime only at the rate the ranges give it — 12% metal-limited under Level 3 at 773 K on the active study. | Use the presets, which size one scan per regime. Figure 18. |
 | A regime is skipped entirely | Its cluster is below `min_cluster` (300). | Raise `N`, or target that regime with `run_targeted_regime_scans`. |
 | A parameter you believe matters ranks below the floor | It may be **pinned by the preset** that created the regime. A pinned parameter has no variance, so no index. | Check the preset first. A below-floor result for a pinned parameter says nothing about its leverage — Figure 20. |
 | Every index looks significant | The dummy floor has not been drawn. | Carry the dummy parameter and read the ranking against it — Figure 19. |
 | A preset that pins nothing | Previously silent; now fails loudly. | Fix the preset. |
 | Reloaded scans disagree with the current study | `study.txt` records which study produced them. | Check the stamp; re-run rather than mixing material systems. |
-| The run takes hours | The largest cluster draws >100k samples, and each metric costs PAWN and δ work. | Expected. Do not add a fourth metric casually — see Appendix B.2 on `eta_surf`. |
+| The run takes hours | The lowest-yield preset needs the most draws — 41,072 for the Level 3 `metal` preset at 773 K, from a 14% probe yield — and each metric costs PAWN and δ work. | Expected. Do not add a fourth metric casually — see Appendix B.2 on `eta_surf`. |
 
 ---
 
@@ -74,7 +71,7 @@ folder, not an edit to `calculations/`.
    extrapolation warning possible. Omitting it does not disable the warning, it
    disables the protection.
 5. **Add `surface_kinetics` to both the metal and the oxide** if you want the L6 family.
-   A study without it supports Levels 1–5 only.
+   A study without it supports Model 1 (Levels 1–3) only.
 6. **Set `CONDITIONS`.** The operating point and the swept ranges both live here —
    state and geometry, not material identity.
 7. **Set `OXIDE_DEFECTS`** including the `components` split, if defects matter.
@@ -106,7 +103,7 @@ A result is reproducible when every line below can be answered.
       `container/requirements.lock.txt`.
 - [ ] **Which operating point?** Temperature, both pressures, both thicknesses. A tier-4
       permeability without its operating point is not a number.
-- [ ] **Which model?** Level 5 and Level 5L6 are different physics on the same wall.
+- [ ] **Which model?** Level 3 and L3L6 are different physics on the same wall.
 - [ ] **Which seed?** `seed=42` by default; record it if changed.
 - [ ] **Which preset?** A sensitivity ranking cannot be read without the preset that
       produced it.
@@ -125,11 +122,10 @@ A result is reproducible when every line below can be answered.
 |---|---|
 | [`calculations/config/model_config.py`](https://github.com/Azeezakinyemi999/Continuum_H_permeation/blob/main/calculations/config/model_config.py) | Resolves the active study and derives everything from it. The authoritative source for every value. |
 | [`calculations/utils.py`](https://github.com/Azeezakinyemi999/Continuum_H_permeation/blob/main/calculations/utils.py) | Reference-temperature Arrhenius, and the property getters built on it. |
-| [`calculations/permeation_calc.py`](https://github.com/Azeezakinyemi999/Continuum_H_permeation/blob/main/calculations/permeation_calc.py) | Level 1: Sieverts, Fick, bare-metal flux. Also the defective-metal flux entry points. |
+| [`calculations/permeation_calc.py`](https://github.com/Azeezakinyemi999/Continuum_H_permeation/blob/main/calculations/permeation_calc.py) | Level 1: Sieverts, Fick, bare-metal flux. |
 | [`calculations/oxide_permeation.py`](https://github.com/Azeezakinyemi999/Continuum_H_permeation/blob/main/calculations/oxide_permeation.py) | Level 2a: Henry transport through the oxide, layer resistances, property lookup with the extrapolation warning. |
 | [`calculations/interface_solver.py`](https://github.com/Azeezakinyemi999/Continuum_H_permeation/blob/main/calculations/interface_solver.py) | Level 2b: the flux balance and the `brentq` solve for $P_{int}$. The heart of the model. |
 | [`calculations/parallel_oxide_defect_paths.py`](https://github.com/Azeezakinyemi999/Continuum_H_permeation/blob/main/calculations/parallel_oxide_defect_paths.py) | Level 3: area-weighted parallel paths, defect types, PRF. |
-| [`calculations/defective_metal.py`](https://github.com/Azeezakinyemi999/Continuum_H_permeation/blob/main/calculations/defective_metal.py) | Level 4: grain-boundary enhancement, and `metal_diffusivity`, the one metal diffusivity every Level 4/5 solver uses. |
 | [`calculations/surface_kinetics.py`](https://github.com/Azeezakinyemi999/Continuum_H_permeation/blob/main/calculations/surface_kinetics.py) | Level 6: Langmuir coverage, the surface rate law, and every L6 combination. |
 | [`calculations/permeability.py`](https://github.com/Azeezakinyemi999/Continuum_H_permeation/blob/main/calculations/permeability.py) | Tiered permeability reporting, the unit refusal, and the pressure exponent. Changes no flux. |
 | [`calculations/classify_regime.py`](https://github.com/Azeezakinyemi999/Continuum_H_permeation/blob/main/calculations/classify_regime.py) | Turns resistance fractions into regime labels, hierarchically by level. |

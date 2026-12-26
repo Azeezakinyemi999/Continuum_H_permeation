@@ -1,10 +1,29 @@
-# Two models, not six levels
+# Two models of four levels each
 
-The chapters that follow are numbered Level 1 to Level 6, which makes them look
-like six refinements of one model. They are not. Levels 1–5 and the Level 6
+The chapters that follow are numbered Levels 1, 2, 3 and 6, which makes them look
+like refinements of one model. They are not. Levels 1–3 and the Level 6
 family rest on **different physical hypotheses about where H₂ dissociates**, and
 that choice propagates into the oxide's sorption law, the units of its
 permeability, and which results may legitimately be compared with which.
+
+So there are two models, each with the same four walls:
+
+- **Model 1** — L1 (perfect metal), L2a (perfect oxide alone), L2b (perfect oxide on
+  perfect metal), L3 (defective oxide on perfect metal). H₂ dissociates at the
+  oxide/metal interface.
+- **Model 2** — L1L6, L2aL6, L2bL6, L3L6: the same four walls with a finite-rate
+  dissociation step at the gas-facing surface.
+
+The metal is a perfect lattice in both: hydrogen crosses it by lattice diffusion,
+with no grain-boundary fast path. Grain boundaries appear only in the oxide, as one of
+Level 3's defect paths.
+
+```{note}
+**Why the numbering jumps from 3 to 6.** Levels 4 and 5 put a grain-boundary-enhanced
+metal under Levels 1 and 3. They are not part of this repository's model; the highest
+level is a defective oxide on a perfect metal. The last release that has them is
+v1.4.0.
+```
 
 Read this page before the level chapters. It says only which model you are in
 and what that costs you; the physics is derived in
@@ -30,8 +49,8 @@ the step that controls the wall.
 :widths: 22 39 39
 
 * -
-  - **Model 1** — Levels 1–5
-  - **Model 2** — the Level 6 family
+  - **Model 1** — L1, L2a, L2b, L3
+  - **Model 2** — L1L6, L2aL6, L2bL6, L3L6
 * - dissociation happens at
   - the oxide/metal interface
   - the gas/oxide surface, at a finite rate
@@ -61,26 +80,22 @@ two oxide constants are calibrated.
 
 | Level | Wall | Model |
 |---|---|---|
-| 1 | pristine metal | 1 (no oxide, so the fork does not bite) |
-| 2a | pristine oxide alone | 1 |
-| 2b | pristine oxide + pristine metal | 1 |
-| 3 | defective oxide + metal | 1 |
-| 4 | defective metal, bare | 1 (no oxide) |
-| 5 | defective oxide + defective metal | 1 |
-| 1+L6 | pristine metal + surface | 2 (no oxide) |
-| 2a+L6 | pristine oxide + surface | 2 |
-| 2b+L6 | pristine bilayer + surface | 2 |
-| 3+L6 | defective oxide + surface | 2 |
-| 4+L6 | defective metal + oxide + surface | 2 |
-| 5+L6 | full system + surface | 2 |
+| L1 | perfect metal | 1 (no oxide, so the fork does not bite) |
+| L2a | perfect oxide alone | 1 |
+| L2b | perfect oxide + perfect metal | 1 |
+| L3 | defective oxide + perfect metal | 1 |
+| L1L6 | perfect metal + surface | 2 (no oxide) |
+| L2aL6 | perfect oxide + surface | 2 |
+| L2bL6 | perfect oxide + perfect metal + surface | 2 |
+| L3L6 | defective oxide + perfect metal + surface | 2 |
 | two-sided, `model=1` | an oxide (or none) on each face | 1 |
 | two-sided, `model=2` | the same, with surface kinetics on both faces | 2 |
 
-Levels 1 and 4 model bare metal with no oxide at all, so they sit in Model 1 by
-numbering only — nothing in them depends on the oxide's sorption law.
+Level 1 models bare metal with no oxide at all, so it sits in Model 1 by numbering
+only — nothing in it depends on the oxide's sorption law.
 
 The two-sided wall ({doc}`two-sided-wall`) is built in both models and inherits the fork:
-its `model=1` and `model=2` results are no more comparable than L5 and L5L6 are.
+its `model=1` and `model=2` results are no more comparable than L3 and L3L6 are.
 
 ## What may be compared with what
 
@@ -93,26 +108,26 @@ This is the practical consequence, and the easiest thing to get wrong.
 * - Comparison
   - Valid?
   - Why
-* - within Model 1 (L1…L5)
+* - within Model 1 (L1…L3)
   - yes
   - one set of laws throughout
-* - within Model 2 (L1L6…L5L6)
+* - within Model 2 (L1L6…L3L6)
   - yes
   - one set of laws throughout
-* - **L1 vs L1+L6**
+* - **L1 vs L1L6**
   - **yes**
   - neither has an oxide, so the only difference is the surface term. This is the
     clean way to isolate the cost of finite dissociation.
-* - L5 vs L5+L6
+* - L3 vs L3L6
   - **no**
   - the oxide's sorption law changes as well as the surface term. Any difference
     mixes the two and neither flux nor permeability separates them.
-* - L2a vs L2a+L6
+* - L2a vs L2aL6
   - **no**
   - same problem, with the oxide alone
-* - L4 vs L4+L6
+* - L2b vs L2bL6
   - **no**
-  - L4 is bare metal; L4+L6 adds a pristine oxide *and* the surface
+  - same problem, with the oxide on the metal
 ```
 
 ## Units, in one place

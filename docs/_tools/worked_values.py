@@ -49,7 +49,7 @@ def report() -> str:
     _noise = io.StringIO()
 
     from calculations.config.model_config import (
-        ACTIVE_STUDY, METALS, OXIDES, MICROSTRUCTURE, CONDITIONS,
+        ACTIVE_STUDY, METALS, OXIDES, CONDITIONS,
         build_simulation_config, DEFAULT_PARAMS_LEVEL3, DEFAULT_PARAMS_LEVEL3L6)
     from calculations.oxide_permeation import (
         get_metal_properties_at_T, get_oxide_properties_at_T,
@@ -58,7 +58,6 @@ def report() -> str:
     from calculations.interface_solver import calculate_oxide_metal_system
     from calculations.parallel_oxide_defect_paths import (
         calculate_parallel_path_flux, calculate_PRF)
-    from calculations.defective_metal import calculate_gb_enhanced_diffusivity
     from calculations.surface_kinetics import solve_steady_state_flux_L1L6
     from calculations.sensitivity import level3_model_wrapper, level3L6_model_wrapper
 
@@ -108,22 +107,28 @@ def report() -> str:
     w()
     w("[L3 defective oxide] parallel_oxide_defect_paths.calculate_parallel_path_flux")
     r3 = calculate_parallel_path_flux(PU, PD, op, mp, SIM["oxide_defects"])
-    for k in ("flux_total", "flux_intact_contribution", "flux_defect_contribution"):
-        if k in r3:
-            w(f"  {k:<26} {r3[k]:.6e}")
+    for k in ("flux_total", "flux_intact_contribution", "flux_defect_contribution",
+              "flux_intact_per_area", "flux_defect_per_area", "defect_enhancement_factor",
+              "P_interface_intact", "dominant_path", "regime"):
+        v = r3.get(k)
+        w(f"  {k:<26} {v:.6e}" if isinstance(v, float) else f"  {k:<26} {v}")
     prf = calculate_PRF(PU, op, mp, defect_params=SIM["oxide_defects"], P_downstream=PD)
     for k in ("PRF", "PRF_perfect"):
         if isinstance(prf, dict) and k in prf:
             w(f"  {k:<26} {prf[k]:.6e}")
 
+    # The same defect population on thicker intact oxides: defect leverage is a property
+    # of the barrier (docs/theory/level3-defective-oxide.md, "When do defects actually matter?").
     w()
-    w("[L4 microstructure] defective_metal.calculate_gb_enhanced_diffusivity")
-    m = calculate_gb_enhanced_diffusivity(mp["D_metal"], T, MICROSTRUCTURE["grain_size"],
-                                          gb_thickness=MICROSTRUCTURE["gb_thickness"],
-                                          gb_type=MICROSTRUCTURE["gb_type"])
-    for k in ("D_bulk", "D_eff", "enhancement_ratio", "gb_enhancement_factor", "f_gb"):
-        w(f"  {k:<26} {m[k]:.6e}")
-    w(f"  {'regime':<26} {m['regime']}")
+    w("[L3 defect leverage against oxide thickness] same defects, thicker intact oxide")
+    w(f"  {'L_ox [m]':<10} {'j_def/j_int':>12} {'defect share':>13} {'eta':>12} {'PRF':>12} {'PRF_perfect':>12}")
+    for L in (LOX, 48 * LOX, 4800 * LOX):
+        opL = dict(op, thickness=L)
+        rL = calculate_parallel_path_flux(PU, PD, opL, mp, SIM["oxide_defects"])
+        pL = calculate_PRF(PU, opL, mp, defect_params=SIM["oxide_defects"], P_downstream=PD)
+        w(f"  {L:<10.3g} {rL['flux_defect_per_area'] / rL['flux_intact_per_area']:>12.4e}"
+          f" {rL['flux_defect_contribution'] / rL['flux_total']:>13.6f}"
+          f" {rL['defect_enhancement_factor']:>12.4e} {pL['PRF']:>12.4e} {pL['PRF_perfect']:>12.4e}")
 
     w()
     w("[L1+L6 surface kinetics] surface_kinetics.solve_steady_state_flux_L1L6")
@@ -133,7 +138,7 @@ def report() -> str:
         k_diss=sk["k_diss_metal_ref"], K_eq=sk["K_eq_metal_ref"],
         D_m=mp["D_metal"], K_s_m=mp["K_s_metal"])
     w("  (k_diss/K_eq are the study's *_ref values, as pinned by the smoke test)")
-    for k in ("J_ss", "P_int", "theta", "gb_diffusivity_ratio", "rate_limiting"):
+    for k in ("J_ss", "P_int", "theta", "rate_limiting"):
         v = r6.get(k)
         w(f"  {k:<26} {v:.6e}" if isinstance(v, float) else f"  {k:<26} {v}")
 
@@ -184,8 +189,8 @@ def report() -> str:
     w(f"  old unweighted harmonic    {old_val:.6e}")
     w(f"  understated by             {t3['permeability'] / old_val:.0f}x")
 
-    for label, fn, params in (("L5", level3_model_wrapper, DEFAULT_PARAMS_LEVEL3),
-                              ("L5+L6", level3L6_model_wrapper, DEFAULT_PARAMS_LEVEL3L6)):
+    for label, fn, params in (("L3", level3_model_wrapper, DEFAULT_PARAMS_LEVEL3),
+                              ("L3+L6", level3L6_model_wrapper, DEFAULT_PARAMS_LEVEL3L6)):
         w()
         w(f"[{label} canonical wrapper] sensitivity.{fn.__name__} on its DEFAULT_PARAMS")
         r = fn(params)

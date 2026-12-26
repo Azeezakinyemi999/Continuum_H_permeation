@@ -135,7 +135,6 @@ napoleon_custom_sections = [
     ("Module Structure", "notes"),
     ("Physical Parameters", "notes"),
     ("Usage", "notes"),
-    ("Why there is no trapping here", "notes"),  # defective_metal module docstring
 ]
 
 # --- autodoc ------------------------------------------------------------------

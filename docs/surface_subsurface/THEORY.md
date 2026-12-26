@@ -32,7 +32,7 @@ existing code bases. It answers four questions:
    adds an absorption-limited regime and fits the code's existing one-unknown solve.
 4. Each assumption gets a limit check, a relaxation test and an experimental
    signature that could disprove it (section 9). Trapping is not among them: it does
-   not change the steady-state flux, and Level 4 no longer includes it (section 9.2).
+   not change the steady-state flux, and no level includes it (section 9.2).
 
 # 1. Notation and counting
 
@@ -105,7 +105,7 @@ $$
 \boxed{\;2(r_1 - r_2) \;=\; r_3 - r_4 \;=\; J_D \;\equiv\; J\;}
 $$
 
-| Step | RMG-Cantera | MLMD | Continuum, Model 1 (Levels 1-5) | Continuum, Model 2 (Level 6 family) |
+| Step | RMG-Cantera | MLMD | Continuum, Model 1 (Levels 1-3) | Continuum, Model 2 (Level 6 family) |
 |---|---|---|---|---|
 | (1)(2) dissociation, recombination | **computed** | dissociation barrier (Part 1) | equilibrium | **kinetic** |
 | (3)(4) absorption, resurfacing | absent | **Hop A** (Part 2) | equilibrium | equilibrium |
@@ -246,7 +246,7 @@ never where it lies.
 
 ## 6.1 Two models
 
-| | Model 1 (Levels 1-5) | Model 2 (Level 6 family) |
+| | Model 1 (Levels 1-3) | Model 2 (Level 6 family) |
 |---|---|---|
 | $\mathrm{H_2}$ dissociates | at the buried oxide/metal interface, instantly | at the gas-facing surface, at a finite rate |
 | the oxide carries | $\mathrm{H_2}$ molecules (Henry, $C = K_{ox}P$) | H atoms (Sieverts, $C = K_{ox}\sqrt{P}$) |
@@ -332,12 +332,13 @@ $\theta/(1-\theta) = C/(1\ \mathrm{mol\,m^{-3}})$. The Hastelloy N and Incoloy 8
 
 - **The exit surface is ideal.** $J = \beta(g(\theta) - \sqrt{P_{down}})$: recombination on the
   downstream side is taken to be instant.
-- **The resistance split mixes units.** `smooth_surface_resistance` returns
-  $1/(k_{diss}P(1-\theta)^2)$ in m$^2$ s mol$^{-1}$, while $1/\alpha$ and $1/\beta$ are in
-  Pa$^{1/2}$ m$^2$ s mol$^{-1}$, and the code adds them. In the docs' L1+L6 example the
-  code reports 2.8% surface ("metal-limited"); on a consistent $\sqrt{P}$ basis the
-  surface carries 89%, which reproduces the observed 9.16$\times$ drop in flux. The
-  fluxes themselves are correct.
+- **The resistance split is differential.** `surface_resistance` returns the surface's
+  resistance on the $\sqrt{P}$ scale, $-dg/dJ_{surf}$, in the units of $1/\alpha$ and
+  $1/\beta$ (Pa$^{1/2}$ m$^2$ s mol$^{-1}$), so each fraction is a degree of rate
+  control. In the docs' L1L6 example the code reports 46% surface and 54% metal, and
+  labels the wall `metal`. That is not the share of the flux the surface removes:
+  adding the surface lowers the flux 9.16$\times$, because the surface step is not
+  linear and its differential resistance is not its chord resistance.
 - **The Cr$_2$O$_3$ gas-facing surface needs its own constants.** The Ni, Fe and Cu
   mechanisms cannot supply them.
 
@@ -379,7 +380,7 @@ u(\theta) = \frac{k_a\,\theta + \gamma\sqrt{P_{down}}}{k_b\,K_{ox}(1-\theta) + \
 J_{surf}(\theta) = \gamma\left(u(\theta) - \sqrt{P_{down}}\right).
 $$
 
-The fast limit gives $u \to g(\theta)$, today's L2b+L6.
+The fast limit gives $u \to g(\theta)$, today's L2bL6.
 
 ## 7.3 Impurities in the extension
 
@@ -475,16 +476,15 @@ evidence can be shown:
 | absorption at local equilibrium | four-step solver (section 7) | $W_a \ll 1$ | $n = 0.5$, but $J$ independent of $L$ |
 | ideal exit surface | the surface pair added on the exit side | exit exchange rate $\gg J$ | $J$ changes with the state of the exit face |
 
-**Model 1 (Levels 1-5).**
+**Model 1 (Levels 1-3).**
 
 | Level | Assumption | Relaxation test | Disproved by |
 |---|---|---|---|
-| L1 | dissociation and recombination at equilibrium | L1 against L1+L6 | $n \to 1$, or $J$ independent of $L$, on thin walls |
+| L1 | dissociation and recombination at equilibrium | L1 against L1L6 | $n \to 1$, or $J$ independent of $L$, on thin walls |
+| L1 | the metal is a perfect lattice: no trapping in the steady flux (section 9.2) | 1D diffusion with traps, run to steady state | a steady flux that depends on trap density |
 | L2a, L2b | the oxide carries $\mathrm{H_2}$ molecules (Henry) | the Model 2 oxide | $n \approx 0.5$ on an oxide-limited wall |
 | L2b | oxide/metal interface at Sieverts equilibrium | an interface kinetic step, with its rate swept | $J$ independent of oxide thickness although the oxide limits |
-| L3 | defect paths in parallel and independent (no spreading under a pinhole) | a 2D unit cell: one pinhole above a metal slab | coating effectiveness vs coverage disagrees with the area fractions |
-| L4 | grain boundaries as a parallel path; no trapping (section 9.2) | 1D diffusion with traps, run to steady state | a steady flux that depends on trap density |
-| L5 | each defect path sits over its own patch of metal | the 2D unit cell, with $D_{eff}$ in the metal | -- |
+| L3 | defect paths in parallel and independent: each sits over its own patch of metal, with no spreading under a pinhole | a 2D unit cell: one pinhole above a metal slab | coating effectiveness vs coverage disagrees with the area fractions |
 
 **Model 2 (the Level 6 family).**
 
@@ -498,7 +498,7 @@ evidence can be shown:
 The `use_sieverts_pinhole` flag is read only by `Surface_proposal.ipynb`, not by the
 model wrappers, so the last test needs the flag passed through first.
 
-## 9.2 Level 4: trapping and the steady-state flux
+## 9.2 The metal: trapping and the steady-state flux
 
 At steady state, traps in local equilibrium with the lattice do not change the flux.
 With $\partial C/\partial t = 0$, the diffusion-trapping equation reduces to
@@ -512,7 +512,7 @@ $$
 which contains no trap parameter. Traps change how long the wall takes to reach this
 state (the time lag), not the state itself.
 
-Earlier versions of Level 4 multiplied the flux by an Oriani trap-reduced diffusivity,
+Earlier versions multiplied the metal flux by an Oriani trap-reduced diffusivity,
 
 $$
 D_{eff} = \frac{D_L}{1 + \sum_i N_{T,i}K_i/N_L},
@@ -520,10 +520,10 @@ $$
 
 paired with the lattice $K_s$. That counts trapping twice when $D$ and $K_s$ come from
 a time-lag permeation experiment, whose product is already the trap-free permeability.
-Trapping has since been removed: Level 4 is grain-boundary enhancement only, through
-`calculations.defective_metal.metal_diffusivity()`, and `tests/test_metal_diffusivity.py`
-fails if trap parameters reappear. The argument is in {doc}`../STEADY_STATE` and
-{doc}`../theory/level4-microstructure`.
+Trapping has since been removed, and every level now uses the lattice $D$ and $K_s$ of
+the metal; `tests/test_removed_code.py` fails if trapping code reappears. The argument
+is in {doc}`../STEADY_STATE` and in {doc}`../theory/level1-metal`, "Why there is no
+trapping".
 
 **Tests** that the steady flux is trap-free, as the model now assumes:
 
@@ -538,7 +538,7 @@ fails if trap parameters reappear. The argument is in {doc}`../STEADY_STATE` and
 
 | Measurement | What it decides |
 |---|---|
-| $J$ vs $P$, bare metal | L1 vs L1+L6: $n = 0.5$ (diffusion) or towards 1 (surface) |
+| $J$ vs $P$, bare metal | L1 vs L1L6: $n = 0.5$ (diffusion) or towards 1 (surface) |
 | $J$ vs $P$ **and** $J$ vs oxide thickness, oxidized metal | Model 1 vs Model 2. On its own, $n = 1$ fits both a molecular oxide (Model 1, $J \propto 1/L_{ox}$) and a slow surface (Model 2, $J$ independent of $L_{ox}$); the thickness dependence separates them |
 | $J$ vs metal thickness | diffusion-limited ($J \propto 1/L$) vs surface- or absorption-limited ($J$ independent of $L$) |
 | apparent activation energy | $E_D + \Delta H_s$ (bulk) vs $E_{diss}$ (surface) |
@@ -558,13 +558,13 @@ a validity window.
 
 | Test | Relaxed model | Status |
 |---|---|---|
-| surface equilibrium (L1) | L1+L6 | exists |
+| surface equilibrium (L1) | L1L6 | exists |
 | Henry vs Sieverts oxide (L2, L6) | Model 1 vs Model 2 oxide | exists |
 | absorption equilibrium (all levels) | four-step solver (section 7) | new |
 | ideal exit surface (all levels) | exit surface pair | new |
 | interface equilibrium (L2b) | interface kinetic step | new |
-| independent parallel paths (L3, L5) | 2D pinhole unit cell | new |
-| trapping in the steady flux (L4) | 1D diffusion-trapping transient | new |
+| independent parallel paths (L3) | 2D pinhole unit cell | new |
+| trapping in the steady flux (L1, the metal) | 1D diffusion-trapping transient | new |
 | ideal Langmuir surface (L6) | Cantera coverages with the $f$ mapping | new |
 
 The output has one row per assumption: the largest $|\Delta J/J|$ over the grid, and the
@@ -611,7 +611,7 @@ is $2\times10^{-16}$.
 competitive-Langmuir rate equals the continuum rate with $f$, and $c_s$ agrees to all
 printed digits.
 
-**A.3 The bare-metal absorption step reduces to today's L1+L6** (docs example: $\theta = 0.5736$, $J = 4.722\times10^{-7}$):
+**A.3 The bare-metal absorption step reduces to today's L1L6** (docs example: $\theta = 0.5736$, $J = 4.722\times10^{-7}$):
 
 | $k_b$ (m s$^{-1}$) | $\theta$ | $J/J_{today}$ |
 |---|---|---|
@@ -621,7 +621,7 @@ printed digits.
 | $10^{-6}$ | 0.646 | 0.682 |
 | $10^{-7}$ | 0.816 | 0.164 |
 
-**A.4 The oxide absorption step reduces to today's L2b+L6:** $J/J_{today} = 1.0000$,
+**A.4 The oxide absorption step reduces to today's L2bL6:** $J/J_{today} = 1.0000$,
 0.9998, 0.828 and 0.046 for $k_b = 10^{6}$, $10^{-6}$, $10^{-9}$ and $10^{-11}$ m s$^{-1}$.
 
 **A.5 Absorption-limited signature** (fast surface, fast diffusion, slow entry):

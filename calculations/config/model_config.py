@@ -467,7 +467,7 @@ DEFAULT_PARAMS_LEVEL3L6 = {
 # Every study key read here is OPTIONAL. A study written before the two-sided wall
 # existed gets a bare downstream face (L_oxide_downstream = 0), downstream defects equal
 # to the upstream ones, the upstream oxide on the downstream face, and
-# finite downstream recombination. That is the Levels 1-6 wall, except that in Model 2
+# finite downstream recombination. That is the one-sided wall, except that in Model 2
 # the downstream surface has finite kinetics ('instant' restores the old boundary).
 #
 # The upstream face keeps the Level 3L6 names; the downstream oxide has the same names

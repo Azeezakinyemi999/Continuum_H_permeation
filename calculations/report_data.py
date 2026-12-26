@@ -104,20 +104,20 @@ def operating_point():
         add('L1L6', 'theta', r['theta'], '-', src)
         add('L1L6', 'rate_limiting', r['rate_limiting'], '', src)
 
-    record5 = {}
+    record3 = {}
 
-    def l5():
+    def l3():
         r = level3_model_wrapper(dict(DEFAULT_PARAMS_LEVEL3), return_full_record=True)
-        record5.update(r)
+        record3.update(r)
         src = 'sensitivity.level3_model_wrapper'
         for k, u in (('flux', FLUX), ('permeability', PERM), ('PRF', '-'), ('P_interface', 'Pa'),
                      ('flux_intact', FLUX), ('flux_defect', FLUX), ('flux_bare_metal', FLUX),
-                     ('D_eff', 'm2 s-1'), ('D_modification', '-'), ('frac_oxide', '-'), ('frac_metal', '-'),
+                     ('frac_oxide', '-'), ('frac_metal', '-'),
                      ('frac_defect', '-'), ('regime', ''), ('regime_hierarchy', ''), ('dominant_path', '')):
             if k in r:
-                add('L5', k, r[k], u, src)
+                add('L3', k, r[k], u, src)
 
-    def l5l6():
+    def l3l6():
         r = level3L6_model_wrapper(dict(DEFAULT_PARAMS_LEVEL3L6), return_full_record=True)
         src = 'sensitivity.level3L6_model_wrapper'
         for k, u in (('flux', FLUX), ('permeability', PERM), ('PRF', '-'), ('P_interface', 'Pa'),
@@ -125,9 +125,9 @@ def operating_point():
                      ('frac_surface', '-'), ('frac_oxide', '-'), ('frac_metal', '-'), ('regime', ''),
                      ('system_rate_limiting', ''), ('dominant_path', '')):
             if k in r:
-                add('L5L6', k, r[k], u, src)
+                add('L3L6', k, r[k], u, src)
 
-    for level, fn in (('L1', l1), ('L2b', l2b), ('L1L6', l1l6), ('L5', l5), ('L5L6', l5l6)):
+    for level, fn in (('L1', l1), ('L2b', l2b), ('L1L6', l1l6), ('L3', l3), ('L3L6', l3l6)):
         attempt(level, fn)
 
     with open(ACTIVE_STUDY_PATH, 'rb') as fh:
@@ -141,7 +141,7 @@ def operating_point():
         pkg = version('continuum-h-permeation')
     except Exception:                             # noqa: BLE001 -- not installed: run from the tree
         pkg = None
-    properties = {k: record5.get(k) for k in ('D_metal', 'K_s_metal', 'D_ox', 'K_ox')}
+    properties = {k: record3.get(k) for k in ('D_metal', 'K_s_metal', 'D_ox', 'K_ox')}
     facts = {
         'study_name': ACTIVE_STUDY_NAME, 'study_path': str(ACTIVE_STUDY_PATH),
         'study_source': str(ACTIVE_STUDY_SOURCE), 'study_sha256': sha,

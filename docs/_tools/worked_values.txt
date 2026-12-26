@@ -30,23 +30,26 @@ L_metal/L_oxide  0.001 / 1e-06 m
   flux_total                 1.243200e-07
   flux_intact_contribution   7.373283e-08
   flux_defect_contribution   5.058720e-08
+  flux_intact_per_area       7.523759e-08
+  flux_defect_per_area       2.529360e-06
+  defect_enhancement_factor  1.652366e+00
+  P_interface_intact         3.022567e+01
+  dominant_path              intact_oxide
+  regime                     oxide_limited/regime_intact_oxide
   PRF                        3.481014e+01
   PRF_perfect                5.751910e+01
 
-[L4 microstructure] defective_metal.calculate_gb_enhanced_diffusivity
-  D_bulk                     2.363871e-10
-  D_eff                      2.363898e-10
-  enhancement_ratio          1.000011e+00
-  gb_enhancement_factor      1.766131e+00
-  f_gb                       1.500000e-05
-  regime                     bulk_dominated
+[L3 defect leverage against oxide thickness] same defects, thicker intact oxide
+  L_ox [m]    j_def/j_int  defect share          eta          PRF  PRF_perfect
+  1e-06        3.3618e+01      0.406911   1.6524e+00   3.4810e+01   5.7519e+01
+  4.8e-05      1.3850e+03      0.965831   2.8681e+01   9.6234e+01   2.7601e+03
+  0.0048       1.3801e+05      0.999645   2.7612e+03   9.9961e+01   2.7601e+05
 
 [L1+L6 surface kinetics] surface_kinetics.solve_steady_state_flux_L1L6
   (k_diss/K_eq are the study's *_ref values, as pinned by the smoke test)
   J_ss                       4.722188e-07
   P_int                      1.190674e+03
   theta                      5.736148e-01
-  gb_diffusivity_ratio       None
   rate_limiting              metal
 
 [permeability tiers] calculations.permeability
@@ -66,52 +69,47 @@ L_metal/L_oxide  0.001 / 1e-06 m
   old unweighted harmonic    2.379899e-16
   understated by             984x
 
-[L5 canonical wrapper] sensitivity.level3_model_wrapper on its DEFAULT_PARAMS
-  D_eff                      2.363898e-10
+[L3 canonical wrapper] sensitivity.level3_model_wrapper on its DEFAULT_PARAMS
   D_metal                    2.363871e-10
-  D_modification             1.000011e+00
   D_ox                       1.716771e-17
   K_ox                       4.383830e-02
   K_s_metal                  5.789261e-02
-  PRF                        3.481040e+01
-  P_interface                3.022497e+01
-  defect_enhancement         1.652373e+00
-  flux                       1.243205e-07
-  flux_bare_metal            4.327648e-06
-  flux_defect                5.058771e-08
+  PRF                        3.481014e+01
+  P_interface                3.022567e+01
+  defect_enhancement         1.652366e+00
+  flux                       1.243200e-07
+  flux_bare_metal            4.327598e-06
+  flux_defect                5.058720e-08
   flux_intact                7.373283e-08
-  frac_defect                4.069135e-01
-  frac_metal                 3.584121e-04
-  frac_oxide                 5.927281e-01
-  modification_factor        1.000011e+00
-  permeability               3.935292e-13
-  permeance                  3.931361e-10
+  frac_defect                4.069111e-01
+  frac_metal                 3.584218e-04
+  frac_oxide                 5.927305e-01
+  permeability               3.935276e-13
+  permeance                  3.931345e-10
   regime                     oxide
   temperature                8.730000e+02
 
-[L5+L6 canonical wrapper] sensitivity.level3L6_model_wrapper on its DEFAULT_PARAMS
-  D_eff                      2.363898e-10
+[L3+L6 canonical wrapper] sensitivity.level3L6_model_wrapper on its DEFAULT_PARAMS
   D_metal                    2.363871e-10
-  D_modification             1.000011e+00
   D_ox                       1.716771e-17
   K_eq                       2.799050e-05
   K_eq_metal                 3.349488e-03
   K_ox                       1.386289e+01
   K_s_metal                  5.789261e-02
   PRF                        nan
-  P_interface                2.827222e+01
-  Phi_transport              2.341599e-13
+  P_interface                2.827286e+01
+  Phi_transport              2.341598e-13
   eta_surf                   9.836790e-01
-  flux                       8.645070e-08
-  flux_defect                1.513947e-08
-  flux_intact                7.131123e-08
-  frac_metal                 9.158887e-02
-  frac_oxide                 8.474463e-01
-  frac_surface               6.096484e-02
+  flux                       8.645060e-08
+  flux_defect                1.513939e-08
+  flux_intact                7.131121e-08
+  frac_metal                 9.158873e-02
+  frac_oxide                 8.474467e-01
+  frac_surface               6.096455e-02
   k_diss                     1.573278e-10
   k_diss_metal               2.498430e-10
-  permeability               2.736545e-13
-  permeance                  2.733811e-10
+  permeability               2.736542e-13
+  permeance                  2.733808e-10
   regime                     oxide
   temperature                8.730000e+02
   theta                      6.220326e-01

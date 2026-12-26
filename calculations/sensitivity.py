@@ -128,11 +128,12 @@ def presets_without(presets, *drop):
     Used to take a parameter OUT of the sampled set so it can be pinned via
     run_global_lhs_scan(fixed_params=...) instead. The motivating case is
     ``temperature``: it enters D, K_s, D_ox and K_ox exponentially over 573-1273 K
-    and so monopolises the variance of log10(flux) — a dummy-parameter test on the
-    varying-T clusters put every other parameter at or below the noise floor
-    (delta ~0.09), while temperature scored ~0.5. Pinning it lets the remaining
-    parameters compete; in a T-banded probe ``H_sol_ox`` then reached 5x the floor in
-    the oxide regime and ``f_crack`` surfaced in the defect regime.
+    and so monopolises the variance of log10(flux). On an earlier version of the
+    model, a dummy-parameter test on the varying-T clusters put every other parameter
+    at or below the noise floor (delta ~0.09), while temperature scored ~0.5; pinning
+    it let the remaining parameters compete (in a T-banded probe ``H_sol_ox`` reached
+    5x the floor in the oxide regime and ``f_crack`` surfaced in the defect regime).
+    Those numbers were not re-measured on the Level 3 wrappers.
 
     >>> presets_without(REGIME_PRESETS_L3, 'temperature')
     """
@@ -287,7 +288,7 @@ def check_against_config(raise_on_fail=True, verbose=True):
     # What that costs is the whole point of a preset. A preset exists to pin a
     # parameter so a regime scan lands inside one regime; a preset that silently stops
     # pinning turns a targeted scan into an untargeted one, and every test still
-    # passes. The L3L6 presets pin 36 distinct names and the L3 presets 28, which is
+    # passes. The L3L6 presets pin 25 distinct names and the L3 presets 17, which is
     # the surface this protects.
     for label, presets, params in (('L3L6', REGIME_PRESETS, DEFAULT_PARAMS_LEVEL3L6),
                                    ('L3', REGIME_PRESETS_L3, DEFAULT_PARAMS_LEVEL3)):
@@ -637,7 +638,7 @@ def _argmax_label(fracs, rule='argmax', threshold=0.5):
 
 def assign_regime_L3(frac_oxide, frac_metal, frac_defect, rule='argmax', threshold=0.5):
     """
-    Regime label for the LEVEL 5 model (no surface kinetics).
+    Regime label for the Level 3 model (no surface kinetics).
 
     Without a surface step there are only two series resistances, so the third
     competitor is the *parallel* one: flux that bypasses the intact oxide through
@@ -701,7 +702,7 @@ def assign_regime(frac_surface, frac_oxide, frac_metal, rule='argmax', threshold
 
 
 # =============================================================================
-# MODEL WRAPPER — LEVEL 5L6
+# MODEL WRAPPER — LEVEL 3L6
 # =============================================================================
 
 def level3L6_model_wrapper(params_dict, return_full_record=False):
@@ -1063,7 +1064,7 @@ def two_sided_L3L6_wrapper(params_dict, return_full_record=False):
 
 
 # =============================================================================
-# REGIME-STRATIFIED SENSITIVITY ANALYSIS — LEVEL 5L6
+# REGIME-STRATIFIED SENSITIVITY ANALYSIS — LEVEL 3L6
 # Global LHS foundation + per-regime given-data SA (Route B).
 # Argmax regime labelling; PAWN + Borgonovo-delta on the true in-regime clusters,
 # which need no structured design and cost no extra model evaluations.
@@ -1168,9 +1169,9 @@ STUDY_STAMP_FILE = 'study.txt'
 #: written into the stamp file beside them, so a notebook cache can refuse a scan
 #: drawn under an older design instead of silently reusing it. Version 2
 #: (2026-11-26): log-uniform sampling, rate-control regime fractions, fixed
-#: interface solve. Version 3 (2026-12-26): Levels 4-5 removed, so the scans run the
-#: L3 and L3L6 wrappers on a perfect metal and no longer sample grain_size or
-#: gb_thickness. Unversioned scans are treated as version 1.
+#: interface solve. Version 3 (2026-12-26): the metal's grain boundaries were removed,
+#: so the scans run the L3 and L3L6 wrappers on a perfect metal and sample two fewer
+#: inputs (the grain size and boundary width). Unversioned scans are treated as version 1.
 SCAN_VERSION = 3
 
 
@@ -1765,9 +1766,11 @@ def size_draws_for_target(presets, regimes, target_cluster=TARGET_CLUSTER_SIZE,
     per regime against the thousands the real scan needs -- roughly 15% -- and it is
     correct for whatever study, material, temperature and preset are active.
 
-    safety : the probe yield is a binomial estimate. At the hardest preset observed
-        (surface, p ~ 0.23) a 250-draw probe has se ~ 0.027, about 12% relative, so
-        without a margin the cluster lands short about half the time.
+    safety : the probe yield is a binomial estimate. At the hardest presets measured
+        for Guo's study on 2026-12-26 (the L3 metal preset at 773 K, p ~ 0.125, and the
+        two-sided metal preset at 873 K, p ~ 0.076) a 250-draw probe has se ~ 0.021 and
+        ~ 0.017, 17% and 22% relative, so without a margin the cluster lands short about
+        half the time.
     n_max : refuse to size a run larger than this, and say why. A preset that
         targets an unreachable regime otherwise asks for a silently impossible scan.
 

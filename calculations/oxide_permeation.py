@@ -175,7 +175,7 @@ def _warn_if_extrapolating(material_data, temperature_K):
 
 def get_oxide_properties_at_T(oxide_name, temperature_K, oxides=None):
     """
-    Calculate temperature-dependent oxide properties for MODEL 1 (Levels 2-5).
+    Calculate temperature-dependent oxide properties for MODEL 1 (Levels 2-3).
 
     ``K_ox`` is the Henry-form solubility of molecular H2, mol/m³/Pa, from
     ``K_ox_henry_ref``/``H_sol_ox_henry``. It is not the Sieverts ``K_ox_ref`` that

@@ -11,8 +11,8 @@ active study see {doc}`PARAMETERS`. To change which study is active, see
 
 ## One study, one file
 
-A study is a complete physical system — a metal, an oxide, a microstructure, a
-set of defects and an operating point — and each one lives in a `study_config.py`
+A study is a complete physical system — a metal, an oxide, a set of oxide
+defects and an operating point — and each one lives in a `study_config.py`
 **inside its own study folder**, beside the notebooks that read it. That file is
 the real input file, not a pointer to one. Nothing in `calculations/` imports a
 study directly:
@@ -48,7 +48,7 @@ top to bottom, so nothing may reference a block below it.
 |---|---|
 | 1. Identity and constants | `STUDY_NAME`, `R`, `F` |
 | 2. What is being studied | `CONDITIONS`, `MODEL_OPTIONS`, `OXIDE_DEFECTS`, the `SUGGESTED_RANGES_*`, the presets, `DEFAULT_SWEEP_TEMPERATURES` |
-| 3. What the materials are | `METALS`, `OXIDES`, `MICROSTRUCTURE` |
+| 3. What the materials are | `METALS`, `OXIDES` |
 
 The split between 2 and 3 is the one to internalise. Section 3 says what a
 substance *does* at a temperature; section 2 says what wall is being built from it
@@ -70,8 +70,8 @@ You still import those names from exactly the same place — `model_config`
 re-exports everything — so nothing you write changes. What changed is that they are
 no longer yours to copy: a new study inherits them, and "a literal in the derived
 block is a bug" is now true by construction instead of by four separate checks on
-four separate copies. The copies had already drifted; the Level 5 header comment
-named Incoloy 802 in the 316L study.
+four separate copies. The copies had already drifted; one derived block's header
+comment named Incoloy 802 in the 316L study.
 ```
 
 ## Three kinds of entry
@@ -88,7 +88,7 @@ before.
   - Blocks
   - How to treat it
 * - **Measured data**
-  - `METALS`, `OXIDES`, `MICROSTRUCTURE`, `OXIDE_DEFECTS`
+  - `METALS`, `OXIDES`, `OXIDE_DEFECTS`
   - Authored by hand from the literature, each with a `reference` string. This
     is what you edit when you change material.
 * - **The scenario**
@@ -135,16 +135,13 @@ dict instead.
   - the file itself
 * - `MODEL_OPTIONS`
   - how the model is run — two switches, not data about anything
-  - `OXIDE_DEFECTS` and `DEFAULT_PARAMS_LEVEL3`, by reference
+  - `OXIDE_DEFECTS` and `DEFAULT_PARAMS_TWO_SIDED`, by reference
 * - `METALS`
   - bulk metal transport + metal-surface kinetics, per alloy
   - `calculations.oxide_permeation`, `calculations.surface_kinetics`
 * - `OXIDES`
   - bulk oxide transport + gas/oxide-surface kinetics, per oxide
   - `calculations.oxide_permeation`, `calculations.surface_kinetics`
-* - `MICROSTRUCTURE`
-  - grains and grain boundaries (Level 4)
-  - `calculations.sensitivity`, notebooks
 * - `OXIDE_DEFECTS`
   - pinhole / crack / grain-boundary bypass paths (Level 3)
   - `calculations.sensitivity`, notebooks
@@ -253,22 +250,20 @@ Check the comments before trusting the equilibrium constants: the oxide's
 metal's `K_eq_metal_ref` and `H_eq_metal` are placeholders in all but the 316L
 study. They are order-of-magnitude stand-ins, not measurements.
 
-### `MICROSTRUCTURE`
+### No metal microstructure block
 
-Level 4 inputs: `grain_size`, `gb_thickness`, `grain_shape` and `gb_type`. They set
-the grain-boundary enhancement of the metal diffusivity; see
-{doc}`theory/level4-microstructure`.
-
-There are no trap populations, lattice site density or trapping switches: trapping
-does not change the steady-state flux and was removed from the model. See
-{doc}`STEADY_STATE`.
+The metal is a perfect lattice at every level, so a study has no grain-structure
+block: no grain size, boundary thickness or boundary type. There are no trap
+populations, lattice site density or trapping switches either: trapping does not change
+the steady-state flux and was removed from the model ({doc}`STEADY_STATE`). The only
+grain boundaries a study describes are in the oxide, under `OXIDE_DEFECTS`.
 
 ### `OXIDE_DEFECTS`
 
 The Level 3 bypass paths. `components` holds the three area fractions
 (`pinholes`, `cracks`, `grain_boundaries`); `thickness_factor` sets the crack
 short-circuit, $L_{\text{crack}} = \gamma L_{\text{oxide}}$; and
-`diffusivity_factor` sets the grain-boundary enhancement,
+`diffusivity_factor` sets the oxide grain-boundary enhancement,
 $D_{\text{gb}} = \delta D_{\text{oxide}}$.
 
 `use_sieverts_pinhole` is a model *switch*, not data: it chooses whether a
@@ -280,12 +275,16 @@ but it is authored in one place only.
 ### `MODEL_OPTIONS`
 
 The two switches that say how the model is run, rather than describing anything
-physical: `use_sieverts_pinhole` and `enable_gb_enhancement`.
+physical: `use_sieverts_pinhole` (Level 3: whether a pinhole takes H₂ in by Sieverts
+equilibrium or through the metal's own surface kinetics) and
+`downstream_recombination` (the two-sided wall: whether H recombines and leaves the
+downstream metal surface at a finite rate or instantly).
 
-They were previously scattered — one inside `OXIDE_DEFECTS`, one inside
-`DEFAULT_PARAMS_LEVEL3`, alongside three trapping switches since removed — so
-answering "what does this study switch on?" meant knowing several places. The consuming dicts still
-carry the keys their solvers look up, but each is a reference to this block.
+Switches like these were previously scattered — inside `OXIDE_DEFECTS` and the flat
+parameter dicts, alongside trapping switches since removed — so answering "what does
+this study switch on?" meant knowing several places. The consuming dicts
+(`OXIDE_DEFECTS`, `DEFAULT_PARAMS_TWO_SIDED`) still carry the keys their solvers look
+up, but each is a reference to this block.
 
 ### `CONDITIONS`
 
@@ -298,7 +297,7 @@ It holds the operating point (`T_operating`, `P_upstream`, `P_downstream`,
 `L_metal`, `L_oxide`), the sweep ranges the notebooks plot over (`T_range`,
 `P_range`, `L_metal_range`, `L_oxide_range`, `defect_fraction_range`,
 `k_diss_sweep_range`), the comparison and limit values the level notebooks need
-(`defect_fractions_compare`, `defect_limit_check`, `f_gb_max`), and a **single**
+(`defect_fractions_compare`, `defect_limit_check`) and a **single**
 `n_points` count shared by every sweep. Single values and sweep bounds sit in one
 block, distinguished only by the `_range` suffix.
 
@@ -346,18 +345,13 @@ view cannot disagree with the structured one.
 `DEFAULT_PARAMS_LEVEL3L6` starts with `**DEFAULT_PARAMS_LEVEL3` and adds the ten
 surface-kinetics entries, which is what keeps the two models sharing one value
 for everything they have in common. The split mirrors the model fork described
-in {doc}`theory/two-models`.
+in {doc}`theory/two-models`. Every entry is physics: neither dict carries a switch.
 
-One entry is not physics: the flag `enable_gb_enhancement` says how to run the
-model. It is read from
-`MODEL_OPTIONS` like everything else, so even it is a reference rather than a
-literal.
-
-### `SUGGESTED_RANGES_LEVEL3` / `..._LEVEL5L6`
+### `SUGGESTED_RANGES_LEVEL3` / `..._LEVEL3L6`
 
 One `[lo, hi]` per sampled parameter. The convention is roughly ±2 decades
 around the reference value for prefactors, and physically motivated bounds for
-activation energies. `SUGGESTED_RANGES_LEVEL3L6` inherits all of the Level 5
+activation energies. `SUGGESTED_RANGES_LEVEL3L6` inherits all of the Level 3
 ranges and adds the surface block.
 
 The `T_ref_*` entries are deliberately **not** sampled: they are measurement
@@ -404,10 +398,10 @@ the default instead. Pass a small positive number rather than zero.
 
 ## The export contract
 
-A study file is valid only if it defines all thirteen names in `REQUIRED_EXPORTS`:
+A study file is valid only if it defines all twelve names in `REQUIRED_EXPORTS`:
 
 ```text
-CONDITIONS   METALS   MICROSTRUCTURE   MODEL_OPTIONS   OXIDES   OXIDE_DEFECTS   R
+CONDITIONS   METALS   MODEL_OPTIONS   OXIDES   OXIDE_DEFECTS   R
 SUGGESTED_RANGES_LEVEL3   SUGGESTED_RANGES_LEVEL3L6
 REGIME_PRESETS            REGIME_PRESETS_L3
 F   DEFAULT_SWEEP_TEMPERATURES
@@ -415,7 +409,7 @@ F   DEFAULT_SWEEP_TEMPERATURES
 
 A name is on that list for one of two reasons, and the difference matters:
 
-- **The first seven are read by the derived block in `model_config` itself.** A study
+- **The first six are read by the derived block in `model_config` itself.** A study
   missing one of these does not merely disappoint a later import — it breaks the
   derivation, so without the check you would get a bare `NameError` raised from
   inside the loader.
@@ -429,7 +423,8 @@ by an AST scan rather than maintained by hand. It grew from fifteen names to twe
 when the scan first ran, then fell to thirteen when the derived and presentation
 sections moved into `model_config`: eight names stopped being a study's
 responsibility, and `MODEL_OPTIONS` became one, since the derivation reads it
-although nothing imports it.
+although nothing imports it. It is twelve since the metal grain-structure block was
+removed with Levels 4 and 5.
 
 The loader checks the set at import and raises a `ValueError` naming both the study
 and the gap.
