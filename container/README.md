@@ -86,10 +86,11 @@ Press `Ctrl-C` in the terminal to stop.
 ```
 workspace/
 ├── calculations/          the model. Python package; do not rename.
-├── Guo_etal_2025/         316L / Cr2O3 (Guo et al. 2025)
-├── Fuerst_et_al_2024/     Hastelloy N / Cr2O3 (Fuerst et al. 2024)
-└── incoloy802_cr2o3/      Incoloy 802 / Cr2O3
+└── Guo_etal_2025/         316L / Cr2O3 (Guo et al. 2025)
 ```
+
+The 1.2.0 package's `workspace/` also held `Fuerst_et_al_2024/` (Hastelloy N) and
+`incoloy802_cr2o3/` (Incoloy 802). Those studies were archived at tag `studies-2026-final`.
 
 Each study folder is self-contained and holds the same six notebooks plus its own
 input file:

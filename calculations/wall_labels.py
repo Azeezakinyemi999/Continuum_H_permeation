@@ -51,8 +51,8 @@ import numpy as np
 
 from calculations.permeation_calc import calculate_simple_metal_flux
 # calculations.interface_solver and calculations.defective_metal are imported inside model1_paths():
-# they load the active study's config, and describe()/fitted() must import without one -- the study
-# comparison runs outside every study.
+# they load the active study's config, and describe()/fitted() must import without one, so code that
+# only names regimes can run outside every study.
 
 #: A path dominates when it carries more than this share of the wall's flux.
 DOMINANCE = 0.5

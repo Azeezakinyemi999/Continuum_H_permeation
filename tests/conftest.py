@@ -69,9 +69,6 @@ STUDIES = _discover()
 #: agree with a file whose material data had been swapped; this would not.
 KNOWN_STUDIES = {
     "Guo_etal_2025":     ("Guo_etal_2025_316L", "316L_Guo_2025"),
-    "Fuerst_et_al_2024": ("fuerst_etal_2024_model_config", "Hastelloy_N_fuerst_2024"),
-    "incoloy802_cr2o3":  ("incoloy802_cr2o3",
-                          "metal_X40_NiCrAlTi_31_19_Incoloy802_Schmidt1985"),
 }
 
 

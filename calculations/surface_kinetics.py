@@ -36,7 +36,8 @@ R = 8.314  # J/(mol·K)
 
 #: Floor of the coverage bracket. When dissociation cannot keep up with transport
 #: (ultra-low P_up, high T, weak adsorption) the steady coverage sits far below the
-#: old 1e-10 floor -- 9e-11 at 923 K and 1e-7 Pa on the Fuerst wall, 2e-13 at 1273 K
+#: old 1e-10 floor -- 9e-11 at 923 K and 1e-7 Pa on the Hastelloy N wall (a study archived at tag
+#: studies-2026-final), 2e-13 at 1273 K
 #: -- and the bracket then held no root at all.
 THETA_FLOOR = 1e-300
 

@@ -142,9 +142,10 @@ overrides the geometry.
       `K_ox_henry_ref` (1.12e-3 at 673 K) as a literal, although it is `K_ox_ref / sqrt(P_cal)`
       by definition. Compute it in `model_config.py` from `K_ox_ref` and `P_cal_henry` so the
       two cannot drift apart when either changes.
-- [ ] **Incoloy 802 `E_diss` sits on its range floor.** The Esteban 2002 default, 40.1 kJ/mol,
+- [x] **Incoloy 802 `E_diss` sits on its range floor.** The Esteban 2002 default, 40.1 kJ/mol,
       is 0.1 kJ/mol above the SA floor of 40 kJ/mol. The report recommends 40-150. Decide
       (owner's call) whether to lower the floor so the default is not at the edge.
+      **Moot (2026-12-26):** the Incoloy 802 study was archived at tag `studies-2026-final`.
 - [ ] **Isotope basis of the surface constants.** Serra & Perujo 1997 and Esteban 2002 measured
       D2. The model uses their sigma*k1 for H2 unchanged. Confirm that sigma*k1 is per D2, and
       whether a D2 -> H2 correction (e.g. sqrt(2) for a rate going as 1/sqrt(m)) is intended.
@@ -154,8 +155,8 @@ overrides the geometry.
 - [ ] **The regime presets were tuned for a model that no longer exists.** Since the oxide
       solubility split (December 2026) untargeted LHS over the default ranges mixes the regimes
       (N=300, seed 7: 316L L5 defect 58%, oxide 22%, metal 20%; L5L6 surface 49%, metal 26%,
-      oxide 25%; Hastelloy N and Incoloy 802 alike), and preset yields have fallen. Re-tune
-      the presets, and revise the pages that say the default ranges give one regime:
+      oxide 25%; Hastelloy N and Incoloy 802 alike, before they were archived at tag
+      `studies-2026-final`), and preset yields have fallen. Re-tune the 316L study's presets, and revise the pages that say the default ranges give one regime:
       `docs/sensitivity/index.md`, `01-validate.md`, `02-scan.md`, `04-target.md`,
       `docs/practical.md`, `docs/how-to/sensitivity-analysis.md`, figure 18
       (`docs/figures/make_figures.py`, `captions.md`) and the `sensitivity_regime_L5L6.ipynb`
@@ -202,7 +203,9 @@ overrides the geometry.
       `T_range` starts 450 K below it. Extrapolating an Arrhenius fit downward is the
       least forgiving direction. Now that each study is explicitly independent, each
       needs an operating point chosen for its own material — or an explicit note that
-      the extrapolation is intended.
+      the extrapolation is intended. **2026-12-26:** the Hastelloy N and Incoloy 802 studies
+      were archived at tag `studies-2026-final`; what remains is 316L, 50 K above its
+      metal's ceiling.
 - [x] **The L6 activation-energy extraction was contaminated by borderline points.**
       Diagnosed and fixed: the Arrhenius fit accepted any point classified "pure
       surface" at a 90% threshold, but the remaining 10% belongs to a path whose

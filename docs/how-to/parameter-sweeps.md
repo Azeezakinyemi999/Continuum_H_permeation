@@ -7,9 +7,9 @@ between the two pressure exponents the tables report: the **regime $n$** and the
 **net $n$**.
 
 The notebooks are `effect-of-temperature.ipynb`, `effect-of-pressure.ipynb`,
-`effect-of-thickness.ipynb` and `effect-of-pinholes.ipynb`, in `Guo_etal_2025/`,
-`Fuerst_et_al_2024/` and `incoloy802_cr2o3/`. Every value they use comes from the
-study's own `study_config.py`, so the same notebook gives each study's curves.
+`effect-of-thickness.ipynb` and `effect-of-pinholes.ipynb`, in `Guo_etal_2025/`. Every
+value they use comes from the study's own `study_config.py`, so a copy in another study
+folder gives that study's curves.
 
 ## What the four notebooks sweep
 

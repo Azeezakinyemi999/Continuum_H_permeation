@@ -156,8 +156,9 @@ def _warn_if_extrapolating(material_data, temperature_K):
 
     Both materials carry a 'temperature_range'; the metal's was called 'temp_range' and
     was read by nothing, so a metal extrapolation was silent while an oxide one warned.
-    Two of the three studies operate 150 K BELOW their metal's measured floor, which is
-    the least forgiving direction for an Arrhenius extrapolation.
+    The 316L study operates 50 K above its metal's measured ceiling; the Hastelloy N and
+    Incoloy 802 studies, archived at tag studies-2026-final, ran 150 K below their metals'
+    floor, the least forgiving direction for an Arrhenius extrapolation.
 
     print(), not warnings.warn: the model is usually called with warnings silenced, and
     an extrapolation is exactly what should still get through. A material with no window
@@ -236,7 +237,7 @@ def get_metal_properties_at_T(metal_name, temperature_K, metals=None):
     Parameters
     ----------
     metal_name : str
-        Name of metal (e.g., 'Incoloy800')
+        Name of metal (e.g., '316L_Guo_2025')
     temperature_K : float
         Temperature in Kelvin
     metals : dict, optional

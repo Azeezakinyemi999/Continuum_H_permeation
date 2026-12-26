@@ -67,34 +67,6 @@ RTOL = 1e-9
 T = 700.0
 
 REFERENCE = {
-    'incoloy802_cr2o3': {
-        'metal_name':           'metal_X40_NiCrAlTi_31_19_Incoloy802_Schmidt1985',
-        'oxide_name':           'Cr2O3_sample4',
-        'L1_flux':              2.018954462906126e-07,
-        'L2b_flux':             3.2396066100398166e-10,
-        'L2b_P_interface':      0.25747288869895163,
-        'L2b_resistance_ratio': 194194.70343545688,
-        'L1L6_J_ss':            2.0043092333679876e-07,
-        'L1L6_P_int':           98554.48822408247,
-        'L1L6_theta':           0.9084874362963209,
-        'L1L6_rate_limiting':   'metal',
-        'micro_D_eff':          2.1281610596883615e-11,
-        'micro_overall_factor': 1.0001993981818529,
-    },
-    'fuerst_etal_2024_model_config': {
-        'metal_name':           'Hastelloy_N_fuerst_2024',
-        'oxide_name':           'Cr2O3_sample4',
-        'L1_flux':              2.142687379990429e-06,
-        'L2b_flux':             3.2396148771136237e-10,
-        'L2b_P_interface':      0.002285962732683824,
-        'L2b_resistance_ratio': 21872622.043280803,
-        'L1L6_J_ss':            2.140628362688026e-06,
-        'L1L6_P_int':           99807.90216861428,
-        'L1L6_theta':           0.9090114222245518,
-        'L1L6_rate_limiting':   'metal',
-        'micro_D_eff':          1.9541716807994877e-10,
-        'micro_overall_factor': 1.0000549318737608,
-    },
     'Guo_etal_2025_316L': {
         'metal_name':           '316L_Guo_2025',
         'oxide_name':           'Cr2O3_sample4',
@@ -116,7 +88,7 @@ failures: list[str] = []
 # --------------------------------------------------------------------------
 # --emit: print a ready-to-paste REFERENCE block instead of asserting.
 #
-# A study with no measured values cannot pass this gate, and two of them have to be
+# A study with no measured values cannot pass this gate, and its values have to be
 # re-measured whenever the operating point changes. Rather than a second copy of the
 # model calls that could drift from the ones below, `REF` becomes a recorder: every
 # lookup hands back a sentinel and remembers its key, and close()/equal() store the

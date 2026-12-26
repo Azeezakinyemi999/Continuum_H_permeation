@@ -36,14 +36,9 @@ from calculations.wall_labels import MIXED_CONTROL, NO_DOMINANT_PATH, describe, 
 # Names
 # --------------------------------------------------------------------------------------------------
 
-#: The comparison studies, in the order of study-comparison.ipynb.
-STUDIES = ["Guo_etal_2025", "Fuerst_et_al_2024", "incoloy802_cr2o3"]
-
 #: Metal key in a study_config.py -> the alloy's name on a figure.
 ALLOY_NAMES = {
     "316L_Guo_2025": "316L",
-    "Hastelloy_N_fuerst_2024": "Hastelloy N",
-    "metal_X40_NiCrAlTi_31_19_Incoloy802_Schmidt1985": "Incoloy 802",
 }
 
 #: Model level -> what the wall is, for captions.
@@ -150,11 +145,6 @@ def regime_short(label):
 def regime_long(label):
     """The full regime name, for captions (wall_labels.describe's words)."""
     return describe(label)[0]
-
-
-def regime_fit_name(label):
-    """The regime's name as study-comparison.ipynb writes it in its fit tables ('H$_2$' -> 'H₂')."""
-    return regime_long(label).replace("$_2$", "₂")
 
 
 is_fitted = fitted

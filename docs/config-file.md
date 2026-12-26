@@ -31,9 +31,9 @@ this order:
 
 So a notebook picks up its own folder's file by virtue of running there, and
 running from the repository root — which belongs to no study — is an error rather
-than a silent default. Each study is self-contained: `Guo_etal_2025/` has nothing
-to do with `Fuerst_et_al_2024/`, and adding a study means copying a folder, not
-registering it anywhere.
+than a silent default. Each study is self-contained: a second study folder beside
+`Guo_etal_2025/` would share nothing with it, and adding a study means copying a
+folder, not registering it anywhere.
 
 The study files are **structurally identical**. They define the same names in the
 same three sections and differ only in their values, which is what lets one folder
