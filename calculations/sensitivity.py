@@ -1768,9 +1768,10 @@ def size_draws_for_target(presets, regimes, target_cluster=TARGET_CLUSTER_SIZE,
 
     safety : the probe yield is a binomial estimate. At the hardest presets measured
         for Guo's study on 2026-12-26 (the L3 metal preset at 773 K, p ~ 0.125, and the
-        two-sided metal preset at 873 K, p ~ 0.076) a 250-draw probe has se ~ 0.021 and
-        ~ 0.017, 17% and 22% relative, so without a margin the cluster lands short about
-        half the time.
+        two-sided metal preset at 873 K, p ~ 0.076, both yields over the full sized scan;
+        the 250-draw probes themselves read 0.14 and 0.056) a 250-draw probe has
+        se ~ 0.021 and ~ 0.017, 17% and 22% relative, so without a margin the cluster
+        lands short about half the time.
     n_max : refuse to size a run larger than this, and say why. A preset that
         targets an unreachable regime otherwise asks for a silently impossible scan.
 

@@ -29,7 +29,8 @@ LEVEL_4_5_NAMES = re.compile(
     r"defective_metal|metal_diffusivity|calculate_gb_enhanced_diffusivity|gb_enhancement"
     r"|MICROSTRUCTURE|microstructure_params|\bgrain_size\b|\bgb_thickness\b|\bgb_type\b"
     r"|\blevel[45](?:_L6)?\b|level5L6|level5_model|_L346|L346_v2|\bL[45]L6\b"
-    r"|DEFAULT_PARAMS_LEVEL5|SUGGESTED_RANGES_LEVEL5|REGIME_PRESETS_L5|two_sided_L5")
+    r"|DEFAULT_PARAMS_LEVEL5|SUGGESTED_RANGES_LEVEL5|REGIME_PRESETS_L5|two_sided_L5"
+    r"|\w_L5(?:L6)?\b|sa_results_L5")
 
 SOURCES = sorted([*ROOT.glob("calculations/**/*.py"), *ROOT.glob("*/study_config.py"),
                   *ROOT.glob("*/*.ipynb")])

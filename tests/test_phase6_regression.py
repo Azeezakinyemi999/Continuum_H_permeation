@@ -6,9 +6,15 @@ file, so this test does not depend on the active study's values.
 
 * Levels 1, 2a, 2b, 3 and their Level 6 variants give the same permeability row and wall label.
 * The Level 3 and Level 3+L6 SA wrappers, and the two two-sided wrappers, reproduce the old Level 5
-  wrappers run with ``enable_gb_enhancement=False``: every number to a relative 1e-12, every label
-  exactly, and a failed solve is still a failure. The only fields not compared are the ones that
-  described the grain-boundary enhancement (:data:`MICROSTRUCTURE_FIELDS`).
+  wrappers run with ``enable_gb_enhancement=False`` on every pinned row: every number to a relative
+  1e-12 and every label exactly. A row that failed still fails, with the same NaN record; only the
+  message may differ. The only fields not compared are the ones that described the grain-boundary
+  enhancement (:data:`MICROSTRUCTURE_FIELDS`).
+
+The 1e-12 holds on the pinned rows, not everywhere. The Level 3+L6 coverage is now solved by
+``solve_coverage`` with its bracket ending at 1 - 1e-10; the old Level 5+L6 path ended it at
+1 - 1e-12. Over 3,621 random draws the two agreed to 1e-12 except at the P_up = 1e7 Pa,
+T = 1273 K corner, where they differ by up to 5e-12 relative (2026-12-26 review).
 """
 import json
 import math
@@ -157,6 +163,8 @@ def test_sa_wrapper_reproduces_old_level5_with_gb_off(name, j):
     pinned = row['record']
     if 'error' in pinned:
         assert 'error' in new and new['regime'] == 'undefined', new
+        bad = differences(pinned, new, skip=MICROSTRUCTURE_FIELDS | {'error'})
+        assert not bad, bad
         return
     assert 'error' not in new, new['error']
     bad = differences(pinned, new, skip=MICROSTRUCTURE_FIELDS)
@@ -164,10 +172,17 @@ def test_sa_wrapper_reproduces_old_level5_with_gb_off(name, j):
 
 
 def test_baseline_covers_every_regime_and_a_failure():
-    """The file is only as strong as its coverage: every regime label, and a failed solve."""
+    """The file is only as strong as its coverage: every regime label, and failed solves.
+
+    Every block pins failures. The Level 3+L6 block also pins a sample whose intact path solves
+    and whose pinhole path fails, so the wrapper must fail it from ``failed_paths`` alone.
+    """
     regimes = {name: {r['record']['regime'] for r in b['rows']} for name, b in BASELINE['sa'].items()}
     assert {'oxide', 'metal', 'defect'} <= regimes['L5_as_L3']
     assert {'surface', 'oxide', 'metal'} <= regimes['L5L6_as_L3L6']
     assert {'oxide_up', 'metal', 'oxide_dn'} <= regimes['two_sided_L5_as_L3']
     assert set(sa.REGIME_LABELS_TWO_SIDED) <= regimes['two_sided_L5L6_as_L3L6']
-    assert any('error' in r['record'] for r in BASELINE['sa']['L5L6_as_L3L6']['rows'])
+    for name, block in BASELINE['sa'].items():
+        assert sum('error' in r['record'] for r in block['rows']) >= 4, name
+    assert any(r['record'].get('error', '').endswith("failed path(s): ['pinhole']")
+               for r in BASELINE['sa']['L5L6_as_L3L6']['rows'])

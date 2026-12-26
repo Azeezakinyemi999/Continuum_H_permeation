@@ -173,12 +173,23 @@ EDGES = [{'P_upstream': 0.0, 'P_downstream': 0.0},
          {'P_upstream': 1e-7, 'temperature': 573.0},
          {'P_upstream': 1e7, 'temperature': 1273.0}]
 
+#: Inputs that must fail, so every block pins a failure, Model 1 included (its in-range rows
+#: never fail). ``k_diss_metal_ref = 0`` fails only the Level 3+L6 pinhole path: the intact path
+#: still solves, so the sample must fail on that defect path alone. Some of these rows succeed
+#: in some blocks (a Model 1 wall has no metal surface kinetics), which pins that too.
+INVALID = [{'temperature': -10.0},
+           {'k_diss_metal_ref': 0.0},
+           {'f_pinhole': 0.6, 'f_crack': 0.6, 'f_gb_defect': 0.1},
+           {'D_ref': 0.0},
+           {'D_ox_ref': 0.0},
+           {'metal_thickness': 0.0}]
+
 
 def sa_block(wrapper, defaults, rows):
     base = {k: v for k, v in defaults.items() if k not in MICRO_KEYS}
     old_extra = {'enable_gb_enhancement': False}
     out = []
-    for s in rows + EDGES:
+    for s in rows + EDGES + INVALID:
         rec = wrapper({**base, **s, **old_extra}, return_full_record=True)
         out.append({'sample': s, 'record': clean(rec)})
     return {'defaults': clean(base), 'rows': out}

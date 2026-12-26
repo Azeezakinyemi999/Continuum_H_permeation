@@ -43,6 +43,16 @@ def test_nan_total_flux_is_not_labelled_surface(monkeypatch):
     assert 'crack' in rec['error']
 
 
+def test_a_failed_defect_path_fails_the_sample():
+    # No dissociation on the bare metal: the pinhole path cannot solve while the intact path
+    # still does. The solver skips the pinhole and lists it in failed_paths; summing the paths
+    # that solved would understate the flux, so the wrapper must fail the whole sample.
+    with pytest.warns(RuntimeWarning, match="failed"):
+        rec = level3L6_model_wrapper({'k_diss_metal_ref': 0.0}, return_full_record=True)
+    assert rec['regime'] == 'undefined' and np.isnan(rec['flux'])
+    assert rec['error'].endswith("failed path(s): ['pinhole']")
+
+
 def test_scan_counts_failures(capsys):
     ranges = {'f_pinhole': [1e-3, 0.99], 'f_crack': [0.2, 0.5]}
     with pytest.warns(RuntimeWarning):

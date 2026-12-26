@@ -62,8 +62,9 @@ comparison of estimator noise rather than of sensitivity. The probe costs about 
 is correct for whatever study, material, temperature and preset are active.
 
 **Why `safety = 1.15`.** The probe yield is a binomial estimate. At the hardest preset
-on the active study — the Level 3 `metal` preset at 773 K, with yield 0.14 — a 250-draw
-probe has a standard error near 0.022, about 16% relative. Without a margin the cluster
+on the active study — the Level 3 `metal` preset at 773 K, with a probe yield of 0.14
+(0.125 over the full sized scan) — a 250-draw probe has a standard error near 0.022, about
+16% relative. Without a margin the cluster
 lands short roughly half the time.
 
 **Why `n_max` refuses rather than warns.** A preset targeting an unreachable regime
