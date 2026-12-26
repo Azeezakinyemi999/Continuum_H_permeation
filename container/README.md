@@ -89,8 +89,8 @@ workspace/
 └── Guo_etal_2025/         316L / Cr2O3 (Guo et al. 2025)
 ```
 
-The 1.2.0 image also shipped `Fuerst_et_al_2024/` (Hastelloy N) and `incoloy802_cr2o3/`
-(Incoloy 802). Those studies were archived at tag `studies-2026-final`.
+The 1.2.0 package's `workspace/` also held `Fuerst_et_al_2024/` (Hastelloy N) and
+`incoloy802_cr2o3/` (Incoloy 802). Those studies were archived at tag `studies-2026-final`.
 
 Each study folder is self-contained and holds the same six notebooks plus its own
 input file:

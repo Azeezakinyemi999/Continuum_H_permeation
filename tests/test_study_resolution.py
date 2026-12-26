@@ -194,15 +194,17 @@ def test_guard_rejects_the_env_var_route():
 # --------------------------------------------------------------------------
 
 def test_load_study_does_not_change_the_active_one(second_study):
+    """Read through the module after the call: names imported before it would show the
+    active study as it was, whatever load_study did to it."""
     proc = run_py(
-        "from calculations.config.model_config import load_study, ACTIVE_STUDY_NAME, METALS\n"
-        f"other = load_study({str(second_study)!r})\n"
-        "print(ACTIVE_STUDY_NAME, other.STUDY_NAME, sorted(METALS)[0], sorted(other.METALS)[0])",
+        "import calculations.config.model_config as mc\n"
+        f"other = mc.load_study({str(second_study)!r})\n"
+        "print(mc.ACTIVE_STUDY_NAME, other.STUDY_NAME, ','.join(mc.METALS), ','.join(other.METALS))",
         cwd=ROOT / "Guo_etal_2025")
     assert proc.returncode == 0, proc.stderr
-    active, other, active_metal, other_metal = proc.stdout.split()
-    assert (active, active_metal) == ("Guo_etal_2025_316L", "316L_Guo_2025")
-    assert (other, other_metal) == ("second_study", "316L_second_study")
+    active, other, active_metals, other_metals = proc.stdout.split()
+    assert (active, active_metals) == ("Guo_etal_2025_316L", "316L_Guo_2025")
+    assert (other, other_metals) == ("second_study", "316L_second_study")
 
 
 def test_load_study_enforces_the_same_contract(tmp_path):

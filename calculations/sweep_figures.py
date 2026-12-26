@@ -42,7 +42,7 @@ SWEEP_AXES = {
     "pinholes": (r"Pinhole area fraction $f$", True, "pinhole area fraction", "", 1.0),
 }
 UNITS_TEX = {UNITS_SIEVERTS: r"mol m$^{-1}$ s$^{-1}$ Pa$^{-1/2}$", UNITS_HENRY: r"mol m$^{-1}$ s$^{-1}$ Pa$^{-1}$"}
-MERGE_WORD = {"3T": "temperatures", "3P": "pressures", "studies": "alloys", "op": "conditions"}
+MERGE_WORD = {"3T": "temperatures", "3P": "pressures", "op": "conditions"}
 #: The thickness sweeps of a notebook figure row, as sweep keys.
 THICKNESS_KEYS = {"oxide": "oxide-thickness", "metal": "metal-thickness", "total": "total-thickness"}
 
@@ -363,7 +363,7 @@ def _range_words(d, sweep_key):
 
 def _conditions(d, sweep_key, variant, layers, P_down, own):
     """Caption words for what was held fixed, read from the curves themselves; `own` names a curve
-    when a held value differs between curves ('alloy': 'each alloy at its own temperature')."""
+    when a held value differs between curves ('curve': 'each curve at its own temperature')."""
     def one(col, fmt, what):
         vals = np.unique(np.round(d[col].dropna().to_numpy(dtype=float), 12))
         return fmt(vals[0]) if len(vals) == 1 else f"each {own} at its own {what}"
@@ -396,9 +396,8 @@ def _caption(level, sweep_key, qty, d, groups, phi_units, variant, alloy, P_down
     n_pts = d.groupby("series").size()
     each = " each" if len(n_pts) > 1 else ""
     n_txt = f"{n_pts.iloc[0]} points{each}" if n_pts.nunique() == 1 else "points per curve as computed"
-    own = "alloy" if variant == "studies" else "curve"
-    who = (f" for {hs.tex_join([str(n).replace(' ', '~') for n in dict.fromkeys(d.series)])}" if variant == "studies"
-           else (f" ({alloy.replace(' ', '~')})" if alloy else ""))
+    own = "curve"
+    who = f" ({alloy.replace(' ', '~')})" if alloy else ""
     fit_kind = "Arrhenius fits" if sweep_key == "temperature" else "power-law fits"
     multi = d.series.nunique() > 1
     text = (f"{_quantity_words(qty, phi_units)} through {hs.level_wall(level)}{who}, against "
@@ -428,7 +427,7 @@ def sweep_panels(sweep_key, level, curves, phi_units, P_down, variant="op", allo
 
     sweep_key: 'temperature', 'pressure', 'oxide-thickness', 'metal-thickness', 'total-thickness' or
     'pinholes'; curves: ``curve(...)`` records, one per curve; variant: 'op' (one curve at the
-    operating point), '3T' or '3P' (three temperatures or pressures), 'studies' (one curve per alloy);
+    operating point), '3T' or '3P' (three temperatures or pressures);
     alloy: the alloy's name, for the caption. Returns [] when no curve has a point; a quantity with no
     finite, positive value (all zero or undefined) gets no figure."""
     curves = [c for c in curves if c is not None and len(c["x_si"])]

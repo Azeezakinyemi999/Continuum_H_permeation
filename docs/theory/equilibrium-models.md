@@ -114,7 +114,7 @@ therefore carries a separate pair of metal-surface constants,
 Whether to model that surface kinetically at all is a configuration choice:
 
 ```python
-OXIDE_DEFECTS['use_sieverts_pinhole']   # False in all three studies
+OXIDE_DEFECTS['use_sieverts_pinhole']   # False in the 316L study
 ```
 
 - `False` — the pinhole's metal surface gets finite-rate kinetics from

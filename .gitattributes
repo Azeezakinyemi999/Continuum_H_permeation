@@ -10,7 +10,7 @@
 /calculations/** -export-ignore
 /LICENSE -export-ignore
 
-# The effect-of sweep notebooks and the study comparison are committed WITHOUT their outputs.
+# The effect-of sweep notebooks and the two-sided SA notebook are committed WITHOUT their outputs.
 # Their figures are regenerable (the *-results/ folders are already gitignored for that reason),
 # and a full re-run rewrites ~190 MB of embedded images, which would land in the history again on
 # every commit. The working copy keeps its outputs; only the committed blob is stripped.

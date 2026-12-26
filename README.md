@@ -221,7 +221,7 @@ notebooks and a `study_config.py` in it — is documented in
 
 Two more studies and the comparison across all three were removed after tag
 [`studies-2026-final`](https://github.com/comocheng/Continuum_H_permeation/tree/studies-2026-final),
-the last commit with all of them and with Levels 4 and 5. Check that tag out to run them:
+the last commit with all of them. Check that tag out to run them:
 
 | Folder at the tag | System |
 |---|---|
@@ -229,8 +229,9 @@ the last commit with all of them and with Levels 4 and 5. Check that tag out to 
 | `incoloy802_cr2o3/` | Incoloy 802 (X40 NiCrAlTi 31/19) / Cr₂O₃, after Schmidt et al. 1985 and Esteban et al. 2002 |
 | `Comparisons/` | `study-comparison.ipynb`: the three studies side by side |
 
-Their results, which git never held, are kept in one zip per folder with a manifest of
-the code that made them.
+Their results, which git never held, are archived as one zip per folder, each with a
+manifest of the code that made its files. They are not public yet; ask the repository
+owner for them.
 
 ---
 

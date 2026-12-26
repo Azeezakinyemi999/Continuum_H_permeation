@@ -306,8 +306,8 @@ The metal's $k_{recomb} = 1.729\times10^{-8}$ equals the bulk-form $k_d/K_s^2 = 
 and $E_{recomb} = 35.7$ kJ mol$^{-1} = E_d - 2H_s$.
 
 The 316L metal "coverage" is therefore the subsurface concentration in disguise:
-$\theta/(1-\theta) = C/(1\ \mathrm{mol\,m^{-3}})$. The other two studies label these
-constants PLACEHOLDER.
+$\theta/(1-\theta) = C/(1\ \mathrm{mol\,m^{-3}})$. The Hastelloy N and Incoloy 802 studies
+(archived at tag `studies-2026-final`) labelled these constants PLACEHOLDER.
 
 ## 6.5 Putting Cantera results into Model 2 (bare metal)
 
@@ -594,8 +594,8 @@ surface_subsurface/
   `calculations.config.model_config`: `get_surface_kinetics_from_config`, for the
   existing study constants.
 - **A study must be named before importing `calculations`.** This folder has no
-  `study_config.py`, so set `MHI_STUDY=Application/study_config.py` (or another study
-  folder) before the import, or it raises.
+  `study_config.py`, so set `PERMEATION_STUDY=Guo_etal_2025/study_config.py` (or another
+  study folder) before the import, or it raises.
 - **Branch.** The folder works on `main` or on a branch. A branch keeps `main` clean
   until the results show whether anything should move into `calculations/`.
 

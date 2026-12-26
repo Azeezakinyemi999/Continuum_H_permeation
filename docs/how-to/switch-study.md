@@ -10,11 +10,13 @@ Incoloy 802 (`incoloy802_cr2o3/`) studies are at tag `studies-2026-final`.
 
 ## How the study is chosen
 
-`calculations/config/model_config.py` takes the first of these that exists:
+`calculations/config/model_config.py` takes the first of these that is set:
 
 1. `$PERMEATION_STUDY`, a path to a `study_config.py`. A relative path resolves from the
-   repository root, not from the working directory.
-2. A `study_config.py` in the working directory or one of its parents.
+   repository root, not from the working directory. A path that names no file is an error;
+   it does not fall back to the folder.
+2. A `study_config.py` in the working directory or one of its parents, up to the
+   repository root. Outside the repository this step finds nothing.
 
 There is no default. A run from the repository root that names no study raises, and lists
 the studies it can see. The choice is printed on stderr at import;
@@ -26,8 +28,9 @@ PERMEATION_STUDY=Guo_etal_2025/study_config.py python your_script.py
 ```
 
 Each notebook calls `assert_study_is_local()` in its first cell. It fails unless the study
-came from the notebook's own folder, so a kernel started in the wrong directory stops
-instead of computing another study.
+came from the `study_config.py` of the working directory itself, not from a parent folder
+or `$PERMEATION_STUDY`, so a kernel started in the wrong directory stops instead of
+computing another study. Start the kernel in the notebook's own folder.
 
 ```{important}
 **Restart the kernel after changing study.** The study is bound at import time:

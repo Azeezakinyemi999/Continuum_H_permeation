@@ -227,7 +227,7 @@ be replaced when the studies are redone.
 
 `sensitivity_regime_two_sided.ipynb` (Model 2, isothermal at 873 K, 32 sampled
 parameters, 3,150–3,500 rows per regime cluster) gave the same picture in all three
-studies:
+studies, the two archived ones included:
 
 - Inside the `oxide_dn` and `surface_dn` clusters, a downstream parameter was the top
   driver of log flux: `oxide_thickness_dn` at 3.2–4.4× the dummy-parameter noise floor,

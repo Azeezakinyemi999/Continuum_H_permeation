@@ -88,7 +88,7 @@ failures: list[str] = []
 # --------------------------------------------------------------------------
 # --emit: print a ready-to-paste REFERENCE block instead of asserting.
 #
-# A study with no measured values cannot pass this gate, and two of them have to be
+# A study with no measured values cannot pass this gate, and its values have to be
 # re-measured whenever the operating point changes. Rather than a second copy of the
 # model calls that could drift from the ones below, `REF` becomes a recorder: every
 # lookup hands back a sentinel and remembers its key, and close()/equal() store the
