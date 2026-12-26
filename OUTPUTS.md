@@ -61,6 +61,25 @@ With `return_full_record=True`, adds 2 more: `system_rate_limiting`, `dominant_p
 
 > ⚠️ Two things the verification run surfaced. `PRF` returns **NaN** from the L5L6 wrapper at default parameters (it is finite from L5). And `T_operating = 873 K` sits just below the GB-enhancement data range `[873.1, 1273.2] K`, so every default L5/L5L6 call emits an extrapolation warning from [`gb_enhancement_factor`](https://github.com/Azeezakinyemi999/Continuum_H_permeation/blob/main/calculations/defective_metal.py).
 
+### `two_sided_model_wrapper(params_dict, model=1|2)` → 20 keys
+
+[`sensitivity.py`](https://github.com/Azeezakinyemi999/Continuum_H_permeation/blob/main/calculations/sensitivity.py) — the two-sided wall (`calculations/two_sided.py`). Columns combination unless stated.
+
+| Key | Units | Meaning |
+|---|---|---|
+| `flux` | mol m⁻² s⁻¹ | columns flux: no sideways diffusion in the metal (lower bound) |
+| `flux_mixed` | mol m⁻² s⁻¹ | mixed flux: infinitely fast sideways diffusion (upper bound) |
+| `spread_ratio` | – | `flux_mixed / flux`, the width of the bracket |
+| `permeability`, `permeance` | as L5 | apparent, over metal + both oxides |
+| `PRF`, `flux_bare_metal` | –, mol m⁻² s⁻¹ | same wall and gases with both oxides removed |
+| `frac_surface_up`, `frac_oxide_up`, `frac_metal`, `frac_oxide_dn`, `frac_surface_dn` | – | degrees of rate control (sum to 1) |
+| `frac_defect_up`, `frac_defect_dn` | – | share of the flux through columns with a defect on that face |
+| `P_interface_up`, `P_interface_dn` | Pa | $s^2$ at each metal face, intact/intact column |
+| `D_eff`, `D_modification`, `temperature` | | as L5 |
+| `regime` | – | argmax of the five `frac_*` steps |
+
+With `return_full_record=True`, adds `dominant_column` (e.g. `intact/pinhole`).
+
 ---
 
 ## 2. `permeation_calc.py` — bulk transport (Levels 1–4)

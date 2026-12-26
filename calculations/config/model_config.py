@@ -128,6 +128,15 @@ REQUIRED_EXPORTS = frozenset({
     'DEFAULT_SWEEP_TEMPERATURES',
 })
 
+# Names a study MAY define; the DERIVED block below supplies a fallback for each, so a
+# study written before they existed still loads. All belong to the two-sided wall
+# (calculations/two_sided.py); CONDITIONS['L_oxide_downstream'] and
+# MODEL_OPTIONS['downstream_recombination'] are optional in the same way.
+OPTIONAL_EXPORTS = frozenset({
+    'OXIDE_DOWNSTREAM', 'OXIDE_DEFECTS_DOWNSTREAM',
+    'SUGGESTED_RANGES_TWO_SIDED', 'REGIME_PRESETS_TWO_SIDED',
+})
+
 
 def _resolve_path(value):
     """A study path as given, resolved from the REPO ROOT when relative.
@@ -434,6 +443,60 @@ DEFAULT_PARAMS_LEVEL5L6 = {
     'H_eq_metal':          _SA_MS['H_eq_metal'],        # J/mol
     'T_ref_surface_metal': _SA_MS['T_ref'],             # K
 }
+
+# -----------------------------------------------------------------------------
+# TWO-SIDED WALL defaults — calculations/two_sided.py via
+# sensitivity.two_sided_model_wrapper.
+#
+# Every study key read here is OPTIONAL. A study written before the two-sided wall
+# existed gets a bare downstream face (L_oxide_downstream = 0), downstream defects equal
+# to the upstream ones, the upstream oxide on the downstream face, and
+# finite downstream recombination. That is the Levels 1-6 wall, except that in Model 2
+# the downstream surface has finite kinetics ('instant' restores the old boundary).
+#
+# The upstream face keeps the Level 5L6 names; the downstream oxide has the same names
+# with the suffix _dn. Each gas is its H2 partial pressure only (P_upstream,
+# P_downstream); other gases are not modelled (see docs/theory/two-sided-wall.md).
+# -----------------------------------------------------------------------------
+
+OXIDE_DOWNSTREAM = globals().get('OXIDE_DOWNSTREAM') or ACTIVE_OXIDE
+
+OXIDE_DEFECTS_DOWNSTREAM = globals().get('OXIDE_DEFECTS_DOWNSTREAM') or OXIDE_DEFECTS
+
+_SA_OD  = OXIDES[OXIDE_DOWNSTREAM]
+
+_SA_ODS = _SA_OD['surface_kinetics']
+
+_SA_DCD = OXIDE_DEFECTS_DOWNSTREAM['components']
+
+DEFAULT_PARAMS_TWO_SIDED = {
+    **DEFAULT_PARAMS_LEVEL5L6,
+    # Downstream oxide: transport  (OXIDES[OXIDE_DOWNSTREAM])
+    'oxide_thickness_dn': CONDITIONS.get('L_oxide_downstream', 0.0),   # m; 0 = bare
+    'D_ox_ref_dn':    _SA_OD['D_ox_ref'],
+    'E_D_ox_dn':      _SA_OD['E_D_ox'],
+    'K_ox_ref_dn':    _SA_OD['K_ox_ref'],
+    'H_sol_ox_dn':    _SA_OD['H_sol_ox'],
+    'T_ref_oxide_dn': _SA_OD['T_ref'],
+    # Downstream oxide: defects  (OXIDE_DEFECTS_DOWNSTREAM)
+    'f_pinhole_dn':   _SA_DCD.get('pinholes', 0.0),
+    'f_crack_dn':     _SA_DCD.get('cracks', 0.0),
+    'f_gb_defect_dn': _SA_DCD.get('grain_boundaries', 0.0),
+    'crack_thickness_factor_dn': OXIDE_DEFECTS_DOWNSTREAM.get('thickness_factor', 0.1),
+    'gb_diffusivity_factor_dn':  OXIDE_DEFECTS_DOWNSTREAM.get('diffusivity_factor', 10.0),
+    # Downstream oxide: surface kinetics (Model 2)
+    'k_diss_ref_dn':    _SA_ODS['k_diss_ref'],
+    'E_diss_dn':        _SA_ODS['E_diss'],
+    'K_eq_ref_dn':      _SA_ODS['K_eq_ref'],
+    'H_eq_dn':          _SA_ODS['H_eq'],
+    'T_ref_surface_dn': _SA_ODS['T_ref'],
+    # 'finite' or 'instant' (Model 2 downstream surface)
+    'downstream_recombination': MODEL_OPTIONS.get('downstream_recombination', 'finite'),
+}
+
+SUGGESTED_RANGES_TWO_SIDED = globals().get('SUGGESTED_RANGES_TWO_SIDED') or {}
+
+REGIME_PRESETS_TWO_SIDED = globals().get('REGIME_PRESETS_TWO_SIDED') or {}
 
 # =============================================================================
 # HELPER FUNCTIONS

@@ -24,3 +24,4 @@
 # tests/test_committed_notebooks.py then fails on the staged copies.
 */effect-of-*.ipynb                 filter=strip-outputs
 Comparisons/study-comparison.ipynb  filter=strip-outputs
+*/sensitivity_regime_two_sided.ipynb filter=strip-outputs

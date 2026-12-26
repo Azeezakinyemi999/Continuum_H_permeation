@@ -588,11 +588,12 @@ def test_required_exports_covers_everything_actually_imported():
     ImportError or KeyError — the exact failure the check exists to prevent. Five
     names were missing when this test was written.
     """
-    from calculations.config.model_config import REQUIRED_EXPORTS
+    from calculations.config.model_config import REQUIRED_EXPORTS, OPTIONAL_EXPORTS
 
     imported = model_config_imports()
     provided = study_namespace("Guo_etal_2025")
-    needed = {n for n in imported if n in provided}
+    # OPTIONAL_EXPORTS have a fallback in model_config, so a study may omit them
+    needed = {n for n in imported if n in provided} - set(OPTIONAL_EXPORTS)
     missing = sorted(needed - set(REQUIRED_EXPORTS))
     assert not missing, (
         "REQUIRED_EXPORTS is short of: "

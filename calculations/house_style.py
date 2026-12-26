@@ -100,6 +100,11 @@ SA_REGIME_STYLE = {
     "metal": (COLOURS["blue"], "o", "Metal-limited"),
     "surface": (COLOURS["green"], "P", "Surface-limited"),
     "defect": (COLOURS["orange"], "D", "Defect-dominated"),
+    # two-sided wall (calculations/two_sided.py): each face has its own oxide and surface
+    "oxide_up": (COLOURS["vermilion"], "s", "Upstream-oxide-limited"),
+    "oxide_dn": (COLOURS["purple"], "v", "Downstream-oxide-limited"),
+    "surface_up": (COLOURS["green"], "P", "Upstream-surface-limited"),
+    "surface_dn": (COLOURS["sky"], "X", "Downstream-surface-limited"),
 }
 
 def level_style(level):

@@ -73,9 +73,14 @@ calibration that follows from it.
 | 3+L6 | defective oxide + surface | 2 |
 | 4+L6 | defective metal + oxide + surface | 2 |
 | 5+L6 | full system + surface | 2 |
+| two-sided, `model=1` | an oxide (or none) on each face | 1 |
+| two-sided, `model=2` | the same, with surface kinetics on both faces | 2 |
 
 Levels 1 and 4 model bare metal with no oxide at all, so they sit in Model 1 by
 numbering only — nothing in them depends on the oxide's sorption law.
+
+The two-sided wall ({doc}`two-sided-wall`) is built in both models and inherits the fork:
+its `model=1` and `model=2` results are no more comparable than L5 and L5L6 are.
 
 ## What may be compared with what
 

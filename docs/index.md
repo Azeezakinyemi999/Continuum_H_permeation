@@ -151,6 +151,7 @@ theory/level3-defective-oxide
 theory/level4-microstructure
 theory/level5-full-system
 theory/level6-surface-kinetics
+theory/two-sided-wall
 ```
 
 ```{toctree}

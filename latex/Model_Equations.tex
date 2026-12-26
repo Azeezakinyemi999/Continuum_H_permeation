@@ -848,6 +848,40 @@ system-level rate-limiting step is taken from the path that dominates the
 total flux (or reported as \emph{mixed} if no path contributes more than
 70\%).
 
+% ----------------------------------------------------------------------------
+\subsection{Two-sided wall: an oxide on each face}
+% ----------------------------------------------------------------------------
+\noindent\textit{Code:} \texttt{calculations/two\_sided.py}
+(\texttt{solve\_stack}, \texttt{solve\_columns}, \texttt{solve\_mixed});
+SA wrapper \texttt{sensitivity.two\_sided\_model\_wrapper}. Both models.
+
+With $s$ the $\sqrt{P}$-equivalent of the metal-face concentration ($C=\Ks s$), one
+column of wall carries
+\begin{equation}
+  J = j_{\mathrm{up}}(s_1) = \beta\,(s_1 - s_2) = -\,j_{\mathrm{dn}}(s_2),
+  \label{eq:twosided}
+\end{equation}
+where $j(s)$ is the flux into the metal from that face's gas, the same function
+on both faces. Model 1: $j = A(P - s^2)$ for an oxide path ($A/\gamma$ crack,
+$\psi A$ oxide GB) and $s = \sqrt{P}$ for a pinhole or bare face. Model 2:
+with $t=\theta/(1-\theta)$, $a=\kdiss P$, $c=\kdiss/\Keq$,
+\begin{equation}
+  J_{\mathrm{surf}} = \frac{a - c\,t^2}{(1+t)^2},\qquad
+  g = \frac{t}{\sqrt{\Keq}},\qquad
+  j = J_{\mathrm{surf}} = \alpha\,(g - s),
+  \label{eq:twosidedsurf}
+\end{equation}
+and a pinhole has $g = s$ with the metal's own kinetics. Each gas is its H$_2$
+partial pressure only; other gases are not modelled. Defects on the two faces bracket the flux:
+\begin{equation}
+  J_{\mathrm{columns}} = \sum_{u,d} f_{u,\mathrm{up}} f_{d,\mathrm{dn}}\,J_{\mathrm{stack}}(u,d)
+  \;\le\; J \;\le\;
+  J_{\mathrm{mixed}}:\ \ \sum_k f_k\,j_k(s_1) = \beta(s_1-s_2) = -\sum_k f_k\,j_k(s_2).
+  \label{eq:twosidedbounds}
+\end{equation}
+Degrees of rate control: $X_i = r_i/\sum r$ with $r_{\mathrm{face}} = -\,ds/dJ$
+and $r_{\mathrm{metal}} = 1/\beta$, flux-weighted over the columns.
+
 % ============================================================================
 \section{Parameter values and sources}
 \label{sec:parameters}

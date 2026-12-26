@@ -318,9 +318,10 @@ def _save_sites(nb_path):
             else:
                 continue
             ln = call.lineno
-            loops = {n.target.id for n in ast.walk(tree)
-                     if isinstance(n, ast.For) and isinstance(n.target, ast.Name)
-                     and n.lineno <= ln <= (n.end_lineno or n.lineno)}
+            # every name a loop binds, including tuple targets (`for model, name in ...`)
+            loops = {t.id for n in ast.walk(tree)
+                     if isinstance(n, ast.For) and n.lineno <= ln <= (n.end_lineno or n.lineno)
+                     for t in ast.walk(n.target) if isinstance(t, ast.Name)}
             # a save inside a function may name that function's parameters: they are bound when it runs
             params = {a.arg for n in ast.walk(tree)
                       if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))

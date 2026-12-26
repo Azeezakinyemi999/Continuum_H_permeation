@@ -24,6 +24,7 @@ from calculations.config.model_config import (
     DEFAULT_PARAMS_LEVEL5, DEFAULT_PARAMS_LEVEL5L6,
     SUGGESTED_RANGES_LEVEL5, SUGGESTED_RANGES_LEVEL5L6,
     REGIME_PRESETS, REGIME_PRESETS_L5,
+    DEFAULT_PARAMS_TWO_SIDED, SUGGESTED_RANGES_TWO_SIDED, REGIME_PRESETS_TWO_SIDED,
 )
 
 
@@ -100,6 +101,24 @@ SCAN_LABEL_FIELDS_L5 = ['regime', 'regime_hierarchy', 'dominant_path']
 # operating point.
 REGIME_SA_METRICS_L5 = ['flux', 'permeability', 'PRF']
 LOG_METRICS_L5       = ('flux', 'permeability', 'PRF')   # PRF spans decades too
+
+# --- Two-sided wall (calculations/two_sided.py) --------------------------------
+# Regimes are the five series steps in wall order; the frac_* are their degrees of
+# rate control and sum to 1. Defect bypass is reported separately per face
+# (frac_defect_up / _dn): in the columns picture a bypassed face hands its share to
+# the other steps rather than forming a regime of its own.
+REGIME_LABELS_TWO_SIDED = ('surface_up', 'oxide_up', 'metal', 'oxide_dn', 'surface_dn')
+SCAN_OUTPUT_FIELDS_TWO_SIDED = [
+    'flux', 'flux_mixed', 'spread_ratio', 'permeability', 'permeance', 'PRF',
+    'flux_bare_metal',
+    'frac_surface_up', 'frac_oxide_up', 'frac_metal', 'frac_oxide_dn', 'frac_surface_dn',
+    'frac_defect_up', 'frac_defect_dn', 'P_interface_up', 'P_interface_dn', 'D_eff',
+]
+SCAN_LABEL_FIELDS_TWO_SIDED = ['regime', 'dominant_column']
+# spread_ratio is the width of the columns/mixed bracket: how much sideways
+# diffusion in the metal could matter.
+REGIME_SA_METRICS_TWO_SIDED = ['flux', 'PRF', 'spread_ratio']
+LOG_METRICS_TWO_SIDED       = ('flux', 'PRF', 'spread_ratio')
 
 
 def presets_without(presets, *drop):
@@ -276,6 +295,30 @@ def check_against_config(raise_on_fail=True, verbose=True):
                 problems.append(
                     f"{label} '{reg}' preset pins {k!r}, which is not a "
                     f"{label} parameter — it would be silently ignored, not applied")
+
+    # 5. the two-sided wall: the same guarantees for its own defaults, ranges and
+    # presets (its wrapper rejects unknown keys too, but at scan time, row by row).
+    for k, v in DEFAULT_PARAMS_TWO_SIDED.items():
+        if isinstance(v, (list, tuple)):
+            problems.append(f"two-sided: {k} is a {type(v).__name__} ({v!r}) — expected a scalar")
+    for k, (lo, hi) in SUGGESTED_RANGES_TWO_SIDED.items():
+        if k not in DEFAULT_PARAMS_TWO_SIDED:
+            problems.append(f"two-sided: {k} is swept but has no default")
+            continue
+        v = DEFAULT_PARAMS_TWO_SIDED[k]
+        # a default of 0 (no downstream oxide, no water) is a valid switch-off
+        # that a log range cannot contain, so it is not a problem
+        if isinstance(v, (int, float)) and not isinstance(v, bool) and v != 0:
+            if not (lo <= v <= hi):
+                problems.append(f"two-sided: default {k}={v:g} lies OUTSIDE its sweep "
+                                f"range [{lo:g}, {hi:g}]")
+    for k in set(SUGGESTED_RANGES_TWO_SIDED) & set(SUGGESTED_RANGES_LEVEL5L6):
+        if list(SUGGESTED_RANGES_TWO_SIDED[k]) != list(SUGGESTED_RANGES_LEVEL5L6[k]):
+            problems.append(f"two-sided and L5L6 disagree on the range of {k}")
+    for reg, block in REGIME_PRESETS_TWO_SIDED.items():
+        for k in sorted(set(block) - set(DEFAULT_PARAMS_TWO_SIDED)):
+            problems.append(f"two-sided '{reg}' preset pins {k!r}, which is not a "
+                            f"two-sided parameter")
 
     if verbose:
         if problems:
@@ -914,6 +957,165 @@ def level5L6_model_wrapper(params_dict, return_full_record=False):
 
 
 # =============================================================================
+# MODEL WRAPPER — TWO-SIDED WALL (calculations/two_sided.py)
+# =============================================================================
+
+def _two_sided_inputs(full_params, model):
+    """Flat parameter dict -> (gas_up, gas_dn, face_up, face_dn, metal, T, D_lattice).
+
+    Shared by the wrapper and the notebooks, so a figure and an SA row built from the
+    same parameters cannot disagree about what wall they describe.
+    """
+    from calculations.defective_metal import metal_diffusivity
+    from calculations.two_sided import arrhenius
+
+    p = full_params
+    T = p['temperature']
+
+    D_lat = arrhenius(p['D_ref'], p['E_D'], T, p['T_ref_metal'])
+    K_s = arrhenius(p['K_s_ref'], p['H_s'], T, p['T_ref_metal'])
+    micro = {'grain_size': p['grain_size'], 'grain_shape': p.get('grain_shape', 'equiaxed'),
+             'gb_type': p.get('gb_type', 'LAGB'), 'gb_thickness': p['gb_thickness'],
+             'Q_bulk': p['E_D']}
+    D_eff = metal_diffusivity(D_lat, T, micro, p.get('enable_gb_enhancement', True))
+    metal = {'D_metal': D_eff, 'K_s_metal': K_s, 'thickness': p['metal_thickness']}
+
+    gas_up = {'P_H2': p['P_upstream']}
+    gas_dn = {'P_H2': p['P_downstream']}
+
+    metal_kin = {'k_diss': arrhenius(p['k_diss_metal_ref'], p['E_diss_metal'], T,
+                                     p['T_ref_surface_metal']),
+                 'K_eq': arrhenius(p['K_eq_metal_ref'], p['H_eq_metal'], T,
+                                   p['T_ref_surface_metal'])}
+
+    def face(sfx):
+        L = p['oxide_thickness' + sfx]
+        ox = None
+        if L > 0:
+            ox = {'D_ox': arrhenius(p['D_ox_ref' + sfx], p['E_D_ox' + sfx], T, p['T_ref_oxide' + sfx]),
+                  'K_ox': arrhenius(p['K_ox_ref' + sfx], p['H_sol_ox' + sfx], T, p['T_ref_oxide' + sfx]),
+                  'thickness': L}
+        kin = {'k_diss': arrhenius(p['k_diss_ref' + sfx], p['E_diss' + sfx], T, p['T_ref_surface' + sfx]),
+               'K_eq': arrhenius(p['K_eq_ref' + sfx], p['H_eq' + sfx], T, p['T_ref_surface' + sfx])}
+        return {'oxide': ox,
+                'defects': {'pinhole': p.get('f_pinhole' + sfx, 0.0),
+                            'crack': p.get('f_crack' + sfx, 0.0),
+                            'grain_boundary': p.get('f_gb_defect' + sfx, 0.0),
+                            'thickness_factor': p.get('crack_thickness_factor' + sfx, 0.1),
+                            'diffusivity_factor': p.get('gb_diffusivity_factor' + sfx, 10.0)},
+                'kinetics': kin, 'metal_kinetics': metal_kin}
+
+    face_up, face_dn = face(''), face('_dn')
+    if model == 2 and p.get('downstream_recombination', 'finite') == 'instant':
+        face_dn['kinetics'] = None
+        face_dn['metal_kinetics'] = None
+    elif p.get('downstream_recombination', 'finite') not in ('finite', 'instant'):
+        raise ValueError("downstream_recombination must be 'finite' or 'instant', "
+                         f"got {p['downstream_recombination']!r}")
+    return gas_up, gas_dn, face_up, face_dn, metal, T, D_lat
+
+
+def two_sided_model_wrapper(params_dict, return_full_record=False, model=2,
+                            overlap='independent', mixed=True):
+    """
+    Wrapper for the TWO-SIDED wall: an oxide (or none) on each face, a gas on each side.
+
+    Defects are combined as independent columns, with no sideways diffusion in the
+    metal (:func:`calculations.two_sided.solve_columns`, the lower bound on flux). With
+    ``mixed=True`` the upper bound, infinitely fast sideways diffusion
+    (:func:`calculations.two_sided.solve_mixed`), is solved too.
+
+    Parameters
+    ----------
+    params_dict : dict
+        Any subset of DEFAULT_PARAMS_TWO_SIDED. The upstream face uses the Level 5L6
+        names, the downstream oxide the same names with suffix ``_dn``. A key that is
+        not a two-sided parameter raises ValueError instead of being silently ignored.
+    return_full_record : bool
+        Also attach the label ``dominant_column``.
+    model : {1, 2}
+        1 = Henry oxide, no surface step (L5); 2 = surface kinetics (L5L6).
+    overlap : {'independent', 'never', 'aligned'}
+        How the pinholes of the two faces line up (see ``column_weights``).
+    mixed : bool
+        Also solve the mixed (upper-bound) wall: outputs ``flux_mixed`` and
+        ``spread_ratio`` = flux_mixed / flux.
+
+    Returns
+    -------
+    dict
+        ``flux``, ``flux_mixed``, ``spread_ratio``, ``permeability`` (apparent, over the
+        whole wall thickness), ``permeance``, ``PRF`` (flux of the same wall with both
+        oxides removed / flux), ``flux_bare_metal``, ``frac_<step>`` for the five series
+        steps (degrees of rate control, sum to 1), ``frac_defect_up`` /
+        ``frac_defect_dn`` (share of the flux through columns with a defect on that
+        face), ``P_interface_up`` / ``P_interface_dn`` (metal-face pressure equivalents
+        of the intact/intact column), ``D_eff``, ``regime`` (argmax step).
+    """
+    from calculations.two_sided import (solve_columns, solve_mixed, bare_faces,
+                                        LAYERS)
+
+    unknown = set(params_dict) - set(DEFAULT_PARAMS_TWO_SIDED)
+    if unknown:
+        raise ValueError(f"not two-sided wall parameter(s): {sorted(unknown)}")
+    full_params = DEFAULT_PARAMS_TWO_SIDED.copy()
+    full_params.update(params_dict)
+
+    try:
+        gas_up, gas_dn, face_up, face_dn, metal, T, D_lat = _two_sided_inputs(full_params, model)
+        r = solve_columns(gas_up, gas_dn, face_up, face_dn, metal, model, overlap)
+        J = r['flux']
+        bare = solve_columns(gas_up, gas_dn, bare_faces(face_up), bare_faces(face_dn),
+                             metal, model)['flux']
+        if not (np.isfinite(J) and np.isfinite(bare)):
+            raise FloatingPointError(f"non-finite flux (wall {J!r}, bare metal {bare!r})")
+        J_mix = (solve_mixed(gas_up, gas_dn, face_up, face_dn, metal, model)['flux']
+                 if mixed else np.nan)
+
+        P_up, P_dn = gas_up['P_H2'], gas_dn['P_H2']
+        L_tot = (metal['thickness'] + full_params['oxide_thickness']
+                 + full_params['oxide_thickness_dn'])
+        record = {
+            'flux':            J,
+            'flux_mixed':      J_mix,
+            'spread_ratio':    J_mix / J if (mixed and J != 0) else np.nan,
+            'permeability':    apparent_permeability(J, P_up, P_dn, L_tot),
+            'permeance':       permeance(J, P_up, P_dn),
+            'PRF':             bare / J if J > 0 else np.inf,
+            'flux_bare_metal': bare,
+            'frac_defect_up':  r['frac_defect_up'],
+            'frac_defect_dn':  r['frac_defect_dn'],
+            'P_interface_up':  r['s_up'] ** 2,
+            'P_interface_dn':  r['s_dn'] ** 2,
+            'D_eff':           metal['D_metal'],
+            'D_modification':  metal['D_metal'] / D_lat,
+            'temperature':     T,
+            'regime':          r['regime'],
+        }
+        record.update({f'frac_{k}': r['X'][k] for k in LAYERS})
+        if return_full_record:
+            dom = max(r['columns'], key=lambda c: abs(c['contribution']))
+            record['dominant_column'] = f"{dom['up']}/{dom['dn']}"
+        return record
+
+    except Exception as e:
+        return _failed_record(
+            'two_sided_model_wrapper', e, full_params, return_full_record,
+            numeric=SCAN_OUTPUT_FIELDS_TWO_SIDED + ['D_modification'],
+            labels=('dominant_column',))
+
+
+def two_sided_L5_wrapper(params_dict, return_full_record=False):
+    """:func:`two_sided_model_wrapper` with ``model=1`` (picklable, for parallel scans)."""
+    return two_sided_model_wrapper(params_dict, return_full_record, model=1)
+
+
+def two_sided_L5L6_wrapper(params_dict, return_full_record=False):
+    """:func:`two_sided_model_wrapper` with ``model=2`` (picklable, for parallel scans)."""
+    return two_sided_model_wrapper(params_dict, return_full_record, model=2)
+
+
+# =============================================================================
 # REGIME-STRATIFIED SENSITIVITY ANALYSIS — LEVEL 5L6
 # Global LHS foundation + per-regime given-data SA (Route B).
 # Argmax regime labelling; PAWN + Borgonovo-delta on the true in-regime clusters,
@@ -955,6 +1157,8 @@ LINEAR_SAMPLED_PARAMS = frozenset({
     'E_D_ox', 'H_sol_ox',         # oxide diffusion / solution
     'E_diss', 'H_eq',             # oxide surface kinetics
     'E_diss_metal', 'H_eq_metal', # metal surface kinetics
+    'E_D_ox_dn', 'H_sol_ox_dn',   # downstream oxide (two-sided wall)
+    'E_diss_dn', 'H_eq_dn',
 })
 
 
