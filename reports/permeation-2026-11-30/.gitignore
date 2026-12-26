@@ -1,0 +1,11 @@
+# What the scripts write when they run in this tree: captions, tables, notes, grids and the poster
+# assets. The repository root already ignores *.png, *.pdf and __pycache__/.
+*_caption.tex
+*_table.tex
+*_notes.txt
+*_tags.json
+*.csv
+rohrig1975_fig1_digitised.json
+# The root ignores every build/ folder (Sphinx output); this one holds scripts, but not their assets.
+!poster/build/
+poster/build/assets/
