@@ -4,18 +4,18 @@ import pandas as pd
 import pytest
 
 from calculations.sensitivity import (
-    run_global_lhs_scan, givendata_sensitivity_by_regime, level5_model_wrapper,
-    SCAN_OUTPUT_FIELDS_L5, SCAN_LABEL_FIELDS_L5, PARALLEL_MIN_DRAWS,
+    run_global_lhs_scan, givendata_sensitivity_by_regime, level3_model_wrapper,
+    SCAN_OUTPUT_FIELDS_L3, SCAN_LABEL_FIELDS_L3, PARALLEL_MIN_DRAWS,
 )
-from calculations.config.model_config import SUGGESTED_RANGES_LEVEL5
+from calculations.config.model_config import SUGGESTED_RANGES_LEVEL3
 
 pytestmark = pytest.mark.slow   # starts worker processes: ~10 s
 
 
 def test_parallel_scan_is_identical_to_serial():
-    ranges = {k: v for k, v in SUGGESTED_RANGES_LEVEL5.items() if k != 'temperature'}
-    kw = dict(wrapper=level5_model_wrapper, output_fields=SCAN_OUTPUT_FIELDS_L5,
-              label_fields=SCAN_LABEL_FIELDS_L5, fixed_params={'temperature': 900.0},
+    ranges = {k: v for k, v in SUGGESTED_RANGES_LEVEL3.items() if k != 'temperature'}
+    kw = dict(wrapper=level3_model_wrapper, output_fields=SCAN_OUTPUT_FIELDS_L3,
+              label_fields=SCAN_LABEL_FIELDS_L3, fixed_params={'temperature': 900.0},
               verbose=False)
     a, _ = run_global_lhs_scan(ranges, PARALLEL_MIN_DRAWS, n_jobs=1, **kw)
     b, _ = run_global_lhs_scan(ranges, PARALLEL_MIN_DRAWS, n_jobs=3, **kw)

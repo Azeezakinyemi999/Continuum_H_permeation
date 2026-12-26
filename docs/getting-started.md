@@ -52,11 +52,11 @@ from the active study's configuration:
 import warnings
 warnings.simplefilter("ignore")
 
-from calculations.config.model_config import ACTIVE_STUDY, DEFAULT_PARAMS_LEVEL5
-from calculations.sensitivity import level5_model_wrapper
+from calculations.config.model_config import ACTIVE_STUDY, DEFAULT_PARAMS_LEVEL3
+from calculations.sensitivity import level3_model_wrapper
 
 print(ACTIVE_STUDY)
-r = level5_model_wrapper(DEFAULT_PARAMS_LEVEL5)
+r = level3_model_wrapper(DEFAULT_PARAMS_LEVEL3)
 for k in ("flux", "regime", "PRF", "frac_oxide", "frac_metal", "frac_defect"):
     print(f"{k:<12} {r[k]}")
 ```

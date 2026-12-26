@@ -26,7 +26,7 @@ fast — the last assumption the hierarchy removes, and the subject of
 |---|---|
 | **Inputs** | Every Level 3 and Level 4 input, over one operating point |
 | **Outputs** | `flux`, `frac_oxide`, `frac_metal`, `frac_defect`, `regime`, `PRF`, `D_eff`, `P_interface` |
-| **Code** | `calculate_parallel_path_flux_defective_metal`, `level5_model_wrapper` |
+| **Code** | `calculate_parallel_path_flux_defective_metal`, `level3_model_wrapper` |
 | **Solver** | One `brentq` interface solve **per path**, each with the microstructural metal |
 
 ## Concepts
@@ -58,7 +58,7 @@ points are:
 
 | Function | Use |
 |---|---|
-| `level5_model_wrapper` | canonical — takes a parameter dict, used by the SA |
+| `level3_model_wrapper` | canonical — takes a parameter dict, used by the SA |
 | `calculate_parallel_path_flux_defective_metal` | direct call with explicit props |
 
 The wrapper and the direct call agree exactly (`1.243205e-07` from both), so use
@@ -124,11 +124,11 @@ intact oxide entirely.
 The code makes them commensurable deliberately, by scaling the series split by
 the share of flux that actually travels the series path. That is what allows all
 three to sum to 1 and lets the parallel axis compete directly against the two
-series terms when `assign_regime_L5` picks a winner.
+series terms when `assign_regime_L3` picks a winner.
 
 The series split is each layer's **degree of rate control**,
 $X_i = \partial\ln J/\partial\ln k_i$ for that layer's permeance
-(`series_rate_control_L5`). The oxide is linear in $P$ and the metal in
+(`series_rate_control_L3`). The oxide is linear in $P$ and the metal in
 $\sqrt{P}$, so the share of the *pressure* each drops is not their share of
 the control: with $P_{\text{down}} = 0$,
 
@@ -175,7 +175,7 @@ physics is switched off. All three hold exactly:
 | `enable_gb_enhancement=False` | Level 3 | `1.243200e-07` — exact |
 | the above **and** defect fractions → 0 | Level 2b | `7.523759e-08` — exact |
 | defect fractions → 0, microstructure on | Level 2b + Level 4 | `7.523759e-08` (+7e-9 relative) |
-| `level5_model_wrapper` vs direct call | each other | agree to machine precision |
+| `level3_model_wrapper` vs direct call | each other | agree to machine precision |
 
 These are the checks worth re-running after touching either parent module,
 because they fail loudly and locally, whereas a wrong composite flux looks

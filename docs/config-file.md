@@ -96,7 +96,7 @@ before.
   - The operating point and the switches. Not a property of any material — this
     is what you edit to ask a different question of the same materials.
 * - **Derived** — *no longer in this file*
-  - `DEFAULT_PARAMS_LEVEL5`, `DEFAULT_PARAMS_LEVEL5L6`
+  - `DEFAULT_PARAMS_LEVEL3`, `DEFAULT_PARAMS_LEVEL3L6`
   - Computed *from the blocks above* by reference, never retyped. Flat
     name → value dicts, which is the form the model wrappers want. Now held once
     in `model_config`, and listed here because they are still what the two blocks
@@ -135,7 +135,7 @@ dict instead.
   - the file itself
 * - `MODEL_OPTIONS`
   - how the model is run — two switches, not data about anything
-  - `OXIDE_DEFECTS` and `DEFAULT_PARAMS_LEVEL5`, by reference
+  - `OXIDE_DEFECTS` and `DEFAULT_PARAMS_LEVEL3`, by reference
 * - `METALS`
   - bulk metal transport + metal-surface kinetics, per alloy
   - `calculations.oxide_permeation`, `calculations.surface_kinetics`
@@ -151,10 +151,10 @@ dict instead.
 * - `CONDITIONS`
   - the operating point and the sweep ranges around it
   - `calculations.sensitivity`, notebooks
-* - `SUGGESTED_RANGES_LEVEL5`, `SUGGESTED_RANGES_LEVEL5L6`
+* - `SUGGESTED_RANGES_LEVEL3`, `SUGGESTED_RANGES_LEVEL3L6`
   - the interval each parameter is sampled over
   - `calculations.sensitivity`
-* - `REGIME_PRESETS`, `REGIME_PRESETS_L5`
+* - `REGIME_PRESETS`, `REGIME_PRESETS_L3`
   - ranges overridden to target one rate-limiting regime
   - `calculations.sensitivity`
 ```
@@ -283,7 +283,7 @@ The two switches that say how the model is run, rather than describing anything
 physical: `use_sieverts_pinhole` and `enable_gb_enhancement`.
 
 They were previously scattered — one inside `OXIDE_DEFECTS`, one inside
-`DEFAULT_PARAMS_LEVEL5`, alongside three trapping switches since removed — so
+`DEFAULT_PARAMS_LEVEL3`, alongside three trapping switches since removed — so
 answering "what does this study switch on?" meant knowing several places. The consuming dicts still
 carry the keys their solvers look up, but each is a reference to this block.
 
@@ -333,7 +333,7 @@ derived default, every sweep range and every model call at the new entry while
 the rest of the file looks unchanged.
 ```
 
-### `DEFAULT_PARAMS_LEVEL5` and `DEFAULT_PARAMS_LEVEL5L6`
+### `DEFAULT_PARAMS_LEVEL3` and `DEFAULT_PARAMS_LEVEL3L6`
 
 *Defined in `calculations/config/model_config.py`, not in the study file — shared by every study. Imported from `model_config` exactly as before.*
 
@@ -343,7 +343,7 @@ sensitivity sampler consume. Every value is a *reference* to a block above —
 `_SA_M['D_ref']`, `_SA_DC['pinholes']`, `CONDITIONS['L_metal']` — so the flat
 view cannot disagree with the structured one.
 
-`DEFAULT_PARAMS_LEVEL5L6` starts with `**DEFAULT_PARAMS_LEVEL5` and adds the ten
+`DEFAULT_PARAMS_LEVEL3L6` starts with `**DEFAULT_PARAMS_LEVEL3` and adds the ten
 surface-kinetics entries, which is what keeps the two models sharing one value
 for everything they have in common. The split mirrors the model fork described
 in {doc}`theory/two-models`.
@@ -353,18 +353,18 @@ model. It is read from
 `MODEL_OPTIONS` like everything else, so even it is a reference rather than a
 literal.
 
-### `SUGGESTED_RANGES_LEVEL5` / `..._LEVEL5L6`
+### `SUGGESTED_RANGES_LEVEL3` / `..._LEVEL5L6`
 
 One `[lo, hi]` per sampled parameter. The convention is roughly ±2 decades
 around the reference value for prefactors, and physically motivated bounds for
-activation energies. `SUGGESTED_RANGES_LEVEL5L6` inherits all of the Level 5
+activation energies. `SUGGESTED_RANGES_LEVEL3L6` inherits all of the Level 5
 ranges and adds the surface block.
 
 The `T_ref_*` entries are deliberately **not** sampled: they are measurement
 metadata, redundant with the `*_ref` prefactors they accompany, and varying them
 injects an artificial prefactor sweep of several decades.
 
-### `REGIME_PRESETS` and `REGIME_PRESETS_L5`
+### `REGIME_PRESETS` and `REGIME_PRESETS_L3`
 
 Each preset is the base ranges with only the regime-controlling parameters
 overridden, composed from named building blocks (`_SA_SLOW_OXIDE`,
@@ -408,8 +408,8 @@ A study file is valid only if it defines all thirteen names in `REQUIRED_EXPORTS
 
 ```text
 CONDITIONS   METALS   MICROSTRUCTURE   MODEL_OPTIONS   OXIDES   OXIDE_DEFECTS   R
-SUGGESTED_RANGES_LEVEL5   SUGGESTED_RANGES_LEVEL5L6
-REGIME_PRESETS            REGIME_PRESETS_L5
+SUGGESTED_RANGES_LEVEL3   SUGGESTED_RANGES_LEVEL3L6
+REGIME_PRESETS            REGIME_PRESETS_L3
 F   DEFAULT_SWEEP_TEMPERATURES
 ```
 

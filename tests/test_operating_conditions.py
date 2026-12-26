@@ -84,8 +84,8 @@ def test_kinetics_sweep_derives_from_the_sensitivity_range(folder):
     """
     text = (ROOT / folder / "study_config.py").read_text()
     assert "CONDITIONS['k_diss_sweep_range']" in text
-    assert "SUGGESTED_RANGES_LEVEL5L6['k_diss_ref'][0]," in text
-    assert "SUGGESTED_RANGES_LEVEL5L6['k_diss_ref'][1]" in text
+    assert "SUGGESTED_RANGES_LEVEL3L6['k_diss_ref'][0]," in text
+    assert "SUGGESTED_RANGES_LEVEL3L6['k_diss_ref'][1]" in text
 
 
 def test_validation_is_no_longer_part_of_the_study_contract():
@@ -169,16 +169,16 @@ def test_gate_temperature_stays_an_explicit_test_choice():
 PARAMS_REPORT = """
 import json
 from calculations.config.model_config import (
-    CONDITIONS, OXIDES, DEFAULT_PARAMS_LEVEL5, DEFAULT_PARAMS_LEVEL5L6,
+    CONDITIONS, OXIDES, DEFAULT_PARAMS_LEVEL3, DEFAULT_PARAMS_LEVEL3L6,
     build_simulation_config)
 SIM = build_simulation_config()
 print(json.dumps({
     'conditions':  {k: (list(v) if isinstance(v, tuple) else v)
                     for k, v in CONDITIONS.items()},
-    'l5':    {k: DEFAULT_PARAMS_LEVEL5[k] for k in
+    'l5':    {k: DEFAULT_PARAMS_LEVEL3[k] for k in
               ('metal_thickness', 'oxide_thickness', 'temperature',
                'P_upstream', 'P_downstream')},
-    'l5l6':  {k: DEFAULT_PARAMS_LEVEL5L6[k] for k in
+    'l5l6':  {k: DEFAULT_PARAMS_LEVEL3L6[k] for k in
               ('metal_thickness', 'oxide_thickness', 'temperature',
                'P_upstream', 'P_downstream')},
     'sim':   {'L_oxide': SIM['L_oxide'], 'L_metal': SIM['L_metal']},
@@ -250,7 +250,7 @@ def derived_dict(name):
 
 def test_oxide_thickness_is_written_as_a_conditions_reference():
     """Value equality would pass a literal 1e-6; the derivation has to be in the source."""
-    value = derived_dict("DEFAULT_PARAMS_LEVEL5")["oxide_thickness"]
+    value = derived_dict("DEFAULT_PARAMS_LEVEL3")["oxide_thickness"]
     assert any(isinstance(n, ast.Name) and n.id == "CONDITIONS"
                for n in ast.walk(value)), \
         "oxide_thickness is a literal; it must read CONDITIONS"
@@ -275,7 +275,7 @@ SECTION_TITLES = [
 MOVED_SECTIONS = ["4. DERIVED", "5. PRESENTATION"]
 
 MOVED_NAMES = [
-    "DEFAULT_PARAMS_LEVEL5", "DEFAULT_PARAMS_LEVEL5L6",
+    "DEFAULT_PARAMS_LEVEL3", "DEFAULT_PARAMS_LEVEL3L6",
     "get_surface_kinetics_from_config", "build_simulation_config",
     "PLOT_STYLE", "COLORS", "CURVE_STYLES", "apply_style",
 ]
@@ -316,7 +316,7 @@ def test_the_derived_and_presentation_sections_stay_out_of_the_study_file(folder
 def test_no_study_redefines_a_moved_name(folder):
     """The duplication must not creep back one study at a time.
 
-    A study defining its own DEFAULT_PARAMS_LEVEL5 would shadow the shared one through
+    A study defining its own DEFAULT_PARAMS_LEVEL3 would shadow the shared one through
     globals().update() and silently take effect for that study alone — the failure this
     move exists to make impossible.
     """
@@ -347,7 +347,7 @@ def test_derived_block_comes_after_the_study_namespace_is_spliced_in():
     for line in lines:
         offsets.append(offsets[-1] + len(line))
 
-    for name in ("ACTIVE_METAL", "DEFAULT_PARAMS_LEVEL5", "DEFAULT_PARAMS_LEVEL5L6"):
+    for name in ("ACTIVE_METAL", "DEFAULT_PARAMS_LEVEL3", "DEFAULT_PARAMS_LEVEL3L6"):
         for node in tree.body:
             if isinstance(node, ast.Assign) and any(
                     isinstance(t, ast.Name) and t.id == name for t in node.targets):
@@ -363,14 +363,14 @@ def test_model_switches_reference_model_options():
     """The model switches had several homes. Now they have one, and the dicts that
     deliver them to the solvers carry a reference rather than a second copy.
 
-    MICROSTRUCTURE and OXIDE_DEFECTS are study data and keep their references in each
-    study file; DEFAULT_PARAMS_LEVEL5 is derived and is checked once, in model_config.
+    OXIDE_DEFECTS is study data and keeps its reference in each study file;
+    DEFAULT_PARAMS_TWO_SIDED is derived and is checked once, in model_config.
     """
-    for key in ("enable_gb_enhancement",):
-        value = derived_dict("DEFAULT_PARAMS_LEVEL5")[key]
+    for key in ("downstream_recombination",):
+        value = derived_dict("DEFAULT_PARAMS_TWO_SIDED")[key]
         assert any(isinstance(n, ast.Name) and n.id == "MODEL_OPTIONS"
                    for n in ast.walk(value)), (
-            f"DEFAULT_PARAMS_LEVEL5[{key!r}] restates the switch instead of "
+            f"DEFAULT_PARAMS_TWO_SIDED[{key!r}] restates the switch instead of "
             f"referencing MODEL_OPTIONS")
 
 
@@ -412,7 +412,7 @@ SWEPT_FROM_CONDITIONS = {
 }
 
 
-def suggested_range_nodes(folder, dict_name="SUGGESTED_RANGES_LEVEL5"):
+def suggested_range_nodes(folder, dict_name="SUGGESTED_RANGES_LEVEL3"):
     tree = ast.parse((ROOT / folder / "study_config.py").read_text())
     for node in tree.body:
         if (isinstance(node, ast.Assign)
@@ -434,7 +434,7 @@ def test_swept_operating_ranges_read_conditions(folder):
     for param in SWEPT_FROM_CONDITIONS:
         assert any(isinstance(n, ast.Name) and n.id == "CONDITIONS"
                    for n in ast.walk(entries[param])), (
-            f"SUGGESTED_RANGES_LEVEL5[{param!r}] is a literal; it must read CONDITIONS")
+            f"SUGGESTED_RANGES_LEVEL3[{param!r}] is a literal; it must read CONDITIONS")
 
 
 @pytest.mark.parametrize("folder", STUDY_IDS)
@@ -443,18 +443,18 @@ def test_swept_ranges_equal_their_conditions_window(folder):
     proc = run_py(
         "import json\n"
         "from calculations.config.model_config import "
-        "SUGGESTED_RANGES_LEVEL5 as S, SUGGESTED_RANGES_LEVEL5L6 as S6\n"
-        "print(json.dumps({'l5': {k: list(S[k]) for k in "
+        "SUGGESTED_RANGES_LEVEL3 as S, SUGGESTED_RANGES_LEVEL3L6 as S6\n"
+        "print(json.dumps({'l3': {k: list(S[k]) for k in "
         f"{list(SWEPT_FROM_CONDITIONS)!r}" "},"
-        " 'l5l6': {k: list(S6[k]) for k in "
+        " 'l3l6': {k: list(S6[k]) for k in "
         f"{list(SWEPT_FROM_CONDITIONS)!r}" "}}))",
         cwd=ROOT / folder)
     assert proc.returncode == 0, proc.stderr
     got = json.loads(proc.stdout)
     for param, cond_key in SWEPT_FROM_CONDITIONS.items():
         window = list(cfg["conditions"][cond_key])
-        assert got["l5"][param] == window, param
-        assert got["l5l6"][param] == window, param
+        assert got["l3"][param] == window, param
+        assert got["l3l6"][param] == window, param
 
 
 @pytest.mark.parametrize("folder", STUDY_IDS)
@@ -462,7 +462,7 @@ def test_material_parameter_ranges_stay_literal(folder):
     """Only the operating ranges move. D_ref and friends describe materials, and a
     material has no counterpart in CONDITIONS to be read from."""
     entries = suggested_range_nodes(folder)
-    for param in ("D_ref", "E_D", "K_s_ref", "grain_size"):
+    for param in ("D_ref", "E_D", "K_s_ref", "D_ox_ref"):
         assert not any(isinstance(n, ast.Name) and n.id == "CONDITIONS"
                        for n in ast.walk(entries[param])), (
             f"{param} is a material range and must not derive from CONDITIONS")
@@ -650,7 +650,7 @@ def test_required_exports_names_nothing_unused():
 def test_the_derived_block_can_only_read_names_the_contract_guarantees():
     """The inverse, and the one that actually bites.
 
-    A new line in the derived block reading, say, SUGGESTED_RANGES_LEVEL5 without adding
+    A new line in the derived block reading, say, SUGGESTED_RANGES_LEVEL3 without adding
     it to REQUIRED_EXPORTS would work on every study that happens to define it and fail
     with a bare NameError on one that does not — raised from inside the loader, which is
     the failure REQUIRED_EXPORTS exists to replace with a sentence.

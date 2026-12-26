@@ -314,7 +314,7 @@ _SA_DOCS = [
     ('docs/how-to/sensitivity-analysis.md', 'The dummy parameter sets the significance threshold', r'what $\delta$/floor $> 1$ means'),
     ('docs/how-to/sensitivity-analysis.md', 'Below the floor does not mean "no physical effect"', 'reading a parameter below the floor'),
     ('docs/how-to/sensitivity-analysis.md', 'Sizing the draws', 'the cluster sizes'),
-    ('docs/config-file.md', '`REGIME_PRESETS` and `REGIME_PRESETS_L5`', "the presets that aim each regime's draws"),
+    ('docs/config-file.md', '`REGIME_PRESETS` and `REGIME_PRESETS_L3`', "the presets that aim each regime's draws"),
     ('docs/caveats.md', 'Presets suppress the very parameters they pin', 'a pinned parameter cannot rank'),
     ('docs/caveats.md', 'The default `n_dummy=3` is too small and inflates every margin', 'the floor itself is uncertain'),
     ('docs/caveats.md', "The sweep range extrapolates past the oxide's validated window", 'the ranges of the scan'),

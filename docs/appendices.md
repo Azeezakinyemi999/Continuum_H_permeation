@@ -118,7 +118,7 @@ lists what it can see. See {doc}`config-file`.
 | Setting | Value | Where it acts | Meaning |
 |---|---|---|---|
 | `REGIME_LABELS` | `('surface', 'oxide', 'metal')` | L5L6 | regimes under surface kinetics |
-| `REGIME_LABELS_L5` | `('oxide', 'metal', 'defect')` | L5 | regimes without surface kinetics |
+| `REGIME_LABELS_L3` | `('oxide', 'metal', 'defect')` | L5 | regimes without surface kinetics |
 | `REGIME_SA_METRICS` | `['flux', 'permeability', 'theta']` | stage 6 | metrics an index is computed for |
 | `LOG_METRICS_DEFAULT` | `('flux', 'permeability')` | stage 6 | analysed on a log₁₀ scale |
 | `LOGIT_METRICS_DEFAULT` | `('theta',)` | stage 6 | analysed as log₁₀(θ/(1−θ)) |

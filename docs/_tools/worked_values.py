@@ -50,7 +50,7 @@ def report() -> str:
 
     from calculations.config.model_config import (
         ACTIVE_STUDY, METALS, OXIDES, MICROSTRUCTURE, CONDITIONS,
-        build_simulation_config, DEFAULT_PARAMS_LEVEL5, DEFAULT_PARAMS_LEVEL5L6)
+        build_simulation_config, DEFAULT_PARAMS_LEVEL3, DEFAULT_PARAMS_LEVEL3L6)
     from calculations.oxide_permeation import (
         get_metal_properties_at_T, get_oxide_properties_at_T,
         molecular_diffusion_flux, calculate_oxide_resistance)
@@ -60,7 +60,7 @@ def report() -> str:
         calculate_parallel_path_flux, calculate_PRF)
     from calculations.defective_metal import calculate_gb_enhanced_diffusivity
     from calculations.surface_kinetics import solve_steady_state_flux_L1L6
-    from calculations.sensitivity import level5_model_wrapper, level5L6_model_wrapper
+    from calculations.sensitivity import level3_model_wrapper, level3L6_model_wrapper
 
     SIM = build_simulation_config()
     T   = CONDITIONS["T_operating"]
@@ -184,8 +184,8 @@ def report() -> str:
     w(f"  old unweighted harmonic    {old_val:.6e}")
     w(f"  understated by             {t3['permeability'] / old_val:.0f}x")
 
-    for label, fn, params in (("L5", level5_model_wrapper, DEFAULT_PARAMS_LEVEL5),
-                              ("L5+L6", level5L6_model_wrapper, DEFAULT_PARAMS_LEVEL5L6)):
+    for label, fn, params in (("L5", level3_model_wrapper, DEFAULT_PARAMS_LEVEL3),
+                              ("L5+L6", level3L6_model_wrapper, DEFAULT_PARAMS_LEVEL3L6)):
         w()
         w(f"[{label} canonical wrapper] sensitivity.{fn.__name__} on its DEFAULT_PARAMS")
         r = fn(params)

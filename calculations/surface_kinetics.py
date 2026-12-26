@@ -8,14 +8,15 @@ Hierarchy
 L1+L6  : Perfect metal + surface kinetics (no oxide)
 L2a+L6 : Perfect oxide + surface kinetics (no metal block)
 L2+L6  : Perfect oxide + perfect metal + surface kinetics
-L2+L4+L6 : Perfect oxide + defective metal + surface kinetics
-L3+L6  : Defective oxide + perfect metal + surface kinetics
-L3+L4+L6 : Defective oxide + defective metal + surface kinetics (full model)
+L3+L6  : Defective oxide + perfect metal + surface kinetics (the full model)
+
+The metal is always a perfect lattice: hydrogen diffuses through it with its lattice
+diffusivity, with no grain-boundary fast paths.
 
 Usage
 -----
-    from surface_kinetics import solve_steady_state_flux_L1L6
-    from surface_kinetics import calculate_full_model_flux_L346_v2
+    from calculations.surface_kinetics import solve_steady_state_flux_L1L6
+    from calculations.surface_kinetics import calculate_mixed_defect_flux_L6
 """
 
 # =============================================================================
@@ -510,81 +511,7 @@ def solve_steady_state_flux_direct(P_up, P_down, L_m, k_diss, K_eq,
 
 
 # =============================================================================
-# SECTION 5: L2+L4+L6 — Perfect Oxide + Defective Metal + Surface Kinetics
-# =============================================================================
-
-def calculate_defective_metal_flux_L6(
-    P_up, P_down, metal_thickness, temperature,
-    k_diss, K_eq,
-    D_ox, K_ox, L_ox,
-    D_lattice, K_s_m,
-    microstructure_params,
-    enable_gb_enhancement=True,
-):
-    """
-    Solve L2+L4+L6: perfect oxide + polycrystalline metal + surface kinetics.
-
-    :func:`solve_steady_state_flux_direct` with the metal's lattice diffusivity
-    replaced by the grain-boundary-enhanced one from
-    :func:`calculations.defective_metal.metal_diffusivity`. That diffusivity does
-    not depend on hydrogen concentration, so there is no self-consistency loop.
-
-    Parameters
-    ----------
-    P_up, P_down : float
-        Upstream and downstream H2 pressure [Pa].
-    metal_thickness : float
-        Metal thickness [m].
-    temperature : float
-        Temperature [K].
-    k_diss, K_eq : float
-        Surface kinetics parameters.
-    D_ox, K_ox, L_ox : float
-        Oxide transport properties.
-    D_lattice, K_s_m : float
-        Metal lattice properties.
-    microstructure_params : dict
-        ``grain_size`` and ``gb_type``; optionally ``gb_thickness`` and ``model``.
-    enable_gb_enhancement : bool, optional
-        False reduces this to L2+L6. Default True.
-
-    Returns
-    -------
-    dict
-        Everything :func:`solve_steady_state_flux_direct` returns, plus ``flux``
-        (= ``J_ss``), ``theta_surface`` (= ``theta``), ``C_up``, ``C_down``,
-        ``beta_lattice``, ``beta_eff``, ``D_eff``, ``D_lattice`` and
-        ``modification_factor`` (D_eff / D_lattice, >= 1).
-    """
-    from calculations.defective_metal import metal_diffusivity
-
-    if P_up < 0 or P_down < 0:
-        raise ValueError("Pressures must be non-negative")
-    if metal_thickness <= 0:
-        raise ValueError(f"Thickness must be positive: {metal_thickness} m")
-    if k_diss <= 0 or K_eq <= 0:
-        raise ValueError("Surface kinetics parameters must be positive")
-
-    D_eff = metal_diffusivity(D_lattice, temperature, microstructure_params,
-                              enable_gb_enhancement)
-    r = solve_steady_state_flux_direct(P_up, P_down, metal_thickness, k_diss, K_eq,
-                                       D_ox, K_ox, L_ox, D_eff, K_s_m)
-    r.update({
-        'flux':          r['J_ss'],
-        'theta_surface': r['theta'],
-        'C_up':          K_s_m * np.sqrt(r['P_int']),
-        'C_down':        K_s_m * np.sqrt(max(P_down, 0.0)),
-        'beta_lattice':  D_lattice * K_s_m / metal_thickness,
-        'beta_eff':      r['beta'],
-        'D_eff':         D_eff,
-        'D_lattice':     D_lattice,
-        'modification_factor': D_eff / D_lattice,
-    })
-    return r
-
-
-# =============================================================================
-# SECTION 6: L3+L6 — Defective Oxide + Perfect Metal + Surface Kinetics
+# SECTION 5: L3+L6 — Defective Oxide + Perfect Metal + Surface Kinetics
 # =============================================================================
 
 def calculate_path_flux_L6(
@@ -905,7 +832,17 @@ def calculate_mixed_defect_flux_L6(
     dict
         Keys: ``J_total``, ``enhancement_factor``, ``dominant_path``,
         ``flux_breakdown``, ``intact_path``, ``defect_paths``,
-        ``system_rate_limiting``.
+        ``system_rate_limiting``, ``flux_weighted_resistances`` and
+        ``failed_paths``.
+
+        ``flux_weighted_resistances`` holds ``fraction_surface``,
+        ``fraction_oxide`` and ``fraction_metal``: each path's own resistance
+        fractions, weighted by that path's share of the wall's flux. They sum to 1
+        and are what the L3+L6 sensitivity analysis labels its regimes with.
+
+        ``failed_paths`` lists the defect paths whose coverage solve failed. Such a
+        path is left out of ``J_total`` and ``defect_paths``, so a caller that
+        needs every requested path (the SA wrapper does) must check this list.
     """
     valid_defect_types  = ['pinhole', 'crack', 'grain_boundary']
     total_defect_fraction = 0.0
@@ -931,6 +868,7 @@ def calculate_mixed_defect_flux_L6(
         return {'J_total': np.nan, 'error': f"Intact path calculation failed: {e}"}
 
     defect_results = {}
+    failed_paths = []
 
     for defect_type, config in defect_config.items():
         fraction_defect = config.get('area_fraction', 0.0)
@@ -952,8 +890,10 @@ def calculate_mixed_defect_flux_L6(
                 K_eq_metal=K_eq_metal   if defect_type == 'pinhole' else None,
             )
             if 'error' in path_result:
+                failed_paths.append(defect_type)
                 continue
         except Exception:
+            failed_paths.append(defect_type)
             continue
 
         defect_results[defect_type] = {
@@ -1001,10 +941,23 @@ def calculate_mixed_defect_flux_L6(
         system_rate_limiting = defect_results[dominant_path]['path_result']['rate_limiting']
         dominant_resistances = defect_results[dominant_path]['path_result']['resistances']
     else:
-        system_rate_limiting = 'mixed (multiple paths)'
+        system_rate_limiting = 'mixed'     # no path carries 70% of the flux
         dominant_resistances = None
 
     enhancement_factor = J_total / intact_result['flux'] if intact_result['flux'] > 0 else np.inf
+
+    # Flux-weighted layer fractions: the wall-level view the SA labels regimes with.
+    # Each path's own fractions, weighted by its share of the wall's flux.
+    path_weights = [(J_intact_contribution / J_total if J_total > 0 else 0,
+                     intact_result['resistances'])]
+    for data in defect_results.values():
+        path_weights.append((data['flux_contribution'] / J_total if J_total > 0 else 0,
+                             data['path_result']['resistances']))
+    flux_weighted_resistances = {
+        'fraction_surface': sum(w * rs.get('fraction_surface', 0) for w, rs in path_weights),
+        'fraction_oxide':   sum(w * rs.get('fraction_oxide',   0) for w, rs in path_weights),
+        'fraction_metal':   sum(w * rs.get('fraction_metal',   0) for w, rs in path_weights),
+    }
 
     return {
         'J_total':              J_total,
@@ -1020,387 +973,6 @@ def calculate_mixed_defect_flux_L6(
         'dominant_resistances': dominant_resistances,
         'alpha_intact':         alpha_intact,
         'defect_config':        defect_config,
-    }
-
-
-# =============================================================================
-# SECTION 7: L3+L4+L6 — Defective Oxide + Defective Metal + Surface Kinetics
-# =============================================================================
-
-def calculate_path_flux_L346_v2(
-    P_up, P_down, L_m, temperature,
-    k_diss, K_eq,
-    alpha,
-    D_lattice, K_s_m,
-    microstructure_params,
-    path_type='intact',
-    enable_gb_enhancement=True,
-    k_diss_metal=None,
-    K_eq_metal=None,
-):
-    """
-    Flux through a single oxide path with defective metal (L3+L4+L6 building block).
-
-    Combines L6 surface kinetics, variable α for oxide path type, and the
-    grain-boundary-enhanced metal diffusivity from
-    :func:`calculations.defective_metal.metal_diffusivity`.
-
-    Parameters
-    ----------
-    P_up : float
-        Upstream H2 pressure [Pa].
-    P_down : float
-        Downstream H2 pressure [Pa].
-    L_m : float
-        Metal thickness [m].
-    temperature : float
-        Temperature [K].
-    k_diss, K_eq : float
-        Oxide surface kinetics.
-    alpha : float
-        Oxide permeance (np.inf for pinhole).
-    D_lattice, K_s_m : float
-        Metal lattice properties.
-    microstructure_params : dict
-        ``grain_size`` and ``gb_type``; optionally ``gb_thickness`` and ``model``.
-    path_type : str
-        'intact', 'pinhole', 'crack', 'grain_boundary'
-    enable_gb_enhancement : bool
-        False uses the lattice diffusivity. Default True.
-    k_diss_metal, K_eq_metal : float|None
-        Metal kinetics for pinhole path.
-
-    Returns
-    -------
-    dict
-        Keys: ``flux``, ``theta``, ``P_int``, ``D_eff``,
-        ``modification_factor``, ``resistances``, ``rate_limiting``.
-    """
-    is_pinhole  = (path_type == 'pinhole' or alpha == np.inf or alpha > 1e10)
-    sqrt_P_down = np.sqrt(max(P_down, 0))
-    sqrt_P_up   = np.sqrt(max(P_up,   0))
-
-    if is_pinhole:
-        if k_diss_metal is not None and K_eq_metal is not None:
-            k_diss_eff      = k_diss_metal
-            K_eq_eff        = K_eq_metal
-            use_sieverts_limit = False
-        else:
-            use_sieverts_limit = True
-    else:
-        k_diss_eff      = k_diss
-        K_eq_eff        = K_eq
-        use_sieverts_limit = False
-
-    from calculations.defective_metal import metal_diffusivity
-
-    D_eff = metal_diffusivity(D_lattice, temperature, microstructure_params,
-                              enable_gb_enhancement)
-    beta  = D_eff * K_s_m / L_m
-
-    if is_pinhole and use_sieverts_limit:
-        sqrt_P_int = sqrt_P_up
-        theta_ss   = 0.0
-    else:
-        def residual(theta):
-            if theta <= 0 or theta >= 1:
-                return np.inf
-            J_surf_loc = surface_flux(theta, P_up, k_diss_eff, K_eq_eff)
-            if is_pinhole:
-                sqrt_P_int_loc = g_theta(theta, K_eq_eff)
-            else:
-                sqrt_P_int_loc = sqrt_P_int_from_theta(theta, alpha, beta, K_eq, P_down)
-            J_metal_loc = beta * (sqrt_P_int_loc - sqrt_P_down)
-            return J_surf_loc - J_metal_loc
-
-        try:
-            theta_ss = solve_coverage(residual, theta_max=1.0 - 1e-12)
-        except ValueError as e:
-            _nan_resistances = {
-                'R_surface': np.nan, 'R_oxide': np.nan, 'R_metal': np.nan,
-                'R_total': np.nan, 'fraction_surface': np.nan,
-                'fraction_oxide': np.nan, 'fraction_metal': np.nan,
-            }
-            return {
-                'flux': np.nan, 'theta': np.nan, 'P_int': np.nan, 'D_eff': np.nan,
-                'path_type': path_type, 'kinetics_used': 'error',
-                'modification_factor': np.nan, 'rate_limiting': 'error',
-                'resistances': _nan_resistances,
-                'error': f'Failed to solve for theta: {str(e)}',
-            }
-
-        if is_pinhole:
-            sqrt_P_int = g_theta(theta_ss, K_eq_eff)
-        else:
-            sqrt_P_int = sqrt_P_int_from_theta(theta_ss, alpha, beta, K_eq, P_down)
-
-    beta_eff = beta
-    P_int    = sqrt_P_int**2
-    J_metal  = beta_eff * (sqrt_P_int - sqrt_P_down)
-
-    if is_pinhole and use_sieverts_limit:
-        J_surface    = J_metal
-        J_oxide      = np.nan
-        R_oxide      = 0.0
-        R_surface    = 0.0
-        alpha_out    = np.inf
-        kinetics_used = 'sieverts'
-    elif is_pinhole:
-        J_surface    = surface_flux(theta_ss, P_up, k_diss_eff, K_eq_eff)
-        J_oxide      = np.nan
-        R_oxide      = 0.0
-        R_surface    = surface_resistance(k_diss_eff, K_eq_eff, P_up, theta_ss)
-        alpha_out    = np.inf
-        kinetics_used = 'metal'
-    else:
-        J_surface    = surface_flux(theta_ss, P_up, k_diss, K_eq)
-        J_oxide      = oxide_flux(theta_ss, alpha, beta_eff, K_eq, P_down)
-        R_oxide      = 1.0 / alpha
-        R_surface    = surface_resistance(k_diss, K_eq, P_up, theta_ss)
-        alpha_out    = alpha
-        kinetics_used = 'oxide'
-
-    R_metal   = 1.0 / beta_eff
-    R_total   = R_surface + R_oxide + R_metal
-
-    fraction_surface = R_surface / R_total if R_total > 0 else 0
-    fraction_oxide   = R_oxide   / R_total if R_total > 0 else 0
-    fraction_metal   = R_metal   / R_total if R_total > 0 else 0
-
-    if fraction_surface > 0.5:
-        rate_limiting = 'surface'
-    elif fraction_oxide > 0.5:
-        rate_limiting = 'oxide'
-    elif fraction_metal > 0.5:
-        rate_limiting = 'metal'
-    else:
-        rate_limiting = 'mixed'
-
-    modification_factor = D_eff / D_lattice
-
-    return {
-        'flux':      J_metal,
-        'theta':     theta_ss,
-        'P_int':     P_int,
-        'path_type': path_type,
-        'kinetics_used': kinetics_used,
-        'alpha':     alpha_out,
-        'beta_lattice': D_lattice * K_s_m / L_m,
-        'beta_eff':  beta_eff,
-        'D_eff':     D_eff,
-        'D_lattice': D_lattice,
-        'modification_factor': modification_factor,
-        'flux_balance': {
-            'J_surface': J_surface, 'J_oxide': J_oxide, 'J_metal': J_metal,
-        },
-        'resistances': {
-            'R_surface': R_surface, 'R_oxide': R_oxide, 'R_metal': R_metal,
-            'R_total': R_total, 'fraction_surface': fraction_surface,
-            'fraction_oxide': fraction_oxide, 'fraction_metal': fraction_metal,
-        },
-        'rate_limiting': rate_limiting,
-    }
-
-
-def calculate_full_model_flux_L346_v2(
-    P_up, P_down, L_m, temperature,
-    k_diss, K_eq,
-    D_ox, K_ox, L_ox,
-    D_lattice, K_s_m,
-    microstructure_params,
-    defect_config,
-    enable_gb_enhancement=True,
-    k_diss_metal=None,
-    K_eq_metal=None,
-):
-    r"""
-    Full L3+L4+L6 model: defective oxide + defective metal + surface kinetics.
-
-    .. math::
-
-        J_{total} = f_{intact}J_{intact} + \sum_i f_i J_i
-
-    Parameters
-    ----------
-    P_up : float
-        Upstream H2 pressure [Pa].
-    P_down : float
-        Downstream H2 pressure [Pa].
-    L_m : float
-        Metal thickness [m].
-    temperature : float
-        Temperature [K].
-    k_diss, K_eq : float
-        Oxide surface kinetics.
-    D_ox, K_ox, L_ox : float
-        Intact oxide properties.
-    D_lattice, K_s_m : float
-        Metal lattice properties.
-    microstructure_params : dict
-        ``grain_size`` and ``gb_type``; optionally ``gb_thickness`` and ``model``.
-    defect_config : dict
-        Oxide defect configuration (see below).
-    k_diss_metal, K_eq_metal : float|None
-        Metal surface kinetics for pinhole.
-
-    defect_config example
-    ---------------------
-    {
-        'pinhole':        {'area_fraction': 0.001},
-        'crack':          {'area_fraction': 0.005, 'thickness_factor': 0.1},
-        'grain_boundary': {'area_fraction': 0.02,  'diffusivity_factor': 100},
-    }
-
-    Returns
-    -------
-    dict
-        Keys: ``J_total``, ``enhancement_vs_intact``, ``dominant_path``,
-        ``flux_breakdown``, ``D_eff_avg``, ``system_rate_limiting``,
-        ``alpha_intact``.
-    """
-    valid_defect_types    = ['pinhole', 'crack', 'grain_boundary']
-    total_defect_fraction = 0.0
-
-    for defect_type, config in defect_config.items():
-        if defect_type not in valid_defect_types:
-            raise ValueError(f"Unknown defect type: {defect_type}")
-        total_defect_fraction += config.get('area_fraction', 0.0)
-
-    if total_defect_fraction > 1.0:
-        raise ValueError(f"Total defect fraction ({total_defect_fraction:.3f}) exceeds 1.0")
-
-    fraction_intact = 1.0 - total_defect_fraction
-    alpha_intact    = D_ox * K_ox / L_ox
-
-    intact_result = calculate_path_flux_L346_v2(
-        P_up, P_down, L_m, temperature,
-        k_diss, K_eq, alpha_intact,
-        D_lattice, K_s_m, microstructure_params,
-        path_type='intact',
-        enable_gb_enhancement=enable_gb_enhancement,
-    )
-
-    defect_results = {}
-
-    for defect_type, config in defect_config.items():
-        fraction_defect = config.get('area_fraction', 0.0)
-        if fraction_defect <= 0:
-            continue
-
-        if defect_type == 'pinhole':
-            alpha_defect = np.inf
-        elif defect_type == 'crack':
-            alpha_defect = alpha_intact / config.get('thickness_factor', 0.1)
-        elif defect_type == 'grain_boundary':
-            alpha_defect = config.get('diffusivity_factor', 100.0) * alpha_intact
-
-        path_result = calculate_path_flux_L346_v2(
-            P_up, P_down, L_m, temperature,
-            k_diss, K_eq, alpha_defect,
-            D_lattice, K_s_m, microstructure_params,
-            path_type=defect_type,
-            enable_gb_enhancement=enable_gb_enhancement,
-            k_diss_metal=k_diss_metal if defect_type == 'pinhole' else None,
-            K_eq_metal=K_eq_metal   if defect_type == 'pinhole' else None,
-        )
-
-        defect_results[defect_type] = {
-            'area_fraction':     fraction_defect,
-            'alpha':             alpha_defect,
-            'alpha_ratio':       alpha_defect / alpha_intact if alpha_defect != np.inf else np.inf,
-            'path_result':       path_result,
-            'flux_contribution': fraction_defect * path_result['flux'],
-        }
-
-    J_intact_contribution = fraction_intact * intact_result['flux']
-    J_total = J_intact_contribution + sum(d['flux_contribution'] for d in defect_results.values())
-
-    flux_breakdown = {
-        'intact': {
-            'area_fraction':    fraction_intact,
-            'flux':             intact_result['flux'],
-            'contribution':     J_intact_contribution,
-            'fraction_of_total': J_intact_contribution / J_total if J_total > 0 else 0,
-            'D_eff':            intact_result['D_eff'],
-            'modification_factor': intact_result['modification_factor'],
-            'theta':            intact_result['theta'],
-            'P_int':            intact_result['P_int'],
-        }
-    }
-    for defect_type, data in defect_results.items():
-        pr = data['path_result']
-        flux_breakdown[defect_type] = {
-            'area_fraction':    data['area_fraction'],
-            'flux':             pr['flux'],
-            'contribution':     data['flux_contribution'],
-            'fraction_of_total': data['flux_contribution'] / J_total if J_total > 0 else 0,
-            'D_eff':            pr['D_eff'],
-            'modification_factor': pr['modification_factor'],
-            'theta':            pr['theta'],
-            'P_int':            pr['P_int'],
-            'kinetics_used':    pr.get('kinetics_used', 'oxide'),
-        }
-
-    max_contribution = J_intact_contribution
-    dominant_path    = 'intact'
-    for defect_type, data in defect_results.items():
-        if data['flux_contribution'] > max_contribution:
-            max_contribution = data['flux_contribution']
-            dominant_path    = defect_type
-
-    dominant_fraction = max_contribution / J_total if J_total > 0 else 0
-    if dominant_fraction < 0.7:
-        dominant_path = 'mixed'
-
-    if dominant_path == 'intact':
-        system_rate_limiting = intact_result['rate_limiting']
-        system_resistances   = intact_result['resistances']
-    elif dominant_path in defect_results:
-        system_rate_limiting = defect_results[dominant_path]['path_result']['rate_limiting']
-        system_resistances   = defect_results[dominant_path]['path_result']['resistances']
-    else:
-        system_rate_limiting = 'mixed'
-        system_resistances   = None
-
-    D_eff_avg = sum(
-        data['fraction_of_total'] * data['D_eff']
-        for data in flux_breakdown.values()
-    )
-
-    # ── Flux-weighted layer fractions (true system-level view) ────────────────
-    all_path_data = [
-        (J_intact_contribution / J_total if J_total > 0 else 0,
-        intact_result['resistances'])
-    ]
-    for data in defect_results.values():
-        all_path_data.append((
-            data['flux_contribution'] / J_total if J_total > 0 else 0,
-            data['path_result']['resistances']
-        ))
-
-    fw_resistances = {
-        'fraction_surface': sum(w * rs.get('fraction_surface', 0) for w, rs in all_path_data),
-        'fraction_oxide':   sum(w * rs.get('fraction_oxide',   0) for w, rs in all_path_data),
-        'fraction_metal':   sum(w * rs.get('fraction_metal',   0) for w, rs in all_path_data),
-    }
-
-    return {
-        'J_total':              J_total,
-        'enhancement_vs_intact': J_total / intact_result['flux'] if intact_result['flux'] > 0 else np.inf,
-        'dominant_path':        dominant_path,
-        'dominant_fraction':    dominant_fraction,
-        'flux_breakdown':       flux_breakdown,
-        'fraction_intact':      fraction_intact,
-        'total_defect_fraction': total_defect_fraction,
-        'intact_path':          intact_result,
-        'defect_paths':         defect_results,
-        'D_eff_avg':            D_eff_avg,
-        'D_lattice':            D_lattice,
-        'overall_modification_factor': D_eff_avg / D_lattice,
-        'system_rate_limiting': system_rate_limiting,
-        'system_resistances':   system_resistances,
-        'alpha_intact':         alpha_intact,
-        'defect_config':        defect_config,
-        'microstructure_params': microstructure_params,
-        'flux_weighted_resistances': fw_resistances
+        'flux_weighted_resistances': flux_weighted_resistances,
+        'failed_paths':         failed_paths,
     }

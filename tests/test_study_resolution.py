@@ -105,7 +105,7 @@ def test_incomplete_study_names_every_missing_export(tmp_path):
                   env={"PERMEATION_STUDY": str(broken)})
     assert proc.returncode != 0
     assert "missing" in proc.stderr and "required export" in proc.stderr
-    for name in ("CONDITIONS", "MODEL_OPTIONS", "MICROSTRUCTURE", "REGIME_PRESETS"):
+    for name in ("CONDITIONS", "MODEL_OPTIONS", "OXIDE_DEFECTS", "REGIME_PRESETS"):
         assert name in proc.stderr
 
 

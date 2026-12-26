@@ -20,7 +20,7 @@ To add a study
 --------------
 1. Make a folder at the repository root and put the notebooks in it.
 2. Copy an existing ``study_config.py`` into it and edit METALS / OXIDES / CONDITIONS /
-   MICROSTRUCTURE / OXIDE_DEFECTS, and the SENSITIVITY ANALYSIS PARAMETERS section if
+   OXIDE_DEFECTS, and the SENSITIVITY ANALYSIS PARAMETERS section if
    the ranges or presets should differ.
 3. Set ``STUDY_NAME`` to something that identifies the study. It labels figures and
    CSVs and selects the reference set in ``container/model_smoke_test.py``, and it is

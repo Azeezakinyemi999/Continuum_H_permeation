@@ -53,7 +53,7 @@ Whether you are told depends on which entry point you use:
   `print()`, not `warnings.warn`, so `simplefilter("ignore")` does **not**
   silence it. The metal's window was called `temp_range` and was read by nothing,
   so until recently only the oxide warned.
-- `level5_model_wrapper` and `level5L6_model_wrapper` — the canonical entry
+- `level3_model_wrapper` and `level3L6_model_wrapper` — the canonical entry
   points, and the ones the sensitivity analysis calls — compute $D_{ox}$ and
   $K_{ox}$ from raw parameters via `arrhenius` and never consult the range.
   They are **silent**.

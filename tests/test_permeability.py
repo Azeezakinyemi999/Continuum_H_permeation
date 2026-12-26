@@ -2,9 +2,9 @@
 
 Numbered to match the criteria in the issue that motivated the module. The
 criteria worth reading twice are 8 (Model 1 has no tier 3, and asking for one
-must fail loudly), 11 (L5 and L5L6 permeability must now differ wherever their
+must fail loudly), 11 (L3 and L3L6 permeability must differ wherever their
 fluxes differ -- the regression the module exists to fix) and 14 (no flux
-changes).
+changes). Criterion 2 (the effective metal, D_eff*K_s) went with Level 4.
 """
 
 import os, sys
@@ -15,7 +15,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from calculations import permeability as pm
 from calculations.config.model_config import (
-    DEFAULT_PARAMS_LEVEL5 as P5, DEFAULT_PARAMS_LEVEL5L6 as P6)
+    DEFAULT_PARAMS_LEVEL3 as P3, DEFAULT_PARAMS_LEVEL3L6 as P6)
 
 R_GAS = 8.314
 
@@ -27,15 +27,15 @@ def _arr(v, E, T, T_ref):
 @pytest.fixture(scope='module')
 def m1():
     """Model 1 properties at the active study's default operating point."""
-    T = P5['temperature']
+    T = P3['temperature']
     return {
         'T': T,
-        'D_m':  _arr(P5['D_ref'],    P5['E_D'],      T, P5['T_ref_metal']),
-        'K_s':  _arr(P5['K_s_ref'],  P5['H_s'],      T, P5['T_ref_metal']),
-        'D_ox': _arr(P5['D_ox_ref'], P5['E_D_ox'],   T, P5['T_ref_oxide']),
-        'K_ox': _arr(P5['K_ox_henry_ref'], P5['H_sol_ox_henry'], T, P5['T_ref_oxide']),
-        'L_m':  P5['metal_thickness'], 'L_ox': P5['oxide_thickness'],
-        'P_up': P5['P_upstream'], 'P_down': P5['P_downstream'],
+        'D_m':  _arr(P3['D_ref'],    P3['E_D'],      T, P3['T_ref_metal']),
+        'K_s':  _arr(P3['K_s_ref'],  P3['H_s'],      T, P3['T_ref_metal']),
+        'D_ox': _arr(P3['D_ox_ref'], P3['E_D_ox'],   T, P3['T_ref_oxide']),
+        'K_ox': _arr(P3['K_ox_henry_ref'], P3['H_sol_ox_henry'], T, P3['T_ref_oxide']),
+        'L_m':  P3['metal_thickness'], 'L_ox': P3['oxide_thickness'],
+        'P_up': P3['P_upstream'], 'P_down': P3['P_downstream'],
     }
 
 
@@ -56,12 +56,6 @@ def m2():
     }
 
 
-@pytest.fixture(scope='module')
-def micro():
-    return {'grain_size': P5['grain_size'], 'grain_shape': P5['grain_shape'],
-            'gb_type': P5['gb_type'], 'gb_thickness': P5['gb_thickness']}
-
-
 # --- 1: intrinsic reproduces D*K ---------------------------------------------
 
 def test_01_intrinsic(m1):
@@ -75,16 +69,6 @@ def test_01_intrinsic(m1):
     # L1's apparent value collapses onto the intrinsic one: a single Sieverts layer
     r = pm.level1(m1['D_m'], m1['K_s'], m1['L_m'], m1['P_up'], m1['P_down'])
     assert np.isclose(r['permeability'], m1['D_m'] * m1['K_s'], rtol=1e-12)
-
-
-# --- 2: effective metal reproduces D_eff*K_s ---------------------------------
-
-def test_02_effective_metal(m1, micro):
-    r = pm.level4(m1['D_m'], m1['K_s'], m1['L_m'], m1['P_up'], m1['P_down'],
-                  m1['T'], micro)
-    assert np.isclose(r['permeability'], r['D_eff'] * m1['K_s'], rtol=1e-12)
-    assert pm.effective_metal_permeability(r['D_eff'], m1['K_s'])['permeability'] \
-        == r['D_eff'] * m1['K_s']
 
 
 # --- 3 / 3b: oxide-only closed form, and the coupled lumping ----------------
@@ -200,53 +184,50 @@ def test_08_model1_has_no_tier_three(m1):
                                   m1['D_m'] * m1['K_s'], m1['L_m'], pm.MODEL_1)
 
 
-# --- 9: L5 with no defects collapses to L2b ----------------------------------
+# --- 9: L3 with no defects collapses to L2b ----------------------------------
 
-def test_09_l5_no_defects_equals_l2b(m1, micro):
+def test_09_l3_no_defects_equals_l2b(m1):
     ox = {'D_ox': m1['D_ox'], 'K_ox': m1['K_ox'], 'thickness': m1['L_ox']}
     me = {'D_metal': m1['D_m'], 'K_s_metal': m1['K_s'], 'thickness': m1['L_m']}
     dp = {'area_fraction': 0.0, 'type': 'mixed',
           'components': {'pinholes': 0.0, 'cracks': 0.0, 'grain_boundaries': 0.0},
           'thickness_factor': 0.1, 'diffusivity_factor': 10.0}
-    a = pm.level5(ox, me, dp, m1['P_up'], m1['P_down'], m1['T'], micro,
-                  enable_gb_enhancement=False)
+    a = pm.level3(ox, me, dp, m1['P_up'], m1['P_down'], m1['T'])
     b = pm.level2b(ox, me, m1['P_up'], m1['P_down'], m1['T'])
     assert abs(a['permeability'] / b['permeability'] - 1.0) < 1e-6
 
 
 # --- 10: PRF is the permeance ratio ------------------------------------------
 
-def test_10_prf_is_permeance_ratio(m1, micro):
-    from calculations.permeation_calc import calculate_defective_metal_flux
+def test_10_prf_is_permeance_ratio(m1):
+    from calculations.permeation_calc import calculate_simple_metal_flux
     ox = {'D_ox': m1['D_ox'], 'K_ox': m1['K_ox'], 'thickness': m1['L_ox']}
     me = {'D_metal': m1['D_m'], 'K_s_metal': m1['K_s'], 'thickness': m1['L_m']}
     dp = {'area_fraction': 1e-4, 'type': 'mixed',
           'components': {'pinholes': 1e-4, 'cracks': 0.0, 'grain_boundaries': 0.0},
           'thickness_factor': 0.1, 'diffusivity_factor': 10.0}
-    coated = pm.level5(ox, me, dp, m1['P_up'], m1['P_down'], m1['T'], micro)
-    bare_flux = calculate_defective_metal_flux(
-        D_lattice=m1['D_m'], K_s=m1['K_s'], metal_thickness=m1['L_m'],
-        P_up=m1['P_up'], P_down=m1['P_down'], temperature=m1['T'],
-        microstructure_params=micro)['flux']
+    coated = pm.level3(ox, me, dp, m1['P_up'], m1['P_down'], m1['T'])
+    bare_flux = calculate_simple_metal_flux(
+        m1['D_m'], m1['K_s'], m1['L_m'], m1['P_up'], m1['P_down'])['flux']
     PRF = bare_flux / coated['flux']
     ratio = pm.permeance(bare_flux, m1['P_up'], m1['P_down']) / coated['permeance']
     assert np.isclose(PRF, ratio, rtol=1e-12)
 
 
-# --- 11: the regression -- L5 and L5L6 must now differ -----------------------
+# --- 11: the regression -- L3 and L3L6 must differ ---------------------------
 
-def test_11_l5_and_l5l6_permeability_differ(m1, m2, micro):
+def test_11_l3_and_l3l6_permeability_differ(m1, m2):
     """The old metric returned identical values for these two. It must not now."""
     ox = {'D_ox': m1['D_ox'], 'K_ox': m1['K_ox'], 'thickness': m1['L_ox']}
     me = {'D_metal': m1['D_m'], 'K_s_metal': m1['K_s'], 'thickness': m1['L_m']}
     dp = {'area_fraction': 1e-4, 'type': 'mixed',
           'components': {'pinholes': 1e-4, 'cracks': 0.0, 'grain_boundaries': 0.0},
           'thickness_factor': 0.1, 'diffusivity_factor': 10.0}
-    a = pm.level5(ox, me, dp, m1['P_up'], m1['P_down'], m1['T'], micro)
-    b = pm.level5_L6(m2['P_up'], m2['P_down'], m2['L_m'], m2['T'], m2['k_diss'],
+    a = pm.level3(ox, me, dp, m1['P_up'], m1['P_down'], m1['T'])
+    b = pm.level3_L6(m2['P_up'], m2['P_down'], m2['L_m'], m2['k_diss'],
                      m2['K_eq'], m2['D_ox'], m2['K_ox'], m2['L_ox'], m2['D_m'],
-                     m2['K_s'], micro,
-                     {'pinhole': {'area_fraction': 1e-4}})
+                     m2['K_s'], {'pinhole': {'area_fraction': 1e-4}},
+                     temperature=m2['T'])
     # old behaviour: identical. new: they track their own fluxes.
     assert not np.isclose(a['permeability'], b['permeability'], rtol=1e-6, atol=0.0)
     assert np.isclose(a['permeability'] / b['permeability'],
@@ -255,13 +236,10 @@ def test_11_l5_and_l5l6_permeability_differ(m1, m2, micro):
 
 # --- 12: tier hygiene ---------------------------------------------------------
 
-def test_12_tier_hygiene(m1, m2, micro):
-    t12 = [pm.level1(m1['D_m'], m1['K_s'], m1['L_m'], m1['P_up'], m1['P_down']),
-           pm.level4(m1['D_m'], m1['K_s'], m1['L_m'], m1['P_up'], m1['P_down'],
-                     m1['T'], micro)]
-    for r in t12:
-        assert r['tier'] in (1, 2)
-        assert r['pressure_exponent'] is None
+def test_12_tier_hygiene(m1, m2):
+    r1 = pm.level1(m1['D_m'], m1['K_s'], m1['L_m'], m1['P_up'], m1['P_down'])
+    assert r1['tier'] == 1
+    assert r1['pressure_exponent'] is None
     ox = {'D_ox': m1['D_ox'], 'K_ox': m1['K_ox'], 'thickness': m1['L_ox']}
     me = {'D_metal': m1['D_m'], 'K_s_metal': m1['K_s'], 'thickness': m1['L_m']}
     r4 = pm.level2b(ox, me, m1['P_up'], m1['P_down'], m1['T'])
@@ -285,7 +263,7 @@ def test_13_unit_mismatch_raises(m1):
 
 # --- 14: no flux changed ------------------------------------------------------
 
-def test_14_fluxes_are_untouched(m1, micro):
+def test_14_fluxes_are_untouched(m1):
     """Every level's reported flux must be the solver's own, bit-for-bit."""
     from calculations.permeation_calc import calculate_simple_metal_flux
     from calculations.interface_solver import calculate_oxide_metal_system

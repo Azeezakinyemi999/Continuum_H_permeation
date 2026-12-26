@@ -78,7 +78,7 @@ folder, not an edit to `calculations/`.
 6. **Set `CONDITIONS`.** The operating point and the swept ranges both live here —
    state and geometry, not material identity.
 7. **Set `OXIDE_DEFECTS`** including the `components` split, if defects matter.
-8. **Set the regime presets** — `REGIME_PRESETS` and `REGIME_PRESETS_L5`. Without these
+8. **Set the regime presets** — `REGIME_PRESETS` and `REGIME_PRESETS_L3`. Without these
    the sensitivity analysis sees one regime. They are not an optimisation; they are what
    creates the study.
 9. **Validate before trusting anything.** `python container/model_smoke_test.py`, then

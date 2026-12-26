@@ -36,10 +36,10 @@ MICROSTRUCTURE_FIELDS = frozenset({'D_eff', 'D_modification', 'modification_fact
 
 #: Old wrapper (pinned) -> the wrapper that must reproduce it, and anything it must be given.
 WRAPPERS = {
-    'L5_as_L3': (sa.level5_model_wrapper, {'enable_gb_enhancement': False}),
-    'L5L6_as_L3L6': (sa.level5L6_model_wrapper, {'enable_gb_enhancement': False}),
-    'two_sided_L5_as_L3': (sa.two_sided_L5_wrapper, {'enable_gb_enhancement': False}),
-    'two_sided_L5L6_as_L3L6': (sa.two_sided_L5L6_wrapper, {'enable_gb_enhancement': False}),
+    'L5_as_L3': (sa.level3_model_wrapper, {}),
+    'L5L6_as_L3L6': (sa.level3L6_model_wrapper, {}),
+    'two_sided_L5_as_L3': (sa.two_sided_L3_wrapper, {}),
+    'two_sided_L5L6_as_L3L6': (sa.two_sided_L3L6_wrapper, {}),
 }
 
 

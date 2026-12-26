@@ -11,7 +11,7 @@ construction. What this stage checks is everything derivation does *not* guarant
 
 | | |
 |---|---|
-| **Inputs** | `DEFAULT_PARAMS_LEVEL5`, `DEFAULT_PARAMS_LEVEL5L6`, `SUGGESTED_RANGES_*`, the presets |
+| **Inputs** | `DEFAULT_PARAMS_LEVEL3`, `DEFAULT_PARAMS_LEVEL3L6`, `SUGGESTED_RANGES_*`, the presets |
 | **Outputs** | A list of problem strings, empty when clean |
 | **Code** | [`check_against_config`](../api/sensitivity), `preset_range_divergence` |
 | **Cost** | Seconds |

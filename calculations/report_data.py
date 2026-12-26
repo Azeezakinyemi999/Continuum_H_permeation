@@ -58,8 +58,8 @@ def operating_point():
     from calculations.oxide_permeation import get_metal_properties_at_T, get_oxide_properties_at_T
     from calculations.permeation_calc import calculate_simple_metal_flux
     from calculations.sensitivity import (
-        DEFAULT_PARAMS_LEVEL5, DEFAULT_PARAMS_LEVEL5L6, check_against_config,
-        level5_model_wrapper, level5L6_model_wrapper)
+        DEFAULT_PARAMS_LEVEL3, DEFAULT_PARAMS_LEVEL3L6, check_against_config,
+        level3_model_wrapper, level3L6_model_wrapper)
     from calculations.surface_kinetics import solve_steady_state_flux_L1L6
 
     T = CONDITIONS['T_operating']
@@ -107,9 +107,9 @@ def operating_point():
     record5 = {}
 
     def l5():
-        r = level5_model_wrapper(dict(DEFAULT_PARAMS_LEVEL5), return_full_record=True)
+        r = level3_model_wrapper(dict(DEFAULT_PARAMS_LEVEL3), return_full_record=True)
         record5.update(r)
-        src = 'sensitivity.level5_model_wrapper'
+        src = 'sensitivity.level3_model_wrapper'
         for k, u in (('flux', FLUX), ('permeability', PERM), ('PRF', '-'), ('P_interface', 'Pa'),
                      ('flux_intact', FLUX), ('flux_defect', FLUX), ('flux_bare_metal', FLUX),
                      ('D_eff', 'm2 s-1'), ('D_modification', '-'), ('frac_oxide', '-'), ('frac_metal', '-'),
@@ -118,8 +118,8 @@ def operating_point():
                 add('L5', k, r[k], u, src)
 
     def l5l6():
-        r = level5L6_model_wrapper(dict(DEFAULT_PARAMS_LEVEL5L6), return_full_record=True)
-        src = 'sensitivity.level5L6_model_wrapper'
+        r = level3L6_model_wrapper(dict(DEFAULT_PARAMS_LEVEL3L6), return_full_record=True)
+        src = 'sensitivity.level3L6_model_wrapper'
         for k, u in (('flux', FLUX), ('permeability', PERM), ('PRF', '-'), ('P_interface', 'Pa'),
                      ('flux_intact', FLUX), ('flux_defect', FLUX), ('theta', '-'), ('eta_surf', '-'),
                      ('frac_surface', '-'), ('frac_oxide', '-'), ('frac_metal', '-'), ('regime', ''),

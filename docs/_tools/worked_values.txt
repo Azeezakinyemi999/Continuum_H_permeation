@@ -66,7 +66,7 @@ L_metal/L_oxide  0.001 / 1e-06 m
   old unweighted harmonic    2.379899e-16
   understated by             984x
 
-[L5 canonical wrapper] sensitivity.level5_model_wrapper on its DEFAULT_PARAMS
+[L5 canonical wrapper] sensitivity.level3_model_wrapper on its DEFAULT_PARAMS
   D_eff                      2.363898e-10
   D_metal                    2.363871e-10
   D_modification             1.000011e+00
@@ -89,7 +89,7 @@ L_metal/L_oxide  0.001 / 1e-06 m
   regime                     oxide
   temperature                8.730000e+02
 
-[L5+L6 canonical wrapper] sensitivity.level5L6_model_wrapper on its DEFAULT_PARAMS
+[L5+L6 canonical wrapper] sensitivity.level3L6_model_wrapper on its DEFAULT_PARAMS
   D_eff                      2.363898e-10
   D_metal                    2.363871e-10
   D_modification             1.000011e+00

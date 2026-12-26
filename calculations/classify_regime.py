@@ -37,12 +37,12 @@ removed, so that split no longer exists.)
 labelling. ``classification_depth`` says how many tiers were resolved.
 
 :func:`classify_regime_level3` is called by
-:mod:`calculations.parallel_oxide_defect_paths` for every Level 3 and Level 5
+:mod:`calculations.parallel_oxide_defect_paths` for every Level 3
 parallel-path assembly; :func:`classify_regime_level2` completes the matrix.
 
-Note that Level 5 and Level 5+L6 regime *clusters* do **not** use this module.
+Note that the Level 3 and Level 3+L6 SA regime *clusters* do **not** use this module.
 They assign a single flat label from resistance fractions via
-``assign_regime_L5`` / ``assign_regime`` in :mod:`calculations.sensitivity` --
+``assign_regime_L3`` / ``assign_regime`` in :mod:`calculations.sensitivity` --
 ``oxide`` / ``metal`` / ``defect`` without surface kinetics, ``surface`` /
 ``oxide`` / ``metal`` with them. Do not mix the two vocabularies when grouping.
 """

@@ -10,9 +10,9 @@ Generated against `ACTIVE_STUDY = 'Guo_etal_2025_316L'`.
 
 These are the two top-level entry points the sensitivity analysis calls. **Verified by execution**, not just parsed.
 
-### `level5_model_wrapper(params_dict)` → 21 keys
+### `level3_model_wrapper(params_dict)` → 21 keys
 
-[`sensitivity.py`](https://github.com/Azeezakinyemi999/Continuum_H_permeation/blob/main/calculations/sensitivity.py) — `level5_model_wrapper`
+[`sensitivity.py`](https://github.com/Azeezakinyemi999/Continuum_H_permeation/blob/main/calculations/sensitivity.py) — `level3_model_wrapper`
 
 | Key | Example | Units | Meaning |
 |---|---|---|---|
@@ -40,9 +40,9 @@ These are the two top-level entry points the sensitivity analysis calls. **Verif
 
 With `return_full_record=True`, adds 2 more: `regime_hierarchy`, `dominant_path`.
 
-### `level5L6_model_wrapper(params_dict)` → 25 keys
+### `level3L6_model_wrapper(params_dict)` → 25 keys
 
-[`sensitivity.py`](https://github.com/Azeezakinyemi999/Continuum_H_permeation/blob/main/calculations/sensitivity.py) — `level5L6_model_wrapper`
+[`sensitivity.py`](https://github.com/Azeezakinyemi999/Continuum_H_permeation/blob/main/calculations/sensitivity.py) — `level3L6_model_wrapper`
 
 Same as above except: **no** `flux_bare_metal`, `frac_defect`, `defect_enhancement`, `modification_factor`; **adds** these 8. The shared keys take their own values (e.g. `flux` 8.645e-08, `frac_oxide` 0.8474, `frac_metal` 0.09159, `regime` `'oxide'`).
 

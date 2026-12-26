@@ -12,7 +12,7 @@ averaged across several.
 |---|---|
 | **Inputs** | The scan DataFrame, `regime_col='regime'`, `min_cluster=300` |
 | **Outputs** | `{regime: sub_df}`, plus a reported count of dropped rows |
-| **Code** | [`partition_by_regime`](../api/sensitivity), `assign_regime`, `assign_regime_L5` |
+| **Code** | [`partition_by_regime`](../api/sensitivity), `assign_regime`, `assign_regime_L3` |
 | **Cost** | Negligible — no model evaluations |
 
 ## Concepts
@@ -31,7 +31,7 @@ They are unit-free and sum to 1 on each path, which is what makes an `argmax` ac
 steps with different rate laws (Henry oxide, Sieverts metal, Langmuir surface)
 meaningful. For L5L6 the surface term uses
 `surface_resistance` in `calculations.surface_kinetics`; for L5 the oxide/metal split
-uses `series_rate_control_L5`. Paths in parallel combine by flux weight, which is
+uses `series_rate_control_L3`. Paths in parallel combine by flux weight, which is
 exactly how degrees of rate control add.
 
 The default rule is `argmax` — the largest fraction wins — with a `threshold` variant

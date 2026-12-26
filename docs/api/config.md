@@ -48,7 +48,7 @@ not automatically valid for another one.
 
 ```{note}
 `model_config` populates its own namespace with `globals().update()` at import
-time, so `METALS`, `OXIDES`, `CONDITIONS`, `DEFAULT_PARAMS_LEVEL5L6` and the rest
+time, so `METALS`, `OXIDES`, `CONDITIONS`, `DEFAULT_PARAMS_LEVEL3L6` and the rest
 are **not statically defined there** and therefore do not appear below. For their
 values see {doc}`../PARAMETERS`, which is generated against the active study.
 ```

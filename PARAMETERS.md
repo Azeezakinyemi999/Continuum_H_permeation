@@ -2,7 +2,7 @@
 
 Every input required to run the model, extracted from [`calculations/`](https://github.com/Azeezakinyemi999/Continuum_H_permeation/tree/main/calculations/) and the active study config. Generated against `ACTIVE_STUDY = 'Guo_etal_2025_316L'`; values change per study, names and units do not.
 
-**The authoritative flat set is `DEFAULT_PARAMS_LEVEL5L6` — 35 parameters.** `DEFAULT_PARAMS_LEVEL5` is the same set minus the 10 surface-kinetics entries (25 parameters).
+**The authoritative flat set is `DEFAULT_PARAMS_LEVEL3L6` — 35 parameters.** `DEFAULT_PARAMS_LEVEL3` is the same set minus the 10 surface-kinetics entries (25 parameters).
 
 Counts: **35 total** = 27 with a range in the L5L6 SA + 8 never sampled.
 

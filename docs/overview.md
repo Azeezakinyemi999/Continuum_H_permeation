@@ -42,7 +42,7 @@ why that is sufficient here and the two conditions under which it would stop bei
 | Route | Use it for | Entry point |
 |---|---|---|
 | **Notebook** | Exploring one study, producing figures | `<Study>/Proposal.ipynb`, run from inside the study folder |
-| **Python API** | A single answer, or embedding in other code | `level5_model_wrapper`, from `calculations.sensitivity` |
+| **Python API** | A single answer, or embedding in other code | `level3_model_wrapper`, from `calculations.sensitivity` |
 | **Sensitivity workflow** | Which parameters matter, per regime | `calculations.sensitivity`, stages 1–7 |
 | **Container** | A reproducible run with pinned dependencies | `container/`, gated by `model_smoke_test.py` |
 

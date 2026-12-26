@@ -193,7 +193,7 @@ when a coating-effectiveness number is needed.
 | `solve_steady_state_flux` | oxide + metal + surface, resolving properties by name |
 | `solve_steady_state_flux_direct` | same, with explicit property arguments |
 | `calculate_full_model_flux_L346_v2` | the full L5L6 assembly |
-| `level5L6_model_wrapper` | canonical — parameter dict, used by the SA |
+| `level3L6_model_wrapper` | canonical — parameter dict, used by the SA |
 
 `solve_steady_state_flux_L1L6` returns `J_ss`, not `flux` — there is no `flux`
 key on it, which has caught callers before.

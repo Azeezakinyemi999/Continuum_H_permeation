@@ -48,7 +48,7 @@ each, and a rename has to cross all three to be complete:
     configuration
 * - study configuration
   - `CONDITIONS`, `METALS`, `OXIDES`, `MICROSTRUCTURE`, `OXIDE_DEFECTS`, and the
-    flat `DEFAULT_PARAMS_LEVEL5` / `DEFAULT_PARAMS_LEVEL5L6` the sensitivity
+    flat `DEFAULT_PARAMS_LEVEL3` / `DEFAULT_PARAMS_LEVEL3L6` the sensitivity
     analysis varies
 ```
 
@@ -260,7 +260,7 @@ This is the most systematic block in the configuration as it stands. The
 oxide/metal pairing is consistent throughout — one surface per exposed material,
 five parameters each — and only the `_ref` suffix wobbles between the nested and
 flattened forms. At the configuration layer the two models are cleanly nested:
-`DEFAULT_PARAMS_LEVEL5L6` is a strict superset of `DEFAULT_PARAMS_LEVEL5`, adding
+`DEFAULT_PARAMS_LEVEL3L6` is a strict superset of `DEFAULT_PARAMS_LEVEL3`, adding
 exactly these ten names and removing none.
 ```
 
@@ -529,7 +529,7 @@ keys touches every notebook in the repository.
 
 ```{danger}
 A model wrapper absorbs an unrecognised parameter name without complaint.
-`level5_model_wrapper` copies the defaults and applies `.update(params_dict)`, so
+`level3_model_wrapper` copies the defaults and applies `.update(params_dict)`, so
 a key that no longer exists is stored and then never read. Verified: passing a
 stale name alongside no other change returns a flux bit-identical to the baseline,
 with no error and no warning.

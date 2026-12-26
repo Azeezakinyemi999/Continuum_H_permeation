@@ -55,7 +55,7 @@ GROW = (0.0, 0.12, 0.25)
 def level_layers(level):
     """The layers of a level's wall: {'metal'}, {'oxide'} or both."""
     base = level[:-2] if level.endswith("L6") else level
-    return {"L1": {"metal"}, "L4": {"metal"}, "L2a": {"oxide"}}.get(base, {"oxide", "metal"})
+    return {"L1": {"metal"}, "L2a": {"oxide"}}.get(base, {"oxide", "metal"})
 
 
 def alloy_name(metal_key):

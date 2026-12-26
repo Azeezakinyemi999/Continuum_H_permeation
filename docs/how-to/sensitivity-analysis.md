@@ -204,7 +204,7 @@ parameters. See {doc}`switch-study`.
 
 | Stage | Functions in `calculations.sensitivity` |
 |---|---|
-| label a draw | `assign_regime`, `assign_regime_L5`, `level5L6_model_wrapper(return_full_record=True)` |
+| label a draw | `assign_regime`, `assign_regime_L3`, `level3L6_model_wrapper(return_full_record=True)` |
 | targeted scans | `REGIME_PRESETS`, `size_draws_for_target`, `run_global_lhs_scan`, `run_targeted_regime_scans`, `load_regime_scans`, `partition_by_regime`, `plot_regime_exploration` |
 | given-data SA | `givendata_sensitivity_by_regime`, `summarize_givendata`, `plot_givendata_results` |
 | geometry | `plot_regime_geometry` |

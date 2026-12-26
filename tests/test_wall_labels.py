@@ -12,13 +12,11 @@ import math
 import numpy as np
 import pytest
 
-from calculations.config.model_config import (CONDITIONS, METALS, MICROSTRUCTURE, MODEL_OPTIONS, OXIDE_DEFECTS,
+from calculations.config.model_config import (CONDITIONS, METALS, OXIDE_DEFECTS,
                                               build_simulation_config, get_surface_kinetics_from_config)
 from calculations.oxide_permeation import get_oxide_properties_at_T, get_metal_properties_at_T
-from calculations.parallel_oxide_defect_paths import (calculate_parallel_path_flux,
-                                                      calculate_parallel_path_flux_defective_metal)
-from calculations.surface_kinetics import (get_all_properties, calculate_mixed_defect_flux_L6,
-                                           calculate_full_model_flux_L346_v2)
+from calculations.parallel_oxide_defect_paths import calculate_parallel_path_flux
+from calculations.surface_kinetics import get_all_properties, calculate_mixed_defect_flux_L6
 from calculations.wall_labels import (CONTROL, DOMINANCE, MIXED_CONTROL, NO_DOMINANT_PATH, SURFACE_OF,
                                       X_KEYS, compose, controlling, defect_fractions, describe, fitted,
                                       label_from_paths, label_model2, label_model1, model1_paths,
@@ -26,7 +24,6 @@ from calculations.wall_labels import (CONTROL, DOMINANCE, MIXED_CONTROL, NO_DOMI
                                       wall_model2)
 
 SIM = build_simulation_config()
-MICRO_M1 = dict(microstructure_params=MICROSTRUCTURE, enable_gb_enhancement=MODEL_OPTIONS['enable_gb_enhancement'])
 
 # The operating point, and the low-pressure end where the oxide (Model 1) or the surface
 # (Model 2) holds hydrogen back, so both kinds of label are exercised.
@@ -39,16 +36,12 @@ def layers(T):
             dict(get_metal_properties_at_T(SIM['metal_name'], T), thickness=SIM['L_metal']))
 
 
-def model2_wall(level, T, P, defects):
+def model2_wall(T, P, defects):
     p  = get_all_properties(SIM['oxide_name'], SIM['metal_name'], T)
     sm = get_surface_kinetics_from_config(SIM['metal_name'], T, METALS)
-    args = (P, SIM['P_downstream'], SIM['L_metal'])
-    kin  = dict(k_diss_metal=sm['k_diss'], K_eq_metal=sm['K_eq'])
-    if level == 'L3L6':
-        return calculate_mixed_defect_flux_L6(*args, p['k_diss'], p['K_eq'], p['D_ox'], p['K_ox'], SIM['L_oxide'],
-                                              p['D_m'], p['K_s_m'], defects, **kin)
-    return calculate_full_model_flux_L346_v2(*args, T, p['k_diss'], p['K_eq'], p['D_ox'], p['K_ox'], SIM['L_oxide'],
-                                             p['D_m'], p['K_s_m'], SIM['microstructure'], defects, **kin)
+    return calculate_mixed_defect_flux_L6(P, SIM['P_downstream'], SIM['L_metal'], p['k_diss'], p['K_eq'],
+                                          p['D_ox'], p['K_ox'], SIM['L_oxide'], p['D_m'], p['K_s_m'], defects,
+                                          k_diss_metal=sm['k_diss'], K_eq_metal=sm['K_eq'])
 
 
 @pytest.mark.parametrize('step,path', [('oxide surface', None), ('metal diffusion', 'pinhole'),
@@ -103,37 +96,31 @@ def test_mixed_defects_split_the_area_like_the_solver():
 
 
 @pytest.mark.parametrize('T,P', POINTS)
-@pytest.mark.parametrize('level', ['L3', 'L5'])
-def test_model1_paths_add_up_to_the_wall_flux(level, T, P):
+def test_model1_paths_add_up_to_the_wall_flux(T, P):
     """Re-solving each path alone must reproduce the wall the parallel-path solver assembled."""
     ox, me = layers(T)
-    if level == 'L3':
-        wall  = calculate_parallel_path_flux(P, SIM['P_downstream'], ox, me, OXIDE_DEFECTS)
-        paths = model1_paths(level, P, SIM['P_downstream'], ox, me, OXIDE_DEFECTS)
-    else:
-        wall  = calculate_parallel_path_flux_defective_metal(P, SIM['P_downstream'], ox, me, OXIDE_DEFECTS, T, **MICRO_M1)
-        paths = model1_paths(level, P, SIM['P_downstream'], ox, me, OXIDE_DEFECTS, T, MICRO_M1)
+    wall  = calculate_parallel_path_flux(P, SIM['P_downstream'], ox, me, OXIDE_DEFECTS)
+    paths = model1_paths('L3', P, SIM['P_downstream'], ox, me, OXIDE_DEFECTS)
     assert set(paths) == {'intact', 'pinhole', 'crack', 'grain_boundary'}
     assert np.isclose(sum(d['contribution'] for d in paths.values()), wall['flux_total'], rtol=1e-9)
     assert np.isclose(paths['intact']['flux'], wall['flux_intact_per_area'], rtol=1e-9)
 
 
 @pytest.mark.parametrize('T,P', POINTS)
-@pytest.mark.parametrize('level', ['L3L6', 'L5L6'])
-def test_each_surface_is_named_for_its_own_path(level, T, P):
+def test_each_surface_is_named_for_its_own_path(T, P):
     """Where the solver says 'surface', the label names the surface that path really has."""
-    r = model2_wall(level, T, P, SIM['defect_config'])
-    for kind, d in model2_paths(level, r).items():
+    r = model2_wall(T, P, SIM['defect_config'])
+    for kind, d in model2_paths('L3L6', r).items():
         raw = r['intact_path'] if kind == 'intact' else r['defect_paths'][kind]['path_result']
         if raw['rate_limiting'] == 'surface':
             assert d['step'] == SURFACE_OF[kind]
-    assert np.isclose(sum(d['contribution'] for d in model2_paths(level, r).values()), r['J_total'], rtol=1e-9)
+    assert np.isclose(sum(d['contribution'] for d in model2_paths('L3L6', r).values()), r['J_total'], rtol=1e-9)
     assert SURFACE_OF['pinhole'] == 'metal surface' and SURFACE_OF['intact'] == 'oxide surface'
 
 
 def test_a_dropped_defect_path_is_undefined_not_defect_free():
     """calculate_mixed_defect_flux_L6 skips a path whose solve failed; the label must not hide that."""
-    r = model2_wall('L3L6', *POINTS[0], {'pinhole': {'area_fraction': 0.01}})
+    r = model2_wall(*POINTS[0], {'pinhole': {'area_fraction': 0.01}})
     assert label_model2('L3L6', r, {'pinhole': {'area_fraction': 0.01}}) != 'undefined'
     r['defect_paths'].pop('pinhole')
     assert label_model2('L3L6', r, {'pinhole': {'area_fraction': 0.01}}) == 'undefined'
