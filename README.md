@@ -2,9 +2,9 @@
 
 Analytical model for hydrogen permeation through oxide-coated structural alloys, built as a hierarchy of increasing physical complexity (Levels 1–6). Every level is steady-state and closed-form — there is no time axis; see [STEADY_STATE.md](STEADY_STATE.md) for why that is sufficient and what would break the argument.
 
-Three material systems are configured, one per folder. Exactly one is loaded per process, decided by which folder you run in — see [Configuration](#configuration).
+One material system is configured: 316L with a Cr₂O₃ scale, in `Guo_etal_2025/`. A study is a folder, and exactly one is loaded per process, decided by which folder you run in — see [Configuration](#configuration). The Hastelloy N and Incoloy 802 studies were archived — see [Archived studies](#archived-studies).
 
-Development happens at [comocheng/Continuum_H_permeation](https://github.com/comocheng/Continuum_H_permeation); open pull requests there. [Azeezakinyemi999/Continuum_H_permeation](https://github.com/Azeezakinyemi999/Continuum_H_permeation) mirrors its `main` and carries the tagged releases and their Zenodo archive.
+Development happens at [comocheng/Continuum_H_permeation](https://github.com/comocheng/Continuum_H_permeation); open pull requests there. [Azeezakinyemi999/Continuum_H_permeation](https://github.com/Azeezakinyemi999/Continuum_H_permeation) carries the tagged releases and their Zenodo archive, and the scripts that draw the report and poster figures. It takes in comocheng's `main` by merge, so its own `main` also holds commits that are not here.
 
 ---
 
@@ -47,11 +47,10 @@ Entry points are the six notebooks each study folder carries; `Guo_etal_2025/` i
 | `regime_parallel_coords.ipynb` | Parallel-coordinates views of the L5L6 regime clusters |
 | `regime_parallel_coords_L5.ipynb` | Same, for the Level 5 clusters |
 
-`Guo_etal_2025/`, `Fuerst_et_al_2024/` and `incoloy802_cr2o3/` hold the same six
-notebooks as run against each study, with outputs committed. Each also holds the
-`study_config.py` its notebooks run on.
+`Guo_etal_2025/` holds these six notebooks as run against its study, with outputs
+committed, and the `study_config.py` they run on.
 
-Those three study folders also carry four **parameter sweeps**, which run every level
+The study folder also carries four **parameter sweeps**, which run every level
 of both models over one parameter and fit the result per regime:
 
 | Notebook | What it does |
@@ -117,7 +116,7 @@ whose numbers come from the run, and removes what an earlier run left for that f
 | --- | --- |
 | `calculations/level_figures.py` | `Proposal`: Levels 1 to 5 |
 | `calculations/surface_figures.py` | `Surface_proposal`: the surface-kinetics (+L6) levels |
-| `calculations/sweep_figures.py` | the four `effect-of-*` notebooks and `Comparisons/study-comparison` |
+| `calculations/sweep_figures.py` | the four `effect-of-*` notebooks |
 | `calculations/sensitivity.py` | `sensitivity_regime_L5` and `sensitivity_regime_L5L6` |
 
 A new study folder gets the same figures by copying the notebooks; nothing about the style lives
@@ -127,8 +126,8 @@ in a notebook or a study file. The interactive parallel-coordinates pages
 
 ### Once per clone: commit notebooks without their outputs
 
-The `effect-of-*.ipynb` sweep notebooks in each study folder and
-`Comparisons/study-comparison.ipynb` are committed **without outputs**. With outputs they
+The `effect-of-*.ipynb` sweep notebooks and `sensitivity_regime_two_sided.ipynb` in each
+study folder are committed **without outputs**. With outputs they
 run 4–25 MB each, and every re-run would add that to the history again. Your working
 copies keep their outputs; only the committed copy is stripped, by a git clean filter
 (`tools/strip_notebook_outputs.py`, standard library only). `.gitattributes` names the
@@ -167,8 +166,6 @@ calculations/           Physics modules
 
 Guo_etal_2025/          One folder per study: its notebooks AND its input file
   <Notebook>-results/     Figures from that notebook, one folder each
-Fuerst_et_al_2024/
-incoloy802_cr2o3/
 
 container/              Offline Docker deliverable + its acceptance gates
 docs/                   Sphinx documentation source
@@ -189,8 +186,6 @@ that folder's study. There is no switch to edit.
 | Study folder | Input file | System |
 |---|---|---|
 | `Guo_etal_2025/` | `study_config.py` | 316L / Cr₂O₃ |
-| `Fuerst_et_al_2024/` | `study_config.py` | Hastelloy N / Cr₂O₃ |
-| `incoloy802_cr2o3/` | `study_config.py` | Incoloy 802 (X40 NiCrAlTi 31/19) / Cr₂O₃ |
 
 Resolution order is `$PERMEATION_STUDY` (a path, relative to the repo root), then a
 `study_config.py` in the working directory or a parent. **There is no default** —
@@ -200,7 +195,7 @@ notebooks call `assert_study_is_local()` in their first cell so a kernel started
 the wrong directory fails instead of quietly computing another study.
 
 ```bash
-PERMEATION_STUDY=incoloy802_cr2o3/study_config.py python your_script.py
+PERMEATION_STUDY=Guo_etal_2025/study_config.py python your_script.py
 ```
 
 In VS Code this needs `"jupyter.notebookFileRoot": "${fileDirname}"`, which
@@ -219,6 +214,24 @@ The sweep ranges and regime presets were tuned for a specific material and are
 not automatically valid for another one. Adding a study — make a folder, put the
 notebooks and a `study_config.py` in it — is documented in
 [`calculations/config/__init__.py`](https://github.com/Azeezakinyemi999/Continuum_H_permeation/blob/main/calculations/config/__init__.py).
+
+---
+
+## Archived studies
+
+Two more studies and the comparison across all three were removed after tag
+[`studies-2026-final`](https://github.com/comocheng/Continuum_H_permeation/tree/studies-2026-final),
+the last commit with all of them. Check that tag out to run them:
+
+| Folder at the tag | System |
+|---|---|
+| `Fuerst_et_al_2024/` | Hastelloy N / Cr₂O₃, after Fuerst et al. 2024 |
+| `incoloy802_cr2o3/` | Incoloy 802 (X40 NiCrAlTi 31/19) / Cr₂O₃, after Schmidt et al. 1985 and Esteban et al. 2002 |
+| `Comparisons/` | `study-comparison.ipynb`: the three studies side by side |
+
+Their results, which git never held, are archived as one zip per folder, each with a
+manifest of the code that made its files. They are not public yet; ask the repository
+owner for them.
 
 ---
 
@@ -281,12 +294,10 @@ pinned reference values through the real solvers and is study-aware.
 | Source | Used for |
 |---|---|
 | Guo et al. 2025 | 316L diffusivity, solubility and permeability (active study) |
-| Fuerst et al. 2024 | Hastelloy N permeation data |
-| Schmidt et al. 1985 | Incoloy 802 diffusivity and solubility |
 | Nemanic et al. 2023 | Cr₂O₃ transport properties |
 | Stover 1986 | Cr₂O₃ activation energies |
-| Grant et al. 1988 | Metal surface dissociation rate constants (Hastelloy N) |
-| Serra & Perujo 1997; Esteban et al. 2002 | Oxide surface rate constants (Esteban also the Incoloy 802 metal surface) |
+| Grant et al. 1988 | Oxidised 316: the top of the oxide-surface sensitivity range |
+| Serra & Perujo 1997 | Oxide surface rate constants |
 | Zhu et al. 2021 | Grain size (EBSD) |
 | Oriani 1970 | Local-equilibrium trapping; why it leaves steady flux unchanged ([STEADY_STATE.md](STEADY_STATE.md)) |
 | Strehlow & Savage 1974 | Parallel-path transport through defective coatings |

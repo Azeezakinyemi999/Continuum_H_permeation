@@ -15,6 +15,9 @@
 
 ## Material property sources
 
+Rows that name Hastelloy N or Incoloy 802 describe the studies archived at tag
+`studies-2026-final`.
+
 | Source | Supplies |
 |---|---|
 | Guo et al. (2025) | 316L diffusivity, solubility, permeability — the active study |
@@ -71,8 +74,9 @@ Material values are not stored in this documentation. They live in each study's
 own `study_config.py`, every entry carrying a `reference` field naming its source:
 
 - [`Guo_etal_2025/study_config.py`](https://github.com/Azeezakinyemi999/Continuum_H_permeation/blob/main/Guo_etal_2025/study_config.py)
-- [`Fuerst_et_al_2024/study_config.py`](https://github.com/Azeezakinyemi999/Continuum_H_permeation/blob/main/Fuerst_et_al_2024/study_config.py)
-- [`incoloy802_cr2o3/study_config.py`](https://github.com/Azeezakinyemi999/Continuum_H_permeation/blob/main/incoloy802_cr2o3/study_config.py)
+- [`Fuerst_et_al_2024/study_config.py`](https://github.com/Azeezakinyemi999/Continuum_H_permeation/blob/studies-2026-final/Fuerst_et_al_2024/study_config.py) and
+  [`incoloy802_cr2o3/study_config.py`](https://github.com/Azeezakinyemi999/Continuum_H_permeation/blob/studies-2026-final/incoloy802_cr2o3/study_config.py),
+  at tag `studies-2026-final`, where those two studies were archived
 
 The full bibliography in BibTeX form, 32 entries, is
 [`latex/references.bib`](https://github.com/Azeezakinyemi999/Continuum_H_permeation/blob/main/latex/references.bib).

@@ -187,7 +187,7 @@ SUGGESTED_RANGES_LEVEL5L6 = {
     'K_eq_ref':            [1e-6, 1e-2],
     'H_eq':                [5000, 50000],
     # Metal surface kinetics, centred on the 316L defaults (2.63e-11 mol/m2/s/Pa,
-    # 55.0 kJ/mol at T_ref = 673 K), as the other studies centre on theirs.
+    # 55.0 kJ/mol at T_ref = 673 K); a study centres these on its own metal's values.
     'k_diss_metal_ref':    [2.6287e-13, 2.6287e-9],
     'E_diss_metal':        [40000, 70000],
     'K_eq_metal_ref':      [1e-5, 1e-1],

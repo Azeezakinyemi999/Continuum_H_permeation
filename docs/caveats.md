@@ -319,8 +319,8 @@ Source: {doc}`how-to/switch-study`
 On the 316L study (`Guo_etal_2025/`) this currently reports **four
 pre-existing problems** — `D_ref`, `k_diss_metal_ref` and `E_diss_metal` defaults
 lying outside their own sweep ranges. They are not caused by switching; they are
-present in that study's file as shipped, and the Incoloy and Hastelloy N studies
-report clean.
+present in that study's file as shipped. The Incoloy and Hastelloy N studies, archived
+at tag `studies-2026-final`, reported clean.
 
 A default outside its sweep range means the sensitivity analysis never evaluates the
 nominal case, so either the default or the range is wrong. Resolve before trusting a

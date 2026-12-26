@@ -179,7 +179,9 @@ bypassed face hands its share to the other steps. The bypass is reported separat
 These come from `effect-of-downstream-oxide.ipynb` (Sections 3 and 7) at 873 K and 1 bar
 upstream, recomputed after the oxide solubility was split into separate Henry and
 Sieverts values and the surface kinetics were replaced (December 2026). They depend on
-placeholder data, so read them as what the model does, not as predictions.
+placeholder data, so read them as what the model does, not as predictions. The
+Hastelloy N and Incoloy 802 results come from those studies as they stood at
+tag `studies-2026-final`, where they were archived.
 
 - **Model 1.** The Levels 1–6 wall (upstream oxide only) is limited by the upstream
   oxide for 316L ($X$ = 0.65) and Incoloy 802 (0.72), and by the metal for Hastelloy N
@@ -225,7 +227,7 @@ be replaced when the studies are redone.
 
 `sensitivity_regime_two_sided.ipynb` (Model 2, isothermal at 873 K, 32 sampled
 parameters, 3,150–3,500 rows per regime cluster) gave the same picture in all three
-studies:
+studies, the two archived ones included:
 
 - Inside the `oxide_dn` and `surface_dn` clusters, a downstream parameter was the top
   driver of log flux: `oxide_thickness_dn` at 3.2–4.4× the dummy-parameter noise floor,

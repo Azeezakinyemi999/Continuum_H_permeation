@@ -59,7 +59,7 @@ def _sharpen_inline_display(fmt=INLINE_FORMAT):
 
     Called once on import, which is deliberate. Every notebook already imports this
     module -- the convention test in tests/test_figures.py requires it -- so doing it
-    here needs no per-notebook edit and cannot drift between the four studies.
+    here needs no per-notebook edit and cannot drift between studies.
 
     Not done with a ``%config`` line in the notebooks, which would be the obvious
     way: the test suite runs ``ast.parse`` over every notebook cell, and a magic is

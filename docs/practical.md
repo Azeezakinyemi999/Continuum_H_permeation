@@ -152,9 +152,7 @@ A result is reproducible when every line below can be answered.
 
 | Path | Role |
 |---|---|
-| `Guo_etal_2025/` | 316L / Cr₂O₃ — the active study. |
-| `Fuerst_et_al_2024/` | Hastelloy N / Cr₂O₃. |
-| `incoloy802_cr2o3/` | Incoloy 802 / Cr₂O₃. |
+| `Guo_etal_2025/` | 316L / Cr₂O₃ — the one study. The Hastelloy N and Incoloy 802 studies are at tag `studies-2026-final`. |
 | `container/` | The reproducible image and the smoke-test gate. |
 | `tests/` | Study resolution, operating conditions, notebook conventions. |
 
@@ -172,7 +170,6 @@ repository root is the live list; this section is the documentation-facing summa
 |---|---|---|
 | Split `K_ox` into model-specific names | One symbol carries two incommensurable quantities. The configuration declares `K_ox_ref` in Sieverts units, which is right for Model 2 and wrong for Model 1. | A rename across the oxide path, plus re-pinning the container gate's reference values. |
 | Document `arrhenius()` as scalar-only, or vectorise it | It raises on array input, and its docstring does not say so. | One docstring line, or a `np.asarray` guard. |
-| Reconcile `METALS` keys across studies | Disjoint keys block a clean study switch. | Touches every study file; invalidates pinned values. |
 | Add `eta_surf` to the regime metrics on demand | It carries the whole surface effect in one dimensionless number, but costs ~33% more analysis time. | A flag rather than a constant. |
 
 ---
