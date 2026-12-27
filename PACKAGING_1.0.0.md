@@ -720,3 +720,95 @@ Two of 1.4.0's "Found while packaging" problems are fixed on `main`. The study r
 documentation pointers resolve again, and the tracked `.gitconfig` gives the strip-outputs
 filter `smudge = cat`, so `git archive` works without the `-c` override in any clone that
 enables it.
+
+## 2.0.0 release record — 2026-12-27
+
+2.0.0 is cut from the owner's repository, `Azeezakinyemi999/Continuum_H_permeation`, and
+not from `comocheng/Continuum_H_permeation`. Only the owner's `main` has the removal of
+Levels 4 and 5 (#17) and the plotting package (#18). comocheng's `main` (`5fcb955`) is
+already an ancestor of the owner's `main` (`fc91aa7`), so merging it brought in nothing.
+
+The container and the package were built from `92f883e`, the first commit of the branch
+`release/2.0.0` on top of `fc91aa7`. That commit sets the version strings and the
+container README. The branch's second commit adds this record, plus the README's run
+times and base-image note. Neither file enters the image or the package's `workspace/`.
+
+The branch goes into `main` as a merge commit, and the tag `v2.0.0` goes on that merge.
+The reason is the one given under 1.4.0: Zenodo deposits the GitHub release, and the
+merge carries the export-ignore rules. The tag goes to the owner's repository only:
+pushed to comocheng, it would carry `reports/` and the removal of Levels 4 and 5 there.
+
+| | |
+|---|---|
+| container source | `92f883e` (`release/2.0.0`, 2026-12-27). Exported with `git checkout-index` and checked against the commit's blobs: 212 files, none differ (see "Found while packaging" for why not `git archive`) |
+| image id | `sha256:e9f5e30942dedcfa0ce676f3632dd79c1e57fe0c53289498c98b4493ef9d78a1` |
+| arch / user | `amd64/linux`, `User=1000:0` (unchanged) |
+| base image | `python:3.12-slim` as it stood at the build: Python 3.12.16 on Debian 13.8. 1.4.0 has Python 3.12.14 on Debian 13.6 |
+| build | Docker took every layer from its build cache, which the Phase 7 check build had filled (`hydrogen-model:phase7-check`, 2026-12-27 01:37 UTC) from the same Dockerfile, lock and gate scripts. The two images have identical layers |
+| archive | 240M tar (21 members, 10 layers), sha256 `2f25fe1c6510eca8…` |
+| package manifest | **53** files, all verified with `shasum -a 256 -c SHA256SUMS.txt` |
+| environment | Lock and `requirements.in` identical to 1.4.0's. `pip freeze` is byte-identical to 1.4.0's `installed-packages.txt` (hash `4e3a3d955b80…`, unchanged since 1.2.0) |
+| gates from the package | Both PASSED offline (`VERIFICATION PASSED`). Gate 2 pins 10 values for Guo: 8 model values and the metal and oxide names. Its SA-artefact block is skipped, as designed, because no scan CSVs ship |
+| test suite | 1117 passed, 3 skipped, 1 xfailed on the clean export of `92f883e` (mace_env, py3.9), in 7 min 38 s. The skips are the staged-notebook test, which needs a git checkout, and two study-resolution tests, which need a `-results` folder |
+| Zenodo deposit | `git archive` of `92f883e` holds `calculations/` (29 files) and `LICENSE`, 34 entries. Checked before the release |
+| round-trip | **Not run as `docker rmi` + `docker load`.** The tar's `index.json` names digest `e9f5e309…`, the built image. No image was removed |
+
+### Notebooks executed inside the image
+
+Run offline, as the host uid, on an 8-core i9-9980HK, on a copy of the package's
+`workspace/`. Every notebook ran without a cell error. The only warnings in their outputs
+are the model's own notes that a temperature lies outside a data set's validated range,
+plus one matplotlib note per notebook that the generic `cursive` family is missing. Of
+the 216 PDFs, 214 embed only TeX Gyre Heros. The other two are `Proposal`'s
+flux-vs-thickness panels, whose key reads "J ∝ 1/L" (or 1/δ). TeX Gyre Heros has no ∝, so
+matplotlib's math text takes that one glyph from Computer Modern's symbol font, `Cmsy10`.
+
+| notebook | result |
+|---|---|
+| `Surface_proposal` | passed, 60 s, 52 files in `Surface_proposal-results/` |
+| `Proposal` | passed, 61 s, 52 files (1.4.0, with Levels 4 and 5: 145 s, 72 files) |
+| `effect-of-pinholes` | passed, 68 s, including its own `J = (1-f) J_i + f J_p` assertion |
+| `effect-of-pressure` | passed, 162 s |
+| `effect-of-temperature` | passed, 195 s |
+| `effect-of-downstream-oxide` | passed, 79 s (new in 2.0.0) |
+| `effect-of-thickness` | passed, 595 s |
+
+Together they wrote 216 panels, each as a PDF, a 600 dpi PNG and a caption. The study
+report then ran from `workspace/`. It wrote `Guo_etal_2025/report/Guo_etal_2025_report.tex`,
+reported `LaTeX (latexmk) not found` with the command to run, listed its `docs/` pointers
+as missing, and exited 0, as the README says.
+
+The five sensitivity and parallel-coordinates notebooks were not executed. "Notebook
+execution — measured 2026-08-24" explains why they are not a smoke-level gate.
+
+### Two edits made in the package, not in the source
+
+- **Kernelspec.** Six of the twelve notebooks were saved under the local kernel `mace_env`:
+  `Surface_proposal`, `effect-of-pressure`, `effect-of-temperature`, `effect-of-thickness`,
+  `sensitivity_regime_L3L6` and `regime_parallel_coords_L3L6`. In the package their
+  `kernelspec` names `python3`, and those two lines per notebook are the only difference
+  from the commit. The source still names `mace_env`, so the next release needs the same
+  fix.
+- **README.** The package's README adds one paragraph, under "Version", naming the source
+  commit and the kernelspec edit.
+
+The scripts' default image tag is no longer a package edit: `container/scripts/` now
+defaults to `hydrogen-model:2.0.0` in the source.
+
+### Found while packaging
+
+- **`git archive` no longer makes a build export.** Since `b03944f`, export-ignore limits
+  `git archive` to `calculations/` and `LICENSE`. That is what the Zenodo deposit should
+  hold, but it is not enough to build from. The export was made with
+  `git checkout-index -a --prefix=<dir>/` instead, which writes every tracked file through
+  the same filters as a checkout.
+- **The base image moved under the same tag.** The lock pins the Python packages, and
+  gate 1 checks Python 3.12.x, but neither pins `python:3.12-slim` itself. Rebuilding
+  1.4.0's `Dockerfile` today gives Python 3.12.16, not 1.4.0's 3.12.14. This is why every
+  release keeps its image tar.
+- **The version strings had been stale since 1.1.0.** `pyproject.toml` said 1.1.0 through
+  1.2.0–1.4.0, so the documentation site's title said 1.1.0. The source scripts defaulted to
+  `hydrogen-model:1.2.0`. Both now say 2.0.0.
+- **The source README lacked two releases of history.** "Changes since 1.2.0" and "since
+  1.3.0" existed only in the shipped 1.3.0 and 1.4.0 READMEs. They are now in
+  `container/README.md`, taken from the 1.4.0 package.
