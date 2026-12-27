@@ -5,6 +5,13 @@ commit: fix, test, commit, next.
 
 Items are listed with enough context to act on without re-deriving the finding.
 
+Levels 4 and 5 (grain-boundary fast paths in the metal, alone and under a defective oxide)
+were removed on 2026-12-26; the last release with them is v1.4.0. The highest level is now
+Level 3, a defective oxide on a perfect metal, with or without Level 6. Closed items keep the
+names they had when they were done: there, L5 and L5L6 (`level5_model_wrapper`,
+`REGIME_PRESETS_L5`, `series_rate_control_L5`, `sensitivity_regime_L5*.ipynb`, ...) are what
+is now L3 and L3L6, at a time when the metal still carried a grain-boundary enhancement.
+
 ---
 
 ## Operating-point authority
@@ -41,8 +48,9 @@ overrides the geometry.
       `enable_gb_enhancement`, `enable_trapping`, `D_eff_method` — which are scattered
       across three dicts and are not data. A pure move: verified by diffing the module
       namespace before and after, which must be identical.
-      (Two switches since trapping was removed: `use_sieverts_pinhole` and
-      `enable_gb_enhancement`. See "Trapping double-counted in the steady-state flux".)
+      (Of these five, only `use_sieverts_pinhole` remains: trapping was removed — see
+      "Trapping double-counted in the steady-state flux" — and the grain-boundary switch
+      went with Levels 4 and 5.)
 - [x] **Fix 4 — `CONDITIONS` owns the swept operating ranges.** The range of conditions
       being studied *is* an operating condition, but it is stated twice and the two
       disagree — and each set has a nonsense bound: `P_range` reaches 1e12 Pa (10 million
@@ -75,7 +83,7 @@ overrides the geometry.
       tried and removed on 2026-11-29.
 - [ ] **Downstream recombination matters in Model 2 for 316L.** With finite recombination, the
       bare 316L back face is the largest resistance in the Guo wall (`surface_dn` 0.56; flux
-      1.6x below L5L6, was 15x before the December 2026 data changes). A 0.1 um downstream
+      1.6x below L3L6, was 15x before the December 2026 data changes). A 0.1 um downstream
       Cr2O3 raises the flux 1.24x because the oxide surface releases faster than bare 316L.
       Both surface data sets need checking before this is reported.
 - [ ] **Pinhole size and spacing.** Where `spread_ratio` is far from 1 (both oxides with
@@ -154,17 +162,20 @@ overrides the geometry.
 
 - [ ] **The regime presets were tuned for a model that no longer exists.** Since the oxide
       solubility split (December 2026) untargeted LHS over the default ranges mixes the regimes
-      (N=300, seed 7: 316L L5 defect 58%, oxide 22%, metal 20%; L5L6 surface 49%, metal 26%,
-      oxide 25%; Hastelloy N and Incoloy 802 alike, before they were archived at tag
-      `studies-2026-final`), and preset yields have fallen. Re-tune the 316L study's presets, and revise the pages that say the default ranges give one regime:
-      `docs/sensitivity/index.md`, `01-validate.md`, `02-scan.md`, `04-target.md`,
-      `docs/practical.md`, `docs/how-to/sensitivity-analysis.md`, figure 18
-      (`docs/figures/make_figures.py`, `captions.md`) and the `sensitivity_regime_L5L6.ipynb`
-      markdown. The two-sided SA findings in `docs/theory/two-sided-wall.md` also predate the
-      split and need re-running.
+      (N=300, seed 7, temperature sampled: 316L L3 defect 58%, oxide 22%, metal 20%; L3L6
+      surface 48%, metal 27%, oxide 25%; Hastelloy N and Incoloy 802 alike, before they were
+      archived at tag `studies-2026-final`), and preset yields have fallen. 2026-12-26, with
+      Levels 4-5 removed: the pages that said the default ranges give one regime are revised,
+      and the presets were re-measured on L3/L3L6 (comment above `REGIME_PRESETS` in
+      `Guo_etal_2025/study_config.py`). Every preset still lands in its regime, but the L3
+      `oxide` preset is weak at 773 K: 27% of its draws are oxide-limited, because the slow
+      oxide it imposes lets even 1e-7-1e-5 of defect area carry most of the flux. Narrowing
+      `_SA_DEFECTS_OFF` to [1e-10, 1e-8] raised a 500-draw probe to 68% (773 K), 83% (1073 K),
+      84% (1273 K); not applied, and its effect on the two-sided presets is not measured. The
+      metal presets override nothing, so their yield is the untargeted metal share (12-34%).
 - [ ] **Audit every number quoted in the docs.** `worked_values.py` protects only the canonical
       wrapper outputs. The December 2026 review found stale numbers in `OUTPUTS.md`,
-      `permeability.md`, `level4-microstructure.md`, `level6-surface-kinetics.md`,
+      `permeability.md`, `level6-surface-kinetics.md`,
       `caveats.md` and `two-sided-wall.md` (fixed), and `latex/Model_Equations.tex`'s parameter
       section still describes one Incoloy configuration with Grant 1988 surface kinetics and
       E_D,ox = 1.24 eV (not fixed). Audit the rest, or generate the quoted numbers.
@@ -216,10 +227,12 @@ overrides the geometry.
       `T_range` merely produced enough borderline points to expose it. One panel still
       warns in each study (85.1 for 316L, and two for Incoloy 802, which runs 150 K
       below its metal's validated window) — a genuinely mixed regime, not a fit artefact.
-- [ ] **The L5 sensitivity panel now runs at 873 K, outside the oxide's validated
+- [x] **The L5 sensitivity panel now runs at 873 K, outside the oxide's validated
       window.** It used to use 673 K, chosen to sit inside [473, 773] K. Deliberate, per
       the decision to reference `T_operating` directly; recorded so the count of places
       that extrapolate stays honest.
+      **Moot (2026-12-26):** the panel (oxide defects against metal microstructure) went
+      with Level 5.
 - [x] **The measurement-validity windows are named inconsistently.** The metal carried
       `temp_range` / `pressure_range`, the oxide `temperature_range`. Both mean the same
       thing — where the source data are valid — and only the oxide's was read, by
@@ -251,8 +264,9 @@ overrides the geometry.
       are e.g. 316L L5 oxide 54-67%, metal 38-65%, defect 76-95%.
 - [ ] **Oxide properties are extrapolated ~500 K past their validated ceiling, silently.**
       The Cr₂O₃ data carry `temperature_range = [473, 773]` K; the SA sweeps to 1273 K.
-      `get_oxide_properties_at_T` warns, but the level-5 wrappers — the ones the SA
-      actually calls — compute the Arrhenius directly and never consult the range.
+      `get_oxide_properties_at_T` warns, but the Level 3 wrappers (`level3_model_wrapper`,
+      `level3L6_model_wrapper`) — the ones the SA actually calls — compute the Arrhenius
+      directly and never consult the range.
 
 - [x] **Trapping double-counted in the steady-state flux.** The metal flux was
       $J = D_{eff}\,\Delta C_L/L$, pairing the Oriani trap-reduced diffusivity with the
@@ -275,6 +289,8 @@ overrides the geometry.
       regimes unchanged (L5 metal, L5L6 oxide). The gate was re-baselined and the pinned
       SA rankings, which named trap inputs, dropped until the next scan. The argument is
       written up in `STEADY_STATE.md`, which replaces `TRAPPING_VALIDATION.md`.
+      **2026-12-26:** Levels 4 and 5 were then removed altogether, with the module and the
+      test named above; the metal is a perfect lattice at every level.
 
 ## Sensitivity-analysis design (PI review, 2026-11-25)
 
@@ -343,6 +359,7 @@ overrides the geometry.
       number moves. With LAGB boundaries the enhancement is clamped to ~1x, so in the
       shipped studies this changes almost nothing; that is a separate microstructure
       question (the 316L and Incoloy values are copied from Hastelloy N).
+      **Moot (2026-12-26):** the enhancement was removed with Levels 4 and 5.
 
 - [x] **The SA design overstated what its indices resolve (review item 11).**
       - The delta noise floor was ~0.09 at 1500-row clusters, so many rankings sat inside
@@ -380,17 +397,17 @@ overrides the geometry.
 ## Test coverage
 
 - [x] **Physics test suite.** The model wrappers are pinned only by the 13 values in the
-      container gate. `level5_model_wrapper` / `level5L6_model_wrapper` are what the whole
+      container gate. `level3_model_wrapper` / `level3L6_model_wrapper` are what the whole
       sensitivity analysis calls and nothing else covers them.
       **Done:** `tests/test_wrapper_physics.py`, 20 tests stating invariants rather than
       values — flux positive and finite; monotonic in pressure, both thicknesses and
       temperature; `frac_*` partitioning to 1; `regime` equal to the argmax of those
       fractions; `PRF >= 1`; sealing the defects never raising the flux; and Sieverts'
       half-power in pressure. Most apply to both wrappers, so they hold for any study.
-      Since joined by `tests/test_metal_diffusivity.py`, which pins the Level 4/5 ->
-      Level 1-3 reductions now that trapping is gone.
+      It was later joined by `tests/test_metal_diffusivity.py`, which was deleted with
+      Levels 4 and 5 on 2026-12-26.
 
-      Deliberately absent: any assertion that L5L6 collapses onto L5 as the surface
+      Deliberately absent: any assertion that L3L6 collapses onto L3 as the surface
       becomes fast. They are different models, not refinements — Henry vs Sieverts in
       the oxide — so they do not converge, and asserting it would pin a bug in place.
 
@@ -402,9 +419,10 @@ overrides the geometry.
       slope is 0.5, which does catch a dropped root in `permeation_calc.py`. And only
       one of the three `np.sqrt` sites is on the L5 path at all; the two in
       `interface_solver.py` can be broken without any wrapper test noticing.
-- [ ] **`level5L6_model_wrapper` returns `nan` at zero driving force.** With
-      `P_upstream == P_downstream` Level 5 correctly gives 0.0 and Level 5L6 gives `nan`
-      — the surface solve cannot bracket a root when there is nothing to drive it. Found
+- [ ] **`level3L6_model_wrapper` returns `nan` at zero driving force.** With
+      `P_upstream == P_downstream == 0` (the default downstream pressure) Level 3 correctly
+      gives 0.0 and Level 3L6 gives `nan` — the surface solve cannot bracket a root when
+      there is nothing to drive it. Found
       while writing the physics suite, where it is recorded as a strict `xfail`, so
       fixing it will announce itself by turning that test into an unexpected pass.
 - [x] **No test executes a notebook end to end.** The figure and study-resolution suites

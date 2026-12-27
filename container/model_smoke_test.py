@@ -17,7 +17,7 @@ Model INPUTS are derived from the active study too — its own metal/oxide
 properties at T, its own surface kinetics — so the test exercises the study it
 claims to. That matters: the earlier fixed-input version paired the metal's
 k_diss with the OXIDE's K_eq (1e-4) rather than the metal's own K_eq_metal_ref
-(1e-3), which is why the L1L6 and microstructure numbers here differ from the
+(1e-3), which is why the L1L6 numbers here differ from the
 values pinned before. The model is unchanged — re-running it with the old
 hardcoded inputs still returns the old numbers exactly.
 
@@ -78,8 +78,6 @@ REFERENCE = {
         'L1L6_P_int':           6802.624161529068,
         'L1L6_theta':           0.7627850150386251,
         'L1L6_rate_limiting':   'metal',
-        'micro_D_eff':          4.010131883969066e-11,
-        'micro_overall_factor': 1.0000388650388659,
     },
 }
 
@@ -155,9 +153,8 @@ print("=" * 78)
 try:
     from calculations.config.model_config import (
         ACTIVE_STUDY_NAME, ACTIVE_STUDY_PATH, ACTIVE_STUDY_SOURCE,
-        CONDITIONS, METALS, MICROSTRUCTURE, OXIDES, build_simulation_config,
+        CONDITIONS, METALS, OXIDES, build_simulation_config,
     )
-    from calculations.defective_metal import calculate_gb_enhanced_diffusivity
     from calculations.interface_solver import calculate_oxide_metal_system
     from calculations.oxide_permeation import (
         get_metal_properties_at_T, get_oxide_properties_at_T,
@@ -251,14 +248,6 @@ close("L1L6 J_ss", r3["J_ss"], REF["L1L6_J_ss"])
 close("L1L6 P_int", r3["P_int"], REF["L1L6_P_int"])
 close("L1L6 theta", r3["theta"], REF["L1L6_theta"])
 equal("L1L6 rate_limiting", r3["rate_limiting"], REF["L1L6_rate_limiting"])
-
-# ------------------------------- microstructure (grain-boundary enhancement)
-print("\nLevel 4 (microstructure, grain-boundary enhancement):")
-m = calculate_gb_enhanced_diffusivity(
-    mp["D_metal"], T, MICROSTRUCTURE["grain_size"],
-    gb_thickness=MICROSTRUCTURE["gb_thickness"], gb_type=MICROSTRUCTURE["gb_type"])
-close("micro D_eff", m["D_eff"], REF["micro_D_eff"])
-close("micro overall_factor", m["enhancement_ratio"], REF["micro_overall_factor"])
 
 # -------------------------------------------------- SALib (seeded, exact)
 print("\nSALib (seeded Latin hypercube -> PAWN + Borgonovo delta):")

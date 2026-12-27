@@ -85,8 +85,8 @@ def config_names() -> set[str]:
     os.environ.setdefault("PERMEATION_STUDY", "Guo_etal_2025/study_config.py")
     from calculations.config import model_config as mc
     names = set()
-    for attr in ("DEFAULT_PARAMS_LEVEL5", "DEFAULT_PARAMS_LEVEL5L6",
-                 "METALS", "OXIDES", "CONDITIONS", "MICROSTRUCTURE",
+    for attr in ("DEFAULT_PARAMS_LEVEL3", "DEFAULT_PARAMS_LEVEL3L6",
+                 "METALS", "OXIDES", "CONDITIONS",
                  "OXIDE_DEFECTS"):
         v = getattr(mc, attr, None)
         if isinstance(v, dict):

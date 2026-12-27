@@ -21,8 +21,8 @@ pandas 2.3.3, SALib 1.5.0, Sphinx 7.4.7 — 2026-10-09, at commit `1fcd605`.
 Re-check it all:
 
 ```bash
-python docs/figures/check_equations.py     # 42 / 42 checks passed
-python docs/figures/make_figures.py        # 20 / 20 figures written
+python docs/figures/check_equations.py     # 39 / 39 checks passed
+python docs/figures/make_figures.py        # 18 / 18 figures written
 python docs/_tools/verify_docs.py          # clean
 python docs/_tools/worked_values.py --check
 cd docs && make html                       # -W: warnings are errors
@@ -50,7 +50,7 @@ for.
 | Look up a symbol, setting or column | {doc}`appendices` | {doc}`PARAMETERS`, {doc}`OUTPUTS` |
 
 ```{important}
-Read {doc}`theory/two-models` before comparing any two levels. Levels 1–5 and the L6
+Read {doc}`theory/two-models` before comparing any two levels. Levels 1–3 and the L6
 family describe the same wall under different physics, and a conclusion does not carry
 across that fork. It is the most common way to misread this model.
 ```
@@ -148,8 +148,6 @@ Surface, subsurface and bulk hydrogen <surface_subsurface/THEORY>
 theory/level1-metal
 theory/level2-oxide
 theory/level3-defective-oxide
-theory/level4-microstructure
-theory/level5-full-system
 theory/level6-surface-kinetics
 theory/two-sided-wall
 ```

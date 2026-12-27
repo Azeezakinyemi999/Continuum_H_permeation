@@ -10,9 +10,9 @@ computed on it, so no further model evaluations are needed downstream.
 
 | | |
 |---|---|
-| **Inputs** | `param_ranges` (e.g. `SUGGESTED_RANGES_LEVEL5L6`), `N`, `seed=42` |
+| **Inputs** | `param_ranges` (e.g. `SUGGESTED_RANGES_LEVEL3L6`), `N`, `seed=42` |
 | **Outputs** | A tidy DataFrame, one row per draw; and the SALib problem dict for reuse |
-| **Code** | [`run_global_lhs_scan`](../api/sensitivity), `level5_model_wrapper`, `level5L6_model_wrapper` |
+| **Code** | [`run_global_lhs_scan`](../api/sensitivity), `level3_model_wrapper`, `level3L6_model_wrapper` |
 | **Cost** | One model solve per draw, well under 1 ms each; scans of `PARALLEL_MIN_DRAWS` or more run in worker processes (`n_jobs`) with results identical to a serial run |
 
 ## Concepts
@@ -24,7 +24,7 @@ independent random draws at the same `N`.
 **Log-uniform sampling of scale parameters.** Most ranges span several decades
 (`f_pinhole` 1e-5 to 0.1, `P_upstream` 1e-7 to 1e7 Pa). The hypercube is laid out in
 log10 for every positive scale quantity — pre-exponentials, thicknesses, pressures,
-area fractions, ratios, grain size — so each decade of the stated range receives the
+area fractions, ratios — so each decade of the stated range receives the
 same number of draws. Activation energies, heats of solution and temperature, which
 already sit inside an exponential, are drawn linearly; they are listed in
 `LINEAR_SAMPLED_PARAMS`. A uniform draw in linear space over [1e-5, 0.1] would put
@@ -38,7 +38,7 @@ scan can serve both purposes.
 
 ## Procedure
 
-1. Resolve the wrapper — `level5L6_model_wrapper` by default, `level5_model_wrapper`
+1. Resolve the wrapper — `level3L6_model_wrapper` by default, `level3_model_wrapper`
    for the no-surface branch.
 2. Refuse any parameter that appears in both `fixed_params` and `param_ranges`; the two
    would silently contradict each other.

@@ -1,6 +1,6 @@
 # Hierarchical Hydrogen Permeation Model
 
-Analytical model for hydrogen permeation through oxide-coated structural alloys, built as a hierarchy of increasing physical complexity (Levels 1–6). Every level is steady-state and closed-form — there is no time axis; see [STEADY_STATE.md](STEADY_STATE.md) for why that is sufficient and what would break the argument.
+Analytical model for hydrogen permeation through oxide-coated structural alloys, built as a hierarchy of increasing physical complexity: Levels 1–3, each with or without Level 6 surface kinetics. Every level is steady-state and closed-form — there is no time axis; see [STEADY_STATE.md](STEADY_STATE.md) for why that is sufficient and what would break the argument.
 
 One material system is configured: 316L with a Cr₂O₃ scale, in `Guo_etal_2025/`. A study is a folder, and exactly one is loaded per process, decided by which folder you run in — see [Configuration](#configuration). The Hastelloy N and Incoloy 802 studies were archived — see [Archived studies](#archived-studies).
 
@@ -11,16 +11,24 @@ Development happens at [comocheng/Continuum_H_permeation](https://github.com/com
 ## Model Hierarchy
 
 ```text
-Level 1  — Perfect metal (bulk diffusion + Sieverts solubility)
-Level 2a — Perfect oxide layer on metal
-Level 2b — Oxide + metal in series
-Level 3  — Defective oxide (pinholes, cracks, grain boundaries)
-Level 4  — Defective metal (grain boundary enhancement)
-Level 5  — Full system: defective oxide + defective metal
-Level 6  — Surface kinetics: dissociation / recombination (Langmuir coverage)
+Model 1 — H2 dissociates instantly where it reaches the metal (at the oxide/metal interface
+          when there is an oxide); the oxide carries intact H2 (Henry's law)
+  Level 1  — Perfect metal: atomic H dissolves (Sieverts) and diffuses through the lattice
+  Level 2a — Perfect oxide alone: H2 dissolves (Henry) and diffuses through the oxide
+  Level 2b — Perfect oxide on a perfect metal, in series
+  Level 3  — Defective oxide on a perfect metal: pinholes, cracks and oxide grain
+             boundaries in parallel with the intact oxide
+
+Model 2 — the same walls with Level 6 surface kinetics: H2 dissociates on the gas-facing
+          surface at a finite rate (Langmuir coverage), and the oxide carries atomic H
+          (Sieverts' law)
+  L1L6, L2aL6, L2bL6, L3L6
 ```
 
-Level 5L6 = Level 5 + Level 6 combined.
+The metal is a perfect lattice at every level. In this repository's model Levels 4 and 5
+(grain-boundary fast paths in the metal, and their combination with a defective oxide) are
+removed, so the highest level is a defective oxide on a perfect metal (L3, L3L6). The last
+release with Levels 4 and 5 is [v1.4.0](https://github.com/Azeezakinyemi999/Continuum_H_permeation/releases/tag/v1.4.0).
 
 ---
 
@@ -40,12 +48,12 @@ Entry points are the six notebooks each study folder carries; `Guo_etal_2025/` i
 
 | Notebook | What it does |
 |---|---|
-| `Proposal.ipynb` | Main walkthrough — Levels 1 through 5 (bulk transport, defective oxide, grain boundaries) |
-| `Surface_proposal.ipynb` | Adds Level 6 surface kinetics (dissociation, Langmuir coverage) |
-| `sensitivity_regime_L5L6.ipynb` | Regime-stratified SA, Level 5L6 — regimes surface / oxide / metal |
-| `sensitivity_regime_L5.ipynb` | Regime-stratified SA, Level 5 — regimes oxide / metal / defect |
-| `regime_parallel_coords.ipynb` | Parallel-coordinates views of the L5L6 regime clusters |
-| `regime_parallel_coords_L5.ipynb` | Same, for the Level 5 clusters |
+| `Proposal.ipynb` | Main walkthrough — Levels 1, 2a, 2b and 3 (bulk metal, oxide, defective oxide) |
+| `Surface_proposal.ipynb` | The same levels with Level 6 surface kinetics: L1L6, L2aL6, L2bL6, L3L6 (dissociation, Langmuir coverage) |
+| `sensitivity_regime_L3L6.ipynb` | Regime-stratified SA, Level 3L6 — regimes surface / oxide / metal |
+| `sensitivity_regime_L3.ipynb` | Regime-stratified SA, Level 3 — regimes oxide / metal / defect |
+| `regime_parallel_coords_L3L6.ipynb` | Parallel-coordinates views of the L3L6 regime clusters |
+| `regime_parallel_coords_L3.ipynb` | Same, for the Level 3 clusters |
 
 `Guo_etal_2025/` holds these six notebooks as run against its study, with outputs
 committed, and the `study_config.py` they run on.
@@ -68,8 +76,8 @@ Every notebook writes its figures into one folder beside it, named after it —
 `calculations.figures.results_dir()` relative to the working directory. Both the
 figures and the folders are gitignored; re-running the notebook regenerates them.
 
-The sensitivity notebooks additionally write scan CSVs into `sa_results*/`, which is
-also gitignored — the parallel-coordinates notebooks read those files and cannot
+The sensitivity notebooks additionally write scan CSVs into `sa_results*/` (`sa_results_L3/`
+for Level 3, `sa_results/` for Level 3L6), which is also gitignored — the parallel-coordinates notebooks read those files and cannot
 regenerate them, so run the SA notebooks first.
 
 ### The study report
@@ -102,8 +110,8 @@ thick black frame, 17/20 pt black text (TeX Gyre Heros, or Nimbus Sans where TeX
 titles or grids, each series labelled next to its data in its colour (a key below the plot only
 where the labels find no free space) and fitted values (E_a and pre-factors, exponents, slopes,
 R²) on the second line of each label. Colours keep one meaning in every figure: a model level
-its level hue (L1 black, L2a orange, L2b blue, L3 green, L4 sky blue, L5 vermillion; a +L6 level
-keeps its hue, dashed with squares), a limiting step its step hue (oxide diffusion vermillion,
+its level hue (L1 black, L2a orange, L2b blue, L3 green; a +L6 level keeps its hue, dashed with
+squares), a limiting step its step hue (oxide diffusion vermillion,
 metal diffusion blue, metal surface purple, oxide surface green, mixed grey); fits, limits and
 thresholds are grey dashed lines.
 
@@ -114,10 +122,10 @@ whose numbers come from the run, and removes what an earlier run left for that f
 
 | Module | Draws |
 | --- | --- |
-| `calculations/level_figures.py` | `Proposal`: Levels 1 to 5 |
+| `calculations/level_figures.py` | `Proposal`: Levels 1, 2a, 2b and 3 |
 | `calculations/surface_figures.py` | `Surface_proposal`: the surface-kinetics (+L6) levels |
 | `calculations/sweep_figures.py` | the four `effect-of-*` notebooks |
-| `calculations/sensitivity.py` | `sensitivity_regime_L5` and `sensitivity_regime_L5L6` |
+| `calculations/sensitivity.py` | `sensitivity_regime_L3` and `sensitivity_regime_L3L6` |
 
 A new study folder gets the same figures by copying the notebooks; nothing about the style lives
 in a notebook or a study file. The interactive parallel-coordinates pages
@@ -151,10 +159,9 @@ calculations/           Physics modules
   permeation_calc.py      Sieverts/diffusion core (Levels 1–2)
   oxide_permeation.py     Oxide molecular transport (Levels 2–3)
   parallel_oxide_defect_paths.py  Parallel-path assembly (Level 3)
-  defective_metal.py      Grain boundary enhancement (Level 4)
   interface_solver.py     Oxide–metal interface pressure solve
   surface_kinetics.py     Dissociation kinetics (Level 6)
-  classify_regime.py      Hierarchical regime labels (Levels 1–4)
+  classify_regime.py      Hierarchical regime labels (Levels 2–3)
   sensitivity.py          Regime-stratified given-data SA (PAWN + Borgonovo delta)
   report.py               The study report: its sections and the build
   report_text.py            its wording and documentation pointers
@@ -298,7 +305,6 @@ pinned reference values through the real solvers and is study-aware.
 | Stover 1986 | Cr₂O₃ activation energies |
 | Grant et al. 1988 | Oxidised 316: the top of the oxide-surface sensitivity range |
 | Serra & Perujo 1997 | Oxide surface rate constants |
-| Zhu et al. 2021 | Grain size (EBSD) |
 | Oriani 1970 | Local-equilibrium trapping; why it leaves steady flux unchanged ([STEADY_STATE.md](STEADY_STATE.md)) |
 | Strehlow & Savage 1974 | Parallel-path transport through defective coatings |
 

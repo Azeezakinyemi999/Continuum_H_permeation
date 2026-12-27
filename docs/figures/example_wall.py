@@ -53,11 +53,6 @@ H_S_M = 10.0e3     # J/mol, metal solubility
 E_D_OX = 100.0e3   # J/mol, oxide diffusivity
 H_OX = 20.0e3      # J/mol, oxide solubility
 
-#: Microstructure, for the Level 4 figures.
-GRAIN_SIZE = 20.0e-6          # m
-GB_THICKNESS = 0.5e-9         # m
-GB_DIFFUSIVITY_RATIO = 100.0  # D_gb / D_lattice
-
 #: Defects in the oxide, for the Level 3 figures.
 F_DEFECT = 1.0e-3             # area fraction
 DEFECT_TYPE = "pinhole"
@@ -198,8 +193,7 @@ COLORS = {
     "L2a":     "#eb6834",    # orange
     "L2b":     "#4a3aa7",    # violet
     "L3":      "#1baf7a",    # aqua
-    "L4_gb":   "#008300",    # green
-    "L5":      "#e34948",    # red
+    "metal":   "#e34948",    # red: the metal layer in the schematics, and the emphasis hue
 }
 
 #: Each level carries a linestyle and marker as well as a hue, so a figure stays
@@ -212,9 +206,7 @@ CURVE_STYLES = {
     "L2b":     {"color": COLORS["L2b"],     "ls": "-",  "marker": "o", "lw": 2.5, "ms": 6},
     "L2_L6":   {"color": COLORS["L2b"],     "ls": "--", "marker": "s", "lw": 2.5, "ms": 6},
     "L3":      {"color": COLORS["L3"],      "ls": "-",  "marker": "o", "lw": 2.5, "ms": 6},
-    "L4_gb":   {"color": COLORS["L4_gb"],   "ls": "-",  "marker": "^", "lw": 2.5, "ms": 6},
-    "L5":      {"color": COLORS["L5"],      "ls": "-",  "marker": "o", "lw": 2.5, "ms": 6},
-    "L5_L6":   {"color": COLORS["L5"],      "ls": "--", "marker": "s", "lw": 2.5, "ms": 6},
+    "L3_L6":   {"color": COLORS["L3"],      "ls": "--", "marker": "s", "lw": 2.5, "ms": 6},
 }
 
 #: Text and frame settings. Lighter than the notebooks' ``TEXT_STYLE`` because a

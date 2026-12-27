@@ -5,7 +5,7 @@ the degree of rate control X_i = d ln J / d ln k_i (Campbell): how much the flux
 rises when step i alone is made faster. These tests check every fraction the regime
 labels are built from against a finite-difference X_i, so a fraction computed in
 inconsistent units (for example a surface resistance not on the sqrt(P) scale of the
-layers, or an L5 split taken from the linear pressure drop) fails here rather than
+layers, or an L3 split taken from the linear pressure drop) fails here rather than
 silently relabelling SA clusters.
 """
 import numpy as np
@@ -13,11 +13,11 @@ import pytest
 
 from calculations.surface_kinetics import (
     solve_steady_state_flux_L1L6, solve_steady_state_flux_direct,
-    calculate_path_flux_L346_v2,
+    calculate_path_flux_L6,
 )
-from calculations.config.model_config import DEFAULT_PARAMS_LEVEL5
+from calculations.config.model_config import DEFAULT_PARAMS_LEVEL3
 from calculations.sensitivity import (
-    level5_model_wrapper, series_rate_control_L5,
+    level3_model_wrapper, series_rate_control_L3,
 )
 
 EPS = 1e-5
@@ -67,17 +67,13 @@ def test_L2L6_fractions_are_degrees_of_rate_control(P_up, k, K):
 
 
 def test_pinhole_path_surface_fraction_is_rate_control():
-    micro = {'grain_size': 1e-4, 'gb_type': 'LAGB', 'gb_thickness': 5e-10}
-
     def J(k):
-        return calculate_path_flux_L346_v2(
-            1e5, 0.0, L_M, 873.0, 1e-7, 1e-4, np.inf, D_M, K_S, micro,
-            path_type='pinhole', enable_gb_enhancement=False,
-            k_diss_metal=k, K_eq_metal=1e-3)['flux']
-    r = calculate_path_flux_L346_v2(
-        1e5, 0.0, L_M, 873.0, 1e-7, 1e-4, np.inf, D_M, K_S, micro,
-        path_type='pinhole', enable_gb_enhancement=False,
-        k_diss_metal=1e-9, K_eq_metal=1e-3)
+        return calculate_path_flux_L6(
+            1e5, 0.0, L_M, 1e-7, 1e-4, np.inf, D_M, K_S,
+            path_type='pinhole', k_diss_metal=k, K_eq_metal=1e-3)['flux']
+    r = calculate_path_flux_L6(
+        1e5, 0.0, L_M, 1e-7, 1e-4, np.inf, D_M, K_S,
+        path_type='pinhole', k_diss_metal=1e-9, K_eq_metal=1e-3)
     assert r['resistances']['fraction_surface'] == pytest.approx(drc(J, 1e-9), abs=1e-4)
 
 
@@ -95,16 +91,16 @@ def test_surface_that_costs_a_factor_of_nine_is_not_reported_as_minor():
 
 
 @pytest.mark.parametrize("ratio", [0.01, 0.2, 1 / 3, 0.45, 0.9])
-def test_L5_series_split_closed_form(ratio):
+def test_L3_series_split_closed_form(ratio):
     P = 1e5
-    assert series_rate_control_L5(P, ratio * P) == pytest.approx(
+    assert series_rate_control_L3(P, ratio * P) == pytest.approx(
         (1 - ratio) / (1 + ratio))
 
 
-def test_L5_layers_hand_over_at_a_third_not_a_half():
+def test_L3_layers_hand_over_at_a_third_not_a_half():
     # The linear pressure-drop share would say 'oxide' anywhere P_int < P_up/2.
-    assert series_rate_control_L5(1e5, 0.4e5) < 0.5
-    assert series_rate_control_L5(1e5, 1e5 / 3) == pytest.approx(0.5)
+    assert series_rate_control_L3(1e5, 0.4e5) < 0.5
+    assert series_rate_control_L3(1e5, 1e5 / 3) == pytest.approx(0.5)
 
 
 @pytest.mark.parametrize("params", [
@@ -112,14 +108,13 @@ def test_L5_layers_hand_over_at_a_third_not_a_half():
     {'oxide_thickness': 3e-5},                            # thick oxide
     {'oxide_thickness': 1e-5, 'D_ox_ref': 3e-17},         # mixed
 ])
-def test_L5_wrapper_series_fractions_are_rate_control(params):
-    sealed = {'f_pinhole': 1e-14, 'f_crack': 1e-14, 'f_gb_defect': 1e-14,
-              'enable_gb_enhancement': False, **params}
-    rec = level5_model_wrapper(sealed)
-    base = {**DEFAULT_PARAMS_LEVEL5, **sealed}
-    X_ox = drc(lambda d: level5_model_wrapper({**sealed, 'D_ox_ref': d})['flux'],
+def test_L3_wrapper_series_fractions_are_rate_control(params):
+    sealed = {'f_pinhole': 1e-14, 'f_crack': 1e-14, 'f_gb_defect': 1e-14, **params}
+    rec = level3_model_wrapper(sealed)
+    base = {**DEFAULT_PARAMS_LEVEL3, **sealed}
+    X_ox = drc(lambda d: level3_model_wrapper({**sealed, 'D_ox_ref': d})['flux'],
                base['D_ox_ref'])
-    X_m = drc(lambda d: level5_model_wrapper({**sealed, 'D_ref': d})['flux'],
+    X_m = drc(lambda d: level3_model_wrapper({**sealed, 'D_ref': d})['flux'],
               base['D_ref'])
     assert X_ox + X_m == pytest.approx(1.0, abs=1e-3)
     assert rec['frac_oxide'] == pytest.approx(X_ox, abs=1e-3)

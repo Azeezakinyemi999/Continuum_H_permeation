@@ -16,11 +16,11 @@ a workflow.
 
 Source: {doc}`getting-started`
 
-### Level 5 and Level 5L6 now agree at 1 bar — and only there
+### Level 3 and L3L6 agree at 1 bar — and only there
 
 ```{warning}
-**Level 5 and Level 5L6 now agree at 1 bar, and only there.**
-With the 1 µm Cr₂O₃ layer on 316L at 873 K and 1 bar, Level 5 gives `frac_oxide = 0.59`
+**Level 3 and L3L6 agree at 1 bar, and only there.**
+With the 1 µm Cr₂O₃ layer on 316L at 873 K and 1 bar, Level 3 gives `frac_oxide = 0.59`
 (with the defect bypass at 0.41) and `PRF ≈ 35`, and the Level 6 family gives
 `frac_oxide = 0.85`: both say the oxide controls the wall. That agreement is built in. Model 1's oxide constant is an *equivalent*
 Henry constant, matched to the Sieverts data at $P_{cal} = 10^5$ Pa, the pressure the data were
@@ -28,13 +28,15 @@ taken at (see the `K_ox` section below), so the two oxide fluxes agree at 1 bar 
 
 Away from 1 bar they part company. The Henry oxide flux scales as $P$ and the Sieverts
 one as $\sqrt{P}$, so Model 1's oxide is $\sqrt{P/P_{cal}}$ times as permeable as Model 2's:
-1000× less at 0.1 Pa, 10× more at 100 bar. Do not carry a conclusion from one model to the other; see
+1000× less at 0.1 Pa, 10× more at 100 bar. At 10³ Pa upstream, Level 3 already calls the
+same wall defect-dominated (`frac_defect = 0.86`) while L3L6 still calls it oxide-limited.
+Do not carry a conclusion from one model to the other; see
 {doc}`theory/equilibrium-models` and {doc}`theory/two-models`.
 
-Before this calibration, Level 5 read the Sieverts number as a Henry constant. That made
-the oxide 316× too permeable at 1 bar, and Level 5 reported a metal-limited wall with
-`PRF ≈ 1.005`. Results produced before the split, including committed notebook outputs,
-carry that error.
+Before this calibration, Model 1 read the Sieverts number as a Henry constant. That made
+the oxide 316× too permeable at 1 bar; run that way today, Level 3 reports a
+metal-limited wall with `PRF ≈ 1.09`. Results produced before the split, including
+committed notebook outputs, carry that error.
 ```
 
 ### Both materials are extrapolated at the default operating point
@@ -53,15 +55,14 @@ Whether you are told depends on which entry point you use:
   `print()`, not `warnings.warn`, so `simplefilter("ignore")` does **not**
   silence it. The metal's window was called `temp_range` and was read by nothing,
   so until recently only the oxide warned.
-- `level5_model_wrapper` and `level5L6_model_wrapper` — the canonical entry
+- `level3_model_wrapper` and `level3L6_model_wrapper` — the canonical entry
   points, and the ones the sensitivity analysis calls — compute $D_{ox}$ and
   $K_{ox}$ from raw parameters via `arrhenius` and never consult the range.
   They are **silent**.
 
 So the workflow that extrapolates hardest is the one that warns least. Treat
 oxide properties above 773 K as an Arrhenius extrapolation you have chosen, not
-as validated data. 873 K also sits just below the grain-boundary enhancement
-data range of [873.1, 1273.2] K.
+as validated data.
 ```
 
 ### `permeability` is apparent and needs its operating point
@@ -72,8 +73,8 @@ operating point.** It is derived from the flux the level actually solved,
 
 $$\Phi_{\text{app}} = \frac{J\,L_{\text{tot}}}{\sqrt{P_{\text{up}}} - \sqrt{P_{\text{down}}}}$$
 
-so it carries the defect paths, the metal microstructure and the surface
-kinetics, and it can no longer disagree with `flux`, `PRF` or `regime` — all of
+so it carries the defect paths and the surface kinetics, and it can no longer
+disagree with `flux`, `PRF` or `regime` — all of
 them are now functions of the same flux.
 
 What it is *not* is a material constant. It depends on the layer thicknesses, and
@@ -88,12 +89,13 @@ supports, and {doc}`theory/two-models` for why the two halves of the level ladde
 differ.
 ```
 
-### `PRF` is `nan` from the Level 5L6 wrapper
+### `PRF` is `nan` from the Level 3L6 wrapper
 
 ```{warning}
-**`PRF` is `nan` from the Level 5L6 wrapper** at default parameters, though it is
-finite from Level 5. Use the Level 5 value when you need a coating-effectiveness
-number.
+**`PRF` is `nan` from the L3L6 wrapper** at default parameters, though it is
+finite from Level 3. The wrapper sets it to `nan` rather than computing a bare-metal
+flux with surface kinetics. Use the Level 3 value when you need a
+coating-effectiveness number.
 ```
 
 ## References
@@ -123,7 +125,7 @@ carries one of each:
 
 | Form | Model | Config keys | Units of $K_{ox}$ |
 |---|---|---|---|
-| Henry, $C = K_{ox}P$ | 1 (L2–L5, two-sided `model=1`) | `K_ox_henry_ref`, `H_sol_ox_henry` | mol m⁻³ Pa⁻¹ |
+| Henry, $C = K_{ox}P$ | 1 (L2a–L3, two-sided `model=1`) | `K_ox_henry_ref`, `H_sol_ox_henry` | mol m⁻³ Pa⁻¹ |
 | Sieverts, $C = K_{ox}\sqrt{P}$ | 2 (L6 family, two-sided `model=2`) | `K_ox_ref`, `H_sol_ox` | mol m⁻³ Pa⁻⁰·⁵ |
 
 **Only the Sieverts pair is a fit to data.** The Cr₂O₃ data are permeation measurements
@@ -152,14 +154,14 @@ matches the permeability at every temperature.
 **$P_{cal} = 10^5$ Pa is the pressure of the data.** Nemanič et al. measured at 25–1000 mbar,
 but after oxidation only the ~1 bar point rose above background, and their oxide permeabilities
 (Table 3) are that flux normalised by $\sqrt{p}$. This gives
-$K^{H}_{ox,\mathrm{ref}} = 1.12\times10^{-3}$ mol m⁻³ Pa⁻¹ at 673 K. The Level 5 SA range for
+$K^{H}_{ox,\mathrm{ref}} = 1.12\times10^{-3}$ mol m⁻³ Pa⁻¹ at 673 K. The Level 3 SA range for
 `K_ox_henry_ref` still spans $P_{cal}$ from $10^3$ to $10^5$ Pa. That keeps room for a different
 source and for the sample-to-sample scatter, which Nemanič et al. put at a factor of 5 in
 oxide permeability (Samples 3 and 4).
 
 The evidence favours atomic transport, so for Cr₂O₃ Model 2 is the physically preferred
-description. Model 1 remains useful as a limiting case and for comparison with the legacy
-Levels 1–5 results.
+description. Model 1 remains useful as a limiting case and for comparison with earlier
+Model 1 results.
 ```
 
 ## Level 1 — the perfect metal
@@ -241,21 +243,22 @@ the flux moves, and it remains an apparent value that means nothing without its
 operating point ({doc}`theory/permeability`).
 ```
 
-## Two models, not six levels
+## Two models of four levels each
 
 Source: {doc}`theory/two-models`
 
-### L5-vs-L5L6 differences mix surface kinetics with a change of oxide law
+### L3-vs-L3L6 differences mix surface kinetics with a change of oxide law
 
 ```{warning}
-The 15% flux difference between Level 5 and Level 5L6, and the factor-of-284 jump
-in `frac_oxide` between them, are **not** measurements of what surface kinetics
-cost. They are a change of surface model *and* a change of oxide sorption law,
-reported together. {doc}`theory/level6-surface-kinetics` works through the `frac_oxide`
-jump; the size of it is inflated by the `K_ox` calibration issue recorded in
-{doc}`theory/equilibrium-models`.
+The 30% lower flux of L3L6 against Level 3 at the default point (a factor of 1.44),
+and the rise in `frac_oxide` from 0.59 to 0.85 between them, are **not** measurements
+of what surface kinetics cost. They are a change of surface model *and* a change of
+oxide sorption law, reported together. {doc}`theory/level6-surface-kinetics` works
+through both, and shows that most of the flux gap is the bare-metal surface under the
+pinholes. The two oxides agree at 1 bar only because of the `K_ox` calibration recorded
+in {doc}`theory/equilibrium-models`.
 
-If you want the cost of finite dissociation on its own, compare L1 against L1+L6.
+If you want the cost of finite dissociation on its own, compare L1 against L1L6.
 ```
 
 ## How-to: sensitivity analysis
@@ -282,10 +285,12 @@ way to take something out of competition deliberately.
 **The default `n_dummy=3` is too small, and it inflates every margin.** With
 only three dummies the maximum underestimates the true noise ceiling.
 
-Measured on the L5 clusters, raising `n_dummy` from 3 to 20 lifted the floor by
-9–34% and cut the number of parameters scoring above 1.0× the floor **from 21 to
-8** in the defect regime. Two thirds of the apparently significant parameters
-were noise.
+Measured on the defect-regime clusters of the v1.4.0 analysis, before Levels 4 and 5
+were removed, raising `n_dummy` from 3 to 20 lifted the floor by 9–34% and cut the
+number of parameters scoring above 1.0× the floor **from 21 to 8**. Two thirds of the
+apparently significant parameters were noise. It has not been re-measured on the
+Level 3 clusters; the mechanism — too few dummies underestimate the noise ceiling —
+does not depend on the level.
 
 Pass `n_dummy >= 20` for anything that will be published. The shipped default is
 convenient for exploration, not defensible for a result.
@@ -313,18 +318,18 @@ been produced.
 
 Source: {doc}`how-to/switch-study`
 
-### The verifier reports four pre-existing problems on the active study
+### What the verifier reports on the active study
 
 ```{warning}
-On the 316L study (`Guo_etal_2025/`) this currently reports **four
-pre-existing problems** — `D_ref`, `k_diss_metal_ref` and `E_diss_metal` defaults
-lying outside their own sweep ranges. They are not caused by switching; they are
-present in that study's file as shipped. The Incoloy and Hastelloy N studies, archived
-at tag `studies-2026-final`, reported clean.
+On the 316L study (`Guo_etal_2025/`) `check_against_config()` currently reports
+**clean**. It also lists two presets that sample on purpose outside `CONDITIONS`: the
+L3 and L3L6 `oxide` presets draw `metal_thickness` from [5e-05, 5e-04] m, which extends
+below `CONDITIONS['L_metal_range']` = (1e-04, 5e-03) m. That is deliberate regime
+targeting, listed so it is seen.
 
-A default outside its sweep range means the sensitivity analysis never evaluates the
-nominal case, so either the default or the range is wrong. Resolve before trusting a
-sensitivity result on those parameters.
+A default outside its sweep range would mean the sensitivity analysis never evaluates
+the nominal case, so either the default or the range is wrong. If a new study reports
+one, resolve it before trusting a sensitivity result on that parameter.
 ```
 
 ## The study configuration file

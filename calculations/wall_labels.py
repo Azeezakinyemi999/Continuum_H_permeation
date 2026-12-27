@@ -35,7 +35,7 @@ surface on the same three) is perturbed on all of them at once, so its terms add
 
 * Model 1: :math:`X_{ox} = R_{ox}/(R_{ox}+R_m)` with :math:`R_m = 2L\sqrt{P_{int}}/(DK_s)`, the
   metal's differential resistance in pressure at the solved interface. This is
-  :func:`calculations.sensitivity.series_rate_control_L5`, the split the L5 SA uses.
+  :func:`calculations.sensitivity.series_rate_control_L3`, the split the L3 SA uses.
 * Model 2: the solver's ``fraction_surface``, ``fraction_oxide`` and ``fraction_metal``
   (see :func:`calculations.surface_kinetics.surface_resistance`); the surface is perturbed
   through ``k_diss`` at fixed ``K_eq``.
@@ -50,8 +50,7 @@ The area fraction of a defect is geometry, not a rate, and is not one of the pro
 import numpy as np
 
 from calculations.permeation_calc import calculate_simple_metal_flux
-# calculations.interface_solver and calculations.defective_metal are imported inside model1_paths():
-# they load the active study's config, and describe()/fitted() must import without one, so code that
+# calculations.interface_solver is imported inside model1_paths(): it loads the active study's config, and describe()/fitted() must import without one, so code that
 # only names regimes can run outside every study.
 
 #: A path dominates when it carries more than this share of the wall's flux.
@@ -81,7 +80,7 @@ SURFACE_OF = {'intact': 'oxide surface', 'pinhole': 'metal surface',
 
 #: The surface of each Model 2 level that is a single path.
 SINGLE_PATH_SURFACE = {'L1L6': 'metal surface', 'L2aL6': 'oxide surface',
-                       'L2bL6': 'oxide surface', 'L4L6': 'oxide surface'}
+                       'L2bL6': 'oxide surface'}
 
 _COMPONENT_KEY = {'pinhole': 'pinholes', 'crack': 'cracks', 'grain_boundary': 'grain_boundaries'}
 
@@ -167,7 +166,7 @@ def label_from_paths(paths, J_total):
 
 
 # =============================================================================
-# Model 1 (L1-L5)
+# Model 1 (L1-L3)
 # =============================================================================
 
 def defect_fractions(defects):
@@ -193,33 +192,23 @@ def model1_layer_X(r):
     return rate_control(oxide_diffusion=R_ox / (R_ox + R_m), metal_diffusion=R_m / (R_ox + R_m))
 
 
-def model1_paths(level, P_up, P_down, oxide_props, metal_props, defects, temperature=None, micro=None):
-    """Every path of a Model 1 wall with defects (L3 or L5), each solved on its own.
+def model1_paths(level, P_up, P_down, oxide_props, metal_props, defects):
+    """Every path of a Model 1 wall with defects (L3), each solved on its own.
 
     The parallel-path solvers return the wall's flux and a label for the intact path only, so
     each path is re-solved here with the solver those modules use for it, with the same defaults:
     the intact, crack and grain-boundary paths with the oxide + metal system (thin oxide for a
     crack, faster oxide diffusion for a grain boundary), and a pinhole with the metal alone.
-    Level 5 is Level 3 with the metal's diffusivity from
-    :func:`calculations.defective_metal.metal_diffusivity`, exactly as
-    :func:`calculations.parallel_oxide_defect_paths.calculate_parallel_path_flux_defective_metal`
-    builds it.
 
     Parameters
     ----------
-    level : {'L3', 'L5'}
+    level : {'L3'}
     P_up, P_down : float
         Upstream and downstream pressure [Pa].
     oxide_props, metal_props : dict
-        The layer properties the wall was solved with, ``thickness`` included; ``D_metal`` is
-        the lattice diffusivity.
+        The layer properties the wall was solved with, ``thickness`` included.
     defects : dict
         The OXIDE_DEFECTS-format dict the wall was solved with.
-    temperature : float, optional
-        [K]. L5 only.
-    micro : dict, optional
-        The keyword arguments the L5 solver was given: ``microstructure_params`` and,
-        optionally, ``enable_gb_enhancement``. L5 only.
 
     Returns
     -------
@@ -229,10 +218,6 @@ def model1_paths(level, P_up, P_down, oxide_props, metal_props, defects, tempera
         process controlling that path alone, and its degrees of rate control.
     """
     from calculations.interface_solver import calculate_oxide_metal_system
-    if level == 'L5':
-        from calculations.defective_metal import metal_diffusivity
-        D_metal = metal_diffusivity(metal_props['D_metal'], temperature, **micro)
-        metal_props = {**metal_props, 'D_metal': D_metal}
 
     def path(flux, area, X):
         return {'contribution': area * flux, 'flux': flux, 'step': controlling(X), **X}
@@ -257,22 +242,22 @@ def model1_paths(level, P_up, P_down, oxide_props, metal_props, defects, tempera
 
 
 def wall_model1(level, result=None, P_up=None, P_down=None, oxide_props=None, metal_props=None,
-                defects=None, temperature=None, micro=None):
+                defects=None):
     """The record (label, dominant path, controlling process, X) of one Model 1 point.
 
-    L1, L2a and L4 need no result: a bare metal (perfect or polycrystalline) is wholly
-    controlled by metal diffusion and an oxide alone by oxide diffusion. L2b is one path, read
-    from its solver's result. L3 and L5 re-solve each path (:func:`model1_paths`, which takes
+    L1 and L2a need no result: a bare metal is wholly controlled by metal diffusion and an
+    oxide alone by oxide diffusion. L2b is one path, read
+    from its solver's result. L3 re-solves each path (:func:`model1_paths`, which takes
     the remaining arguments) and raise if the paths do not add up to the wall flux the
     parallel-path solver returned in ``result``.
     """
-    if level in ('L1', 'L4'):
+    if level == 'L1':
         return single_path(rate_control(metal_diffusion=1.0))
     if level == 'L2a':
         return single_path(rate_control(oxide_diffusion=1.0))
     if level == 'L2b':
         return single_path(model1_layer_X(result))
-    paths = model1_paths(level, P_up, P_down, oxide_props, metal_props, defects, temperature, micro)
+    paths = model1_paths(level, P_up, P_down, oxide_props, metal_props, defects)
     J_total = result['flux_total']
     J_paths = sum(d['contribution'] for d in paths.values())
     if not np.isclose(J_paths, J_total, rtol=1e-6, atol=0):
@@ -302,7 +287,7 @@ def model2_X(path_result, surface):
 
 
 def model2_paths(level, result):
-    """Every path of a Model 2 wall with defects (L3+L6 or L5+L6), from the solver's own breakdown.
+    """Every path of a Model 2 wall with defects (L3+L6), from the solver's own breakdown.
 
     Returns the same structure as :func:`model1_paths`.
     """
@@ -321,11 +306,11 @@ def model2_paths(level, result):
 def wall_model2(level, result, defects=None):
     """The record (label, dominant path, controlling process, X) of one Model 2 point.
 
-    For L3+L6 and L5+L6 pass the ``defect_config`` the wall was solved with: the L3+L6 solver
+    For L3+L6 pass the ``defect_config`` the wall was solved with: the solver
     drops a defect path whose solve failed, which would make the point look defect-free, so a
     point missing a requested path is ``undefined`` instead.
     """
-    if level in ('L3L6', 'L5L6'):
+    if level == 'L3L6':
         J_total = result.get('J_total', np.nan)
         requested = [k for k, cfg in (defects or {}).items() if cfg.get('area_fraction', 0) > 0]
         if any(k not in result.get('defect_paths', {}) for k in requested) or not np.isfinite(J_total):

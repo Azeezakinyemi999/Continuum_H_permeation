@@ -1,15 +1,14 @@
 # Parameter map
 
 One quantity, many names. The metal's diffusivity is called `D` at Level 1, `D_m`
-at Level 1+L6, `D_lattice` at Level 4, `D_metal` inside a properties dict, and
-`D_ref` in the study configuration — five spellings of one number, and that is
-before the sensitivity analysis renames the wall thicknesses again.
+at L1L6, `D_metal` inside a properties dict, and `D_ref` in the study
+configuration — four spellings of one number, and that is before the sensitivity
+analysis renames the wall thicknesses again.
 
 That is survivable. What is not survivable is the reverse: a single name carrying
 more than one meaning. `thickness` is the metal in {doc}`level1-metal` and the
-oxide in {doc}`level2-oxide`. `f_gb` is a volume fraction inside the metal in one
-place and an area fraction of oxide defects in another, two quantities that differ
-by more than two orders of magnitude. Nothing errors when those are confused.
+oxide in {doc}`level2-oxide`; `alpha` is the oxide permeance in one module and the
+crack-thinning factor in another. Nothing errors when those are confused.
 
 This page inventories both, and proposes one canonical name per quantity.
 
@@ -21,8 +20,9 @@ under a unified scheme; the "replaces" column holds the name that is real today 
 that you must use. A ✅ marks one that has since been adopted, and for those the
 canonical name is the real one.
 
-Adopted so far: the model switches in section G (three when adopted; the two
-trapping switches went with trapping, see {doc}`../STEADY_STATE`); `f_gb_defect`,
+Adopted so far: three model switches, all since removed (the two trapping switches
+went with trapping, see {doc}`../STEADY_STATE`, and the grain-boundary switch when
+Levels 4 and 5 were removed after v1.4.0); `f_gb_defect`,
 `data_pressure_range`, `crack_thickness_ratio` and `gb_diffusivity_ratio`; and the
 `thickness` function parameters. Each was taken because the short name meant two
 different things in two places, not for tidiness. `alpha` and `beta` in
@@ -44,18 +44,17 @@ each, and a rename has to cross all three to be complete:
 * - function argument
   - the positional parameters of each level's entry point
 * - dict key
-  - inside `oxide_props`, `metal_props`, `microstructure_params` and the defect
-    configuration
+  - inside `oxide_props`, `metal_props` and the defect configuration
 * - study configuration
-  - `CONDITIONS`, `METALS`, `OXIDES`, `MICROSTRUCTURE`, `OXIDE_DEFECTS`, and the
-    flat `DEFAULT_PARAMS_LEVEL5` / `DEFAULT_PARAMS_LEVEL5L6` the sensitivity
+  - `CONDITIONS`, `METALS`, `OXIDES`, `OXIDE_DEFECTS`, and the
+    flat `DEFAULT_PARAMS_LEVEL3` / `DEFAULT_PARAMS_LEVEL3L6` the sensitivity
     analysis varies
 ```
 
 **Three suffixes, used consistently in the proposal.** A bare name is the value
 *at the operating temperature*; `_ref` is the value *at the reference
 temperature*; `_energy` or `_enthalpy` is the Arrhenius exponent that connects
-them. The current code blurs this — `D_ref` and `D_lattice` are related but
+them. The current code blurs this — `D_ref` and `D_metal` are related but
 genuinely different numbers, and no present naming makes that visible.
 
 ---
@@ -71,7 +70,7 @@ genuinely different numbers, and no present naming makes that visible.
   - replaces
 * - `metal_diffusivity`
   - lattice diffusivity at T, m²/s
-  - `D` · `D_m` · `D_lattice` · `D_metal`
+  - `D` · `D_m` · `D_metal`
 * - `metal_diffusivity_ref`
   - same, at reference T
   - `D_ref`
@@ -209,9 +208,6 @@ separate names, because one number cannot serve both laws (see {doc}`../caveats`
 * - `defect_limit_check`
   - the limit case the notebooks assert
   - unchanged
-* - `max_gb_volume_fraction`
-  - cap on the metal grain-boundary fraction
-  - `f_gb_max`
 ```
 
 ## D. Surface kinetics — Model 2 only
@@ -260,38 +256,16 @@ This is the most systematic block in the configuration as it stands. The
 oxide/metal pairing is consistent throughout — one surface per exposed material,
 five parameters each — and only the `_ref` suffix wobbles between the nested and
 flattened forms. At the configuration layer the two models are cleanly nested:
-`DEFAULT_PARAMS_LEVEL5L6` is a strict superset of `DEFAULT_PARAMS_LEVEL5`, adding
+`DEFAULT_PARAMS_LEVEL3L6` is a strict superset of `DEFAULT_PARAMS_LEVEL3`, adding
 exactly these ten names and removing none.
 ```
 
-## E. Metal microstructure
+## E. Metal microstructure — removed
 
-```{list-table}
-:header-rows: 1
-:widths: 34 30 36
-
-* - canonical
-  - quantity
-  - replaces
-* - `grain_size`
-  - mean grain diameter, m
-  - unchanged
-* - `gb_width`
-  - grain-boundary thickness, m
-  - `gb_thickness`
-* - `gb_character`
-  - HAGB / LAGB / twin / special
-  - `gb_type`
-* - `grain_morphology`
-  - equiaxed / columnar / planar
-  - `grain_shape`
-* - `metal_gb_volume_fraction`
-  - 3δ/d, derived
-  - `f_gb`
-* - `gb_diffusivity_ratio`
-  - D_gb / D_lattice
-  - `alpha` (local) · `enhancement_factor`
-```
+The metal is a perfect lattice at every level, so there is no grain size, boundary
+width, boundary character or metal grain-boundary diffusivity ratio to name. These
+names left the code with Levels 4 and 5; the last release that has them is v1.4.0.
+Grain boundaries in the **oxide** remain, as a defect path (section F).
 
 ## F. Oxide defects
 
@@ -337,13 +311,13 @@ exactly these ten names and removing none.
 * - canonical
   - quantity
   - replaces
-* - `enable_gb_enhancement` ✅
-  - grain-boundary **fast path** on/off
-  - was `include_gb_enhancement` — **renamed**
 * - `n_profile_points`
   - wall discretisation
   - `n_points` (function argument)
 ```
+
+The three model switches adopted here earlier have all been removed with the physics
+they switched (section I, `include_gb_*`).
 
 ## H. Provenance — not physics
 
@@ -397,18 +371,20 @@ reader a moment; a collision silently produces the wrong number.
   - why it must split
 * - `thickness` ✅ **done (parameters)**
   - `metal_thickness` · `oxide_thickness` · `layer_thickness`
-  - the metal in `calculate_simple_metal_flux` and `calculate_defective_metal_flux`,
-    the oxide in `molecular_diffusion_flux` and `calculate_oxide_resistance`, and
+  - the metal in `calculate_simple_metal_flux`, the oxide in
+    `molecular_diffusion_flux` and `calculate_oxide_resistance`, and
     **genuinely generic** in `fick_flux`, which is applied to both layers.
-    All ten declarations renamed — seven metal, two oxide, and `fick_flux` to
-    `layer_thickness`. The **dict key is deliberately left as `thickness`**:
+    All ten declarations renamed at the time — seven metal, two oxide, and
+    `fick_flux` to `layer_thickness`; some of the metal ones have since been
+    removed with Levels 4 and 5. The **dict key is deliberately left as `thickness`**:
     inside `metal_props['thickness']` the dict already says which layer it is, so
     it was never the ambiguous half, and renaming it would have reached 112
     notebook sites for no gain
-* - `f_gb`
-  - `metal_gb_volume_fraction` · `oxide_gb_area_fraction`
-  - a volume fraction inside the metal against an area fraction of oxide defects.
-    For the shipped studies they differ by more than two orders of magnitude
+* - `f_gb` ✅ **moot**
+  - `oxide_gb_area_fraction`
+  - was a volume fraction inside the metal and an area fraction of oxide defects,
+    which differed by more than two orders of magnitude. The metal meaning went
+    with Levels 4 and 5; the oxide one is `f_gb_defect`
 * - `n_points` ✅ **done (parameters)**
   - `n_profile_points` · `n_points` *(config, kept)*
   - the sensitivity analysis's samples per axis against the wall discretisation,
@@ -421,18 +397,21 @@ reader a moment; a collision silently produces the wrong number.
   - a permeance carrying units in `calculations.surface_kinetics`, a dimensionless
     ratio in `calculations.permeability`
 * - `alpha`
-  - `oxide_permeance` · `gb_diffusivity_ratio`
-  - the same problem, for the other layer
+  - `oxide_permeance` · `crack_thickness_ratio`
+  - the oxide permeance in `calculations.surface_kinetics` and
+    `calculations.permeability`, a local name for the crack-thinning factor in
+    `calculations.parallel_oxide_defect_paths`. It also named the metal
+    grain-boundary diffusivity ratio until Levels 4 and 5 were removed
 * - `T_ref`
   - four scoped reference temperatures
   - one name in four dicts. The flattened sensitivity layer already splits it
     correctly; the nested configuration relies on scope
 * - `include_gb_*` ✅ **done, then moot**
-  - `enable_gb_enhancement` · `enable_gb_as_trap`
+  - an enhancement switch · a trapping switch
   - **near-identical names, opposite physics.** Enhancement speeds diffusion up
     through a fast path; trapping slowed it down by holding hydrogen still.
-    Renamed; later, trapping was removed from the model altogether, so only
-    `enable_gb_enhancement` remains
+    Renamed; later, trapping was removed from the model altogether, and the metal
+    grain-boundary fast path went with Levels 4 and 5, so neither switch remains
 * - pressure ranges
   - `sweep_pressure_range` · `data_pressure_range`
   - `P_range` is the span the sensitivity analysis sweeps; `pressure_range` is the
@@ -444,7 +423,8 @@ reader a moment; a collision silently produces the wrong number.
 **117 distinct names in use → 86 under the proposal**, as counted on 2026-10-06.
 Thirty-one eliminated as aliases, eight split because they carry more than one
 meaning. The removal of trapping has since deleted the trap, lattice-density and
-trapping-switch names outright, so both counts are now smaller.
+trapping-switch names outright, and the removal of Levels 4 and 5 the metal
+microstructure names, so both counts are now smaller.
 
 ---
 
@@ -529,36 +509,33 @@ keys touches every notebook in the repository.
 
 ```{danger}
 A model wrapper absorbs an unrecognised parameter name without complaint.
-`level5_model_wrapper` copies the defaults and applies `.update(params_dict)`, so
+`level3_model_wrapper` copies the defaults and applies `.update(params_dict)`, so
 a key that no longer exists is stored and then never read. Verified: passing a
 stale name alongside no other change returns a flux bit-identical to the baseline,
 with no error and no warning.
 
-`check_against_config` does **not** close this. It demands a default for every
-swept range, and it cross-compares the Level 5 and Level 5+L6 preset blocks
-against each other — but it never checks that a preset key exists in
-`DEFAULT_PARAMS`. A rename applied consistently to both preset dicts and not to
-the defaults passes clean.
+`check_against_config` closes this for the regime presets only. It checks that
+every key a preset pins exists in the matching `DEFAULT_PARAMS`, and reports one
+that does not as "silently ignored, not applied". Verified by adding a stale key
+to a Level 3 preset in memory: the check names it. A stale key passed straight to
+a wrapper, outside any preset, is still absorbed without a word.
 
-The exposure is the regime presets: 36 distinct parameter names pinned across the
-three Level 5+L6 regimes, 28 across the Level 5 regimes, as counted on 2026-10-06
-(the removal of trapping has since cut both). None were stale then. A
-preset that silently stops pinning its parameter does not fail a test — it quietly
-degrades a targeted regime scan into an untargeted one, which is the whole basis
-of the regime-stratified workflow.
+The exposure the guard covers: 25 distinct parameter names pinned across the three
+L3L6 regimes and 17 across the three Level 3 regimes. A preset that silently
+stopped pinning its parameter would not fail a test — it would quietly degrade a
+targeted regime scan into an untargeted one, which is the whole basis of the
+regime-stratified workflow.
 
-Defaults with no sweep range at all are not covered even by the working half of
-the check: `P_downstream`, `T_ref_metal`, `T_ref_oxide`, `gb_type`, `grain_shape`,
-`enable_gb_enhancement`.
+Defaults with no sweep range are checked only for being finite scalars:
+`P_downstream`, `T_ref_metal`, `T_ref_oxide`, and under L3L6 also `T_ref_surface`
+and `T_ref_surface_metal`.
 ```
 
 ### Suggested order
 
-1. **Add a preset-key guard to `check_against_config`** — assert every regime
-   preset key exists in the corresponding defaults. A few lines, passes on the
-   configuration as shipped, and converts the only silent failure mode into a loud
-   one. Worth doing whether or not a rename follows, because a *typo* in a preset
-   name is indistinguishable from a stale one today.
+1. **A preset-key guard in `check_against_config`** — done: every regime preset
+   key must exist in the corresponding defaults. It passes on the configuration as
+   shipped and turns a stale or misspelt preset key into a loud failure.
 2. **Fix the collisions in section I.** Small, self-contained, and the only part
    that can silently produce a wrong number. It does not require touching the
    hundreds of alias sites.

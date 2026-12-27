@@ -138,7 +138,7 @@ def test_save_panels_writes_each_panel_and_clears_what_an_earlier_run_left(tmp_p
     from PIL import Image
     from calculations import house_style as hs
     for name in ("L3_arrhenius.png", "L3_arrhenius.pdf", "L3_arrhenius-gone.png", "L3_arrhenius-gone_caption.tex",
-                 "L3_arrhenius_3P.png", "L5_arrhenius-flux.png"):
+                 "L3_arrhenius_3P.png", "L1_arrhenius-flux.png"):
         (tmp_path / name).write_text("")
     panels = []
     for name in ("flux", "1e-7Pa-phi"):
@@ -149,9 +149,10 @@ def test_save_panels_writes_each_panel_and_clears_what_an_earlier_run_left(tmp_p
     written = save_panels(panels, "L3_arrhenius", tmp_path, module="tests", log=printed.append)
     assert [p.name for p in written] == ["L3_arrhenius-flux.png", "L3_arrhenius-1e-7Pa-phi.png"]
     assert sorted(p.name for p in tmp_path.iterdir()) == [
+        "L1_arrhenius-flux.png",
         "L3_arrhenius-1e-7Pa-phi.pdf", "L3_arrhenius-1e-7Pa-phi.png", "L3_arrhenius-1e-7Pa-phi_caption.tex",
         "L3_arrhenius-flux.pdf", "L3_arrhenius-flux.png", "L3_arrhenius-flux_caption.tex",
-        "L3_arrhenius_3P.png", "L3_arrhenius_panels.txt", "L5_arrhenius-flux.png"]
+        "L3_arrhenius_3P.png", "L3_arrhenius_panels.txt"]
     caption = (tmp_path / "L3_arrhenius-flux_caption.tex").read_text()
     assert r"\includegraphics[width=180mm]{L3_arrhenius-flux.pdf}" in caption and "600~K" in caption
     with Image.open(tmp_path / "L3_arrhenius-flux.png") as im:

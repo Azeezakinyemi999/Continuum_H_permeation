@@ -5,7 +5,7 @@ Hydrogen changes chemical identity crossing a coated wall, and *where* it
 dissociates decides whether a permeability is a material constant at all. This
 codebase holds two deliberate hypotheses:
 
-**Model 1** (L1-L5) puts dissociation at the oxide/metal interface. Molecular H2
+**Model 1** (L1-L3) puts dissociation at the oxide/metal interface. Molecular H2
 crosses the oxide, so the oxide obeys Henry's law, :math:`C = K_{ox}P`, while the
 metal obeys Sieverts, :math:`C = K_s\\sqrt{P}`. The two layers therefore have
 *incommensurable* permeabilities -- mol/m/s/Pa against mol/m/s/Pa^0.5 -- and no
@@ -21,7 +21,7 @@ Four tiers follow, distinguished by what each value needs to be reproduced:
 tier                        depends on      quantity
 ==========================  ==============  ==========================================
 1 intrinsic                 nothing         ``D_m*K_s``, ``D_ox*K_ox``
-2 effective layer           nothing         ``D_eff*K_s``, ``Phi_ox_eff`` (cracks/GB)
+2 effective layer           nothing         ``Phi_ox_eff`` (oxide with cracks/GBs)
 3 stack                     ``L``           ``Phi_transport`` -- Model 2 only
 4 apparent                  ``L`` and ``P`` ``Phi_app`` from the solved flux
 ==========================  ==============  ==========================================
@@ -161,15 +161,6 @@ def intrinsic_oxide_permeability(D_ox, K_ox, model):
 # -----------------------------------------------------------------------------
 # Tier 2 -- effective layer properties
 # -----------------------------------------------------------------------------
-
-def effective_metal_permeability(D_eff, K_s):
-    r"""Tier 2: :math:`D_{eff}K_s`, metal grain-boundary enhancement folded in.
-
-    The sorption law is untouched, so this stays thickness- and
-    pressure-independent.
-    """
-    return {'permeability': D_eff * K_s, 'units': UNITS_SIEVERTS, 'tier': 2}
-
 
 def oxide_only_permeability(Phi_ox, f_crack=0.0, crack_thickness_ratio=0.1,
                             f_gb_defect=0.0, gb_diffusivity_ratio=10.0, f_pinhole=0.0, model=MODEL_1):
@@ -468,18 +459,6 @@ def level2a(D_ox, K_ox, L_ox, P_up, P_down=0.0, temperature=None):
                 intrinsic_permeability=D_ox * K_ox)
 
 
-def level4(D_lattice, K_s, L_m, P_up, P_down, temperature,
-           microstructure_params, enable_gb_enhancement=True):
-    """L4 -- bare defective metal. Tier 2: apparent value equals ``D_eff*K_s``."""
-    from calculations.permeation_calc import calculate_defective_metal_flux
-    r = calculate_defective_metal_flux(
-        D_lattice=D_lattice, K_s=K_s, metal_thickness=L_m, P_up=P_up, P_down=P_down,
-        temperature=temperature, microstructure_params=microstructure_params,
-        enable_gb_enhancement=enable_gb_enhancement)
-    return _row('L4', MODEL_1, 2, r['flux'], P_up, P_down, L_m, UNITS_SIEVERTS,
-                temperature, closed_form=r['D_eff'] * K_s, D_eff=r['D_eff'])
-
-
 def level2b(oxide_props, metal_props, P_up, P_down=0.0, temperature=None):
     """L2b -- pristine bilayer. Tier 4: mixed exponents, so pressure-dependent."""
     from calculations.interface_solver import calculate_oxide_metal_system
@@ -506,26 +485,6 @@ def level3(oxide_props, metal_props, defect_params, P_up, P_down=0.0, temperatur
             p, P_down, oxide_props, metal_props, defect_params)['flux_total'], P_up)
     return _row('L3', MODEL_1, 4, r['flux_total'], P_up, P_down, L_tot,
                 UNITS_SIEVERTS, temperature, pressure_exponent_value=n,
-                flux_intact=r.get('flux_intact_contribution'),
-                flux_defect=r.get('flux_defect_contribution'))
-
-
-def level5(oxide_props, metal_props, defect_params, P_up, P_down, temperature,
-           microstructure_params, enable_gb_enhancement=True):
-    """L5 -- defective oxide + defective metal. Tier 4."""
-    from calculations.parallel_oxide_defect_paths import (
-        calculate_parallel_path_flux_defective_metal as solve)
-    kw = dict(oxide_props=oxide_props, metal_props=metal_props,
-              defect_params=defect_params, temperature=temperature,
-              microstructure_params=microstructure_params,
-              enable_gb_enhancement=enable_gb_enhancement)
-    r = solve(P_upstream=P_up, P_downstream=P_down, **kw)
-    L_tot = oxide_props['thickness'] + metal_props['thickness']
-    n = pressure_exponent(
-        lambda p: solve(P_upstream=p, P_downstream=P_down, **kw)['flux_total'], P_up)
-    return _row('L5', MODEL_1, 4, r['flux_total'], P_up, P_down, L_tot,
-                UNITS_SIEVERTS, temperature, pressure_exponent_value=n,
-                D_eff=r.get('D_eff_metal'),
                 flux_intact=r.get('flux_intact_contribution'),
                 flux_defect=r.get('flux_defect_contribution'))
 
@@ -606,42 +565,4 @@ def level3_L6(P_up, P_down, L_m, k_diss, K_eq, D_ox, K_ox, L_ox, D_m, K_s_m,
     return _row('L3L6', MODEL_2, 4, r['J_total'], P_up, P_down, L_ox + L_m,
                 UNITS_SIEVERTS, temperature, eta_surf=eta,
                 theta=theta_intact, eta_blended=bool(has_pinhole),
-                dominant_path=r.get('dominant_path'))
-
-
-def level4_L6(P_up, P_down, L_m, temperature, k_diss, K_eq, D_ox, K_ox, L_ox,
-              D_lattice, K_s_m, microstructure_params, enable_gb_enhancement=True):
-    """L4+L6 -- pristine oxide + defective metal + surface. Tier 3 x eta_surf."""
-    from calculations.surface_kinetics import calculate_defective_metal_flux_L6
-    r = calculate_defective_metal_flux_L6(
-        P_up=P_up, P_down=P_down, metal_thickness=L_m, temperature=temperature,
-        k_diss=k_diss, K_eq=K_eq, D_ox=D_ox, K_ox=K_ox, L_ox=L_ox,
-        D_lattice=D_lattice, K_s_m=K_s_m,
-        microstructure_params=microstructure_params,
-        enable_gb_enhancement=enable_gb_enhancement)
-    row = _m2_row('L4L6', r, P_up, P_down, L_ox + L_m, temperature, K_eq,
-                  Phi_ox=D_ox * K_ox, L_ox=L_ox,
-                  Phi_m=r['D_eff'] * K_s_m, L_m=L_m, flux_key='flux',
-                  D_eff=r['D_eff'])
-    return row
-
-
-def level5_L6(P_up, P_down, L_m, temperature, k_diss, K_eq, D_ox, K_ox, L_ox,
-              D_lattice, K_s_m, microstructure_params, defect_config,
-              enable_gb_enhancement=True, k_diss_metal=None, K_eq_metal=None):
-    """L5+L6 -- the full model. Tier 4."""
-    from calculations.surface_kinetics import calculate_full_model_flux_L346_v2
-    r = calculate_full_model_flux_L346_v2(
-        P_up=P_up, P_down=P_down, L_m=L_m, temperature=temperature,
-        k_diss=k_diss, K_eq=K_eq, D_ox=D_ox, K_ox=K_ox, L_ox=L_ox,
-        D_lattice=D_lattice, K_s_m=K_s_m,
-        microstructure_params=microstructure_params, defect_config=defect_config,
-        enable_gb_enhancement=enable_gb_enhancement,
-        k_diss_metal=k_diss_metal, K_eq_metal=K_eq_metal)
-    theta_intact = r.get('intact_path', {}).get('theta')
-    eta = surface_efficiency(theta_intact, K_eq, P_up, P_down) if theta_intact is not None else None
-    has_pinhole = defect_config.get('pinhole', {}).get('area_fraction', 0) > 0
-    return _row('L5L6', MODEL_2, 4, r['J_total'], P_up, P_down, L_ox + L_m,
-                UNITS_SIEVERTS, temperature, eta_surf=eta, theta=theta_intact,
-                eta_blended=bool(has_pinhole), D_eff=r.get('D_eff_avg'),
                 dominant_path=r.get('dominant_path'))

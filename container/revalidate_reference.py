@@ -4,7 +4,8 @@ Prints a fixed set of solver / SALib / pandas results. Run under both
 interpreters and diff the output; anything other than an empty diff blocks the
 release. Confirmed identical on Python 3.9.23/macOS-x86_64 and
 Python 3.12.14/linux-amd64 with numpy 1.26.4, scipy 1.13.1, pandas 2.3.3,
-SALib 1.5.0 (2026-08-24).
+SALib 1.5.0 (2026-08-24). The grain-boundary diffusivity block (micro_D_eff,
+micro_overall_factor) went with Levels 4-5 in 2.0.0.
 
 Phase D will fold these into container/model_smoke_test.py with assertions.
 """
@@ -21,17 +22,7 @@ r = solve_steady_state_flux_L1L6(P_up=1.0e5, P_down=1.0e2, L_m=1.0e-3,
 for k in ('J_ss', 'P_int', 'theta', 'beta', 'rate_limiting'):
     out[f'L1L6_{k}'] = r[k]
 
-# 2. defective metal / microstructure (grain-boundary enhancement)
-from calculations.config.model_config import MICROSTRUCTURE
-from calculations.defective_metal import calculate_gb_enhanced_diffusivity
-m = calculate_gb_enhanced_diffusivity(6.881385163348364e-11, 873.0,
-                                      MICROSTRUCTURE['grain_size'],
-                                      gb_thickness=MICROSTRUCTURE['gb_thickness'],
-                                      gb_type=MICROSTRUCTURE['gb_type'])
-out['micro_D_eff']          = m['D_eff']
-out['micro_overall_factor'] = m['enhancement_ratio']
-
-# 3. SALib: seeded Latin hypercube -> PAWN + delta (the SA path)
+# 2. SALib: seeded Latin hypercube -> PAWN + delta (the SA path)
 from SALib.sample import latin
 from SALib.analyze import pawn, delta as delta_an
 problem = {'num_vars': 3, 'names': ['a','b','c'],
@@ -46,7 +37,7 @@ out['pawn_median']    = [float(v) for v in pw['median']]
 out['delta']          = [float(v) for v in dl['delta']]
 out['S1']             = [float(v) for v in dl['S1']]
 
-# 4. pandas CSV round-trip (SA scans are written and re-read as CSV)
+# 3. pandas CSV round-trip (SA scans are written and re-read as CSV)
 df = pd.DataFrame({'regime': ['metal','oxide','surface'],
                    'flux': [1.888003770552079e-07, 3.1e-12, 7.77e-09]})
 buf = io.StringIO(); df.to_csv(buf, index=False); buf.seek(0)

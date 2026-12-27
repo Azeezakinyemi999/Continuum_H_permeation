@@ -16,9 +16,10 @@ So the workflow partitions first and ranks second. Every index in this part is
 conditional on a regime, and a ranking quoted without its regime is not a result.
 
 ```{important}
-The partition is not free. On the default ranges an unaimed sample lands almost
-entirely in one regime, leaving the others with too few draws to support an index at
-all. The regime **presets** are what create the study — see stage 4 and Figure 18.
+The partition is not free. An unaimed sample fills each regime only at the rate the
+ranges give it, and a rarely reached regime can be left with too few draws to support an
+index at all. The regime **presets** aim and size one scan per regime — see stage 4 and
+Figure 18.
 ```
 
 ---
@@ -103,11 +104,11 @@ A parameter pinned by the preset that created the regime has no variance, so it 
 earn no index. The number is correct and the conclusion drawn from it is wrong.
 
 ```{figure} ../figures/fig-20-preset-suppression.svg
-:alt: A parameter with 2.2 decades of real leverage reading below the significance floor because the preset pinned it.
+:alt: A parameter with real leverage reading below the significance floor because the preset pinned it.
 :width: 100%
 
 **Figure 20.** Schematic. Look at the gap between the two panels: the parameter on the
-left has 2.2 decades of leverage, and on the right it reads as unimportant — purely
+left has real leverage over its range, and on the right it reads as unimportant — purely
 because the preset held it fixed. Always read a ranking against the preset that
 produced it.
 ```
@@ -124,7 +125,7 @@ for this reason; a cluster under `min_cluster` (300) is not analysed.
 
 | Varied | Held fixed |
 |---|---|
-| Transport properties, microstructure, defects, surface kinetics, operating point | Which study is active; the sorption laws; the model structure |
+| Transport properties, geometry, oxide defects, surface kinetics, upstream pressure | Which study is active; the sorption laws; the model structure; the temperature, which each run pins (773, 1073 and 1273 K by default) |
 
 Switching study is not a sensitivity axis. Material systems have disjoint parameter
 sets, so a sweep across them would not be a sweep of one quantity.
@@ -134,7 +135,8 @@ sets, so a sweep across them would not be a sweep of one quantity.
 ## Where to go next
 
 - Start at [stage 1](01-validate), which is the cheapest hour you will spend.
-- The regime labels themselves: {doc}`../theory/level5-full-system`.
+- The regime labels themselves: {doc}`../theory/level3-defective-oxide` (Level 3) and
+  {doc}`../theory/level6-surface-kinetics` (L3L6).
 - Why `eta_surf` is not analysed by default: {doc}`../appendices` B.2.
 - The original how-to, kept for its worked walkthrough:
   {doc}`../how-to/sensitivity-analysis`.

@@ -118,11 +118,11 @@ def _available_folder_studies():
 # check exists to replace.
 REQUIRED_EXPORTS = frozenset({
     # read by the DERIVED block below, out of the loaded study's namespace
-    'CONDITIONS', 'METALS', 'MICROSTRUCTURE', 'MODEL_OPTIONS', 'OXIDES', 'OXIDE_DEFECTS',
+    'CONDITIONS', 'METALS', 'MODEL_OPTIONS', 'OXIDES', 'OXIDE_DEFECTS',
     'R',
     # calculations/sensitivity.py, at module level
-    'SUGGESTED_RANGES_LEVEL5', 'SUGGESTED_RANGES_LEVEL5L6',
-    'REGIME_PRESETS', 'REGIME_PRESETS_L5',
+    'SUGGESTED_RANGES_LEVEL3', 'SUGGESTED_RANGES_LEVEL3L6',
+    'REGIME_PRESETS', 'REGIME_PRESETS_L3',
     # the notebooks import these from this module
     'F',
     'DEFAULT_SWEEP_TEMPERATURES',
@@ -309,10 +309,10 @@ globals().update(_study_ns)
 #
 # It used to be sections 4 and 5 of every study_config.py, byte-identical in all four
 # — 408 lines duplicated four ways, and a copy that can drift is a copy that will. The
-# Level 5 header below still named Incoloy 802 in the 316L study because of exactly
+# SA-defaults header below once named Incoloy 802 in the 316L study because of exactly
 # that. Held once, "a literal here is a bug" is true by construction.
 #
-# THE ORDER MATTERS. This reads CONDITIONS, METALS, MICROSTRUCTURE, MODEL_OPTIONS,
+# THE ORDER MATTERS. This reads CONDITIONS, METALS, MODEL_OPTIONS,
 # OXIDES, OXIDE_DEFECTS and R as module globals, and they exist only because of the
 # globals().update() immediately above. Moving this block above that line makes every
 # one of them a NameError.
@@ -383,7 +383,7 @@ _SA_OS = _SA_O['surface_kinetics']          # oxide surface kinetics
 _SA_DC = OXIDE_DEFECTS['components']
 
 # -----------------------------------------------------------------------------
-# LEVEL 5 defaults — defective oxide (L3) + defective metal microstructure (L4)
+# LEVEL 3 defaults — defective oxide on a perfect metal (Model 1)
 #
 # Reference-point Arrhenius: X(T) = X_ref * exp(-E/R * (1/T - 1/T_ref))
 #
@@ -393,7 +393,7 @@ _SA_DC = OXIDE_DEFECTS['components']
 # materials, which was true of one study and copied verbatim into the other three.
 # -----------------------------------------------------------------------------
 
-DEFAULT_PARAMS_LEVEL5 = {
+DEFAULT_PARAMS_LEVEL3 = {
     # Metal transport  (METALS[ACTIVE_METAL])
     'D_ref':       _SA_M['D_ref'],      # m²/s           D_metal at T_ref_metal
     'E_D':         _SA_M['E_D'],        # J/mol          activation energy for diffusion
@@ -420,7 +420,7 @@ DEFAULT_PARAMS_LEVEL5 = {
     'P_downstream': CONDITIONS['P_downstream'], # Pa
     'temperature':  CONDITIONS['T_operating'],  # K
 
-    # Level 3: oxide defects  (OXIDE_DEFECTS)
+    # Oxide defects  (OXIDE_DEFECTS)
     'f_pinhole':              _SA_DC['pinholes'],          # area fraction
     'f_crack':                _SA_DC['cracks'],            # area fraction
     'f_gb_defect':            _SA_DC['grain_boundaries'],  # area fraction
@@ -429,29 +429,20 @@ DEFAULT_PARAMS_LEVEL5 = {
     # 'use_sieverts_pinhole' is NOT here: neither model wrapper reads it from the
     # parameter dict. Surface_proposal.ipynb takes it from SIM['oxide_defects'],
     # i.e. straight from OXIDE_DEFECTS, so that is where it lives.
-
-    # Level 4: grain structure  (MICROSTRUCTURE; Zhu 2021 baseline)
-    'grain_size':      MICROSTRUCTURE['grain_size'],       # m
-    'grain_shape':     MICROSTRUCTURE['grain_shape'],
-    'gb_type':         MICROSTRUCTURE['gb_type'],
-    'gb_thickness':    MICROSTRUCTURE['gb_thickness'],     # m
-
-    # Model options — how to run the model, not what it is; no config source
-    'enable_gb_enhancement': MODEL_OPTIONS['enable_gb_enhancement'],
 }
 
 # -----------------------------------------------------------------------------
-# LEVEL 5L6 defaults — adds oxide + metal surface dissociation/recombination.
-# Inherits every Level 5 parameter via **DEFAULT_PARAMS_LEVEL5, which is what
+# LEVEL 3L6 defaults — adds oxide + metal surface dissociation/recombination.
+# Inherits every Level 3 parameter via **DEFAULT_PARAMS_LEVEL3, which is what
 # keeps the two levels sharing one set of values for everything they have in common --
 # except the oxide solubility, which is Henry-form in Model 1 and Sieverts-form here.
 # -----------------------------------------------------------------------------
 
 _HENRY_KEYS = ('K_ox_henry_ref', 'H_sol_ox_henry')
 
-DEFAULT_PARAMS_LEVEL5L6 = {
-    **{k: v for k, v in DEFAULT_PARAMS_LEVEL5.items() if k not in _HENRY_KEYS},
-    # Oxide solubility in Sieverts form (atomic H, Model 2) in place of Level 5's Henry form
+DEFAULT_PARAMS_LEVEL3L6 = {
+    **{k: v for k, v in DEFAULT_PARAMS_LEVEL3.items() if k not in _HENRY_KEYS},
+    # Oxide solubility in Sieverts form (atomic H, Model 2) in place of Level 3's Henry form
     'K_ox_ref':    _SA_O['K_ox_ref'],   # mol/m³/Pa^0.5
     'H_sol_ox':    _SA_O['H_sol_ox'],   # J/mol
     # Oxide surface kinetics — OXIDES[ACTIVE_OXIDE]['surface_kinetics'] (source: its 'reference')
@@ -476,10 +467,10 @@ DEFAULT_PARAMS_LEVEL5L6 = {
 # Every study key read here is OPTIONAL. A study written before the two-sided wall
 # existed gets a bare downstream face (L_oxide_downstream = 0), downstream defects equal
 # to the upstream ones, the upstream oxide on the downstream face, and
-# finite downstream recombination. That is the Levels 1-6 wall, except that in Model 2
+# finite downstream recombination. That is the one-sided wall, except that in Model 2
 # the downstream surface has finite kinetics ('instant' restores the old boundary).
 #
-# The upstream face keeps the Level 5L6 names; the downstream oxide has the same names
+# The upstream face keeps the Level 3L6 names; the downstream oxide has the same names
 # with the suffix _dn. Each gas is its H2 partial pressure only (P_upstream,
 # P_downstream); other gases are not modelled (see docs/theory/two-sided-wall.md).
 # -----------------------------------------------------------------------------
@@ -495,10 +486,10 @@ _SA_ODS = _SA_OD['surface_kinetics']
 _SA_DCD = OXIDE_DEFECTS_DOWNSTREAM['components']
 
 DEFAULT_PARAMS_TWO_SIDED = {
-    **DEFAULT_PARAMS_LEVEL5L6,
+    **DEFAULT_PARAMS_LEVEL3L6,
     # Upstream oxide, Henry form: read only with model=1 (Model 2 reads K_ox_ref, H_sol_ox)
-    'K_ox_henry_ref': DEFAULT_PARAMS_LEVEL5['K_ox_henry_ref'],
-    'H_sol_ox_henry': DEFAULT_PARAMS_LEVEL5['H_sol_ox_henry'],
+    'K_ox_henry_ref': DEFAULT_PARAMS_LEVEL3['K_ox_henry_ref'],
+    'H_sol_ox_henry': DEFAULT_PARAMS_LEVEL3['H_sol_ox_henry'],
     # Downstream oxide: transport  (OXIDES[OXIDE_DOWNSTREAM])
     'oxide_thickness_dn': CONDITIONS.get('L_oxide_downstream', 0.0),   # m; 0 = bare
     'D_ox_ref_dn':    _SA_OD['D_ox_ref'],
@@ -588,7 +579,6 @@ def build_simulation_config(
     P_upstream=None,
     L_metal=None,
     L_oxide=None,
-    microstructure_overrides=None,
     defect_overrides=None,
 ):
     """Assemble a solver-ready configuration dict for one metal/oxide pair.
@@ -614,10 +604,9 @@ def build_simulation_config(
         specimen their data came from, which is not the wall and is never read here.
         Note these use ``or``, so a falsy 0 also takes the default — pass a small
         positive number instead.
-    microstructure_overrides, defect_overrides : dict, optional
-        Shallow-merged onto MICROSTRUCTURE and OXIDE_DEFECTS respectively. The
-        defect overrides are applied BEFORE ``defect_config`` is derived, so they
-        do change which paths exist.
+    defect_overrides : dict, optional
+        Shallow-merged onto OXIDE_DEFECTS. Applied BEFORE ``defect_config`` is
+        derived, so they do change which paths exist.
 
     Returns
     -------
@@ -633,12 +622,8 @@ def build_simulation_config(
     defect_config = {}
     f_pin = od['components'].get('pinholes', 0.0)
     f_cra = od['components'].get('cracks', 0.0)
-    # f_gb_defect, not f_gb. This is the OXIDE's grain-boundary DEFECT area fraction;
-    # defective_metal.py uses the bare name f_gb for the METAL's grain-boundary VOLUME
-    # fraction, 3*delta/d. Two unrelated quantities -- for the shipped studies they
-    # differ by more than two orders of magnitude -- and they were sharing an
-    # identifier across the two modules. The sensitivity layer already calls this one
-    # f_gb_defect; this brings the config code into line with it.
+    # f_gb_defect: the OXIDE's grain-boundary DEFECT area fraction, the name the
+    # sensitivity layer uses for it.
     f_gb_defect = od['components'].get('grain_boundaries', 0.0)
     if f_pin > 0:
         defect_config['pinhole'] = {'area_fraction': f_pin}
@@ -666,7 +651,6 @@ def build_simulation_config(
         'L_metal': L_metal or CONDITIONS['L_metal'],
         'L_oxide': L_oxide or CONDITIONS['L_oxide'],
 
-        'microstructure': MICROSTRUCTURE.copy(),
         'oxide_defects':  od,              # raw OXIDE_DEFECTS (with any overrides)
         'defect_config':  defect_config,   # ← solver-ready format, built automatically
 
@@ -676,9 +660,6 @@ def build_simulation_config(
         'L_oxide_range': CONDITIONS['L_oxide_range'],
         'n_points':      CONDITIONS['n_points'],
     }
-
-    if microstructure_overrides:
-        config['microstructure'].update(microstructure_overrides)
 
     return config
 

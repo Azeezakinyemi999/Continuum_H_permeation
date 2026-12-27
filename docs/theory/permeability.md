@@ -9,10 +9,10 @@ up here rather than quietly rotting in the prose.
 ## Starting point: which model are you in?
 
 Everything below follows from one fact established elsewhere and not repeated
-here: **Levels 1–5 and the Level 6 family give the oxide different sorption
+here: **Levels 1–3 and the Level 6 family give the oxide different sorption
 laws**, because they place dissociation in different locations.
 
-- Model 1 (Levels 1–5) dissociates at the oxide/metal interface, so molecular H₂
+- Model 1 (Levels 1–3) dissociates at the oxide/metal interface, so molecular H₂
   crosses the oxide under Henry's law, $C = K_{ox}P$.
 - Model 2 (the Level 6 family) dissociates at the gas/oxide surface, so atomic H
   crosses it under Sieverts' law, $C = K_{ox}\sqrt{P}$.
@@ -60,7 +60,7 @@ meaningless without its operating point. Under Model 1 tier 3 does not exist at 
 | tier | depends on | meaning |
 |---|---|---|
 | **1 — intrinsic** | nothing | material constant |
-| **2 — effective layer** | nothing | microstructure homogenised; sorption law preserved |
+| **2 — effective layer** | nothing | oxide defects homogenised into one layer; sorption law preserved |
 | **3 — stack** | $L$ | geometry-dependent, still pressure-independent |
 | **4 — apparent** | $L$ and $P$ | property of the wall *and* the experiment |
 
@@ -161,7 +161,7 @@ replacing $\sqrt{P_{up}}$ with $g(\theta)$. That gives an exact decomposition:
 $$\Phi_{\text{app}} = \Phi_{\text{transport}}\cdot\eta_{\text{surf}},
 \qquad \eta_{\text{surf}} = \frac{g(\theta)-\sqrt{P_{down}}}{\sqrt{P_{up}}-\sqrt{P_{down}}}\in(0,1]$$
 
-Swept on the pristine bilayer, `L2b+L6`:
+Swept on the pristine bilayer, `L2bL6`:
 
 | $P_{up}$ | $\eta_{\text{surf}}$ | $n = \mathrm{d}\ln J/\mathrm{d}\ln P$ |
 |---|---|---|
@@ -283,23 +283,30 @@ $$\eta = \frac{J_{\text{total}}}{j_{\text{intact}}}
 \qquad \text{contrast} = \frac{j_{\text{defect}}}{j_{\text{intact}}}$$
 
 Cracks give contrast $1/\gamma = 10$ and oxide grain boundaries $\beta = 10$, so
-$f = 10^{-3}$ buys 0.9% — negligible. A pinhole backed by metal has contrast
-$\sim\!10^{4}$, three decades more leverage per unit area fraction.
+$f = 10^{-3}$ buys 0.9% — negligible. A pinhole backed by metal has the contrast of
+bare metal against the intact wall, which is `PRF_perfect`: 57.5 on the default
+1 µm oxide, and 2760 if the same oxide is 48 µm thick. The thicker and better the
+intact oxide, the more each unit of pinhole area is worth.
 
 This is the explicit condition behind the claim {doc}`level3-defective-oxide`
 opens with — that a tiny area fraction dominates transport *conditionally*. The
-condition is contrast. It is also why `f_pinhole` carries ~2.2 decades in the
-sensitivity analysis while `f_crack` and `f_gb_defect` barely register: they are
-not weak because their area fractions are small, they are weak because their
-contrast is 10.
+condition is contrast. It is also why, swept over the same range ($10^{-5}$ to
+0.1) on the default Level 3 wall, `f_pinhole` moves the flux 6.2× while `f_crack`
+or `f_gb_defect` moves it 1.5×: they are not weak because their area fractions are
+small, they are weak because their contrast is 10.
 
 ## What is actually wrong with the reported metric
 
+The model wrappers used to report this as `permeability`:
+
 ```python
 Phi_oxide = D_ox * K_ox
-Phi_metal = D_eff * K_s_metal
+Phi_metal = D_m * K_s_metal
 permeability = 1.0 / (1.0/Phi_oxide + 1.0/Phi_metal)
 ```
+
+They now report the tier-4 apparent permeability, $J L_{total}/\Delta\sqrt{P}$,
+backed out of the flux each level solved (`apparent_permeability`).
 
 **The category error.** One number is asked to be two different things: a
 material permeability (per layer, no $L$, intrinsic) and a wall permeability (for
@@ -318,12 +325,14 @@ solubility was split, the same formula called a metal-limited wall oxide-limited
 was the reported contradiction.)
 
 **The missing defect branch.** `f_pinhole`, `f_crack`, `f_gb_defect` and every
-surface-kinetics parameter are absent from those three lines, even though at L5
-the defect branch can carry most of the flux.
+surface-kinetics parameter are absent from those three lines, even though at
+Level 3 the defect branch can carry most of the flux — 97% of it if the default
+oxide is 48 µm thick.
 
 **The consequence for L6.** A formula assembled from $DK$ products has no slot
 for a rate constant, so it cannot see the surface at all — which is why it
-returned identical values for L5 and L5L6 on cases whose fluxes differ by 15%.
+returned identical values with and without surface kinetics on walls whose fluxes
+differed.
 
 ## Tier assignment
 
@@ -333,11 +342,9 @@ returned identical values for L5 and L5L6 on cases whose fluxes differ by 15%.
 |---|---|---|
 | L1 | pristine metal | 1 |
 | L2a | pristine oxide | 1 (Pa units) |
-| L4 | defective metal, bare | 2 |
 | OXeff | defective oxide, cracks/GB | 2 |
 | L2b | pristine oxide + pristine metal | 4 |
 | L3 | defective oxide + pristine metal | 4 |
-| L5 | defective oxide + defective metal | 4 |
 
 No tier 3 exists. The layers are incommensurable.
 
@@ -349,8 +356,6 @@ No tier 3 exists. The layers are incommensurable.
 | L2aL6 | pristine oxide + surface | 3 ⊗ $\eta_{\text{surf}}$ → 4 |
 | L2bL6 | pristine bilayer + surface | 3 ⊗ $\eta_{\text{surf}}$ → 4 |
 | L3L6 | defective oxide + surface | 4 (branch topology) |
-| L4L6 | defective metal + surface | 3 ⊗ $\eta_{\text{surf}}$ → 4 |
-| L5L6 | defective oxide + defective metal + surface | 4 |
 
 Every Model 2 wall has a tier-3 transport permeability; the surface then demotes
 the *measured* value to tier 4 through one dimensionless factor. Parallel defect
@@ -359,7 +364,7 @@ interface pressure.
 
 ## One comparison to make with care
 
-L5 and L5L6 are not the same wall with and without surface kinetics. They place
+Level 3 and L3L6 are not the same wall with and without surface kinetics. They place
 dissociation in different locations and therefore give the oxide different
 sorption laws. Any difference between them mixes the surface effect with a change
 of oxide physics, and neither flux nor permeability separates the two. Stating
@@ -368,16 +373,17 @@ that explicitly matters wherever the two levels are compared.
 ## Implementation check
 
 Nothing in this document requires a change to how any flux is computed. The
-defective oxide is already implemented consistently across all four levels, in
-both the module and the notebooks, as per-path solves that are then area-weighted:
+defective oxide is already implemented consistently at both levels that carry it,
+in both the module and the notebooks, as per-path solves that are then
+area-weighted. The metal behind every path is the same perfect lattice:
 
-| path | L3 | L5 | L3L6 | L5L6 |
-|---|---|---|---|---|
-| intact | oxide+metal | oxide + `D_eff` metal | $\alpha_{int}=\Phi_{ox}/L_{ox}$ | + `D_eff` metal |
-| pinhole | bare metal | bare defective metal | $\alpha=\infty$, metal kinetics | same + `D_eff` |
-| crack | oxide $\times\gamma$ | $\times\gamma$ + `D_eff` metal | $\alpha_{int}/\gamma$ | same + `D_eff` |
-| oxide GB | $D_{ox}\times\beta$ | $\times\beta$ + `D_eff` metal | $\beta\,\alpha_{int}$ | same + `D_eff` |
-| combine | $(1-f)j_{int}+f j_{def}$ | same | $f_{int}j_{int}+\sum f_i j_i$ | same |
+| path | L3 | L3L6 |
+|---|---|---|
+| intact | oxide+metal | $\alpha_{int}=\Phi_{ox}/L_{ox}$ |
+| pinhole | bare metal | $\alpha=\infty$, metal kinetics |
+| crack | oxide $\times\gamma$ | $\alpha_{int}/\gamma$ |
+| oxide GB | $D_{ox}\times\beta$ | $\beta\,\alpha_{int}$ |
+| combine | $(1-f)j_{int}+f j_{def}$ | $f_{int}j_{int}+\sum f_i j_i$ |
 
 Note that **every path includes the metal**. No function anywhere computes a bare
 defective oxide, which is why the oxide-only closed form above is new rather than

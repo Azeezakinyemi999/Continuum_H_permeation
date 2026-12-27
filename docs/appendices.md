@@ -24,7 +24,6 @@ on which model is in force, both are given and the difference is the subject of
 | $J$ | hydrogen flux through the wall | mol m⁻² s⁻¹ | {doc}`theory/level1-metal` |
 | $D_m$ | metal lattice diffusivity | m² s⁻¹ | {doc}`theory/foundations` |
 | $D_{ox}$ | oxide diffusivity | m² s⁻¹ | {doc}`theory/level2-oxide` |
-| $D_{eff}$ | metal diffusivity after microstructure | m² s⁻¹ | {doc}`theory/level4-microstructure` |
 | $K_s$ | metal solubility, Sieverts | mol m⁻³ Pa⁻⁰·⁵ | {doc}`theory/foundations` |
 | $K_{ox}$ | oxide solubility | Model 1: mol m⁻³ Pa⁻¹ · Model 2: mol m⁻³ Pa⁻⁰·⁵ | {doc}`theory/two-models` |
 | $L_m$ | metal thickness | m | — |
@@ -64,16 +63,17 @@ Figure 6 and Figure 14.
 | $g(\theta) = \dfrac{\theta}{(1-\theta)\sqrt{K_{eq}}}$ | coverage as an effective $\sqrt{P}$ | Pa⁰·⁵ |
 | $\eta_{surf}$ | surface efficiency, $\Phi_{app}=\Phi_{transport}\eta_{surf}$ | — |
 
-### A.4 Microstructure and defects
+### A.4 Oxide defects
 
 | Symbol | Meaning | Units |
 |---|---|---|
-| $d$ | grain size | m |
-| $\delta_{gb}$ | grain-boundary thickness | m |
-| $f_{gb}$ | grain-boundary volume fraction | — |
-| $s = D_{gb}/D_m$ | grain-boundary enhancement factor | — |
 | $f_d$ | defect area fraction | — |
+| $\phi = L_{crack}/L_{ox}$ | crack thickness factor | — |
+| $\psi = D_{gb}/D_{ox}$ | oxide grain-boundary diffusivity factor | — |
 | PRF | permeation reduction factor | — |
+
+The metal has no defect or microstructure symbols: it is a perfect lattice at every
+level.
 
 ### A.5 Thermodynamics
 
@@ -117,11 +117,13 @@ lists what it can see. See {doc}`config-file`.
 
 | Setting | Value | Where it acts | Meaning |
 |---|---|---|---|
-| `REGIME_LABELS` | `('surface', 'oxide', 'metal')` | L5L6 | regimes under surface kinetics |
-| `REGIME_LABELS_L5` | `('oxide', 'metal', 'defect')` | L5 | regimes without surface kinetics |
-| `REGIME_SA_METRICS` | `['flux', 'permeability', 'theta']` | stage 6 | metrics an index is computed for |
-| `LOG_METRICS_DEFAULT` | `('flux', 'permeability')` | stage 6 | analysed on a log₁₀ scale |
-| `LOGIT_METRICS_DEFAULT` | `('theta',)` | stage 6 | analysed as log₁₀(θ/(1−θ)) |
+| `REGIME_LABELS` | `('surface', 'oxide', 'metal')` | L3L6 | regimes under surface kinetics |
+| `REGIME_LABELS_L3` | `('oxide', 'metal', 'defect')` | L3 | regimes without surface kinetics |
+| `REGIME_SA_METRICS` | `['flux', 'permeability', 'theta']` | stage 6, L3L6 | metrics an index is computed for |
+| `REGIME_SA_METRICS_L3` | `['flux', 'permeability', 'PRF']` | stage 6, L3 | the same, for Level 3 |
+| `LOG_METRICS_DEFAULT` | `('flux', 'permeability')` | stage 6, L3L6 | analysed on a log₁₀ scale |
+| `LOG_METRICS_L3` | `('flux', 'permeability', 'PRF')` | stage 6, L3 | analysed on a log₁₀ scale |
+| `LOGIT_METRICS_DEFAULT` | `('theta',)` | stage 6, L3L6 | analysed as log₁₀(θ/(1−θ)) |
 | `TARGET_CLUSTER_SIZE` | `1500` | stage 4 | rows wanted in each regime cluster |
 | `min_cluster` | `300` | stage 3 | below this a regime is not analysed |
 | `seed` | `42` | stages 2, 5 | sampling seed |
@@ -148,7 +150,7 @@ there — add it to the list when a run is specifically about surface kinetics.
 Matplotlib refuses an image above 2¹⁶ px in either direction, which at 450 dpi is
 145.6 inches. Because `bbox_inches="tight"` sizes the output from the **artists** and
 not from `figsize`, one annotation on a near-flat log axis can ask for thousands of
-inches. It has happened: a Level 4 grain-size panel demanded 7415.
+inches. It has happened: a grain-size panel, in a level since removed, demanded 7415.
 ```
 
 ### B.4 Numerics
@@ -167,7 +169,10 @@ inches. It has happened: a Level 4 grain-size panel demanded 7415.
 ### C.1 Scan CSVs — `scan_<regime>.csv`
 
 Written by `run_targeted_regime_scans(save_dir=...)`, one per regime, reloaded by
-`load_regime_scans`. One row per sample.
+`load_regime_scans`. One row per sample. The columns below are the L3L6 set
+(`SCAN_OUTPUT_FIELDS`); the Level 3 scans (`SCAN_OUTPUT_FIELDS_L3`) add `frac_defect`
+and `flux_bare_metal`, have no `theta`, `frac_surface`, `Phi_transport` or `eta_surf`, and
+carry the label `regime_hierarchy` in place of `system_rate_limiting`.
 
 | Column group | Columns | Meaning |
 |---|---|---|
@@ -176,7 +181,7 @@ Written by `run_targeted_regime_scans(save_dir=...)`, one per regime, reloaded b
 | permeability | `permeability`, `permeance`, `Phi_transport` | tiered, see {doc}`theory/permeability` |
 | surface | `theta`, `eta_surf` | coverage and surface efficiency |
 | split | `frac_surface`, `frac_oxide`, `frac_metal` | resistance fractions; these define the regime |
-| wall | `PRF`, `D_eff`, `P_interface` | reduction factor, effective diffusivity, solved interface pressure |
+| wall | `PRF`, `P_interface` | reduction factor, solved interface pressure |
 | paths | `flux_intact`, `flux_defect` | the two parallel contributions |
 | labels | `regime`, `system_rate_limiting`, `dominant_path` | string diagnostics |
 
@@ -258,8 +263,6 @@ python docs/figures/check_equations.py
 | Level 2b limit | $L_{ox}\to0$ recovers Level 1 |
 | Level 3 | the area-weighted **sum**, and that contributions sum to the total |
 | Level 3 limit | $f_d\to0$ recovers Level 2b |
-| Level 4 | a fine grain raises $D_{metal}$ above $D_{lattice}$, and the flux is $D_{metal}K_s\Delta\sqrt{P}/L$ |
-| Level 4 limit | grain-boundary enhancement off recovers Level 1 exactly |
 | Arrhenius | the reference-temperature form, and $k(T_{ref})=k_{ref}$ |
 | Level 6 | $g(\theta)$, the closed-form $\sqrt{P_{int}}$, the rate law, flux balance at the solution, $0<\theta<1$, and that a finite surface rate costs flux |
 | permeability tiers | tier-1 values, the units each model assigns, that Model 1 **refuses** to combine, and the Model 2 series value |
@@ -275,7 +278,7 @@ collapse to the level below.
 The last line is the one to read:
 
 ```text
-42 / 42 checks passed
+39 / 39 checks passed
 ```
 
 Exit code is 0 when every check passes and 1 otherwise. A `FAIL` line names the check,
@@ -308,10 +311,10 @@ molecular H₂ dissolves intact, which in this model is the oxide under Model 1.
 the defect path. The two are in parallel.
 
 **Model 1** — dissociation at the oxide/metal interface. Henry oxide, Sieverts metal.
-Levels 1–5.
+Levels 1, 2a, 2b and 3.
 
 **Model 2** — dissociation at the gas/oxide surface. Sieverts oxide, Sieverts metal.
-The L6 family.
+The L6 family: L1L6, L2aL6, L2bL6 and L3L6.
 
 **PAWN** — a density-based global sensitivity index, computed from the distance between
 conditional and unconditional output distributions. Needs no variance decomposition.
@@ -331,8 +334,8 @@ resistance fractions, and the basis on which the sensitivity analysis is stratif
 **Sieverts' law** — concentration in the square root of pressure, $C=K_s\sqrt{P}$.
 Applies when H₂ dissociates before dissolving, which is always true of the metal.
 
-**Study** — a complete physical system: a metal, an oxide, a microstructure, a defect
-set and an operating point, living in one `study_config.py` inside its own folder.
+**Study** — a complete physical system: a metal, an oxide, a set of oxide defects and
+an operating point, living in one `study_config.py` inside its own folder.
 
 **δ (delta)** — Borgonovo's moment-independent importance measure. Like PAWN, it needs
 no variance decomposition, which is why both survive here.

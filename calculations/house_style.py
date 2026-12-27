@@ -11,9 +11,10 @@ Colours (confirmed by the user on 2026-11-24):
   controlling    oxide diffusion vermillion, metal diffusion blue, metal surface purple, oxide surface
   process        green, mixed control and undefined grey (marks only; their labels are black); marker
                  shape and open/filled come from ``wall_labels.describe``
-  model level    L1 black, L2a orange, L2b blue, L3 green, L4 (all variants) sky blue told apart by line
-                 style and marker, L5 vermillion; a +L6 level keeps its level's hue, dashed with squares
-  The two maps reuse hues (vermillion is oxide diffusion and L5), so one figure never uses both.
+  model level    L1 black, L2a orange, L2b blue, L3 green; a +L6 level keeps its level's hue, dashed
+                 with squares
+  The two maps reuse hues (blue is metal diffusion and L2b, green oxide surface and L3), so one
+  figure never uses both.
 Fits, theory lines, limits and thresholds are grey dashed lines that step back; conditions
 (temperatures, defect types) are black, told apart by marker and line style.
 """
@@ -47,8 +48,6 @@ LEVEL_WALLS = {
     "L2a": "a perfect oxide alone (molecular H$_2$)",
     "L2b": "a perfect oxide on a perfect metal",
     "L3": "a defective oxide on a perfect metal",
-    "L4": "a defective metal (grain boundaries)",
-    "L5": "a defective oxide on a defective metal",
 }
 
 
@@ -74,22 +73,19 @@ STEP_COLOURS = {
 }
 
 #: Model level -> line and marker style. Used where colour means the level (level figures).
-#: One hue per level family; the L4 keys share sky blue and differ by marker;
-#: a +L6 (surface kinetics) variant keeps its level's hue and is dashed with square markers.
+#: One hue per level; a +L6 (surface kinetics) variant keeps its level's hue and is dashed with
+#: square markers.
 LEVEL_STYLE = {
     "L1": dict(color=COLOURS["black"], ls="-", marker="o"),
     "L2a": dict(color=COLOURS["orange"], ls="-", marker="o"),
     "L2b": dict(color=COLOURS["blue"], ls="-", marker="o"),
     "L3": dict(color=COLOURS["green"], ls="-", marker="o"),
-    "L4": dict(color=COLOURS["sky"], ls="-", marker="D"),
-    "L4_gb": dict(color=COLOURS["sky"], ls="-", marker="^"),
-    "L5": dict(color=COLOURS["vermilion"], ls="-", marker="o"),
 }
 
 
 #: Sensitivity-analysis regime (the cluster a sample falls in) -> (colour, marker, name). The colours
 #: follow STEP_COLOURS: oxide-limited is vermilion, metal-limited blue, surface-limited green;
-#: defect-dominated (L5 only) takes orange, which no limiting step uses.
+#: defect-dominated (L3 only) takes orange, which no limiting step uses.
 SA_REGIME_STYLE = {
     "oxide": (COLOURS["vermilion"], "s", "Oxide-limited"),
     "metal": (COLOURS["blue"], "o", "Metal-limited"),

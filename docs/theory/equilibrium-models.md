@@ -123,9 +123,9 @@ OXIDE_DEFECTS['use_sieverts_pinhole']   # False in the 316L study
   Sieverts limit and `k_diss_metal` is not needed.
 
 ```{note}
-**Neither model wrapper reads this flag.** `level5_model_wrapper` and
-`level5L6_model_wrapper` do not take it from the parameter dictionary, and it is
-absent from `DEFAULT_PARAMS_LEVEL5L6` for that reason. The only consumer is
+**Neither model wrapper reads this flag.** `level3_model_wrapper` and
+`level3L6_model_wrapper` do not take it from the parameter dictionary, and it is
+absent from `DEFAULT_PARAMS_LEVEL3L6` for that reason. The only consumer is
 `Surface_proposal.ipynb`, which reads it from
 `build_simulation_config()['oxide_defects']`.
 

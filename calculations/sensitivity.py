@@ -21,9 +21,9 @@ from calculations.permeability import (
 )
 from calculations.config.model_config import (
     CONDITIONS,
-    DEFAULT_PARAMS_LEVEL5, DEFAULT_PARAMS_LEVEL5L6,
-    SUGGESTED_RANGES_LEVEL5, SUGGESTED_RANGES_LEVEL5L6,
-    REGIME_PRESETS, REGIME_PRESETS_L5,
+    DEFAULT_PARAMS_LEVEL3, DEFAULT_PARAMS_LEVEL3L6,
+    SUGGESTED_RANGES_LEVEL3, SUGGESTED_RANGES_LEVEL3L6,
+    REGIME_PRESETS, REGIME_PRESETS_L3,
     DEFAULT_PARAMS_TWO_SIDED, SUGGESTED_RANGES_TWO_SIDED, REGIME_PRESETS_TWO_SIDED,
 )
 
@@ -36,15 +36,15 @@ from calculations.config.model_config import (
 # return dict and these change with it.
 # =============================================================================
 
-REGIME_LABELS    = ('surface', 'oxide', 'metal')   # L5L6, surface kinetics
-REGIME_LABELS_L5 = ('oxide', 'metal', 'defect')    # L5, no surface kinetics
+REGIME_LABELS    = ('surface', 'oxide', 'metal')   # L3L6, surface kinetics
+REGIME_LABELS_L3 = ('oxide', 'metal', 'defect')    # L3, no surface kinetics
 
-# --- L5L6 --------------------------------------------------------------------
+# --- L3L6 --------------------------------------------------------------------
 # Scalar model outputs stored as columns in the scan DataFrame.
 SCAN_OUTPUT_FIELDS = [
     'flux', 'permeability', 'theta',
     'frac_surface', 'frac_oxide', 'frac_metal',
-    'PRF', 'D_eff', 'P_interface', 'flux_intact', 'flux_defect',
+    'PRF', 'P_interface', 'flux_intact', 'flux_defect',
     'permeance', 'Phi_transport', 'eta_surf',
 ]
 # String diagnostics stored alongside.
@@ -63,7 +63,7 @@ SCAN_LABEL_FIELDS = ['regime', 'system_rate_limiting', 'dominant_path']
 # cluster (the 773 K oxide preset draws >100k samples). That is too steep a
 # standing price for something wanted occasionally.
 #
-# It is still written to every scan CSV by level5L6_model_wrapper, so the data is
+# It is still written to every scan CSV by level3L6_model_wrapper, so the data is
 # there whenever you want it — add it to this list, or analyse the column
 # directly, when a run is specifically about surface kinetics. 'theta' is the raw
 # coverage behind it and stays. The regime-defining frac_* remain excluded —
@@ -79,18 +79,18 @@ LOG_METRICS_DEFAULT = ('flux', 'permeability')
 # impossible for an index on [0, 1]. The logit resolves both ends.
 LOGIT_METRICS_DEFAULT = ('theta',)
 
-# --- L5 (no surface kinetics) ------------------------------------------------
-SCAN_OUTPUT_FIELDS_L5 = [
+# --- L3 (no surface kinetics) ------------------------------------------------
+SCAN_OUTPUT_FIELDS_L3 = [
     'flux', 'permeability', 'PRF',
     'frac_oxide', 'frac_metal', 'frac_defect',
-    'D_eff', 'D_modification', 'P_interface',
+    'P_interface',
     'flux_intact', 'flux_defect', 'flux_bare_metal',
     'permeance',
 ]
-SCAN_LABEL_FIELDS_L5 = ['regime', 'regime_hierarchy', 'dominant_path']
+SCAN_LABEL_FIELDS_L3 = ['regime', 'regime_hierarchy', 'dominant_path']
 
 # 'flux' is primary. 'PRF' (bare-metal flux / coated flux) is the coating-
-# effectiveness metric and replaces L5L6's 'theta'.
+# effectiveness metric and replaces L3L6's 'theta'.
 #
 # 'permeability' is the apparent permeability J·L_tot/Δ√P, derived from the solved
 # flux, so it now responds to f_pinhole, f_crack and f_gb_defect. The previous note
@@ -99,8 +99,8 @@ SCAN_LABEL_FIELDS_L5 = ['regime', 'regime_hierarchy', 'dominant_path']
 # and is no longer true. It is still a tier-4 quantity — Model 1's Henry oxide and
 # Sieverts metal have no common permeability — so read it only together with its
 # operating point.
-REGIME_SA_METRICS_L5 = ['flux', 'permeability', 'PRF']
-LOG_METRICS_L5       = ('flux', 'permeability', 'PRF')   # PRF spans decades too
+REGIME_SA_METRICS_L3 = ['flux', 'permeability', 'PRF']
+LOG_METRICS_L3       = ('flux', 'permeability', 'PRF')   # PRF spans decades too
 
 # --- Two-sided wall (calculations/two_sided.py) --------------------------------
 # Regimes are the five series steps in wall order; the frac_* are their degrees of
@@ -112,7 +112,7 @@ SCAN_OUTPUT_FIELDS_TWO_SIDED = [
     'flux', 'flux_mixed', 'spread_ratio', 'permeability', 'permeance', 'PRF',
     'flux_bare_metal',
     'frac_surface_up', 'frac_oxide_up', 'frac_metal', 'frac_oxide_dn', 'frac_surface_dn',
-    'frac_defect_up', 'frac_defect_dn', 'P_interface_up', 'P_interface_dn', 'D_eff',
+    'frac_defect_up', 'frac_defect_dn', 'P_interface_up', 'P_interface_dn',
 ]
 SCAN_LABEL_FIELDS_TWO_SIDED = ['regime', 'dominant_column']
 # spread_ratio = flux_mixed / flux: how far apart the no-sideways-diffusion (columns)
@@ -128,13 +128,14 @@ def presets_without(presets, *drop):
     Used to take a parameter OUT of the sampled set so it can be pinned via
     run_global_lhs_scan(fixed_params=...) instead. The motivating case is
     ``temperature``: it enters D, K_s, D_ox and K_ox exponentially over 573-1273 K
-    and so monopolises the variance of log10(flux) — a dummy-parameter test on the
-    varying-T clusters put every other parameter at or below the noise floor
-    (delta ~0.09), while temperature scored ~0.5. Pinning it lets the remaining
-    parameters compete; in a T-banded probe ``H_sol_ox`` then reached 5x the floor in
-    the oxide regime and ``f_crack`` surfaced in the defect regime.
+    and so monopolises the variance of log10(flux). On an earlier version of the
+    model, a dummy-parameter test on the varying-T clusters put every other parameter
+    at or below the noise floor (delta ~0.09), while temperature scored ~0.5; pinning
+    it let the remaining parameters compete (in a T-banded probe ``H_sol_ox`` reached
+    5x the floor in the oxide regime and ``f_crack`` surfaced in the defect regime).
+    Those numbers were not re-measured on the Level 3 wrappers.
 
-    >>> presets_without(REGIME_PRESETS_L5, 'temperature')
+    >>> presets_without(REGIME_PRESETS_L3, 'temperature')
     """
     return {r: {k: v for k, v in rng.items() if k not in drop}
             for r, rng in presets.items()}
@@ -161,7 +162,7 @@ def preset_range_divergence(presets=None, conditions=None):
     """Preset overrides that sample outside the range of conditions being studied.
 
     Reported, never failed. A regime preset leaves the window deliberately — the
-    'metal' preset of the L5L6 set sweeps metal_thickness down to 5e-5 m precisely so
+    'metal' preset of the L3L6 set sweeps metal_thickness down to 5e-5 m precisely so
     the metal stops limiting, which is how it targets its regime at all. What is not
     acceptable is for that to be invisible: CONDITIONS states the conditions under
     study, and a scan that ranges outside them is making a wider claim than the study
@@ -181,8 +182,8 @@ def preset_range_divergence(presets=None, conditions=None):
     """
     cond = CONDITIONS if conditions is None else conditions
     if presets is None:
-        presets = {f"L5L6/{k}": v for k, v in REGIME_PRESETS.items()}
-        presets.update({f"L5/{k}": v for k, v in REGIME_PRESETS_L5.items()})
+        presets = {f"L3L6/{k}": v for k, v in REGIME_PRESETS.items()}
+        presets.update({f"L3/{k}": v for k, v in REGIME_PRESETS_L3.items()})
 
     notes = []
     for label, ranges in presets.items():
@@ -201,7 +202,7 @@ def preset_range_divergence(presets=None, conditions=None):
 def check_against_config(raise_on_fail=True, verbose=True):
     """Validate the SENSITIVITY ANALYSIS PARAMETERS section of model_config.py.
 
-    The defaults there are derived from METALS / OXIDES / MICROSTRUCTURE /
+    The defaults there are derived from METALS / OXIDES /
     OXIDE_DEFECTS / CONDITIONS, so value drift against the material data is
     impossible by construction. What this checks is everything derivation does NOT
     guarantee:
@@ -214,7 +215,7 @@ def check_against_config(raise_on_fail=True, verbose=True):
        the range means the two disagree about what is plausible; a default sitting
        exactly ON a bound is only half-sampled, which is how K_eq_metal_ref once
        slipped through
-    4. L5 and L5L6 still agree on every value they share — the inherited defaults
+    4. L3 and L3L6 still agree on every value they share — the inherited defaults
        and ranges, and the preset overrides both levels have in common
 
     Returns a list of problem strings (empty when clean).
@@ -222,8 +223,8 @@ def check_against_config(raise_on_fail=True, verbose=True):
     problems = []
 
     # 1-2. derived values must be usable scalars
-    for name, params in (('L5', DEFAULT_PARAMS_LEVEL5),
-                         ('L5L6', DEFAULT_PARAMS_LEVEL5L6)):
+    for name, params in (('L3', DEFAULT_PARAMS_LEVEL3),
+                         ('L3L6', DEFAULT_PARAMS_LEVEL3L6)):
         for k, v in params.items():
             if isinstance(v, (str, bool)):
                 continue
@@ -234,8 +235,8 @@ def check_against_config(raise_on_fail=True, verbose=True):
                 problems.append(f"{name}: {k} has non-numeric type {type(v).__name__}")
 
     # 3. defaults must sit strictly inside their sweep range
-    for name, params, ranges in (('L5', DEFAULT_PARAMS_LEVEL5, SUGGESTED_RANGES_LEVEL5),
-                                 ('L5L6', DEFAULT_PARAMS_LEVEL5L6, SUGGESTED_RANGES_LEVEL5L6)):
+    for name, params, ranges in (('L3', DEFAULT_PARAMS_LEVEL3, SUGGESTED_RANGES_LEVEL3),
+                                 ('L3L6', DEFAULT_PARAMS_LEVEL3L6, SUGGESTED_RANGES_LEVEL3L6)):
         for k, (lo, hi) in ranges.items():
             if k not in params:
                 problems.append(f"{name}: {k} is swept but has no default")
@@ -250,25 +251,25 @@ def check_against_config(raise_on_fail=True, verbose=True):
                                     f"bound [{lo:g}, {hi:g}] — one side is never sampled")
 
     # 4a. the two levels must agree wherever their defaults/ranges overlap
-    for label, a, b in (('DEFAULT_PARAMS', DEFAULT_PARAMS_LEVEL5, DEFAULT_PARAMS_LEVEL5L6),
-                        ('SUGGESTED_RANGES', SUGGESTED_RANGES_LEVEL5, SUGGESTED_RANGES_LEVEL5L6)):
+    for label, a, b in (('DEFAULT_PARAMS', DEFAULT_PARAMS_LEVEL3, DEFAULT_PARAMS_LEVEL3L6),
+                        ('SUGGESTED_RANGES', SUGGESTED_RANGES_LEVEL3, SUGGESTED_RANGES_LEVEL3L6)):
         for k in set(a) & set(b):
             va, vb = a[k], b[k]
             if isinstance(va, (list, tuple)) or isinstance(vb, (list, tuple)):
                 va, vb = list(va), list(vb)
             if va != vb:
-                problems.append(f"{label}: L5 and L5L6 disagree on {k} "
+                problems.append(f"{label}: L3 and L3L6 disagree on {k} "
                                 f"({va!r} vs {vb!r}) — they must share one value")
 
     # 4b. shared preset overrides must match. Compared by what each preset actually
     # changes relative to its own base, so this needs no access to the private
     # building blocks in model_config and stays correct if they are restructured.
-    for reg in set(REGIME_PRESETS) & set(REGIME_PRESETS_L5):
-        ov6 = _preset_overrides(REGIME_PRESETS[reg], SUGGESTED_RANGES_LEVEL5L6)
-        ov5 = _preset_overrides(REGIME_PRESETS_L5[reg], SUGGESTED_RANGES_LEVEL5)
+    for reg in set(REGIME_PRESETS) & set(REGIME_PRESETS_L3):
+        ov6 = _preset_overrides(REGIME_PRESETS[reg], SUGGESTED_RANGES_LEVEL3L6)
+        ov5 = _preset_overrides(REGIME_PRESETS_L3[reg], SUGGESTED_RANGES_LEVEL3)
         for k in set(ov5) & set(ov6):
             if ov5[k] != ov6[k]:
-                problems.append(f"'{reg}' preset: L5 and L5L6 disagree on {k} "
+                problems.append(f"'{reg}' preset: L3 and L3L6 disagree on {k} "
                                 f"({ov5[k]!r} vs {ov6[k]!r}) — both compose the same blocks")
 
     # 4c. every preset must pin a parameter that EXISTS.
@@ -278,7 +279,7 @@ def check_against_config(raise_on_fail=True, verbose=True):
     # so a key that is misspelled, or left behind by a rename, is stored and then never
     # read. No error, no warning: the flux comes back bit-identical to the unpinned
     # case. Verified by passing a deliberately stale name through
-    # level5_model_wrapper -- the result was unchanged to the last digit.
+    # level3_model_wrapper -- the result was unchanged to the last digit.
     #
     # The checks above do not reach it. 3 demands a default for every swept RANGE, and
     # 4b compares the two preset dicts against EACH OTHER, so a name that is wrong in
@@ -287,10 +288,10 @@ def check_against_config(raise_on_fail=True, verbose=True):
     # What that costs is the whole point of a preset. A preset exists to pin a
     # parameter so a regime scan lands inside one regime; a preset that silently stops
     # pinning turns a targeted scan into an untargeted one, and every test still
-    # passes. The L5L6 presets pin 36 distinct names and the L5 presets 28, which is
+    # passes. The L3L6 presets pin 25 distinct names and the L3 presets 17, which is
     # the surface this protects.
-    for label, presets, params in (('L5L6', REGIME_PRESETS, DEFAULT_PARAMS_LEVEL5L6),
-                                   ('L5', REGIME_PRESETS_L5, DEFAULT_PARAMS_LEVEL5)):
+    for label, presets, params in (('L3L6', REGIME_PRESETS, DEFAULT_PARAMS_LEVEL3L6),
+                                   ('L3', REGIME_PRESETS_L3, DEFAULT_PARAMS_LEVEL3)):
         for reg, block in presets.items():
             for k in sorted(set(block) - set(params)):
                 problems.append(
@@ -313,9 +314,9 @@ def check_against_config(raise_on_fail=True, verbose=True):
             if not (lo <= v <= hi):
                 problems.append(f"two-sided: default {k}={v:g} lies OUTSIDE its sweep "
                                 f"range [{lo:g}, {hi:g}]")
-    for k in set(SUGGESTED_RANGES_TWO_SIDED) & set(SUGGESTED_RANGES_LEVEL5L6):
-        if list(SUGGESTED_RANGES_TWO_SIDED[k]) != list(SUGGESTED_RANGES_LEVEL5L6[k]):
-            problems.append(f"two-sided and L5L6 disagree on the range of {k}")
+    for k in set(SUGGESTED_RANGES_TWO_SIDED) & set(SUGGESTED_RANGES_LEVEL3L6):
+        if list(SUGGESTED_RANGES_TWO_SIDED[k]) != list(SUGGESTED_RANGES_LEVEL3L6[k]):
+            problems.append(f"two-sided and L3L6 disagree on the range of {k}")
     for reg, block in REGIME_PRESETS_TWO_SIDED.items():
         for k in sorted(set(block) - set(DEFAULT_PARAMS_TWO_SIDED)):
             problems.append(f"two-sided '{reg}' preset pins {k!r}, which is not a "
@@ -367,13 +368,13 @@ def _failed_record(wrapper_name, exc, full_params, return_full_record,
 
 
 # =============================================================================
-# MODEL WRAPPER — LEVEL 5
+# MODEL WRAPPER — LEVEL 3
 # =============================================================================
 
-def series_rate_control_L5(P_up, P_int, P_down=0.0):
-    r"""Oxide's degree of rate control on the Level 5 intact (oxide + metal) path.
+def series_rate_control_L3(P_up, P_int, P_down=0.0):
+    r"""Oxide's degree of rate control on the Level 3 intact (oxide + metal) path.
 
-    The Level 5 oxide is Henry's-law, linear in pressure, and the metal is
+    The Level 3 oxide is Henry's-law, linear in pressure, and the metal is
     Sieverts, linear in :math:`\sqrt{P}`:
 
     .. math::
@@ -425,17 +426,18 @@ def series_rate_control_L5(P_up, P_int, P_down=0.0):
     return float(r_ox / tot) if tot > 0 else 0.5
 
 
-def level5_model_wrapper(params_dict, return_full_record=False):
+def level3_model_wrapper(params_dict, return_full_record=False):
     """
-    Wrapper for LEVEL 5 complete hierarchical model (L3 + L4).
+    Wrapper for LEVEL 3: a defective oxide on a perfect metal, no surface kinetics (Model 1).
 
-    Combines defective oxide (L3) and defective metal microstructure (L4).
+    The oxide's intact area and its defects (pinholes, cracks, oxide grain boundaries)
+    are parallel paths; the metal has its lattice diffusivity.
     Uses reference-point Arrhenius: X(T) = X_ref * exp(-E/R * (1/T - 1/T_ref)).
 
     Parameters
     ----------
     params_dict : dict
-        Any subset of parameters from DEFAULT_PARAMS_LEVEL5.
+        Any subset of parameters from DEFAULT_PARAMS_LEVEL3.
         Missing parameters are filled from defaults.
     return_full_record : bool
         When True, also attach the string diagnostics 'regime_hierarchy' and
@@ -446,9 +448,9 @@ def level5_model_wrapper(params_dict, return_full_record=False):
     dict
         - 'flux': Total permeation flux [mol/m²/s]
         - 'permeability': Apparent permeability J·L_tot/Δ√P [mol/m/s/Pa^0.5]
-          (tier 4 — only meaningful with its (T, P_up, P_down))
-        - 'PRF': Permeation Reduction Factor [-]
-        - 'D_eff', 'D_modification', 'P_interface'
+          (tier 4 — only meaningful with its (T, P_upstream, P_downstream))
+        - 'PRF': Permeation Reduction Factor [-]: bare-metal flux / coated flux
+        - 'P_interface'
         - 'flux_intact', 'flux_defect', 'flux_bare_metal'
         - 'frac_oxide', 'frac_metal', 'frac_defect': regime fractions (sum ~1)
         - 'regime': argmax label — 'oxide' | 'metal' | 'defect' | 'undefined'
@@ -458,17 +460,12 @@ def level5_model_wrapper(params_dict, return_full_record=False):
     'regime' holds the argmax label used to build the regime clusters. The
     hierarchical Level 3 string from the solver (e.g. 'oxide_limited/defect_limited')
     is in 'regime_hierarchy', so partition_by_regime() can key on 'regime' unchanged.
-
-    'D_eff' is the metal diffusivity the solve used (lattice, raised by
-    grain-boundary fast paths) and 'D_modification' is D_eff / D_lattice >= 1.
     Trapping is not modelled: it does not change steady-state flux.
     """
-    from calculations.parallel_oxide_defect_paths import (
-        calculate_parallel_path_flux_defective_metal,
-    )
-    from calculations.permeation_calc import calculate_defective_metal_flux
+    from calculations.parallel_oxide_defect_paths import calculate_parallel_path_flux
+    from calculations.permeation_calc import calculate_simple_metal_flux
 
-    full_params = DEFAULT_PARAMS_LEVEL5.copy()
+    full_params = DEFAULT_PARAMS_LEVEL3.copy()
     full_params.update(params_dict)
 
     try:
@@ -498,18 +495,6 @@ def level5_model_wrapper(params_dict, return_full_record=False):
             'thickness': full_params['metal_thickness'],
         }
 
-        grain_size   = full_params['grain_size']
-        gb_thickness = full_params['gb_thickness']
-
-        microstructure_params = {
-            'grain_size':            grain_size,
-            'grain_shape':           full_params['grain_shape'],
-            'gb_type':               full_params['gb_type'],
-            'gb_thickness':          gb_thickness,
-            # the sampled E_D, so the GB enhancement moves with it
-            'Q_bulk':                full_params['E_D'],
-        }
-
         f_pin = full_params.get('f_pinhole', 0.0)
         f_cra = full_params.get('f_crack',   0.0)
         f_gb  = full_params.get('f_gb_defect', 0.0)
@@ -527,42 +512,25 @@ def level5_model_wrapper(params_dict, return_full_record=False):
 
         P_upstream   = full_params['P_upstream']
         P_downstream = full_params['P_downstream']
-        include_gb   = full_params.get('enable_gb_enhancement', True)
 
-        result_l5 = calculate_parallel_path_flux_defective_metal(
-            P_upstream=P_upstream,
-            P_downstream=P_downstream,
-            oxide_props=oxide_props,
-            metal_props=metal_props,
-            defect_params=defect_params,
-            temperature=T,
-            microstructure_params=microstructure_params,
-            enable_gb_enhancement=include_gb,
-        )
+        result_l3 = calculate_parallel_path_flux(
+            P_upstream, P_downstream, oxide_props, metal_props, defect_params)
 
-        result_bare = calculate_defective_metal_flux(
-            D_lattice=D_metal,
-            K_s=K_s_metal,
-            metal_thickness=metal_props['thickness'],
-            P_up=P_upstream,
-            P_down=P_downstream,
-            temperature=T,
-            microstructure_params=microstructure_params,
-            enable_gb_enhancement=include_gb,
-        )
+        # The same metal with no oxide at all: the denominator of PRF
+        result_bare = calculate_simple_metal_flux(
+            D_metal, K_s_metal, metal_props['thickness'], P_upstream, P_downstream)
 
-        flux_total = result_l5['flux_total']
+        flux_total = result_l3['flux_total']
         flux_bare  = result_bare['flux']
         if not (np.isfinite(flux_total) and np.isfinite(flux_bare)):
             raise FloatingPointError(
                 f"non-finite flux (total {flux_total!r}, bare metal {flux_bare!r})")
         PRF        = flux_bare / flux_total if flux_total > 0 else float('inf')
-        D_eff      = result_l5.get('D_eff_metal', D_metal)
 
         # Apparent permeability (tier 4), backed out of the flux this level solved:
         #   Φ_app = J·L_tot / Δ√P
-        # so it carries the defect paths and the metal microstructure, and cannot
-        # disagree with flux or PRF the way the old harmonic mean did.
+        # so it carries the defect paths, and cannot disagree with flux or PRF the
+        # way the old harmonic mean did.
         #
         # There is deliberately no stack permeability here. This is Model 1: the
         # oxide dissolves molecular H₂ (Henry, mol/m/s/Pa) while the metal carries
@@ -577,18 +545,18 @@ def level5_model_wrapper(params_dict, return_full_record=False):
         # --- Regime fractions -------------------------------------------------
         # Parallel axis: what share of the flux bypasses the intact oxide.
         # Series axis: the degree of rate control of each layer on the intact
-        # path, d ln J / d ln (layer permeance); see series_rate_control_L5.
+        # path, d ln J / d ln (layer permeance); see series_rate_control_L3.
         # The series split is then scaled by the share of flux that actually
         # travels the series path, so all three fractions sum to 1 and the
         # parallel axis competes directly against the two series terms.
-        f_int = result_l5['flux_intact_contribution']
-        f_def = result_l5['flux_defect_contribution']
+        f_int = result_l3['flux_intact_contribution']
+        f_def = result_l3['flux_defect_contribution']
         f_tot = f_int + f_def
         frac_defect = f_def / f_tot if f_tot > 0 else np.nan
 
-        P_int = result_l5.get('P_interface_intact', np.nan)
+        P_int = result_l3.get('P_interface_intact', np.nan)
         if np.isfinite(P_int) and np.isfinite(frac_defect):
-            x_ox       = series_rate_control_L5(P_upstream, P_int, P_downstream)
+            x_ox       = series_rate_control_L3(P_upstream, P_int, P_downstream)
             series     = 1.0 - frac_defect
             frac_oxide = x_ox * series
             frac_metal = (1.0 - x_ox) * series
@@ -598,36 +566,33 @@ def level5_model_wrapper(params_dict, return_full_record=False):
         record = {
             'flux':         flux_total,
             'PRF':          PRF,
-            'D_eff':        D_eff,
-            'D_modification': D_eff / D_metal if D_metal > 0 else 1.0,
             'permeability': permeability,
             'permeance':    permeance_v,
-            'P_interface':  result_l5.get('P_interface_intact', 0),
+            'P_interface':  result_l3.get('P_interface_intact', 0),
             'flux_intact':  f_int,
             'flux_defect':  f_def,
             'flux_bare_metal': flux_bare,
             'frac_oxide':   frac_oxide,
             'frac_metal':   frac_metal,
             'frac_defect':  frac_defect,
-            'regime':       assign_regime_L5(frac_oxide, frac_metal, frac_defect),
+            'regime':       assign_regime_L3(frac_oxide, frac_metal, frac_defect),
             'D_metal':      D_metal,
             'K_s_metal':    K_s_metal,
             'D_ox':         D_ox,
             'K_ox':         K_ox,
             'temperature':  T,
-            'modification_factor': result_l5.get('modification_factor', 1.0),
-            'defect_enhancement': result_l5.get('defect_enhancement_factor', 1.0),
+            'defect_enhancement': result_l3.get('defect_enhancement_factor', 1.0),
         }
         if return_full_record:
-            record['regime_hierarchy'] = result_l5.get('regime', 'unknown')
-            record['dominant_path']    = result_l5.get('dominant_path', 'unknown')
+            record['regime_hierarchy'] = result_l3.get('regime', 'unknown')
+            record['dominant_path']    = result_l3.get('dominant_path', 'unknown')
         return record
 
     except Exception as e:
         return _failed_record(
-            'level5_model_wrapper', e, full_params, return_full_record,
-            numeric=SCAN_OUTPUT_FIELDS_L5 + ['D_metal', 'K_s_metal', 'D_ox', 'K_ox',
-                                             'modification_factor', 'defect_enhancement'],
+            'level3_model_wrapper', e, full_params, return_full_record,
+            numeric=SCAN_OUTPUT_FIELDS_L3 + ['D_metal', 'K_s_metal', 'D_ox', 'K_ox',
+                                             'defect_enhancement'],
             labels=('regime_hierarchy', 'dominant_path'))
 
 
@@ -637,7 +602,7 @@ def level5_model_wrapper(params_dict, return_full_record=False):
 
 
 def _argmax_label(fracs, rule='argmax', threshold=0.5):
-    """Shared labelling rule behind assign_regime / assign_regime_L5.
+    """Shared labelling rule behind assign_regime / assign_regime_L3.
 
     Kept in one place so the two model levels cannot drift apart on how a set of
     fractions becomes a regime string.
@@ -671,14 +636,14 @@ def _argmax_label(fracs, rule='argmax', threshold=0.5):
         raise ValueError(f"rule must be 'argmax' or 'threshold', got '{rule}'")
 
 
-def assign_regime_L5(frac_oxide, frac_metal, frac_defect, rule='argmax', threshold=0.5):
+def assign_regime_L3(frac_oxide, frac_metal, frac_defect, rule='argmax', threshold=0.5):
     """
-    Regime label for the LEVEL 5 model (no surface kinetics).
+    Regime label for the Level 3 model (no surface kinetics).
 
     Without a surface step there are only two series resistances, so the third
     competitor is the *parallel* one: flux that bypasses the intact oxide through
     pinholes/cracks/grain-boundary paths. The three fractions come from
-    level5_model_wrapper and sum to 1 by construction.
+    level3_model_wrapper and sum to 1 by construction.
 
     Parameters
     ----------
@@ -696,7 +661,7 @@ def assign_regime_L5(frac_oxide, frac_metal, frac_defect, rule='argmax', thresho
 
     See Also
     --------
-    assign_regime : the L5L6 counterpart (surface / oxide / metal).
+    assign_regime : the L3L6 counterpart (surface / oxide / metal).
     """
     return _argmax_label(
         {'oxide': frac_oxide, 'metal': frac_metal, 'defect': frac_defect},
@@ -715,7 +680,7 @@ def assign_regime(frac_surface, frac_oxide, frac_metal, rule='argmax', threshold
     ----------
     frac_surface, frac_oxide, frac_metal : float
         Flux-weighted resistance fractions (from
-        calculate_full_model_flux_L346_v2 -> 'flux_weighted_resistances').
+        calculate_mixed_defect_flux_L6 -> 'flux_weighted_resistances').
         They should sum to ~1 on a valid solve.
     rule : {'argmax', 'threshold'}
         'argmax'     : regime = whichever fraction is largest (default; always a
@@ -737,21 +702,21 @@ def assign_regime(frac_surface, frac_oxide, frac_metal, rule='argmax', threshold
 
 
 # =============================================================================
-# MODEL WRAPPER — LEVEL 5L6
+# MODEL WRAPPER — LEVEL 3L6
 # =============================================================================
 
-def level5L6_model_wrapper(params_dict, return_full_record=False):
+def level3L6_model_wrapper(params_dict, return_full_record=False):
     """
-    Wrapper for LEVEL 5+L6 model: defective oxide + defective metal + surface kinetics.
+    Wrapper for LEVEL 3+L6: defective oxide + perfect metal + surface kinetics (Model 2).
 
-    Extends Level 5 by adding Langmuir-Hinshelwood surface kinetics at both the
+    Extends Level 3 by adding Langmuir-Hinshelwood surface kinetics at both the
     gas-oxide interface (k_diss, K_eq) and the metal surface at pinholes
-    (k_diss_metal, K_eq_metal). Calls calculate_full_model_flux_L346_v2.
+    (k_diss_metal, K_eq_metal). Calls calculate_mixed_defect_flux_L6.
 
     Parameters
     ----------
     params_dict : dict
-        Any subset of parameters from DEFAULT_PARAMS_LEVEL5L6.
+        Any subset of parameters from DEFAULT_PARAMS_LEVEL3L6.
     return_full_record : bool
         When True, also attach the string diagnostics 'system_rate_limiting' and
         'dominant_path' to the returned dict. Used by the regime-stratified global
@@ -760,7 +725,7 @@ def level5L6_model_wrapper(params_dict, return_full_record=False):
     Returns
     -------
     dict
-        All Level 5 outputs plus:
+        The Level 3 outputs (``PRF`` is NaN here) plus:
 
         - 'frac_surface': Flux-weighted surface resistance fraction
         - 'frac_oxide':   Flux-weighted oxide resistance fraction
@@ -771,9 +736,9 @@ def level5L6_model_wrapper(params_dict, return_full_record=False):
 
         and, when return_full_record=True, 'system_rate_limiting' and 'dominant_path'.
     """
-    from calculations.surface_kinetics import calculate_full_model_flux_L346_v2
+    from calculations.surface_kinetics import calculate_mixed_defect_flux_L6
 
-    full_params = DEFAULT_PARAMS_LEVEL5L6.copy()
+    full_params = DEFAULT_PARAMS_LEVEL3L6.copy()
     full_params.update(params_dict)
 
     try:
@@ -810,21 +775,12 @@ def level5L6_model_wrapper(params_dict, return_full_record=False):
         L_ox = full_params['oxide_thickness']
         L_m  = full_params['metal_thickness']
         P_up = full_params['P_upstream']
-        # Read rather than hardcoded: the L5 wrapper honours P_downstream, and a
+        # Read rather than hardcoded: the L3 wrapper honours P_downstream, and a
         # hardcoded 0.0 here made the two levels agree only because the config
         # value happens to be 0. A non-zero downstream pressure would have been
-        # silently ignored at L5L6 while L5 applied it, leaving the two levels
+        # silently ignored at L3L6 while L3 applied it, leaving the two levels
         # non-comparable with nothing to signal it.
         P_down = full_params['P_downstream']
-
-        microstructure_params = {
-            'grain_size':   full_params['grain_size'],
-            'grain_shape':  full_params.get('grain_shape', 'equiaxed'),
-            'gb_type':      full_params.get('gb_type', 'LAGB'),
-            'gb_thickness': full_params['gb_thickness'],
-            'Q_bulk':       full_params['E_D'],   # see level5_model_wrapper
-        }
-        include_gb = full_params.get('enable_gb_enhancement', True)
 
         f_pin = full_params.get('f_pinhole',   0.0)
         f_cra = full_params.get('f_crack',     0.0)
@@ -845,26 +801,23 @@ def level5L6_model_wrapper(params_dict, return_full_record=False):
         if not defect_config:
             defect_config['crack'] = {'area_fraction': 1e-6}
 
-        r = calculate_full_model_flux_L346_v2(
-            P_up=P_up, P_down=P_down, L_m=L_m, temperature=T,
-            k_diss=k_diss, K_eq=K_eq,
-            D_ox=D_ox, K_ox=K_ox, L_ox=L_ox,
-            D_lattice=D_metal, K_s_m=K_s_met,
-            microstructure_params=microstructure_params,
-            defect_config=defect_config,
-            enable_gb_enhancement=include_gb,
-            k_diss_metal=k_diss_metal,
-            K_eq_metal=K_eq_metal,
+        r = calculate_mixed_defect_flux_L6(
+            P_up, P_down, L_m, k_diss, K_eq, D_ox, K_ox, L_ox, D_metal, K_s_met,
+            defect_config, k_diss_metal=k_diss_metal, K_eq_metal=K_eq_metal,
         )
 
-        if not np.isfinite(r['J_total']):
-            # A path whose coverage solve failed returns flux = NaN, which makes
-            # J_total NaN and every flux weight 0, and argmax over (0, 0, 0)
-            # would label the row 'surface'. Treat it as the failure it is.
-            failed = [k for k, d in r.get('defect_paths', {}).items()
-                      if not np.isfinite(d['path_result']['flux'])]
-            if not np.isfinite(r['intact_path']['flux']):
-                failed.insert(0, 'intact')
+        # A path whose coverage solve failed is a failed point. The solver returns
+        # J_total = NaN when the intact path fails, and leaves a failed defect path
+        # out (listing it in 'failed_paths'), which would understate the flux and
+        # could relabel the row. A defect path that returns flux = NaN makes J_total
+        # NaN and every flux weight 0, and argmax over (0, 0, 0) would label the row
+        # 'surface'. Treat all three as the failure they are, and name the path.
+        failed = list(r.get('failed_paths', []))
+        failed += [k for k, d in r.get('defect_paths', {}).items()
+                   if not np.isfinite(d['path_result']['flux']) and k not in failed]
+        if 'intact_path' not in r or not np.isfinite(r['intact_path'].get('flux', np.nan)):
+            failed.insert(0, 'intact')
+        if failed or not np.isfinite(r['J_total']):
             raise FloatingPointError(f"non-finite J_total; failed path(s): {failed}")
 
         fw           = r.get('flux_weighted_resistances', {})
@@ -891,7 +844,6 @@ def level5L6_model_wrapper(params_dict, return_full_record=False):
         # factor on permeability, and it is the metric to read for surface
         # sensitivity; `permeability` alone cannot see a rate constant.
         L_total_6      = L_ox + L_m
-        D_eff_6        = r.get('D_eff_avg', D_metal)
         permeability_6 = apparent_permeability(r['J_total'], P_up, P_down, L_total_6)
         permeance_6    = permeance(r['J_total'], P_up, P_down)
 
@@ -903,7 +855,7 @@ def level5L6_model_wrapper(params_dict, return_full_record=False):
         # (L2b+L6). Here the product misses the defect branches — the residual is
         # their contribution, and at the default config that is ~0.6%. Do not
         # multiply these two columns and expect `permeability` back.
-        Phi_ox_6, Phi_m_6 = D_ox * K_ox, D_eff_6 * K_s_met
+        Phi_ox_6, Phi_m_6 = D_ox * K_ox, D_metal * K_s_met
         if Phi_ox_6 > 0 and Phi_m_6 > 0 and np.isfinite(Phi_ox_6) and np.isfinite(Phi_m_6):
             Phi_transport_6 = transport_permeability(
                 Phi_ox_6, L_ox, Phi_m_6, L_m, MODEL_2)['permeability']
@@ -919,8 +871,6 @@ def level5L6_model_wrapper(params_dict, return_full_record=False):
         record = {
             'flux':           r['J_total'],
             'PRF':            np.nan,
-            'D_eff':          r.get('D_eff_avg', np.nan),
-            'D_modification': r.get('overall_modification_factor', np.nan),
             'permeability':   permeability_6,
             'permeance':      permeance_6,
             'Phi_transport':  Phi_transport_6,
@@ -951,9 +901,8 @@ def level5L6_model_wrapper(params_dict, return_full_record=False):
 
     except Exception as e:
         return _failed_record(
-            'level5L6_model_wrapper', e, full_params, return_full_record,
-            numeric=SCAN_OUTPUT_FIELDS + ['D_modification',
-                                          'D_metal', 'K_s_metal', 'D_ox', 'K_ox',
+            'level3L6_model_wrapper', e, full_params, return_full_record,
+            numeric=SCAN_OUTPUT_FIELDS + ['D_metal', 'K_s_metal', 'D_ox', 'K_ox',
                                           'k_diss', 'K_eq', 'k_diss_metal', 'K_eq_metal'],
             labels=('system_rate_limiting', 'dominant_path'))
 
@@ -963,24 +912,18 @@ def level5L6_model_wrapper(params_dict, return_full_record=False):
 # =============================================================================
 
 def _two_sided_inputs(full_params, model):
-    """Flat parameter dict -> (gas_up, gas_dn, face_up, face_dn, metal, T, D_lattice).
+    """Flat parameter dict -> (gas_up, gas_dn, face_up, face_dn, metal, T).
 
-    Shared by the wrapper and the notebooks, so a figure and an SA row built from the
-    same parameters cannot disagree about what wall they describe.
+    The metal has its lattice diffusivity: a perfect metal, as at every level.
     """
-    from calculations.defective_metal import metal_diffusivity
     from calculations.two_sided import arrhenius
 
     p = full_params
     T = p['temperature']
 
-    D_lat = arrhenius(p['D_ref'], p['E_D'], T, p['T_ref_metal'])
+    D_metal = arrhenius(p['D_ref'], p['E_D'], T, p['T_ref_metal'])
     K_s = arrhenius(p['K_s_ref'], p['H_s'], T, p['T_ref_metal'])
-    micro = {'grain_size': p['grain_size'], 'grain_shape': p.get('grain_shape', 'equiaxed'),
-             'gb_type': p.get('gb_type', 'LAGB'), 'gb_thickness': p['gb_thickness'],
-             'Q_bulk': p['E_D']}
-    D_eff = metal_diffusivity(D_lat, T, micro, p.get('enable_gb_enhancement', True))
-    metal = {'D_metal': D_eff, 'K_s_metal': K_s, 'thickness': p['metal_thickness']}
+    metal = {'D_metal': D_metal, 'K_s_metal': K_s, 'thickness': p['metal_thickness']}
 
     gas_up = {'P_H2': p['P_upstream']}
     gas_dn = {'P_H2': p['P_downstream']}
@@ -1018,7 +961,7 @@ def _two_sided_inputs(full_params, model):
     elif p.get('downstream_recombination', 'finite') not in ('finite', 'instant'):
         raise ValueError("downstream_recombination must be 'finite' or 'instant', "
                          f"got {p['downstream_recombination']!r}")
-    return gas_up, gas_dn, face_up, face_dn, metal, T, D_lat
+    return gas_up, gas_dn, face_up, face_dn, metal, T
 
 
 def two_sided_model_wrapper(params_dict, return_full_record=False, model=2,
@@ -1035,13 +978,13 @@ def two_sided_model_wrapper(params_dict, return_full_record=False, model=2,
     Parameters
     ----------
     params_dict : dict
-        Any subset of DEFAULT_PARAMS_TWO_SIDED. The upstream face uses the Level 5L6
+        Any subset of DEFAULT_PARAMS_TWO_SIDED. The upstream face uses the Level 3L6
         names, the downstream oxide the same names with suffix ``_dn``. A key that is
         not a two-sided parameter raises ValueError instead of being silently ignored.
     return_full_record : bool
         Also attach the label ``dominant_column``.
     model : {1, 2}
-        1 = Henry oxide, no surface step (L5); 2 = surface kinetics (L5L6).
+        1 = Henry oxide, no surface step (L3); 2 = surface kinetics (L3L6).
     overlap : {'independent', 'never', 'aligned'}
         How the pinholes of the two faces line up (see ``column_weights``).
     mixed : bool
@@ -1057,7 +1000,7 @@ def two_sided_model_wrapper(params_dict, return_full_record=False, model=2,
         steps (degrees of rate control, sum to 1), ``frac_defect_up`` /
         ``frac_defect_dn`` (share of the flux through columns with a defect on that
         face), ``P_interface_up`` / ``P_interface_dn`` (metal-face pressure equivalents
-        of the intact/intact column), ``D_eff``, ``regime`` (argmax step).
+        of the intact/intact column), ``regime`` (argmax step).
     """
     from calculations.two_sided import (solve_columns, solve_mixed, bare_faces,
                                         LAYERS)
@@ -1069,7 +1012,7 @@ def two_sided_model_wrapper(params_dict, return_full_record=False, model=2,
     full_params.update(params_dict)
 
     try:
-        gas_up, gas_dn, face_up, face_dn, metal, T, D_lat = _two_sided_inputs(full_params, model)
+        gas_up, gas_dn, face_up, face_dn, metal, T = _two_sided_inputs(full_params, model)
         r = solve_columns(gas_up, gas_dn, face_up, face_dn, metal, model, overlap)
         J = r['flux']
         bare = solve_columns(gas_up, gas_dn, bare_faces(face_up), bare_faces(face_dn),
@@ -1094,8 +1037,6 @@ def two_sided_model_wrapper(params_dict, return_full_record=False, model=2,
             'frac_defect_dn':  r['frac_defect_dn'],
             'P_interface_up':  r['s_up'] ** 2,
             'P_interface_dn':  r['s_dn'] ** 2,
-            'D_eff':           metal['D_metal'],
-            'D_modification':  metal['D_metal'] / D_lat,
             'temperature':     T,
             'regime':          r['regime'],
         }
@@ -1108,22 +1049,22 @@ def two_sided_model_wrapper(params_dict, return_full_record=False, model=2,
     except Exception as e:
         return _failed_record(
             'two_sided_model_wrapper', e, full_params, return_full_record,
-            numeric=SCAN_OUTPUT_FIELDS_TWO_SIDED + ['D_modification'],
+            numeric=SCAN_OUTPUT_FIELDS_TWO_SIDED,
             labels=('dominant_column',))
 
 
-def two_sided_L5_wrapper(params_dict, return_full_record=False):
+def two_sided_L3_wrapper(params_dict, return_full_record=False):
     """:func:`two_sided_model_wrapper` with ``model=1`` (picklable, for parallel scans)."""
     return two_sided_model_wrapper(params_dict, return_full_record, model=1)
 
 
-def two_sided_L5L6_wrapper(params_dict, return_full_record=False):
+def two_sided_L3L6_wrapper(params_dict, return_full_record=False):
     """:func:`two_sided_model_wrapper` with ``model=2`` (picklable, for parallel scans)."""
     return two_sided_model_wrapper(params_dict, return_full_record, model=2)
 
 
 # =============================================================================
-# REGIME-STRATIFIED SENSITIVITY ANALYSIS — LEVEL 5L6
+# REGIME-STRATIFIED SENSITIVITY ANALYSIS — LEVEL 3L6
 # Global LHS foundation + per-regime given-data SA (Route B).
 # Argmax regime labelling; PAWN + Borgonovo-delta on the true in-regime clusters,
 # which need no structured design and cost no extra model evaluations.
@@ -1228,8 +1169,10 @@ STUDY_STAMP_FILE = 'study.txt'
 #: written into the stamp file beside them, so a notebook cache can refuse a scan
 #: drawn under an older design instead of silently reusing it. Version 2
 #: (2026-11-26): log-uniform sampling, rate-control regime fractions, fixed
-#: interface solve. Unversioned scans are treated as version 1.
-SCAN_VERSION = 2
+#: interface solve. Version 3 (2026-12-26): the metal's grain boundaries were removed,
+#: so the scans run the L3 and L3L6 wrappers on a perfect metal and sample two fewer
+#: inputs (the grain size and boundary width). Unversioned scans are treated as version 1.
+SCAN_VERSION = 3
 
 
 def scan_version(directory):
@@ -1337,8 +1280,8 @@ def _reaches_workers(fn):
 
 #: Thread-count variables of the BLAS/OpenMP libraries numpy and scipy may link. Each worker gets
 #: one thread: n_jobs workers already fill the CPUs, and a worker whose OpenBLAS also starts a
-#: thread per core oversubscribes them. Measured on a 6-core/12-thread Mac (Guo L5 clusters,
-#: delta + PAWN, 12 workers): 338 s with OpenBLAS left alone, 33 s with one thread each, and the
+#: thread per core oversubscribes them. Measured on a 6-core/12-thread Mac (Guo's Model 1
+#: SA clusters, delta + PAWN, 12 workers, December 2026): 338 s with OpenBLAS left alone, 33 s with one thread each, and the
 #: unpinned pool was slower than one serial worker.
 BLAS_THREAD_VARS = ('OPENBLAS_NUM_THREADS', 'OMP_NUM_THREADS', 'MKL_NUM_THREADS',
                     'VECLIB_MAXIMUM_THREADS', 'NUMEXPR_NUM_THREADS')
@@ -1439,14 +1382,14 @@ def run_global_lhs_scan(param_ranges, N, seed=42, wrapper=None,
     Parameters
     ----------
     param_ranges : dict
-        {name: [lo, hi]}; e.g. SUGGESTED_RANGES_LEVEL5L6.
+        {name: [lo, hi]}; e.g. SUGGESTED_RANGES_LEVEL3L6.
     N : int
         LHS sample size. Choose so the rarest regime cluster has >= a few hundred
         points (set by the rarest regime's frequency).
     seed : int
         Reproducibility seed for latin.sample.
     wrapper : callable
-        Model wrapper (default level5L6_model_wrapper); called with
+        Model wrapper (default level3L6_model_wrapper); called with
         return_full_record=True.
     save_path : str or None
         If given, persist the tidy DataFrame (CSV, or parquet by extension).
@@ -1472,7 +1415,7 @@ def run_global_lhs_scan(param_ranges, N, seed=42, wrapper=None,
     choice of scale matters only for WHERE the samples fall.
     """
     if wrapper is None:
-        wrapper = level5L6_model_wrapper
+        wrapper = level3L6_model_wrapper
     if output_fields is None:
         output_fields = SCAN_OUTPUT_FIELDS
     if label_fields is None:
@@ -1607,7 +1550,6 @@ PARAM_LABELS = {
     "metal_thickness": "Metal thickness", "oxide_thickness": "Oxide thickness", "P_upstream": "Upstream pressure",
     "f_pinhole": "Pinhole fraction", "f_crack": "Crack fraction", "f_gb_defect": "Oxide GB fraction",
     "crack_thickness_factor": "Crack width factor", "gb_diffusivity_factor": "GB diffusivity factor",
-    "grain_size": "Grain size", "gb_thickness": "GB width",
     "k_diss_ref": r"Oxide $k_\mathrm{diss,ref}$",
     "E_diss": r"Oxide $E_\mathrm{diss}$", "K_eq_ref": r"Oxide $K_\mathrm{eq,ref}$", "H_eq": r"Oxide $\Delta H_\mathrm{eq}$",
     "k_diss_metal_ref": r"Metal $k_\mathrm{diss,ref}$", "E_diss_metal": r"Metal $E_\mathrm{diss}$",
@@ -1616,7 +1558,7 @@ PARAM_LABELS = {
 }
 #: Units only where the model's definition makes them certain; the others are in study_config.py's units.
 PARAM_UNITS = {"D_ref": r"m$^2$ s$^{-1}$", "D_ox_ref": r"m$^2$ s$^{-1}$", "P_upstream": "Pa",
-               "metal_thickness": "m", "oxide_thickness": "m", "grain_size": "m", "gb_thickness": "m",
+               "metal_thickness": "m", "oxide_thickness": "m",
                "temperature": "K"}
 for _p in PARAM_LABELS:
     if _p in ("E_D", "E_D_ox", "H_s", "H_sol_ox", "H_sol_ox_henry", "E_diss", "H_eq", "E_diss_metal", "H_eq_metal") or _p.endswith("_E_b"):
@@ -1629,8 +1571,8 @@ METRIC_WORDS = {"flux": "steady-state flux",
                 "PRF": "permeation reduction factor (bare-metal flux over coated flux)",
                 "theta": "surface coverage on the intact path"}
 _LOG_PLOT_METRICS = {"flux", "permeability", "PRF"}
-_WALLS = {"L5": "a defective oxide on a defective metal",
-          "L5L6": "a defective oxide on a defective metal, with surface kinetics"}
+_WALLS = {"L3": "a defective oxide on a perfect metal",
+          "L3L6": "a defective oxide on a perfect metal, with surface kinetics"}
 
 
 def param_label(p, unit=False):
@@ -1656,7 +1598,7 @@ def _regime_colour(r):
 
 def _wall(regimes):
     """The wall a set of regime clusters belongs to: 'surface' occurs only with surface kinetics."""
-    return _WALLS["L5L6"] if "surface" in set(regimes) else _WALLS["L5"]
+    return _WALLS["L3L6"] if "surface" in set(regimes) else _WALLS["L3"]
 
 
 def _pinned_temperature(frames):
@@ -1725,7 +1667,7 @@ def plot_regime_exploration(partition, output_metrics=('flux', 'permeability', '
 
     cross_col : str, optional
         Column holding that verdict. Defaults to whichever of
-        'system_rate_limiting' (L5L6) / 'regime_hierarchy' (L5) is present.
+        'system_rate_limiting' (L3L6) / 'regime_hierarchy' (L3) is present.
     """
     from calculations import house_style as hs
     from calculations.figures import Panel
@@ -1785,7 +1727,7 @@ def plot_regime_exploration(partition, output_metrics=('flux', 'permeability', '
     _show(show)
 
     # Agreement check: our argmax label vs the solver's own categorical verdict.
-    # L5L6 calls that 'system_rate_limiting'; L5 calls it 'regime_hierarchy'.
+    # L3L6 calls that 'system_rate_limiting'; L3 calls it 'regime_hierarchy'.
     if scan_df is not None:
         col = next((c for c in (cross_col, 'system_rate_limiting', 'regime_hierarchy')
                     if c and c in scan_df.columns), None)
@@ -1824,9 +1766,12 @@ def size_draws_for_target(presets, regimes, target_cluster=TARGET_CLUSTER_SIZE,
     per regime against the thousands the real scan needs -- roughly 15% -- and it is
     correct for whatever study, material, temperature and preset are active.
 
-    safety : the probe yield is a binomial estimate. At the hardest preset observed
-        (surface, p ~ 0.23) a 250-draw probe has se ~ 0.027, about 12% relative, so
-        without a margin the cluster lands short about half the time.
+    safety : the probe yield is a binomial estimate. At the hardest presets measured
+        for Guo's study on 2026-12-26 (the L3 metal preset at 773 K, p ~ 0.125, and the
+        two-sided metal preset at 873 K, p ~ 0.076, both yields over the full sized scan;
+        the 250-draw probes themselves read 0.14 and 0.056) a 250-draw probe has
+        se ~ 0.021 and ~ 0.017, 17% and 22% relative, so without a margin the cluster
+        lands short about half the time.
     n_max : refuse to size a run larger than this, and say why. A preset that
         targets an unreachable regime otherwise asks for a silently impossible scan.
 
@@ -1876,9 +1821,9 @@ def run_targeted_regime_scans(N_per_regime=None, regimes=('metal', 'surface', 'o
     Parameters
     ----------
     presets : {regime: {param: [lo, hi]}}, optional
-        Targeted ranges per regime. Defaults to REGIME_PRESETS (L5L6); pass
-        REGIME_PRESETS_L5 together with regimes=REGIME_LABELS_L5 and
-        wrapper=level5_model_wrapper to run the no-surface model instead.
+        Targeted ranges per regime. Defaults to REGIME_PRESETS (L3L6); pass
+        REGIME_PRESETS_L3 together with regimes=REGIME_LABELS_L3 and
+        wrapper=level3_model_wrapper to run the no-surface model instead.
     **scan_kw
         Forwarded to run_global_lhs_scan — e.g. output_fields / label_fields,
         which differ between the two model levels.
@@ -2366,7 +2311,7 @@ def plot_regime_comparison_heatmap(givendata_results, output_metric, param_names
 # =============================================================================
 
 # Canonical ordering/colour per regime across BOTH model levels: 'surface' only
-# occurs at L5L6, 'defect' only at L5.
+# occurs at L3L6, 'defect' only at L3.
 REGIME_COLOR_CODE   = {'surface': 0, 'oxide': 1, 'metal': 2, 'defect': 3}
 _REGIME_BAND_COLORS = ['#1f77b4', '#ff7f0e', '#2ca02c', '#d62728']
 
@@ -2375,7 +2320,7 @@ def _regime_colorbar(labels):
     """Discrete colorscale + colorbar ticks for exactly the regimes present.
 
     Codes are compacted to 0..n-1 rather than reusing REGIME_COLOR_CODE's absolute
-    codes: an L5 run ('oxide','metal','defect' -> 1,2,3) would otherwise leave an
+    codes: an L3 run ('oxide','metal','defect' -> 1,2,3) would otherwise leave an
     empty band at 0 and shift every colour off its label.
 
     Returns (code_map, colorscale, tickvals, ticktext); pair with
@@ -2578,7 +2523,7 @@ def plot_regime_geometry(clusters, *, axes, log_x=False, log_y=False, drivers_of
     from matplotlib.patches import Rectangle
     from calculations import house_style as hs
     from calculations.figures import Panel
-    # 'surface' only occurs at L5L6, 'defect' only at L5; regimes absent from `clusters` are skipped.
+    # 'surface' only occurs at L3L6, 'defect' only at L3; regimes absent from `clusters` are skipped.
     regs = _regime_order(clusters) + [r for r in clusters if r not in _regime_order(clusters)]
     P1, P2 = axes
     if temperature is None:

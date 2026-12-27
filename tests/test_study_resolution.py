@@ -63,7 +63,7 @@ def test_study_name_is_declared_by_the_file_not_the_folder():
 
 def test_a_subdirectory_inherits_the_parent_folders_study():
     """The search walks up, so a scratch dir inside a study folder still resolves."""
-    sub = ROOT / "Guo_etal_2025" / "sa_results_L5"
+    sub = ROOT / "Guo_etal_2025" / "sa_results_L3"
     if not sub.is_dir():
         pytest.skip("no output subdirectory present to walk up from")
     got = resolved(cwd=sub)
@@ -105,7 +105,7 @@ def test_incomplete_study_names_every_missing_export(tmp_path):
                   env={"PERMEATION_STUDY": str(broken)})
     assert proc.returncode != 0
     assert "missing" in proc.stderr and "required export" in proc.stderr
-    for name in ("CONDITIONS", "MODEL_OPTIONS", "MICROSTRUCTURE", "REGIME_PRESETS"):
+    for name in ("CONDITIONS", "MODEL_OPTIONS", "OXIDE_DEFECTS", "REGIME_PRESETS"):
         assert name in proc.stderr
 
 
@@ -174,7 +174,7 @@ def test_guard_rejects_a_study_inherited_from_a_parent():
     A notebook in a subdirectory that silently used its parent's study would write
     results into a folder whose own config it never read.
     """
-    sub = ROOT / "Guo_etal_2025" / "sa_results_L5"
+    sub = ROOT / "Guo_etal_2025" / "sa_results_L3"
     if not sub.is_dir():
         pytest.skip("no output subdirectory present to walk up from")
     proc = run_py(GUARD, cwd=sub)

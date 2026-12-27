@@ -74,8 +74,8 @@ Trapping was therefore removed, not switched off. It is still the right physics 
 
 **Two caveats.**
 
-- Grain boundaries are both traps and fast paths. The fast-path part does change the steady flux, and stays in the model as the Level 4 grain-boundary enhancement.
-- The diffusivity *data* can carry trapping. A diffusivity measured from a permeation time lag in a trap-rich specimen is an apparent $D_{eff}$, and a solubility computed as $\Phi/D_{app}$ is an apparent total solubility. Their product, the permeability $\Phi$, is still right, so Levels 1–5 are unaffected. The Level 6 surface coupling, however, uses $D$ and $K_s$ separately and should be given lattice values.
+- Grain boundaries are both traps and fast paths. The fast-path part does change the steady flux; it stayed in the model as the Level 4 grain-boundary enhancement until Levels 4 and 5 were removed in December 2026 (the last release with them is v1.4.0). The metal is now a perfect lattice at every level.
+- The diffusivity *data* can carry trapping. A diffusivity measured from a permeation time lag in a trap-rich specimen is an apparent $D_{eff}$, and a solubility computed as $\Phi/D_{app}$ is an apparent total solubility. Their product, the permeability $\Phi$, is still right, so Levels 1–3 are unaffected. The Level 6 surface coupling, however, uses $D$ and $K_s$ separately and should be given lattice values.
 
 ---
 

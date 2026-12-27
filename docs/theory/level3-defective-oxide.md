@@ -10,17 +10,18 @@ intact H₂ under Henry's law. The Level 6 family makes a different choice — s
 
 Real oxide layers are not continuous. They contain pinholes where the coating never
 formed or spalled off, cracks from thermal cycling and growth stress, and grain
-boundaries that conduct faster than the lattice. Level 3 adds those paths.
+boundaries that conduct faster than the oxide lattice. Level 3 adds those paths. It is
+the highest level of Model 1: a defective oxide on a perfect metal.
 
 The standard claim about coating defects is that a tiny area fraction dominates
 transport. That claim is **conditional**, and the condition is the subject of this
 chapter.
 
-**What it cannot tell you.** The metal beneath every path is still a perfect lattice:
-no grain-boundary enhancement, a diffusivity that is a pure material constant.
-For the active study the metal carries only about 0.06% of the rate control on the
-intact path (the oxide carries the rest), but it carries the pinhole paths, which pass
-41% of the flux, so the crude metal still matters. {doc}`level4-microstructure` addresses it. Dissociation is also still
+**What it cannot tell you.** The metal beneath every path is a perfect lattice, with a
+diffusivity that is a pure material constant; no level of the model changes that. For
+the active study the metal carries only about 0.06% of the rate control on the intact
+path (the oxide carries the rest), but it is the only layer under the pinholes, which
+pass 35% of the flux, so its lattice diffusivity still matters. Dissociation is still
 infinitely fast, which {doc}`level6-surface-kinetics` addresses.
 
 ## At a glance
@@ -28,8 +29,8 @@ infinitely fast, which {doc}`level6-surface-kinetics` addresses.
 | | |
 |---|---|
 | **Inputs** | Level 2b inputs, plus `area_fraction`, defect `type`, and per-type modifiers |
-| **Outputs** | `flux_total`, `flux_*_contribution`, `flux_*_per_area`, `defect_enhancement_factor`, `dominant_path`, `PRF`, `PRF_perfect` |
-| **Code** | [`parallel_oxide_defect_paths`](../api/parallel_oxide_defect_paths) |
+| **Outputs** | `flux_total`, `flux_*_contribution`, `flux_*_per_area`, `defect_enhancement_factor`, `dominant_path`, `PRF`, `PRF_perfect`; from the wrapper also `frac_oxide`, `frac_metal`, `frac_defect`, `regime` |
+| **Code** | [`parallel_oxide_defect_paths`](../api/parallel_oxide_defect_paths); `level3_model_wrapper` in [`sensitivity`](../api/sensitivity), the canonical entry point |
 | **Solver** | One Level 2b solve per path; no new solver |
 
 ## Concepts
@@ -73,7 +74,7 @@ rather than by a separate physical model:
 |---|---|---|---|
 | Pinhole | oxide absent; gas meets bare metal | Level 1 metal-only flux | $f = 0.01$ |
 | Crack | oxide locally thinner | Level 2b with $L_{\text{crack}} = \phi L_{ox}$ | $f = 0.005$, $\phi = 0.1$ |
-| Grain boundary | faster diffusion path through oxide | Level 2b with $D_{gb} = \psi D_{ox}$ | $f = 0.005$, $\psi = 10$ |
+| Oxide grain boundary | faster diffusion path through the oxide | Level 2b with $D_{gb} = \psi D_{ox}$ | $f = 0.005$, $\psi = 10$ |
 
 The three fractions sum to the declared total, `area_fraction = 0.02` — verified to hold
 exactly for the active study. They are independent populations, so a wall can carry all
@@ -137,6 +138,59 @@ the coating is there. PRF = 1 means no benefit, PRF = 100 means a hundredfold re
 without defects, so the gap between them attributes the shortfall to the defects
 specifically.
 
+The canonical wrapper's `flux_bare_metal` is the Level 1 flux of the same metal,
+`4.327598e-06`, so its `PRF` is the same number as `calculate_PRF`'s, 34.81. PRF stays
+finite here but is `nan` from the L3L6 wrapper, so use the Level 3 value when you need a
+coating number.
+
+### Reading the resistance fractions
+
+`level3_model_wrapper` reports three fractions which sum to exactly 1:
+
+```text
+frac_oxide    0.592730
+frac_metal    0.000358
+frac_defect   0.406911
+sum           1.000000000
+```
+
+```{important}
+These are not three of a kind. `frac_oxide` and `frac_metal` describe a **series**
+split — which of the two layers controls the flux on the intact path — while
+`frac_defect` describes a **parallel** split: the share of flux that bypasses the
+intact oxide entirely.
+
+The code makes them commensurable deliberately, by scaling the series split by
+the share of flux that actually travels the series path. That is what allows all
+three to sum to 1 and lets the parallel axis compete directly against the two
+series terms when `assign_regime_L3` picks a winner.
+
+The series split is each layer's **degree of rate control**,
+$X_i = \partial\ln J/\partial\ln k_i$ for that layer's permeance
+(`series_rate_control_L3`). The oxide is linear in $P$ and the metal in
+$\sqrt{P}$, so the share of the *pressure* each drops is not their share of
+the control: with $P_{\text{down}} = 0$,
+
+$$X_{ox} = \frac{P_{up} - P_{int}}{P_{up} + P_{int}},$$
+
+and the layers hand over at $P_{int} = P_{up}/3$, not $P_{up}/2$. The metal's
+differential resistance here is the $2L\sqrt{P}/(DK_s)$ form of
+`calculate_metal_resistance`, evaluated at the solved interface pressure, where
+it is exact. Level 2b's `resistance_ratio` evaluates that
+form at the upstream pressure instead, so the two diagnostics should not be
+expected to agree numerically.
+```
+
+For the active study `frac_oxide = 0.59`: the oxide carries most of the rate control, so
+the wrapper's `regime = oxide`. But the defect bypass is close behind at 41%, and the
+metal keeps only 0.04%. The oxide is so good a barrier at 873 K that 2% of defect area
+carries 41% of the flux, and half as many defects again — 3% of the area instead of
+2% — tips the label to `defect`.
+
+The wrapper's `regime` is the largest of these three fractions. The direct solver's
+`regime` is the hierarchical label described under *Design choices*; the two are
+different readings of the same wall and use different words.
+
 ## Procedure
 
 In the order the code runs it:
@@ -162,11 +216,11 @@ modified. Writing three physical models would triple the surface area for a bug 
 guarantee they drift apart; re-running the Level 2 solve with one property changed keeps
 exactly one series solver in the codebase.
 
-**Why the regime label is hierarchical.** `regime` reads `oxide_limited`: tier 1
-resolved to `oxide_limited` (resistance ratio 1.7×10³, far above the threshold of 10), so
-the defect-versus-intact comparison was applied, and the intact area still carries the
-larger share (59% against 41%). At 48 µm the defects carry 97% and the label becomes
-`defect_limited`. The comparison only ever subdivides an oxide-limited wall; below that
+**Why the regime label is hierarchical.** `regime` reads
+`oxide_limited/regime_intact_oxide`: tier 1 resolved to `oxide_limited` (resistance ratio
+1.7×10³, far above the threshold of 10), so the defect-versus-intact comparison was
+applied, and the intact area still carries the larger share (59% against 41%). At 48 µm
+the defects carry 97% and the label becomes `oxide_limited/defect_limited`. The comparison only ever subdivides an oxide-limited wall; below that
 threshold a reader looking for a defect verdict in `regime` will not find one, which
 {py:mod}`calculations.classify_regime` explains. `dominant_path` reports `intact_oxide`
 here.
@@ -201,7 +255,6 @@ contribution understates the defect path by a factor of $1/f$.
 | `ValueError`: area fraction must be 0–1 | A fraction outside $[0,1]$ reached the solver |
 | `defect_enhancement_factor` is `nan` | Almost certainly the key-name trap above |
 | No defect verdict in `regime` | Expected when tier 1 is not `oxide_limited`; read `dominant_path` |
-| `D_eff_metal` or `modification_factor` missing | Expected: only the Level 3+4 function, `calculate_parallel_path_flux_defective_metal`, adds them |
 | Defects report as unimportant in a sensitivity run | Check the oxide first. On a non-limiting coating this is correct and uninformative. |
 
 ```{note}
@@ -219,11 +272,66 @@ defect_enhancement_factor   1.652366
 dominant_path               intact_oxide
 PRF                         3.481014e+01
 PRF_perfect                 5.751910e+01
-regime                      oxide_limited
+regime                      oxide_limited/regime_intact_oxide
 ```
 
-## Level 4 metal underneath
+### Verified recovery limits
 
-`calculate_parallel_path_flux_defective_metal` is the Level 3+4 version. It replaces the
-lattice diffusivity of the metal beneath every path with the grain-boundary-enhanced one
-of {doc}`level4-microstructure` and then runs exactly this calculation.
+The level should reduce to its parents when its own physics is switched off, and the
+canonical wrapper should agree with the direct call. All three hold exactly:
+
+| Limit | Should recover | Result |
+|---|---|---|
+| all defect fractions → 0, through the wrapper | Level 2b | `7.523759e-08` — exact |
+| `level3_model_wrapper` vs `calculate_parallel_path_flux` | each other | `1.243200e-07` from both — exact |
+| the wrapper's `flux_bare_metal` | Level 1 | `4.327598e-06` — exact |
+
+These are the checks worth re-running after touching the parallel-path module or the
+wrapper, because they fail loudly and locally, whereas a wrong flux looks plausible.
+
+### Worked values at the default operating point
+
+```{note}
+**Worked values.** Real numbers from the active study — 316L / Cr₂O₃ at 873 K, 1 bar
+upstream, vacuum downstream, a 1 mm wall and a 1 µm coating — from
+`level3_model_wrapper(DEFAULT_PARAMS_LEVEL3)`. They are specific to that study and are
+regenerated by `docs/_tools/worked_values.py`, whose `--check` mode diffs them so a model
+change surfaces here rather than as quietly wrong prose.
+```
+
+```text
+flux                  1.243200e-07  mol/m²/s
+flux_intact           7.373283e-08
+flux_defect           5.058720e-08     (intact + defect = flux, exact)
+flux_bare_metal       4.327598e-06
+PRF                   34.81014
+P_interface           3.022567e+01  Pa
+D_metal               2.363871e-10  m²/s
+defect_enhancement    1.652366
+permeability          3.935276e-13
+permeance             3.931345e-10
+regime                oxide
+```
+
+`permeability` is the *apparent* permeability $J L_{\text{tot}}/\Delta\sqrt{P}$,
+backed out of the flux above, so it agrees with `flux` and `regime` instead of
+contradicting them. Note where it lands: $3.935276\times10^{-13}$ against a bare
+metal $\Phi_m = 1.368507\times10^{-11}$, a ratio of $0.0288$. The gap is the coating:
+at 1 µm the oxide carries `frac_oxide` $= 0.59$ of the rate control and the defects most
+of the rest, so the wall is nowhere near $D_mK_s$. The number reads oxide-controlled,
+just as `regime` does. It is not a material constant; see {doc}`permeability`.
+
+The oxide's `K_ox` here is Model 1's equivalent Henry constant, matched to the
+Sieverts-form data at $P_{cal} = 10^5$ Pa, the pressure of the data (see
+{doc}`../caveats`); these numbers move with that calibration.
+
+## What Level 3 still cannot tell you
+
+Dissociation at the gas-facing surface is still infinitely fast. Every level so far has
+assumed that the surface imposes no resistance — that H₂ arrives, splits and dissolves
+without delay. On an oxide with a high dissociation barrier that assumption can be the
+worst one in the model, and it is the last one the hierarchy removes.
+
+That is Level 6. Adding it to this wall gives L3L6 — a defective oxide on a perfect
+metal with surface kinetics, the most complete configuration the project offers. L3L6
+belongs to Model 2, so read {doc}`two-models` before comparing it with Level 3.

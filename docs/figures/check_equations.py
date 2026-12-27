@@ -25,7 +25,6 @@ import math
 import os
 import pathlib
 import sys
-import warnings
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
@@ -42,7 +41,6 @@ from calculations import oxide_permeation as ox  # noqa: E402
 from calculations import permeability as perm  # noqa: E402
 from calculations import permeation_calc as pc  # noqa: E402
 from calculations import surface_kinetics as sk  # noqa: E402
-from calculations.defective_metal import metal_diffusivity  # noqa: E402
 from calculations.interface_solver import (  # noqa: E402
     calculate_oxide_metal_system,
     solve_interface_pressure,
@@ -234,38 +232,7 @@ def check_level3_limit():
 
 
 # -----------------------------------------------------------------------------
-# Part II.5 -- Level 4 grain-boundary enhancement
-# -----------------------------------------------------------------------------
-
-def _example_microstructure(gb_type="HAGB", grain_size=None):
-    return {"grain_size": grain_size or ex.GRAIN_SIZE, "gb_thickness": ex.GB_THICKNESS,
-            "grain_shape": "equiaxed", "gb_type": gb_type}
-
-
-def check_level4_gb():
-    """L4 is Fick + Sieverts with D_metal = (1-f)D_L + f*D_gb, f = 3*delta/d."""
-    ms = _example_microstructure(grain_size=50e-9)   # fine enough to matter
-    with warnings.catch_warnings():
-        warnings.simplefilter("ignore")
-        D_gb = metal_diffusivity(ex.D_M, ex.T_K, ms)
-        r = pc.calculate_defective_metal_flux(
-            ex.D_M, ex.K_S_M, ex.L_M, ex.P_UP, ex.P_DOWN, ex.T_K, ms)
-    check_true("L4: D_metal > D_lattice for a fine HAGB grain", D_gb > ex.D_M,
-               f"D_metal/D_L = {D_gb / ex.D_M:.6g}")
-    expected = D_gb * ex.K_S_M * (math.sqrt(ex.P_UP) - math.sqrt(ex.P_DOWN)) / ex.L_M
-    check("L4: J = D_metal*K_s*(sqrt(P_up)-sqrt(P_down))/L", r["flux"], expected)
-
-
-def check_level4_limit():
-    """With grain-boundary enhancement switched off, Level 4 is Level 1 exactly."""
-    r = pc.calculate_defective_metal_flux(
-        ex.D_M, ex.K_S_M, ex.L_M, ex.P_UP, ex.P_DOWN, ex.T_K,
-        _example_microstructure(), enable_gb_enhancement=False)
-    check("L4 -> L1 with GB enhancement off", r["flux"], ex.exact_level1_flux())
-
-
-# -----------------------------------------------------------------------------
-# Part II.6 -- Arrhenius
+# Part II.5 -- Arrhenius
 # -----------------------------------------------------------------------------
 
 def check_arrhenius():
@@ -280,7 +247,7 @@ def check_arrhenius():
 
 
 # -----------------------------------------------------------------------------
-# Part II.7 -- Level 6 surface kinetics
+# Part II.6 -- Level 6 surface kinetics
 # -----------------------------------------------------------------------------
 
 def check_level6():
@@ -332,7 +299,7 @@ def check_level6():
 
 
 # -----------------------------------------------------------------------------
-# Part II.8 -- permeability tiers and the unit refusal
+# Part II.7 -- permeability tiers and the unit refusal
 # -----------------------------------------------------------------------------
 
 def check_permeability_tiers():
@@ -420,8 +387,6 @@ CHECKS = (
     check_level2b_limit,
     check_level3,
     check_level3_limit,
-    check_level4_gb,
-    check_level4_limit,
     check_arrhenius,
     check_level6,
     check_permeability_tiers,

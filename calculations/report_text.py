@@ -12,23 +12,17 @@ is built and by tests/test_report.py, so a renamed page or heading is caught rat
 than left as a dead link.
 """
 
-# the levels, in the order of the hierarchy; Model 1 is L1-L5, Model 2 the L6 family
+# the levels, in the order of the hierarchy; Model 1 is L1-L3, Model 2 the L6 family
 LEVELS = [
     ('L1', 'Level 1 --- perfect metal'),
     ('L2a', 'Level 2a --- perfect oxide'),
     ('L2b', 'Level 2b --- oxide and metal in series'),
     ('L3', 'Level 3 --- defective oxide'),
-    ('L4', 'Level 4 --- defective metal (grain boundaries)'),
-    ('L5', 'Level 5 --- full system'),
     ('L1L6', 'Level 1 + surface kinetics'),
     ('L2aL6', 'Level 2a + surface kinetics'),
     ('L2L6', 'Level 2 + surface kinetics'),
     ('L2bL6', 'Level 2b + surface kinetics'),
-    ('L2L4L6', 'Levels 2 + 4 + surface kinetics'),
-    ('L3L6', 'Level 3 + surface kinetics'),
-    ('L3L4L6', 'Levels 3 + 4 + surface kinetics'),
-    ('L4L6', 'Level 4 + surface kinetics'),
-    ('L5L6', 'Level 5 + surface kinetics (the full system)'),
+    ('L3L6', 'Level 3 + surface kinetics (the full system)'),
 ]
 
 CONVENTIONS = r"""
@@ -36,7 +30,7 @@ CONVENTIONS = r"""
 \item \textbf{Units.} Flux $J$ in mol\,m$^{-2}$\,s$^{-1}$; permeability $\Phi$ and apparent permeability
   $\Phi_\mathrm{app}$ in mol\,m$^{-1}$\,s$^{-1}$\,Pa$^{-1/2}$; pressures in Pa; diffusivities in m$^2$/s;
   activation energies of the sweep fits in kJ/mol.
-\item \textbf{Two models.} Levels 1--5 are Model 1 (a Henry-law oxide, no surface step); the L6 family is
+\item \textbf{Two models.} Levels 1--3 are Model 1 (a Henry-law oxide, no surface step); the L6 family is
   Model 2 (surface dissociation and recombination, a Sieverts oxide). Compare across the two with care: a
   difference mixes the surface kinetics with the change of oxide law.
 \item \textbf{Regimes} are named by the largest degree of rate control $X_k = \partial\ln J/\partial\ln k$ (surface,
@@ -44,7 +38,7 @@ CONVENTIONS = r"""
   fractions of a level sum to 1.
 \item \textbf{Apparent permeability} $\Phi_\mathrm{app} = J\,L/\Delta\sqrt{P}$ ($\Delta P$ for L2a) is a material
   property only where thickness-proportional Sieverts transport controls; elsewhere it depends on the operating point.
-\item \textbf{PRF}, the permeation reduction factor: at Level 5, bare-metal flux over the coated wall's flux; in the
+\item \textbf{PRF}, the permeation reduction factor: at Level 3, bare-metal flux over the coated wall's flux; in the
   pinhole sweep, $J_p/J_i$, pinhole path over intact oxide.
 \item \textbf{Fits.} The figures draw one fit per regime, over the window where that regime holds, named by its
   dominant path and the process controlling the wall\textquotesingle s rate (whole-wall $X_k > 0.5$; otherwise
@@ -60,7 +54,7 @@ SUMMARY = {
     'docs': [
         ('docs/index.md', 'Reading order', 'the documentation, by question'),
         ('docs/getting-started.md', 'The model hierarchy', 'the levels L1--L6 the sections below follow'),
-        ('docs/theory/two-models.md', 'The fork', 'why L1--L5 and the L6 family are two models, not six levels'),
+        ('docs/theory/two-models.md', 'The fork', 'why L1--L3 and the L6 family are two models, not four levels'),
         ('docs/config-file.md', 'One study, one file', r'the \texttt{study\_config.py} this report is about'),
         ('docs/config-file.md', '`CONDITIONS`', 'the operating point and the sweep ranges'),
         ('docs/how-to/switch-study.md', 'Then validate', r'\texttt{check\_against\_config}, whose findings are listed below'),
@@ -76,23 +70,16 @@ _LIMIT = ('(D)', 'A limit check: this level reduced to a lower one, or to a clos
 
 SECTIONS = {
     'levels': {
-        'title': 'Levels 1--5: the transport hierarchy (Model 1)',
-        'goal': r'Build the wall up one physical effect at a time --- bulk metal, an oxide layer, defects in the '
-                r'oxide, grain boundaries in the metal, then all together --- and see which effect '
-                r'controls the flux at the operating point (\path{Proposal.ipynb}).',
+        'title': 'Levels 1--3: the transport hierarchy (Model 1)',
+        'goal': r'Build the wall up one physical effect at a time --- bulk metal, an oxide layer, then defects in '
+                r'the oxide --- and see which effect controls the flux at the operating point '
+                r'(\path{Proposal.ipynb}).',
         'docs': [
             ('docs/theory/level1-metal.md', 'The flux law', "Sieverts' law and Fick diffusion"),
             ('docs/theory/level2-oxide.md', "Henry's law, not Sieverts", "a Henry-law oxide"),
             ('docs/theory/level2-oxide.md', 'The coupling', 'the interface-pressure solve'),
             ('docs/theory/level2-oxide.md', 'Reading the regime', 'the resistance ratio'),
             ('docs/theory/level3-defective-oxide.md', 'The parallel-path model', 'pinholes, cracks, grain boundaries'),
-            ('docs/theory/level4-microstructure.md', 'One effect: grain boundaries as fast paths', 'grain-boundary enhancement'),
-            ('docs/theory/level4-microstructure.md', 'Why there is no trapping', 'why traps do not change the steady flux'),
-            ('docs/theory/level5-full-system.md', 'The assembly', 'how Levels 3 and 4 combine'),
-            ('docs/theory/level5-full-system.md', 'Reading the resistance fractions', 'what the fractions and regime mean'),
-            ('docs/theory/level5-full-system.md', 'Worked values at the default operating point', 'the documented values, to compare with'),
-            ('docs/caveats.md', 'Level 5 and Level 5L6 now agree at 1 bar — and only there',
-             'when the two full systems agree and when they part'),
             ('docs/caveats.md', '`K_ox` comes in two forms, and the Henry form is a calibration, not a measurement',
              'how the Model 1 oxide constant is calibrated'),
         ],
@@ -113,25 +100,13 @@ SECTIONS = {
             {'key': 'L2b', 'caption': 'Level 2b: oxide and metal in series.',
              'panels': [('(A)--(C)', 'The coupled wall against pressure, temperature and oxide thickness, beside Level 1.', '',
                          [('a slope moving between 1 and 0.5', 'control passing between the oxide and the metal')]), _LIMIT]},
-            {'key': 'L3', 'caption': 'Level 3: defective oxide.',
-             'panels': [('(A)--(C)', 'The wall with oxide defects, against pressure, temperature and defect fraction.', '',
-                         [('the curve meeting Level 1', 'the defects bypass the oxide')]), _LIMIT]},
-            {'key': 'L4', 'caption': 'Level 4: defective metal (grain-boundary enhancement).',
-             'panels': [('(A)--(C)', 'The metal with grain-boundary enhancement against pressure, temperature and grain '
-                         'size, beside Level 1.', '',
-                         [('flux on top of Level 1', 'grain boundaries add little at this grain size and boundary type'),
-                          ('flux rising as the grains shrink', 'more boundary area: the fast path carries more')]), _LIMIT]},
-            {'key': 'L5', 'caption': 'Level 5: the full system (defective oxide + defective metal).',
-             'panels': [('(A)', 'Every level against pressure at the operating temperature.', '',
-                         [('Level 5 on top of one lower level', 'the effect of that level controls the system there')]),
-                        ('(B)', 'Arrhenius plot of Levels 1, 2b and 5, with activation energies.', '',
-                         [('a bend', 'control passing from one step to another with temperature')]),
-                        ('(C)', 'Oxide against metal effects: flux with no microstructure and with grain-boundary '
-                         'enhancement, at each oxide defect fraction.', '',
-                         [('the two bars equal', 'grain boundaries do not change the flux at this point'),
-                          ('bars rising with the defect fraction', 'the oxide defects, not the metal, set the flux')]),
-                        ('(D)', r'Limit checks: Level 5 with $f \to 0$ against Level 2b, and $f \to 1$ against Level 1.', '',
-                         [('points off the line', 'a limit is not recovered')])]},
+            {'key': 'L3', 'caption': 'Level 3: defective oxide on a perfect metal.',
+             'panels': [('(A)--(C)', 'The wall against pressure, one curve per defect fraction; the flux through the '
+                         'intact oxide and through the defects against the defect fraction; and the PRF against the '
+                         'defect fraction.', '',
+                         [('the curve meeting Level 1', 'the defects bypass the oxide'),
+                          ('the defect part overtaking the intact part', 'beyond that fraction the defects carry most of the flux')]),
+                        _LIMIT]},
         ],
     },
     'surface': {
@@ -145,17 +120,17 @@ SECTIONS = {
             ('docs/theory/level6-surface-kinetics.md', 'The result that matters: the surface suppresses pressure, not flux directly',
              'how to read the interface pressure'),
             ('docs/theory/level6-surface-kinetics.md', 'Reading coverage', r'$\theta$ against the isotherm'),
-            ('docs/theory/level6-surface-kinetics.md', 'The full system: L5L6', 'the full Model 2 system'),
+            ('docs/theory/level6-surface-kinetics.md', 'The full system: L3L6', 'the full Model 2 system'),
             ('docs/theory/equilibrium-models.md', 'Why Langmuir and Sieverts do not conflict', 'the two equilibrium laws'),
             ('docs/caveats.md', '`fraction_surface` is local: it measures what speeding the surface up would gain',
              'why a small surface fraction does not mean a small surface effect'),
-            ('docs/caveats.md', '`PRF` is `nan` from the Level 5L6 wrapper', 'the missing PRF of L5L6'),
-            ('docs/caveats.md', 'L5-vs-L5L6 differences mix surface kinetics with a change of oxide law',
-             'comparing L5 with L5L6'),
+            ('docs/caveats.md', '`PRF` is `nan` from the Level 3L6 wrapper', 'the missing PRF of L3L6'),
+            ('docs/caveats.md', 'L3-vs-L3L6 differences mix surface kinetics with a change of oxide law',
+             'comparing L3 with L3L6'),
         ],
         'columns': [
             ('level, quantity', 'as in the previous section; $\\theta$ is the surface coverage, $\\eta_\\mathrm{surf}$ the '
-             'surface efficiency of the L5L6 wrapper.'),
+             'surface efficiency of the L3L6 wrapper.'),
         ],
         'figures': [
             {'key': 'core_validation', 'caption': 'Core validation of one surface-kinetics level at the operating temperature.',
@@ -163,14 +138,13 @@ SECTIONS = {
                          [('slope 1 at low $P$, 0.5 at high $P$', 'surface-limited below the crossover, diffusion-limited above')]),
                         ('(B) What the level adds', 'As titled in the panel: the surface coverage beside the Langmuir isotherm '
                          'for the simplest levels; for the others, the effect of the level\\textquotesingle s own ingredient '
-                         '--- the oxide against temperature, the defect fraction, or the metal microstructure.', '',
+                         '--- the oxide against temperature, or the defect fraction.', '',
                          [(r'$\theta$ below $\theta_\mathrm{eq}$', 'fast diffusion empties the surface faster than it fills'),
-                          (r'$D_\mathrm{eff}/D_m$ close to 1', 'grain boundaries barely speed transport at this grain size'),
                           ('a curve that stays flat across the defect fraction', 'the defects do not open a faster path at this point')]),
                         ('(C) Rate-limiting step', 'The degree of rate control (resistance fraction) of each step against pressure.', '',
                          [('the curves crossing at 50\\,\\%', 'the crossover pressure between surface and bulk control')]),
-                        ('(D) Limit check', 'The level reduced to a simpler one: fast dissociation against no surface step, '
-                         'or the microstructure switched off against the level without it.', '',
+                        ('(D) Limit check', 'The level reduced to a simpler one, for instance fast dissociation against '
+                         'no surface step.', '',
                          [('points off the line, or a warning box', 'the limit is not reached: read the box before trusting the panel')])]},
         ],
     },
@@ -265,7 +239,7 @@ SECTIONS = {
             {'key': 'main', 'caption': 'A thickness sweep at the operating point: one figure per swept layer.',
              'panels': [('Left and right', '$J$ and $\\Phi_\\mathrm{app}$ against the swept thickness: the oxide (metal '
                          'fixed), the metal (oxide fixed), or the whole wall scaled at a fixed ratio. A level has only the '
-                         'sweeps of the layers it has; a one-layer level (L1, L2a, L4, L1L6, L2aL6) has just its own '
+                         'sweeps of the layers it has; a one-layer level (L1, L2a, L1L6, L2aL6) has just its own '
                          'layer, since scaling its whole wall would repeat that sweep.', 'The fits table gives $m$ for each regime.',
                          [('$m = -1$', 'the swept thickness controls the flux'),
                           ('$m \\approx 0$', 'something else controls: the other layer, or the surface'),
@@ -314,7 +288,7 @@ _SA_DOCS = [
     ('docs/how-to/sensitivity-analysis.md', 'The dummy parameter sets the significance threshold', r'what $\delta$/floor $> 1$ means'),
     ('docs/how-to/sensitivity-analysis.md', 'Below the floor does not mean "no physical effect"', 'reading a parameter below the floor'),
     ('docs/how-to/sensitivity-analysis.md', 'Sizing the draws', 'the cluster sizes'),
-    ('docs/config-file.md', '`REGIME_PRESETS` and `REGIME_PRESETS_L5`', "the presets that aim each regime's draws"),
+    ('docs/config-file.md', '`REGIME_PRESETS` and `REGIME_PRESETS_L3`', "the presets that aim each regime's draws"),
     ('docs/caveats.md', 'Presets suppress the very parameters they pin', 'a pinned parameter cannot rank'),
     ('docs/caveats.md', 'The default `n_dummy=3` is too small and inflates every margin', 'the floor itself is uncertain'),
     ('docs/caveats.md', "The sweep range extrapolates past the oxide's validated window", 'the ranges of the scan'),
@@ -342,21 +316,21 @@ _SA_FIGURES = [
      'panels': [('Axes', r'Each cluster\textquotesingle s draws against the top two $\delta$ drivers; boxes outline the clusters.', '',
                  [('overlapping clusters', 'those two parameters alone do not decide the regime')])]},
 ]
-SECTIONS['sensitivity_L5'] = {
-    'title': 'Sensitivity by regime: Level 5',
-    'goal': r'Find which inputs control the Level 5 flux within each regime (oxide, metal, defect): a Latin-hypercube '
+SECTIONS['sensitivity_L3'] = {
+    'title': 'Sensitivity by regime: Level 3',
+    'goal': r'Find which inputs control the Level 3 flux within each regime (oxide, metal, defect): a Latin-hypercube '
             r'scan aimed at each regime, split into clusters, and given-data sensitivity within each cluster '
-            r'(\path{sensitivity_regime_L5.ipynb}).',
+            r'(\path{sensitivity_regime_L3.ipynb}).',
     'docs': _SA_DOCS, 'columns': _SA_COLUMNS, 'figures': _SA_FIGURES}
-SECTIONS['sensitivity_L5L6'] = {
-    'title': 'Sensitivity by regime: Level 5 + surface kinetics',
-    'goal': r'As for Level 5, for the full Model 2 system, whose regimes are surface, oxide and metal '
-            r'(\path{sensitivity_regime_L5L6.ipynb}).',
+SECTIONS['sensitivity_L3L6'] = {
+    'title': 'Sensitivity by regime: Level 3 + surface kinetics',
+    'goal': r'As for Level 3, for the full Model 2 system, whose regimes are surface, oxide and metal '
+            r'(\path{sensitivity_regime_L3L6.ipynb}).',
     'docs': _SA_DOCS, 'columns': _SA_COLUMNS, 'figures': _SA_FIGURES}
 SECTIONS['regimes'] = {
     'title': 'Regime clusters in parallel coordinates',
     'goal': r'Interactive parallel-coordinates views of the regime clusters of the sensitivity scans '
-            r'(\path{regime_parallel_coords.ipynb}, \path{regime_parallel_coords_L5.ipynb}). They are HTML pages, '
+            r'(\path{regime_parallel_coords_L3L6.ipynb}, \path{regime_parallel_coords_L3.ipynb}). They are HTML pages, '
             r'to open in a browser; a PDF cannot hold them, so this section lists them.',
     'docs': [
         ('docs/how-to/sensitivity-analysis.md', 'Notebooks and outputs', 'which notebook writes what'),

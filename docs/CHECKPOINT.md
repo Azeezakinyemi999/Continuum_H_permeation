@@ -19,11 +19,21 @@ changes, not only at the start.
 > describe trapping (D7's stub list, F1, F3, "What F6 confirmed") are history and are left
 > as written.
 
+> **2026-12-26 — Levels 4 and 5 removed from the model** (`70c01c7`). The metal is a perfect
+> lattice at every level; the highest level is a defective oxide on a perfect metal, Level 3
+> in Model 1 and L3L6 in Model 2. Oxide grain boundaries stay, as a Level 3 defect path. The
+> Level 4 and Level 5 chapters, the `defective_metal` API page and Figures 12 and 13 are
+> deleted. The other figures keep their numbers, so 12 and 13 are retired numbers, not
+> gaps to fill. The equation checks are 39, the figures 18, the API reference twelve
+> modules. The last release with Levels 4 and 5 is v1.4.0. Entries below that describe
+> Levels 4 and 5 (F1, F3, F6–F8, "The blocks that no generator covers", "What F6
+> confirmed") are history and are left as written.
+
 Everything must stay green. From the repository root:
 
 ```bash
-python docs/figures/check_equations.py    # 42 / 42 checks passed
-python docs/figures/make_figures.py       # 20 / 20 figures written
+python docs/figures/check_equations.py    # 39 / 39 checks passed
+python docs/figures/make_figures.py       # 18 / 18 figures written
 python docs/_tools/verify_docs.py         # clean
 python docs/_tools/worked_values.py --check
 cd docs && make html                      # builds with -W, so warnings are errors
@@ -64,8 +74,8 @@ Translation, applied consistently:
 
 The template assumes a single linear pipeline. This repository has two things:
 
-1. **The model hierarchy, Levels 1–6** — cumulative physics, not a pipeline. Documented
-   under `theory/`, one file per level.
+1. **The model hierarchy, Levels 1–3 and the Level 6 family** — cumulative physics, not a
+   pipeline. Documented under `theory/`, one file per level.
 2. **The regime-stratified sensitivity workflow** — a genuine pipeline with ordered
    stages. Documented under `sensitivity/`, one file per stage.
 
@@ -193,17 +203,17 @@ Answered, 2026-11-27:
 | CHECKPOINT | current |
 | Outline + figure inventory | approved |
 | `figures/example_wall.py` | **done** |
-| `figures/check_equations.py` | **done** — 44 / 44 passing |
-| `figures/make_figures.py` | **done** — 20 / 20 figures, captions generated |
+| `figures/check_equations.py` | **done** — 39 / 39 passing (44 at the scaffold, 42 after trapping went) |
+| `figures/make_figures.py` | **done** — 18 / 18 figures, captions generated (12 and 13 retired) |
 | `index.md` — scope box, reading order, stage layout, units | **done** |
 | Part I — `overview.md` | **done**, Figures 1–3 |
 | Part II — theory, cross-cuts | **adapted**, Figures 4, 5, 15, 16 placed |
-| Part III — Levels 1–6 | **done**, all six in the six-slot layout, Figures 6, 8–14 |
+| Part III — Levels 1–3 and 6 | **done**, four chapters in the six-slot layout, Figures 6, 8–11, 14 (see the 2026-12-26 note) |
 | Part IV — `sensitivity/` | **done**, index + 5 stages, Figures 17–20 |
 | Part V — `practical.md` | **done** |
 | Appendices A–G | **done** |
 
-All 20 figures are placed and rendered into the build.
+All 18 figures are placed and rendered into the build.
 
 ## Findings, from reading the code to write the checks
 

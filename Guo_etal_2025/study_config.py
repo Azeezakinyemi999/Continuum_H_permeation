@@ -55,7 +55,6 @@ CONDITIONS = {
     'defect_fractions_compare': [0.0, 0.001, 0.01, 0.1],   # the curves a comparison draws
     'defect_fraction_range':    (1e-5, 0.5),               # swept axis, dimensionless
     'defect_limit_check':       1e-100,                    # f -> 0: L3 must collapse onto L2b
-    'f_gb_max':                 0.5,                       # cap on GB volume fraction 3*d_gb/d
 
     # ---- sweep resolution: a plotting choice, not a condition ----
     'n_points':       40,
@@ -70,12 +69,10 @@ MODEL_OPTIONS = {
     # Level 3: treat a pinhole as fast metal kinetics (Sieverts) rather than using the
     # metal's own surface kinetics.
     'use_sieverts_pinhole':   False,
-    # Level 4, read by the model wrappers: grain-boundary fast paths in the metal.
-    'enable_gb_enhancement': True,
 }
 
 # =============================================================================
-# OXIDE DEFECT PARAMETERS (Level 3, 5)
+# OXIDE DEFECT PARAMETERS (Level 3)
 # =============================================================================
 OXIDE_DEFECTS = {
     'area_fraction':    0.02,
@@ -95,9 +92,9 @@ OXIDE_DEFECTS = {
 # =============================================================================
 # TWO-SIDED WALL (calculations/two_sided.py)
 #
-# Levels 1-6 put an oxide on the upstream face only. These keys describe the
-# downstream face. All are optional: without them model_config gives a bare
-# downstream face, which is the Levels 1-6 wall. Each gas is its H2 partial pressure
+# The levels (1-3, with or without the Level 6 surface kinetics) put an oxide on the
+# upstream face only. These keys describe the downstream face. All are optional: without
+# them model_config gives a bare downstream face, which is the one-sided wall. Each gas is its H2 partial pressure
 # only (P_upstream, P_downstream).
 # =============================================================================
 # Downstream oxide thickness, m. 0 = bare downstream face; e.g. 1e-6 for oxide on both faces.
@@ -115,14 +112,14 @@ OXIDE_DEFECTS_DOWNSTREAM = {
 
 # Model 2 downstream surface. 'finite': H recombines and leaves at the rate set by the
 # downstream surface's own kinetics (metal, or downstream oxide). 'instant': the
-# Levels 1-6 boundary, C = K_s sqrt(P_downstream), i.e. infinitely fast recombination.
+# one-sided wall's boundary, C = K_s sqrt(P_downstream), i.e. infinitely fast recombination.
 MODEL_OPTIONS['downstream_recombination'] = 'finite'
 
 
 # -----------------------------------------------------------------------------
-# SUGGESTED PARAMETER RANGES — Level 5 (19 parameters)   ** TUNE ME **
+# SUGGESTED PARAMETER RANGES — Level 3 (17 parameters)   ** TUNE ME **
 # -----------------------------------------------------------------------------
-SUGGESTED_RANGES_LEVEL5 = {
+SUGGESTED_RANGES_LEVEL3 = {
     # Metal transport (316L, Guo 2025). Pre-exponential +/- 2 decades and
     # activation energy +/- 15 kJ/mol about the METALS defaults (2.8e-11 m2/s,
     # 52.1 kJ/mol at T_ref = 673 K), so the defaults sit mid-range.
@@ -155,22 +152,18 @@ SUGGESTED_RANGES_LEVEL5 = {
     'crack_thickness_factor': [0.01, 0.5],
     'gb_diffusivity_factor':  [1.0, 100.0],
 
-    # Grain structure
-    'grain_size':      [1e-5, 5e-4],
-    'gb_thickness':    [3e-10, 1e-9],
-
     # Operating conditions
     'temperature': list(CONDITIONS['T_range']),
 }
 
 # -----------------------------------------------------------------------------
-# SUGGESTED PARAMETER RANGES — Level 5L6 (27 parameters)   ** TUNE ME **
-# Inherits all 19 Level 5 ranges and adds the surface-kinetics parameters.
+# SUGGESTED PARAMETER RANGES — Level 3L6 (25 parameters)   ** TUNE ME **
+# Inherits all 17 Level 3 ranges and adds the surface-kinetics parameters.
 # -----------------------------------------------------------------------------
-SUGGESTED_RANGES_LEVEL5L6 = {
-    # The Level 5 ranges, with the oxide solubility in Sieverts form (Model 2)
+SUGGESTED_RANGES_LEVEL3L6 = {
+    # The Level 3 ranges, with the oxide solubility in Sieverts form (Model 2)
     # in place of the Henry form (Model 1).
-    **{k: v for k, v in SUGGESTED_RANGES_LEVEL5.items()
+    **{k: v for k, v in SUGGESTED_RANGES_LEVEL3.items()
        if k not in ('K_ox_henry_ref', 'H_sol_ox_henry')},
     'K_ox_ref':            [0.08, 0.4],
     'H_sol_ox':            [20000, 170000],
@@ -195,19 +188,32 @@ SUGGESTED_RANGES_LEVEL5L6 = {
 }
 # The sweep spans the sensitivity range. Its floor (1e-14) is already surface-limited, so
 # it needs no extension (the old floor, 9.5e-10, was extended x1e-5 to reach that).
-CONDITIONS['k_diss_sweep_range'] = (SUGGESTED_RANGES_LEVEL5L6['k_diss_ref'][0],
-                                    SUGGESTED_RANGES_LEVEL5L6['k_diss_ref'][1])
+CONDITIONS['k_diss_sweep_range'] = (SUGGESTED_RANGES_LEVEL3L6['k_diss_ref'][0],
+                                    SUGGESTED_RANGES_LEVEL3L6['k_diss_ref'][1])
 
 
 # -----------------------------------------------------------------------------
 # REGIME-TARGETED SAMPLING PRESETS   ** TUNE ME **
 #
-# These presets were tuned when the default ranges gave a single regime (L5 ~98%
-# metal-limited). Since the oxide solubility was split into Henry and Sieverts
-# values (December 2026) that is no longer so: an untargeted N=300 LHS (seed 7)
-# over the default ranges gives L5 defect 58%, oxide 22%, metal 20% and
-# L5L6 surface 49%, metal 26%, oxide 25%. The presets' yields have fallen;
-# re-tune them before the next study (CHECKLIST.md).
+# The presets were tuned when the default ranges gave essentially one regime. They no
+# longer do. Measured on 2026-12-26 on L3 and L3L6 (a defective oxide on a perfect
+# metal), an untargeted N=300 LHS (seed 7) over the default ranges, temperature
+# sampled over T_range, gives L3 defect 58%, oxide 22%, metal 20% and L3L6 surface
+# 48%, metal 27%, oxide 25%. With temperature pinned at 773 / 1073 / 1273 K, as the
+# SA notebooks pin it:
+#   L3    defect 63/48/41%, oxide 25/26/26%, metal 12/27/33%
+#   L3L6  surface 44/47/48%, oxide 32/24/18%, metal 23/28/34%
+# In-regime yield of each preset's scan in the SA notebooks (seed 42; 773 / 1073 /
+# 1273 K), same date and model:
+#   L3    oxide 27/49/55%, metal 12/27/34%, defect 99/94/89%
+#   L3L6  surface 91/95/95%, oxide 93/98/94%, metal 23/26/29%
+# Every preset lands in its own regime by the test run_targeted_regime_scans applies:
+# a non-zero probe yield, and a sized scan under n_max = 200,000 draws (the largest
+# was 41,072, the L3 metal preset at 773 K). The metal presets are the default
+# ranges, so their yield is the untargeted metal share. The L3 oxide preset is the
+# weakest: at 773 K 73% of its draws take the defect bypass, because the slow oxide
+# it imposes is so impermeable that a defect area of 1e-7 to 1e-5 still carries most
+# of the flux. Suppressing the defects further would raise its yield.
 #
 # Each preset = the base ranges with ONLY the regime-controlling parameters
 # overridden, left as broad as possible so the per-regime sensitivity reflects
@@ -217,7 +223,7 @@ CONDITIONS['k_diss_sweep_range'] = (SUGGESTED_RANGES_LEVEL5L6['k_diss_ref'][0],
 def _sa_ranges_with(base, overrides):
     """``base`` ranges with ``overrides`` applied — the single preset constructor.
 
-    Takes the base explicitly so L5 and L5L6 share one implementation instead of
+    Takes the base explicitly so L3 and L3L6 share one implementation instead of
     two identical helpers differing only in which ranges dict they close over.
     """
     R = {k: list(v) for k, v in base.items()}
@@ -242,51 +248,51 @@ _SA_DEFECTS_LARGE = {'f_pinhole':   [0.05, 0.30],
                      'f_crack':     [0.05, 0.30],
                      'f_gb_defect': [0.05, 0.30]}
 
-# L5L6 only — fast surface (high pressure + fast dissociation)
+# L3L6 only — fast surface (high pressure + fast dissociation)
 _SA_FAST_SURFACE  = {'P_upstream':  [1e4, 1e7],
                      'k_diss_ref':  [9.5e-8, 9.5e-6]}
 
-# L5L6 only — slow surface (low pressure + slow dissociation on oxide and metal)
+# L3L6 only — slow surface (low pressure + slow dissociation on oxide and metal)
 _SA_SLOW_SURFACE  = {'P_upstream':       [1e-7, 1e1],
                      'k_diss_ref':       [1e-14, 1e-10],   # the Cr2O3-like low end
                      'k_diss_metal_ref': [2.6e-15, 2.6e-12]}  # 1e-4..1e-1 x default
 
 REGIME_PRESETS = {
-    'metal':   _sa_ranges_with(SUGGESTED_RANGES_LEVEL5L6, {}),
-    'surface': _sa_ranges_with(SUGGESTED_RANGES_LEVEL5L6, _SA_SLOW_SURFACE),
-    'oxide':   _sa_ranges_with(SUGGESTED_RANGES_LEVEL5L6,
+    'metal':   _sa_ranges_with(SUGGESTED_RANGES_LEVEL3L6, {}),
+    'surface': _sa_ranges_with(SUGGESTED_RANGES_LEVEL3L6, _SA_SLOW_SURFACE),
+    'oxide':   _sa_ranges_with(SUGGESTED_RANGES_LEVEL3L6,
                                {**_SA_DEFECTS_OFF, **_SA_SLOW_OXIDE,
                                 **_SA_FAST_METAL, **_SA_FAST_SURFACE}),
 }
 
-# Level 5 presets (no surface kinetics). The L5 regimes are oxide / metal / defect
-REGIME_PRESETS_L5 = {
-    'metal':  _sa_ranges_with(SUGGESTED_RANGES_LEVEL5, {}),
-    # same oxide-limiting intent as the L5L6 oxide preset, minus the surface block
-    'oxide':  _sa_ranges_with(SUGGESTED_RANGES_LEVEL5,
+# Level 3 presets (no surface kinetics). The L3 regimes are oxide / metal / defect
+REGIME_PRESETS_L3 = {
+    'metal':  _sa_ranges_with(SUGGESTED_RANGES_LEVEL3, {}),
+    # same oxide-limiting intent as the L3L6 oxide preset, minus the surface block
+    'oxide':  _sa_ranges_with(SUGGESTED_RANGES_LEVEL3,
                               {**_SA_DEFECTS_OFF, **_SA_SLOW_OXIDE, **_SA_FAST_METAL}),
     # large defect area AND a slow intact oxide, so the bypass actually wins
-    'defect': _sa_ranges_with(SUGGESTED_RANGES_LEVEL5,
+    'defect': _sa_ranges_with(SUGGESTED_RANGES_LEVEL3,
                               {**_SA_DEFECTS_LARGE, **_SA_SLOW_OXIDE}),
 }
 
 # -----------------------------------------------------------------------------
 # TWO-SIDED WALL — SA ranges and regime presets   ** TUNE ME **
 #
-# The Level 5L6 ranges for everything the faces share and for the upstream face, plus
+# The Level 3L6 ranges for everything the faces share and for the upstream face, plus
 # the downstream oxide (suffix _dn).
 # The rest of the downstream oxide (E_D_ox_dn, K_ox_ref_dn, ...) stays at its default.
 # P_downstream stays at CONDITIONS['P_downstream']: log sampling cannot reach 0.
 # Regimes are the five series steps: surface_up, oxide_up, metal, oxide_dn, surface_dn.
 # -----------------------------------------------------------------------------
 SUGGESTED_RANGES_TWO_SIDED = {
-    **SUGGESTED_RANGES_LEVEL5L6,
+    **SUGGESTED_RANGES_LEVEL3L6,
     'oxide_thickness_dn': list(CONDITIONS['L_oxide_range']),
-    'D_ox_ref_dn':        list(SUGGESTED_RANGES_LEVEL5L6['D_ox_ref']),
-    'f_pinhole_dn':       list(SUGGESTED_RANGES_LEVEL5L6['f_pinhole']),
-    'f_crack_dn':         list(SUGGESTED_RANGES_LEVEL5L6['f_crack']),
-    'f_gb_defect_dn':     list(SUGGESTED_RANGES_LEVEL5L6['f_gb_defect']),
-    'k_diss_ref_dn':      list(SUGGESTED_RANGES_LEVEL5L6['k_diss_ref']),
+    'D_ox_ref_dn':        list(SUGGESTED_RANGES_LEVEL3L6['D_ox_ref']),
+    'f_pinhole_dn':       list(SUGGESTED_RANGES_LEVEL3L6['f_pinhole']),
+    'f_crack_dn':         list(SUGGESTED_RANGES_LEVEL3L6['f_crack']),
+    'f_gb_defect_dn':     list(SUGGESTED_RANGES_LEVEL3L6['f_gb_defect']),
+    'k_diss_ref_dn':      list(SUGGESTED_RANGES_LEVEL3L6['k_diss_ref']),
 }
 
 def _mirror_dn(block):
@@ -319,7 +325,7 @@ REGIME_PRESETS_TWO_SIDED = {
 # SWEEP POINTS
 # What remains here is study design, which no probe can infer.
 # -----------------------------------------------------------------------------
-# Temperatures for the isothermal L5 sweep. 
+# Temperatures for the isothermal L3 sweep. 
 DEFAULT_SWEEP_TEMPERATURES = (773.0, 1073.0, 1273.0)
 
 # ==============================================================================
@@ -331,7 +337,7 @@ DEFAULT_SWEEP_TEMPERATURES = (773.0, 1073.0, 1273.0)
 # ==============================================================================
 
 # =============================================================================
-# METAL PROPERTIES (Level 1, 4)
+# METAL PROPERTIES (every level: the metal is a perfect lattice)
 # =============================================================================
 METALS = {
         '316L_Guo_2025': {
@@ -391,7 +397,7 @@ OXIDES = {
         # K_ox_ref / H_sol_ox above are the SIEVERTS constants (atomic H), read by Model 2
         # (the L6 family, and the two-sided wall with model=2).
 
-        # ---- Henry form, for Model 1 (L2-L5, two-sided model=1) ----
+        # ---- Henry form, for Model 1 (L2-L3, two-sided model=1) ----
         # Model 1 dissolves molecular H2 in the oxide, C = K P. No molecular solubility
         # of H2 in Cr2O3 has been measured: the data are Sieverts-form, and Stover 1986
         # and Tanaka 2011 find atomic transport. So this is an EQUIVALENT Henry constant,
@@ -419,8 +425,7 @@ OXIDES = {
         # ---------------------------------------------------------------
         # SURFACE KINETICS — oxide surface (gas–oxide interface, L6)
         # Used by: get_all_properties → solve_steady_state_flux,
-        #          solve_steady_state_flux_L2aL6, calculate_path_flux_L6,
-        #          calculate_path_flux_L346_v2
+        #          solve_steady_state_flux_L2aL6, calculate_path_flux_L6
         # Arrhenius form:
         #   k_diss(T) = k_diss_ref × exp(-E_diss/R  × (1/T - 1/T_ref))
         #   K_eq(T)   = K_eq_ref   × exp(-H_eq/R    × (1/T - 1/T_ref))
@@ -454,10 +459,4 @@ OXIDES = {
     
 }
 
-MICROSTRUCTURE = {
-    'grain_size':          100e-6,      # m  (midpoint 50-150 um, Zhu 2021)
-    'gb_thickness':        0.5e-9,      # m  (unchanged -- no Has-N measurement)
-    'grain_shape':         'equiaxed',  # confirmed Zhu 2021
-    'gb_type':             'LAGB',     # ~50% Sigma3 (0 eV) + ~50% HAGB (0.27 eV)
-}
 

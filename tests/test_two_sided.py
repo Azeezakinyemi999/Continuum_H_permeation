@@ -1,7 +1,7 @@
 """The two-sided wall (calculations/two_sided.py) and its SA wrapper.
 
 Every limit in which the two-sided wall is an existing level must reproduce that level:
-no downstream oxide is Level 2b / 3 / 5 (Model 1) and L2b+L6 / L3+L6 / L5L6 (Model 2,
+no downstream oxide is Level 2b / 3 (Model 1) and L2b+L6 / L3+L6 (Model 2,
 with instant downstream recombination); no oxide at all is Level 1. Beyond the limits:
 reciprocity (reversed flow solves the original wall's own equations; near equilibrium
 the wall conducts the same both ways), the columns <= mixed order in Model 1 and a Model 2
@@ -21,7 +21,7 @@ from calculations.interface_solver import calculate_oxide_metal_system
 from calculations.parallel_oxide_defect_paths import calculate_parallel_path_flux
 from calculations.permeation_calc import calculate_simple_metal_flux
 from calculations.surface_kinetics import (
-    solve_steady_state_flux_direct, calculate_full_model_flux_L346_v2,
+    solve_steady_state_flux_direct, calculate_mixed_defect_flux_L6,
     solve_steady_state_flux_L1L6,
 )
 
@@ -105,29 +105,28 @@ def test_model2_bare_metal_is_L1L6(P):
 
 @pytest.mark.parametrize("P", [1e-4, 1.0, 1e5])
 def test_model2_columns_with_defects_is_L3L6(P):
-    ref = calculate_full_model_flux_L346_v2(
-        P, 0.0, METAL['thickness'], 873.0, KIN['k_diss'], KIN['K_eq'],
+    ref = calculate_mixed_defect_flux_L6(
+        P, 0.0, METAL['thickness'], KIN['k_diss'], KIN['K_eq'],
         OX['D_ox'], OX['K_ox'], OX['thickness'], METAL['D_metal'], METAL['K_s_metal'],
-        {'grain_size': 1e-4, 'gb_type': 'LAGB'},
         {'pinhole': {'area_fraction': 0.01},
          'crack': {'area_fraction': 0.005, 'thickness_factor': 0.1},
          'grain_boundary': {'area_fraction': 0.005, 'diffusivity_factor': 10.0}},
-        enable_gb_enhancement=False, k_diss_metal=MKIN['k_diss'], K_eq_metal=MKIN['K_eq'])
+        k_diss_metal=MKIN['k_diss'], K_eq_metal=MKIN['K_eq'])
     face = {'oxide': OX, 'kinetics': KIN, 'metal_kinetics': MKIN, 'defects': DEFECTS}
     r = solve_columns(gas(P), gas(0.0), face, BARE_DN, METAL, 2)
     assert r['flux'] == pytest.approx(ref['J_total'], rel=1e-9)
 
 
-def test_wrappers_reproduce_L5_and_L5L6_without_a_downstream_oxide():
-    from calculations.sensitivity import (two_sided_model_wrapper, level5_model_wrapper,
-                                          level5L6_model_wrapper)
+def test_wrappers_reproduce_L3_and_L3L6_without_a_downstream_oxide():
+    from calculations.sensitivity import (two_sided_model_wrapper, level3_model_wrapper,
+                                          level3L6_model_wrapper)
     for pt in ({}, {'P_upstream': 1e-3}, {'temperature': 600.0, 'oxide_thickness': 1e-7}):
         assert (two_sided_model_wrapper({**pt, 'oxide_thickness_dn': 0.0}, model=1)['flux']
-                == pytest.approx(level5_model_wrapper(pt)['flux'], rel=1e-9))
+                == pytest.approx(level3_model_wrapper(pt)['flux'], rel=1e-9))
         assert (two_sided_model_wrapper({**pt, 'oxide_thickness_dn': 0.0,
                                          'downstream_recombination': 'instant'},
                                         model=2)['flux']
-                == pytest.approx(level5L6_model_wrapper(pt)['flux'], rel=1e-9))
+                == pytest.approx(level3L6_model_wrapper(pt)['flux'], rel=1e-9))
 
 
 # ---------------------------------------------------------------------------------

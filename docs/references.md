@@ -10,8 +10,6 @@
 | Oriani (1970) | Local-equilibrium trapping; why trapping leaves steady flux unchanged — {doc}`STEADY_STATE` |
 | McNabb & Foster (1963) | Kinetic trapping; the same steady-state result — {doc}`STEADY_STATE` |
 | Strehlow & Savage (1974) | Parallel-path transport through defective coatings — {doc}`theory/level3-defective-oxide` |
-| Hart (1957), Underwood (1970) | Grain-boundary diffusion and stereology |
-| Palumbo & Aust (1990) | Grain-boundary structure dependence |
 
 ## Material property sources
 
