@@ -1,27 +1,26 @@
-# Copied from the research-plots skill (assets/research_style.py, version 1.0.0, 2026-11-24).
-# Change the skill, then copy it here again; do not edit this copy.
-"""The research plotting style for matplotlib, and a check for a finished figure.
+"""The plotting style of this package: matplotlib settings, colours, saving, and a check.
 
-The values come from the figure the user approved on 2026-11-06 ("Keep this version"; a local,
-unpublished copy is approved_example.png beside this file): 180 mm wide, TeX Gyre Heros, 17 pt tick labels, 20 pt axis
-titles, 2.2 pt black frame and ticks (inside, four sides), 4 pt data outlines, all text black,
-Okabe-Ito colours, white background, no grid, PDF and 600 dpi PNG.
+This is the project's own style. It started as a copy of the research-plots skill 1.0.0
+(``assets/research_style.py``, 2026-11-24); it is now package code, and changes are made here, by
+pull request. Its values come from the figure the user approved on 2026-11-06 ("Keep this version"):
+180 mm wide, TeX Gyre Heros, 17 pt tick labels, 20 pt axis titles, 2.2 pt black frame and ticks
+(inside, four sides), 4 pt data outlines, all text black, Okabe-Ito colours, white background, no grid,
+PDF and 600 dpi PNG. Nothing outside ``calculations/plotting/`` sets rcParams, font sizes or colours
+(``tests/test_plot_style.py`` refuses each where the code writes it out).
 
-Copy this file into the project's figure folder and import the copy, so that figure scripts
-rebuild without the skill installed:
+A figure function starts from ``new_figure()``::
 
-    import matplotlib; matplotlib.use("Agg")
-    import matplotlib.pyplot as plt
-    from research_style import use_research_style, save, check_figure, COLOURS, MM
-
-    use_research_style()
-    fig, ax = plt.subplots(figsize=(180 * MM, 128 * MM))
+    from calculations.plotting.style import new_figure, check_figure
+    fig, ax = new_figure()          # 180 x 128 mm, the style applied
     ...
     for problem in check_figure(fig):
         print(problem)
-    save(fig, "figures/fig_name")   # fig_name.pdf and fig_name.png
+
+and returns its panels for ``calculations.plotting.output.save_panels``.
 """
 import colorsys
+import functools
+import os
 import glob
 import pathlib
 import re
@@ -30,7 +29,6 @@ import subprocess
 import matplotlib as mpl
 from matplotlib import font_manager
 from matplotlib.colors import to_rgb
-from matplotlib.lines import Line2D
 from matplotlib.text import Text
 
 MM = 1 / 25.4                 # inches per millimetre; figsize=(180 * MM, 128 * MM)
@@ -67,8 +65,10 @@ CYCLE = [COLOURS[k] for k in ("black", "blue", "vermilion", "green", "purple", "
 FONT_CHOICES = ["TeX Gyre Heros", "Helvetica", "Arial"]
 
 
+@functools.lru_cache(maxsize=None)
 def _tex_gyre_heros_files():
-    """TeX Gyre Heros from the TeX installation: kpsewhich first, then the usual TeX Live folders."""
+    """TeX Gyre Heros from the TeX installation: kpsewhich first, then the usual TeX Live folders.
+    Looked up once per process: a figure would otherwise start a kpsewhich process each time."""
     names = [f"texgyreheros-{s}.otf" for s in ("regular", "bold", "italic", "bolditalic")]
     try:
         found = subprocess.run(["kpsewhich", *names], capture_output=True, text=True, timeout=30).stdout
@@ -79,13 +79,19 @@ def _tex_gyre_heros_files():
         tail = "texmf-dist/fonts/opentype/public/tex-gyre/texgyreheros-*.otf"
         for root in ("/usr/local/texlive/*", "/usr/share/texlive", "/opt/texlive/*"):   # TeX Live, Debian
             paths += glob.glob(f"{root}/{tail}")
-    return paths
+        paths += glob.glob("/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyreheros-*.otf")  # Debian fonts-texgyre
+    return tuple(paths)
+
+
+_REGISTERED = set()
 
 
 def register_fonts():
     """Add TeX Gyre Heros if TeX is installed. Return the first face of FONT_CHOICES found."""
     for path in _tex_gyre_heros_files():
-        font_manager.fontManager.addfont(path)
+        if path not in _REGISTERED:
+            font_manager.fontManager.addfont(path)
+            _REGISTERED.add(path)
     known = {f.name for f in font_manager.fontManager.ttflist}
     for name in FONT_CHOICES:
         if name in known:
@@ -220,3 +226,122 @@ def check_figure(fig, min_text_pt=MIN_TEXT_PT):
         if ax.get_legend() is not None:
             problems.append(f"{name}: has a legend; use direct labels next to the data if they fit")
     return problems
+
+
+# --------------------------------------------------------------------------------------------------
+# The figure every package plot starts from
+# --------------------------------------------------------------------------------------------------
+
+FIGSIZE = (180 * MM, 128 * MM)
+
+
+FALLBACK_FACE = "Nimbus Sans"          # URW's Helvetica design; TeX Gyre Heros is built from it
+
+
+_FACE = None
+
+
+def use_style():
+    """The research style, once per process. Where neither TeX Gyre Heros, Helvetica nor Arial is
+    installed (a cluster without TeX), the same design from URW, Nimbus Sans, instead of DejaVu Sans."""
+    global _FACE
+    if _FACE is not None:
+        use_research_style()
+        if _FACE == FALLBACK_FACE:
+            _fallback_rc(_FACE)
+        return _FACE
+    face = use_research_style()
+    if face == "DejaVu Sans":
+        for root in ("/usr/share/fonts", "/usr/local/share/fonts"):
+            for dirpath, _dirs, files in os.walk(root):
+                for f in files:
+                    if f.startswith("NimbusSans-") and f.endswith(".otf"):
+                        font_manager.fontManager.addfont(os.path.join(dirpath, f))
+        if FALLBACK_FACE in {f.name for f in font_manager.fontManager.ttflist}:
+            face = FALLBACK_FACE
+            _fallback_rc(face)
+    _FACE = face
+    return face
+
+
+def _fallback_rc(face):
+    mpl.rcParams.update({"font.sans-serif": [face, "DejaVu Sans"], "mathtext.rm": f"{face}:regular",
+                         "mathtext.it": f"{face}:italic", "mathtext.bf": f"{face}:bold"})
+
+
+def new_figure():
+    """A 180 x 128 mm figure and its axes, in the house style."""
+    import matplotlib.pyplot as plt
+    use_style()
+    return plt.subplots(figsize=FIGSIZE)
+
+
+def current_face():
+    """The typeface ``use_style`` settled on in this process, or None before the first call."""
+    return _FACE
+
+
+# --------------------------------------------------------------------------------------------------
+# Plotly (the interactive parallel-coordinates pages)
+# --------------------------------------------------------------------------------------------------
+# The same face, black text, white background and colours as the matplotlib figures. Plotly sizes
+# text in CSS pixels, not points: the template uses the same numbers (17 for numbers on an axis, 20
+# for axis names), which on a screen reads about as large as the printed figure does on paper.
+
+#: The font stack of a plotly page: the house face first, then what a browser is likely to have.
+PLOTLY_FONT = ", ".join(FONT_CHOICES + [FALLBACK_FACE, "sans-serif"])
+#: A continuous colour on lines over white: light blue to blue to black (no white end, which would
+#: hide the lines with the lowest values). Heatmaps are blue; this is their counterpart for lines.
+PLOTLY_SEQUENTIAL = [[0.0, COLOURS["sky"]], [0.5, COLOURS["blue"]], [1.0, COLOURS["black"]]]
+
+
+def plotly_font(size=TICK_PT):
+    """A plotly font dict in the house face, black."""
+    return dict(family=PLOTLY_FONT, size=size, color=COLOURS["black"])
+
+
+def plotly_template():
+    """A plotly layout template in the house style: the house face in black at TICK_PT (titles
+    LABEL_PT), a white page, no grid, the Okabe-Ito cycle. Pass it as ``template=`` to
+    ``fig.update_layout``; set a trace's own fonts with ``plotly_font``, since a trace's fonts are
+    not part of the layout."""
+    import plotly.graph_objects as go
+    axis = dict(showgrid=False, zeroline=False, linecolor=COLOURS["black"], linewidth=FRAME_PT,
+                ticks="inside", tickcolor=COLOURS["black"], tickfont=plotly_font(), mirror=True,
+                title=dict(font=plotly_font(LABEL_PT)))
+    return go.layout.Template(layout=dict(
+        font=plotly_font(), title=dict(font=plotly_font(LABEL_PT)), paper_bgcolor="white",
+        plot_bgcolor="white", colorway=CYCLE, xaxis=axis, yaxis=axis,
+        coloraxis=dict(colorbar=dict(tickfont=plotly_font(), title=dict(font=plotly_font()))),
+        legend=dict(font=plotly_font(ANNOT_PT))))
+
+
+# --------------------------------------------------------------------------------------------------
+# Diagrams (schematics, not data plots)
+# --------------------------------------------------------------------------------------------------
+# A diagram is drawn like a plot: 180 mm wide at final size, in the same face, black text, black
+# outlines at FRAME_PT, no text below MIN_TEXT_PT. A crowded diagram gets more height or fewer words,
+# never smaller type. A region is filled with what it is made of (DIAGRAM_FILLS); hydrogen is blue and
+# other gases orange; a level or a controlling process keeps its colour from plotting.colours. The
+# documentation draws its diagrams with these (docs/figures/diagram.py).
+
+DIAGRAM_PT = 17               # labels in a diagram: the size of tick labels
+DIAGRAM_SMALL_PT = 15         # secondary text: a sub-label, a legend entry
+DIAGRAM_HEAD_PT = 20          # a heading inside a diagram: the size of axis titles
+DIAGRAM_RIM_PT = 0.9          # the black rim of a drawn atom or molecule
+DIAGRAM_ARROW = 22            # arrow-head size (matplotlib's mutation_scale) of a FRAME_PT arrow
+
+
+def tint(colour, strength):
+    """``colour`` laid over white at ``strength`` (0 to 1): a fill light enough to write black text on."""
+    return "#{:02X}{:02X}{:02X}".format(*(round(255 * (1 - strength * (1 - c))) for c in to_rgb(colour)))
+
+
+#: What a region of the wall is made of. The oxide takes the hue of oxide diffusion.
+DIAGRAM_FILLS = {
+    "gas": tint(COLOURS["sky"], 0.25),
+    "oxide": tint(COLOURS["vermilion"], 0.40),
+    "metal": tint(COLOURS["black"], 0.23),
+}
+HYDROGEN = COLOURS["blue"]    # hydrogen atoms and molecules
+IMPURITY = COLOURS["orange"]  # other gases (CO, H2O, ...)

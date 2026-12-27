@@ -35,7 +35,7 @@ dependencies = [
     "numpy>=1.24,<2",        # <2 is load-bearing: torch 2.2.0 and SALib 1.5.0 both need it
     "scipy>=1.10,<2",        # brentq/root_scalar -> every interface-pressure solve
     "pandas>=2.0,<3",        # the SA scan/cluster CSVs are written and re-read by pandas
-    "matplotlib>=3.7",       # module-level import in calculations/sensitivity.py
+    "matplotlib>=3.8",       # module-level import in calculations/sensitivity.py; 3.8 for ContourSet.get_paths (report_figures)
     "SALib>=1.5,<1.5.1",     # 1.5.1+ calls np.trapezoid, which needs numpy>=2
 ]
 
@@ -64,6 +64,7 @@ test = [
 packages = [
     "calculations",
     "calculations.config",
+    "calculations.plotting",
 ]
 include-package-data = false           # nothing non-.py belongs in the distribution
 

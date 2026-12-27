@@ -50,6 +50,7 @@ The area fraction of a defect is geometry, not a rate, and is not one of the pro
 import numpy as np
 
 from calculations.permeation_calc import calculate_simple_metal_flux
+from calculations.plotting.style import COLOURS
 # calculations.interface_solver is imported inside model1_paths(): it loads the active study's config, and describe()/fitted() must import without one, so code that
 # only names regimes can run outside every study.
 
@@ -329,14 +330,15 @@ def label_model2(level, result, defects=None):
 # =============================================================================
 
 #: Controlling process -> (words, colour, marker). Colour means the process on every figure: the
-#: house colours of calculations/house_style.py (Okabe-Ito; mixed and undefined grey, marks only).
+#: house colours of calculations/plotting/colours.py (Okabe-Ito; mixed and undefined grey, marks only;
+#: tests/test_figures.py checks the two agree).
 STEP_STYLE = {
-    'oxide surface':   ('oxide-surface controlled (H$_2$ dissociation on the oxide)',      '#009E73', 'P'),
-    'metal surface':   ('metal-surface controlled (H$_2$ dissociation on the bare metal)', '#B4508C', 'P'),
-    'oxide diffusion': ('oxide-diffusion controlled',                                     '#D55E00', 's'),
-    'metal diffusion': ('metal-diffusion controlled',                                     '#0072B2', 'o'),
-    MIXED_CONTROL:     ('mixed control, no process with X > 0.5 (not fitted)',            '#5A5A5A', 'X'),
-    'undefined':       ('undefined (solve failed, not fitted)',                           '#5A5A5A', 'x'),
+    'oxide surface':   ('oxide-surface controlled (H$_2$ dissociation on the oxide)',      COLOURS['green'], 'P'),
+    'metal surface':   ('metal-surface controlled (H$_2$ dissociation on the bare metal)', COLOURS['purple'], 'P'),
+    'oxide diffusion': ('oxide-diffusion controlled',                                     COLOURS['vermilion'], 's'),
+    'metal diffusion': ('metal-diffusion controlled',                                     COLOURS['blue'], 'o'),
+    MIXED_CONTROL:     ('mixed control, no process with X > 0.5 (not fitted)',            COLOURS['grey_points'], 'X'),
+    'undefined':       ('undefined (solve failed, not fitted)',                           COLOURS['grey_points'], 'x'),
 }
 _DOMINANT_WORDS = {'intact': 'Intact oxide dominant', 'pinholes': 'Pinholes dominant',
                    'cracks': 'Cracks dominant', 'oxide GBs': 'Oxide GBs dominant',
@@ -350,7 +352,7 @@ def describe(label):
     (pinholes, cracks or oxide grain boundaries) carries most of the flux.
     """
     path, step = parse(label)
-    words, colour, marker = STEP_STYLE.get(step, (step, '#5A5A5A', 'o'))
+    words, colour, marker = STEP_STYLE.get(step, (step, COLOURS['grey_points'], 'o'))
     name = f'{_DOMINANT_WORDS[path]}: {words}' if path else words[0].upper() + words[1:]
     return name, colour, marker, ('filled' if path in (None, 'intact', NO_DOMINANT_PATH) else 'hollow')
 

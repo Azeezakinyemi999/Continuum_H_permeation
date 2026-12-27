@@ -85,8 +85,8 @@ $$\boxed{\;J = \frac{D K_s}{L}\left(\sqrt{P_{\text{up}}} - \sqrt{P_{\text{down}}
 :alt: Flux straight against the square root of pressure, and an Arrhenius plot whose slope recovers the permeability activation energy.
 :width: 100%
 
-**Figure 9.** Look at the two straight lines. On the left, flux against $\sqrt{P}$ is
-straight **through the origin** — the Sieverts signature. On the right, the fitted
+**Figure 9.** Look at the two straight lines. In panel (A), flux against $\sqrt{P}$ is
+straight **through the origin** — the Sieverts signature. In panel (B), the fitted
 Arrhenius slope recovers $Q = E_D + H_s$ exactly, which is how a measured permeability
 is decomposed. Both are limit checks: if either bends, the metal block is wrong.
 ```

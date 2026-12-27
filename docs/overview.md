@@ -57,11 +57,12 @@ at a time and none of them can silently read another's numbers.
 :alt: Cross-section of the wall from gas through oxide and metal to the sweep side, with symbols placed where they act.
 :width: 100%
 
-**Figure 1.** The wall in cross-section. Read left to right: hydrogen arrives as H₂,
-dissociates (or does not) at a surface, crosses the oxide, crosses the metal, and
-leaves. Each symbol is drawn at the place it applies. Look at the marked boundary: the
-sorption law changes at the oxide/metal interface, which is the single most
-consequential fact about this model.
+**Figure 1.** The wall in cross-section, under Model 1. Read left to right: hydrogen
+arrives as H₂, crosses the oxide, crosses the metal, and leaves. Each symbol is drawn at
+the place it applies. Look at the purple boundary: the sorption law changes at the
+oxide/metal interface, where Model 1 dissociates H₂ and solves for $P_{int}$ — the single
+most consequential fact about this model. Model 2 dissociates H₂ at the green boundary,
+the gas/oxide surface, instead.
 ```
 
 The levels are cumulative — each adds one physical effect to the one before — but they
@@ -71,9 +72,10 @@ do not form a single ladder.
 :alt: The level hierarchy drawn as two branches, Levels 1, 2a, 2b and 3 under Model 1 and L1L6, L2aL6, L2bL6 and L3L6 under Model 2.
 :width: 100%
 
-**Figure 2.** Two models of four levels each, not one ladder. Look at the dashed branch:
-adding surface kinetics does not simply add a resistance, it changes which sorption law
-the oxide obeys. A result does not carry across that fork.
+**Figure 2.** Two models of four levels each, not one ladder; each level keeps its
+colour, and its Model 2 counterpart is dashed. Look at the dashed row: adding surface
+kinetics does not simply add a resistance, it changes which sorption law the oxide
+obeys. A result does not carry across that fork.
 ```
 
 ### 1.3.1 Level by level
@@ -98,7 +100,8 @@ top of them, which is why combinations are written `L1L6`, `L2aL6`, `L2bL6`, `L3
 :width: 100%
 
 **Figure 3.** Look at how the parallel branch combines. Surface, oxide and metal are in
-series, so their resistances add. Defect paths are in parallel with the intact oxide —
+series, so their resistances add; the surface resistance (dashed) exists only in the L6
+family. Defect paths are in parallel with the intact oxide —
 but because flux is extensive, those paths combine as an **area-weighted sum of
 fluxes**, not as the reciprocal sum used for parallel electrical resistors.
 ```
@@ -159,7 +162,9 @@ are machine-checked rather than trusted:
 | Tool | Fails when |
 |---|---|
 | `docs/figures/check_equations.py` | An equation in Part II disagrees with the code — 39 checks |
-| `docs/figures/make_figures.py` | A figure cannot be regenerated — 18 figures |
+| `docs/figures/make_figures.py` | A figure cannot be regenerated, or breaks the house style — 18 figures |
+| `docs/figures/draw_schematics.py` | A schematic cannot be regenerated, or breaks the house style — 4 schematics |
+| `tests/test_plot_style.py` | Code outside `calculations/plotting/` sets a font size, an rcParams value, a title or a colour of its own (written out: a hex code, a colour name, a format string, a colour map) |
 | `docs/_tools/verify_docs.py` | A page names a function, module or parameter that does not exist |
 | `docs/_tools/worked_values.py --check` | A quoted real number has drifted from what the model now returns |
 | `make html` | A docstring section is malformed or a cross-reference is broken |

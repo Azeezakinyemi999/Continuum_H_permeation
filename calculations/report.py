@@ -144,7 +144,7 @@ class StudyReport(L.LatexReport):
 
     def figures(self, folder):
         """{figure: file} of a results folder, the PDF when there is one (vector), else the PNG. A
-        figure drawn one panel per file (<figure>-<panel>, calculations.figures.save_panels) maps to
+        figure drawn one panel per file (<figure>-<panel>, calculations.plotting.output.save_panels) maps to
         the list of its panel files, in the order they were drawn: the order save_panels recorded in
         <figure>_panels.txt, else (results written before that file existed) the files' timestamps."""
         out, panels = {}, {}

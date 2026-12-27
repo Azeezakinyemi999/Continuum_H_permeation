@@ -34,9 +34,20 @@ and what that costs you; the physics is derived in
 Dissociation is the branch point, because hydrogen crosses the oxide as whatever
 species the model leaves it as.
 
+```{figure} ../figures/schematic-two-models.svg
+:alt: The same oxide-on-metal wall drawn twice. In Model 1, H2 molecules cross the oxide and split at the oxide/metal interface; in Model 2, H2 splits on the oxide surface and H atoms cross both layers.
+:width: 100%
+
+**Schematic 1.** The two models on the same wall. Look at where the line sits. In
+Model 1 (a) H₂ crosses the oxide as molecules and splits on the metal, at the
+oxide/metal interface (purple), so the oxide obeys Henry's law. In Model 2 (b) H₂ splits
+on the oxide surface at a finite rate (green), and atomic H crosses both layers, so the
+oxide obeys a Sieverts-like law. The metal obeys Sieverts' law in both.
+```
+
 ```{figure} ../figures/fig-04-henry-vs-sieverts.svg
 :alt: Flux against pressure on log-log axes, a Henry layer with slope one and a Sieverts layer with slope one half.
-:width: 90%
+:width: 100%
 
 **Figure 4.** Look at the two slopes. A Henry (molecular) layer gives flux linear in
 pressure, slope 1; a Sieverts (atomic) layer gives flux in the square root, slope ½.
@@ -140,7 +151,7 @@ impossible in Model 1, as {doc}`permeability` sets out.
 :alt: The symbol K_ox carrying different units under each model, with no conversion between them.
 :width: 100%
 
-**Figure 5.** Look at the crossed-out arrow in the middle. The same symbol $K_{ox}$
+**Figure 5.** Look at the crossed-out arrow between the two models. The same symbol $K_{ox}$
 carries different units in the two models because it describes the dissolution of
 different species. There is **no conversion factor** between the columns: these are not
 one quantity in two unit systems, they are two quantities.

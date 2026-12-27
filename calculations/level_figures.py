@@ -1,8 +1,8 @@
 """House-style figures of the Proposal notebook: the validation of each model level, one figure per panel.
 
 The notebook computes every sweep (the physics stays there) and passes the arrays to one function per
-level; each returns a list of ``calculations.figures.Panel`` for ``save_panels``. Each panel is a
-180 x 128 mm figure in the house style (``calculations.house_style``): a level in its level hue
+level; each returns a list of ``calculations.plotting.output.Panel`` for ``save_panels``. Each panel is a
+180 x 128 mm figure in the house style (``calculations.plotting``): a level in its level hue
 (``LEVEL_STYLE``),
 conditions (temperatures, defect fractions) told apart by marker and line style, fits, theory lines,
 limits and thresholds grey dashed, labels next to the data (a key below the plot where they do not
@@ -12,20 +12,24 @@ the panel in a clear corner, and stated as failed when it fails. Every number in
 the arrays passed in.
 
     from calculations import level_figures as LF
-    from calculations.figures import save_panels
+    from calculations.plotting.output import save_panels
     save_panels(LF.single_layer_panels(...), "Level1_Perfect_Metal", FIGS, module=LF.MODULE)
 """
 import numpy as np
 from matplotlib.lines import Line2D
 from matplotlib.patches import Patch
 
-from calculations import house_style as hs
-from calculations.figures import Panel
-from calculations.research_style import ANNOT_PT, COLOURS, CURVE_PT
+from calculations.plotting.axes import (
+    bbox_frac, celsius_top_axis, labels_or_key, log_limits, log_ticks, set_celsius_ticks,
+    set_linear_y, set_log_x, set_log_y, to_axes)
+from calculations.plotting.captions import kj, sci, tex_join, tex_kj, tex_num
+from calculations.plotting.colours import ALLOY_NAMES, GREY, REF_LINE, level_style
+from calculations.plotting.style import new_figure
+from calculations.plotting.output import Panel
+from calculations.plotting.style import ANNOT_PT, COLOURS, CURVE_PT
 
 MODULE = "calculations/level_figures.py"
 BLACK = COLOURS["black"]
-GREY = hs.GREY
 #: conditions of one figure (temperatures, defect fractions): marker and line style, in order
 CONDITION_MARKS = [("o", "-"), ("s", (0, (4, 2))), ("^", ":"), ("D", "-."), ("v", (0, (1, 3)))]
 
@@ -45,14 +49,14 @@ def _tex(s):
 
 
 def _alloy(name):
-    return _tex(hs.ALLOY_NAMES.get(name, name))
+    return _tex(ALLOY_NAMES.get(name, name))
 
 
 def _length(m):
     """A length for a caption in nm, µm or mm: '500~nm', '100~$\\mu$m', '1~mm'."""
     for scale, unit in ((1e9, "nm"), (1e6, r"$\mu$m"), (1e3, "mm")):
         if m * scale < 1000 or unit == "mm":
-            return f"{hs.tex_num(m * scale, 3)}~{unit}"
+            return f"{tex_num(m * scale, 3)}~{unit}"
 
 
 def _degC(T):
@@ -64,7 +68,7 @@ def _minus(text):
 
 
 def _style(level, **over):
-    return {**hs.level_style(level), **over}
+    return {**level_style(level), **over}
 
 
 def _every(x):
@@ -97,15 +101,15 @@ def _handle(kw):
 
 def _ref(ax, x, y, z=2, **over):
     """A grey dashed fit, theory line or limit; z=6 draws a fit over the data it fits, so its dashes show."""
-    kw = {**hs.REF_LINE, **over}
+    kw = {**REF_LINE, **over}
     ax.plot(np.asarray(x, float), np.asarray(y, float), zorder=z, **kw)
     return kw
 
 
 def _set_y(ax, values, **kw):
-    """house_style.set_log_y, with powers of ten on a narrow linear axis of very small or large values
+    """plotting.axes.set_log_y, with powers of ten on a narrow linear axis of very small or large values
     (a flux of 2.9157e-6 to 2.9158e-6 reads 2.9157 ×10⁻⁶, not 0.0000029157)."""
-    hs.set_log_y(ax, values, **kw)
+    set_log_y(ax, values, **kw)
     if ax.get_yscale() == "linear":
         lo, hi = ax.get_ylim()
         if max(abs(lo), abs(hi)) < 1e-2 or max(abs(lo), abs(hi)) >= 1e4:
@@ -116,7 +120,7 @@ def _set_y(ax, values, **kw):
 
 def _ratio(r):
     """A ratio for a key: '1.0000', '0.7381', or 2.8×10⁻⁴ (mathtext)."""
-    return f"{r:.4f}" if 0.01 <= abs(r) < 100 else hs.sci(r, 3)
+    return f"{r:.4f}" if 0.01 <= abs(r) < 100 else sci(r, 3)
 
 
 def _near_one(r):
@@ -142,14 +146,14 @@ def _arrhenius_x(ax, T_K, label=r"1000/$T$ (K$^{-1}$)"):
     span = x.max() - x.min()
     ax.set_xlim(x.min() - 0.05 * span, x.max() + 0.05 * span)
     ax.set_xlabel(label)
-    top = hs.celsius_top_axis(ax)
-    hs.set_celsius_ticks(ax, top)
+    top = celsius_top_axis(ax)
+    set_celsius_ticks(ax, top)
     top.tick_params(axis="x", direction="in", which="both")
     return x
 
 
 def _log_axes(ax, x, y, xpad=0.15, ypad=0.3):
-    hs.set_log_x(ax, x, pad_decades=xpad)
+    set_log_x(ax, x, pad_decades=xpad)
     _set_y(ax, y, pad_decades=ypad)
 
 
@@ -176,7 +180,7 @@ def _note(ax, lines):
             if ax.get_yscale() == "log":
                 ok &= yd > 0
             if ok.any():
-                pts.append(hs._to_axes(ax, xd[ok], yd[ok]))
+                pts.append(to_axes(ax, xd[ok], yd[ok]))
     pts = np.vstack(pts) if pts else np.empty((0, 2))
     t = ax.text(0, 0, "\n".join(lines), transform=ax.transAxes, fontsize=ANNOT_PT, fontweight="bold",
                 color=BLACK, linespacing=1.25, zorder=7)
@@ -186,7 +190,7 @@ def _note(ax, lines):
         t.set_position((x, y))
         t.set_ha(ha)
         t.set_va(va)
-        b = hs.bbox_frac(ax, t, renderer)
+        b = bbox_frac(ax, t, renderer)
         covered = int(((pts[:, 0] > b.x0 - 0.01) & (pts[:, 0] < b.x1 + 0.01)
                        & (pts[:, 1] > b.y0 - 0.01) & (pts[:, 1] < b.y1 + 0.01)).sum()) if len(pts) else 0
         if best is None or covered < best[0]:
@@ -201,7 +205,7 @@ def _note(ax, lines):
 
 def _key(fig, entries, ncol=3):
     """Labels next to the data from [(handle kwargs or artist, label)], in the series colour, or a key below
-    the plot when they do not fit (house_style.labels_or_key)."""
+    the plot when they do not fit (plotting.axes.labels_or_key)."""
     handles, labels, colours = [], [], []
     for h, lab in entries:
         if isinstance(h, dict):
@@ -212,7 +216,7 @@ def _key(fig, entries, ncol=3):
         handles.append(h)
         labels.append(lab)
     colours = [c if isinstance(c, str) else BLACK for c in colours]
-    return hs.labels_or_key(fig, fig.axes[0], handles, labels, ncol=ncol, colours=colours)
+    return labels_or_key(fig, fig.axes[0], handles, labels, ncol=ncol, colours=colours)
 
 
 def _rel_err(model, ref):
@@ -222,13 +226,13 @@ def _rel_err(model, ref):
 
 def _err_text(v):
     """A percentage for the figure: 0, 0.49 or 2.8×10⁻¹⁴ (mathtext)."""
-    return hs.sci(v, 2)
+    return sci(v, 2)
 
 
 def _parity(name, series, xlabel, ylabel, caption, check_lines):
     """Model against a reference (an analytical solution or a lower level): points per series and the
     grey dashed line of perfect agreement, equal log axes. series: [(label, style, x_ref, y_model)]."""
-    fig, ax = hs.new_figure()
+    fig, ax = new_figure()
     entries, xs, ys = [], [], []
     for label, st, xr, ym in series:
         kw = _points(ax, xr, ym, st)
@@ -236,12 +240,12 @@ def _parity(name, series, xlabel, ylabel, caption, check_lines):
         xs.append(np.asarray(xr, float))
         ys.append(np.asarray(ym, float))
     allv = np.concatenate(xs + ys)
-    lo, hi = hs.log_limits(allv, pad_decades=0.3)
+    lo, hi = log_limits(allv, pad_decades=0.3)
     ref = _ref(ax, [lo, hi], [lo, hi], z=6)
     entries.append((ref, "Perfect agreement"))
     for setter, axis in ((ax.set_xscale, ax.xaxis), (ax.set_yscale, ax.yaxis)):
         setter("log")
-        hs.log_ticks(axis, lo, hi)
+        log_ticks(axis, lo, hi)
     ax.set_xlim(lo, hi)
     ax.set_ylim(lo, hi)
     ax.set_xlabel(xlabel)
@@ -268,7 +272,7 @@ def single_layer_panels(level, pressure, temperature, thickness, parity, conditi
 
     Panels: flux_vs_pressure, permeability_vs_T, flux_vs_thickness, analytical_check."""
     metal = level == "L1"
-    st = hs.level_style(level)
+    st = level_style(level)
     c = conditions
     law = "Sieverts" if metal else "Henry"
     what = (f"the perfect metal {_alloy(c['name'])} (Level~1, Sieverts' law and Fick's law)" if metal else
@@ -278,7 +282,7 @@ def single_layer_panels(level, pressure, temperature, thickness, parity, conditi
 
     # flux against pressure
     p = pressure
-    fig, ax = hs.new_figure()
+    fig, ax = new_figure()
     kw = _draw(ax, p["P"], p["J"], st)
     fit = 10 ** (p["slope"] * np.log10(p["P"]) + p["intercept"])
     ref = _ref(ax, p["P"], fit, z=6)
@@ -291,14 +295,14 @@ def single_layer_panels(level, pressure, temperature, thickness, parity, conditi
     _key(fig, [(kw, "Model"), (ref, "Log-log fit")])
     out.append(Panel("flux_vs_pressure", fig, ax,
                      f"Steady-state flux through {what}, {thick}, against the upstream pressure at {_degC(c['T'])} "
-                     f"({hs.tex_num(p['P'][0])} to {hs.tex_num(p['P'][-1])}~Pa, {len(p['P'])} points). The grey dashed "
+                     f"({tex_num(p['P'][0])} to {tex_num(p['P'][-1])}~Pa, {len(p['P'])} points). The grey dashed "
                      f"line is the log-log fit: slope {p['slope']:.4f} against the {p['expected']:.1f} of {law}'s law "
                      f"($R^2$ = {p['r2']:.6f}).",
                      p["P"], np.r_[p["J"]], keyed=True))
 
     # permeability against 1000/T
     t = temperature
-    fig, ax = hs.new_figure()
+    fig, ax = new_figure()
     x = 1000.0 / np.asarray(t["T"], float)
     kw = _draw(ax, x, t["phi"], st)
     fit = np.exp(t["slope"] * x + t["intercept"])
@@ -310,13 +314,13 @@ def single_layer_panels(level, pressure, temperature, thickness, parity, conditi
     E, Ex = t["E"] / 1e3, t["E_expected"] / 1e3
     ok = abs(E - Ex) < 0.01 * max(1.0, abs(Ex))
     esym = r"$E_\Phi$" if metal else r"$E_{\Phi,\mathrm{ox}}$"
-    _note(ax, [f"{esym} = {hs.kj(E, 2)}", _minus(f"expected {Ex:.2f}, ") + f"$R^2$ = {t['r2']:.4f}",
+    _note(ax, [f"{esym} = {kj(E, 2)}", _minus(f"expected {Ex:.2f}, ") + f"$R^2$ = {t['r2']:.4f}",
                None if ok else "check failed"])
     _key(fig, [(kw, "Model" if metal else r"$\Phi_\mathrm{ox} = D_\mathrm{ox} K_\mathrm{ox}$"), (ref, "Arrhenius fit")])
     out.append(Panel("permeability_vs_T", fig, ax,
                      f"Permeability of {what} against inverse temperature ({t['T'][0]:.0f} to {t['T'][-1]:.0f}~K, "
                      f"{len(t['T'])} points). The grey dashed line is the Arrhenius fit: "
-                     f"{esym} = {hs.tex_kj(E, 2)} against {hs.tex_kj(Ex, 2)} expected from "
+                     f"{esym} = {tex_kj(E, 2)} against {tex_kj(Ex, 2)} expected from "
                      + ("$E_D + \\Delta H_s$" if metal else "$E_{D,\\mathrm{ox}} + \\Delta H_\\mathrm{sol,ox}$")
                      + f" ($R^2$ = {t['r2']:.6f}).",
                      x, np.asarray(t["phi"], float), keyed=True))
@@ -325,7 +329,7 @@ def single_layer_panels(level, pressure, temperature, thickness, parity, conditi
     k = thickness
     scale, unit = (1e3, "mm") if metal else (1e6, r"$\mu$m")
     L = np.asarray(k["L"], float) * scale
-    fig, ax = hs.new_figure()
+    fig, ax = new_figure()
     kw = _draw(ax, L, k["J"], st)
     ref = _ref(ax, L, k["J_theory"], z=6)
     _log_axes(ax, L, np.r_[k["J"], k["J_theory"]])
@@ -337,7 +341,7 @@ def single_layer_panels(level, pressure, temperature, thickness, parity, conditi
     _key(fig, [(kw, "Model"), (ref, r"Theory, $J \propto 1/L$" if metal else r"Theory, $J \propto 1/\delta$")])
     out.append(Panel("flux_vs_thickness", fig, ax,
                      f"Steady-state flux through {what} against its thickness at {_degC(c['T'])} and "
-                     f"{hs.tex_num(c['P_ref'])}~Pa upstream ({L[0]:.3g} to {L[-1]:.3g}~{unit}). The grey dashed line is "
+                     f"{tex_num(c['P_ref'])}~Pa upstream ({L[0]:.3g} to {L[-1]:.3g}~{unit}). The grey dashed line is "
                      f"$J \\propto 1/{'L' if metal else chr(92) + 'delta'}$ through the middle point; the log-log slope is "
                      f"{k['slope']:.4f} against {k['expected']:.0f} ($R^2$ = {k['r2']:.6f}).",
                      L, np.asarray(k["J"], float), keyed=True))
@@ -353,8 +357,8 @@ def single_layer_panels(level, pressure, temperature, thickness, parity, conditi
     out.append(_parity("analytical_check", series, r"Analytical flux (mol m$^{-2}$ s$^{-1}$)",
                        r"Model flux (mol m$^{-2}$ s$^{-1}$)",
                        f"The model's flux through {what} against the analytical solution {formula}, at "
-                       f"{hs.tex_join([_degC(T) for T, _, _ in parity])} over the pressure range, {thick}. The grey dashed "
-                       f"line is perfect agreement; the largest relative difference is {hs.tex_num(emax)}~\\%.",
+                       f"{tex_join([_degC(T) for T, _, _ in parity])} over the pressure range, {thick}. The grey dashed "
+                       f"line is perfect agreement; the largest relative difference is {tex_num(emax)}~\\%.",
                        ["exact match" if emax < 1e-6 else f"max error {_err_text(emax)} %",
                         None if emax < 0.01 else "check failed"]))
     return out
@@ -377,13 +381,13 @@ def level2b_panels(pressure, temperature, thickness, limit, conditions):
 
     Panels: flux_vs_pressure, flux_vs_T, flux_vs_metal_thickness, limit_check."""
     c = conditions
-    s1, s2a, s2b = hs.level_style("L1"), hs.level_style("L2a"), hs.level_style("L2b")
+    s1, s2a, s2b = level_style("L1"), level_style("L2a"), level_style("L2b")
     system = (f"a {c['L_oxide'] * 1e6:.3g}~$\\mu$m {_tex(c['oxide'])} oxide on {c['L_metal'] * 1e3:.3g}~mm of "
               f"{_alloy(c['metal'])}")
     out = []
 
     p = pressure
-    fig, ax = hs.new_figure()
+    fig, ax = new_figure()
     k2b = _draw(ax, p["P"], p["J2b"], s2b, z=5)
     k1 = _draw(ax, p["P"], p["J1"], {**s1, "ls": (0, (4, 2))})
     k2a = _draw(ax, p["P"], p["J2a"], {**s2a, "ls": ":"})
@@ -401,7 +405,7 @@ def level2b_panels(pressure, temperature, thickness, limit, conditions):
                      np.r_[p["P"], p["P"], p["P"]], np.r_[p["J2b"], p["J1"], p["J2a"]], keyed=True))
 
     t = temperature
-    fig, ax = hs.new_figure()
+    fig, ax = new_figure()
     x = 1000.0 / np.asarray(t["T"], float)
     k2b = _draw(ax, x, t["J2b"], s2b, z=5)
     k1 = _draw(ax, x, t["J1"], {**s1, "ls": (0, (4, 2))})
@@ -409,18 +413,18 @@ def level2b_panels(pressure, temperature, thickness, limit, conditions):
     _set_y(ax, np.r_[t["J2b"], t["J1"]], pad_decades=0.3)
     ax.set_ylabel(FLUX)
     E = t["E_app"] / 1e3
-    _note(ax, [f"$E_\\mathrm{{app}}$ = {hs.kj(E, 2)}", f"$R^2$ = {t['r2']:.4f}"])
-    _key(fig, [(k2b, f"L2b, oxide + metal\n$E_\\mathrm{{app}}$ = {hs.kj(E, 1)}"), (k1, "L1, metal only")], ncol=2)
+    _note(ax, [f"$E_\\mathrm{{app}}$ = {kj(E, 2)}", f"$R^2$ = {t['r2']:.4f}"])
+    _key(fig, [(k2b, f"L2b, oxide + metal\n$E_\\mathrm{{app}}$ = {kj(E, 1)}"), (k1, "L1, metal only")], ncol=2)
     out.append(Panel("flux_vs_T", fig, ax,
                      f"Steady-state flux through {system} (Level~2b) and through the metal alone (Level~1) against "
-                     f"inverse temperature at {hs.tex_num(t['P'])}~Pa upstream ({t['T'][0]:.0f} to {t['T'][-1]:.0f}~K). "
-                     f"A single Arrhenius fit to Level~2b gives an apparent activation energy of {hs.tex_kj(E, 2)} "
+                     f"inverse temperature at {tex_num(t['P'])}~Pa upstream ({t['T'][0]:.0f} to {t['T'][-1]:.0f}~K). "
+                     f"A single Arrhenius fit to Level~2b gives an apparent activation energy of {tex_kj(E, 2)} "
                      f"($R^2$ = {t['r2']:.4f}); the curvature shows the limiting layer changing with temperature.",
                      np.r_[x, x], np.r_[t["J2b"], t["J1"]], keyed=True))
 
     k = thickness
     L = np.asarray(k["L"], float) * 1e3
-    fig, ax = hs.new_figure()
+    fig, ax = new_figure()
     k2b = _draw(ax, L, k["J2b"], s2b, z=5)
     k1 = _draw(ax, L, k["J1"], {**s1, "ls": (0, (4, 2))})
     lim = _ref(ax, [L[0], L[-1]], [k["J_oxide_limit"]] * 2, color=s2a["color"], ls=":", lw=CURVE_PT)
@@ -436,9 +440,9 @@ def level2b_panels(pressure, temperature, thickness, limit, conditions):
     _key(fig, entries, ncol=2)
     out.append(Panel("flux_vs_metal_thickness", fig, ax,
                      f"Steady-state flux against the metal thickness for a thin {k['delta'] * 1e9:.3g}~nm {_tex(c['oxide'])} "
-                     f"oxide on {_alloy(c['metal'])} at {_degC(c['T'])} and {hs.tex_num(k['P'])}~Pa, chosen to show both "
+                     f"oxide on {_alloy(c['metal'])} at {_degC(c['T'])} and {tex_num(k['P'])}~Pa, chosen to show both "
                      f"regimes: Level~2b, the metal alone (Level~1) and the oxide-limited flux "
-                     f"{hs.tex_num(k['J_oxide_limit'])}~mol~m$^{{-2}}$~s$^{{-1}}$ (dotted)."
+                     f"{tex_num(k['J_oxide_limit'])}~mol~m$^{{-2}}$~s$^{{-1}}$ (dotted)."
                      + (f" Level~2b falls 10\\,\\% below the oxide limit at $L \\approx$ {k['L_transition'] * 1e3:.3g}~mm "
                         "(grey dash-dot line)." if k.get("L_transition") else
                         " Level~2b stays within 10\\,\\% of the oxide limit over the whole range."),
@@ -446,7 +450,7 @@ def level2b_panels(pressure, temperature, thickness, limit, conditions):
 
     m = limit
     d = np.asarray(m["delta"], float) * 1e6
-    fig, ax = hs.new_figure()
+    fig, ax = new_figure()
     kn = _draw(ax, d, m["P_norm"], s2b, z=5)
     one = _ref(ax, [d.min(), d.max()], [1.0, 1.0], color=s1["color"])
     entries = [(kn, r"L2b, $(P_\mathrm{int} - P_\mathrm{down})/(P_\mathrm{up} - P_\mathrm{down})$"),
@@ -455,8 +459,8 @@ def level2b_panels(pressure, temperature, thickness, limit, conditions):
         d99 = m["delta_99"] * 1e6
         th = dict(color=GREY, ls=":", lw=2.4)
         ax.axvline(d99, zorder=2, **th)
-        entries.append((th, f"Ratio above 0.99 below {hs.sci(d99, 2)} µm"))
-    hs.set_log_x(ax, d, pad_decades=0.15)
+        entries.append((th, f"Ratio above 0.99 below {sci(d99, 2)} µm"))
+    set_log_x(ax, d, pad_decades=0.15)
     ax.set_ylim(0, 1.1)
     ax.invert_xaxis()                                       # thin oxide on the right: delta -> 0
     ax.set_xlabel(r"Oxide thickness $\delta$ ($\mu$m)")
@@ -468,11 +472,11 @@ def level2b_panels(pressure, temperature, thickness, limit, conditions):
     out.append(Panel("limit_check", fig, ax,
                      f"Limit check of Level~2b: the interface pressure, normalised as "
                      f"$(P_\\mathrm{{int}} - P_\\mathrm{{down}})/(P_\\mathrm{{up}} - P_\\mathrm{{down}})$, as the "
-                     f"{_tex(c['oxide'])} oxide thins from {d[0]:.3g} to {hs.tex_num(d[-1])}~$\\mu$m on "
+                     f"{_tex(c['oxide'])} oxide thins from {d[0]:.3g} to {tex_num(d[-1])}~$\\mu$m on "
                      f"{c['L_metal'] * 1e3:.3g}~mm of {_alloy(c['metal'])} at {_degC(c['T'])}. As $\\delta \\to 0$ it "
                      f"reaches {final:.4f}" + (" (the dashed line is 1): the metal becomes the only resistance, as in "
                                               "Level~1." if ok else ", short of the 1 expected: the check fails.")
-                     + (f" It passes 0.99 below $\\delta$ = {hs.tex_num(m['delta_99'] * 1e6)}~$\\mu$m." if m.get("delta_99") else ""),
+                     + (f" It passes 0.99 below $\\delta$ = {tex_num(m['delta_99'] * 1e6)}~$\\mu$m." if m.get("delta_99") else ""),
                      d, np.asarray(m["P_norm"], float), keyed=True))
     return out
 
@@ -494,13 +498,13 @@ def level3_panels(pressure, fraction, prf, limit, conditions):
 
     Panels: flux_vs_pressure, flux_vs_defect_fraction, prf, limit_check."""
     c = conditions
-    s1, s2b, s3 = hs.level_style("L1"), hs.level_style("L2b"), hs.level_style("L3")
+    s1, s2b, s3 = level_style("L1"), level_style("L2b"), level_style("L3")
     system = (f"a {c['L_oxide'] * 1e6:.3g}~$\\mu$m {_tex(c['oxide'])} oxide with {c.get('defect_type', 'pinhole')}s on "
               f"{c['L_metal'] * 1e3:.3g}~mm of {_alloy(c['metal'])}")
     out = []
 
     p = pressure
-    fig, ax = hs.new_figure()
+    fig, ax = new_figure()
     entries, ys = [], []
     k = 0
     for f, J in p["curves"]:
@@ -523,15 +527,15 @@ def level3_panels(pressure, fraction, prf, limit, conditions):
     slopes = [(f, _local_slope(p["P"], J, "low")) for f, J in p["curves"]]
     out.append(Panel("flux_vs_pressure", fig, ax,
                      f"Steady-state flux through {system} (Level~3) against the upstream pressure at {_degC(c['T'])}, for "
-                     f"defect area fractions {hs.tex_join([f'{100 * f:g}' for f, _ in p['curves']])}~\\% ($f$ = 0 is "
+                     f"defect area fractions {tex_join([f'{100 * f:g}' for f, _ in p['curves']])}~\\% ($f$ = 0 is "
                      f"Level~2b), with the metal alone (Level~1). Over the lowest pressures the log-log slope is "
-                     + hs.tex_join([f"{s:.2f} ($f$ = {100 * f:g}~\\%)" for f, s in slopes])
+                     + tex_join([f"{s:.2f} ($f$ = {100 * f:g}~\\%)" for f, s in slopes])
                      + ": defects move the flux from the oxide's slope 1 toward the metal's 0.5.",
                      np.tile(np.asarray(p["P"], float), len(ys)), np.concatenate(ys), keyed=True))
 
     q = fraction
     f100 = np.asarray(q["f"], float) * 100
-    fig, ax = hs.new_figure()
+    fig, ax = new_figure()
     kt = _draw(ax, f100, q["J_total"], s3, z=5)
     kd = _draw(ax, f100, q["J_defect"], {**s3, "ls": (0, (4, 2)), "marker": "s"})
     ki = _draw(ax, f100, q["J_intact"], {**s2b, "ls": ":", "marker": "^"})
@@ -550,9 +554,9 @@ def level3_panels(pressure, fraction, prf, limit, conditions):
     _key(fig, entries, ncol=3)
     out.append(Panel("flux_vs_defect_fraction", fig, ax,
                      f"Steady-state flux through {system} (Level~3) against the defect area fraction at {_degC(c['T'])} "
-                     f"and {hs.tex_num(q['P'])}~Pa ({hs.tex_num(f100[0])} to {f100[-1]:.3g}~\\%): the total, the "
+                     f"and {tex_num(q['P'])}~Pa ({tex_num(f100[0])} to {f100[-1]:.3g}~\\%): the total, the "
                      f"defect-path and the intact-path contributions, with Level~2b ($f$ = 0, "
-                     f"{hs.tex_num(q['J_L2b'])}) and Level~1 ($f$ = 1, {hs.tex_num(q['J_L1'])}~mol~m$^{{-2}}$~s$^{{-1}}$) "
+                     f"{tex_num(q['J_L2b'])}) and Level~1 ($f$ = 1, {tex_num(q['J_L1'])}~mol~m$^{{-2}}$~s$^{{-1}}$) "
                      "as dash-dot lines."
                      + (f" The defect path carries more than the intact path above $f \\approx$ {q['f_crossover'] * 100:.3g}~\\%."
                         if q.get("f_crossover") else ""),
@@ -560,35 +564,35 @@ def level3_panels(pressure, fraction, prf, limit, conditions):
 
     r = prf
     f100 = np.asarray(r["f"], float) * 100
-    fig, ax = hs.new_figure()
+    fig, ax = new_figure()
     kp = _draw(ax, f100, r["PRF"], s3, z=5)
     rp = _ref(ax, [f100[0], f100[-1]], [r["PRF_perfect"]] * 2, color=s2b["color"], lw=2.4)
     r1 = _ref(ax, [f100[0], f100[-1]], [1.0, 1.0])
-    hs.set_log_x(ax, f100, pad_decades=0.15)
-    hs.set_linear_y(ax, np.r_[r["PRF"], r["PRF_perfect"], 1.0], include=[0.0], floor=0.0)
+    set_log_x(ax, f100, pad_decades=0.15)
+    set_linear_y(ax, np.r_[r["PRF"], r["PRF_perfect"], 1.0], include=[0.0], floor=0.0)
     ax.set_xlabel("Defect area fraction (%)")
     ax.set_ylabel(r"PRF = $J_\mathrm{L1}/J$")
     halves = bool(np.nanmin(r["PRF"]) <= r["PRF_perfect"] / 2)
-    _note(ax, [f"PRF max {hs.sci(r['PRF_perfect'], 3)}",
-               f"halved at $f \\approx$ {hs.sci(r['f_half'] * 100, 2)} %" if halves else "never halved in this range"])
-    _key(fig, [(kp, "With defects"), (rp, f"Perfect oxide, PRF = {hs.sci(r['PRF_perfect'], 3)}"), (r1, "No barrier, PRF = 1")],
+    _note(ax, [f"PRF max {sci(r['PRF_perfect'], 3)}",
+               f"halved at $f \\approx$ {sci(r['f_half'] * 100, 2)} %" if halves else "never halved in this range"])
+    _key(fig, [(kp, "With defects"), (rp, f"Perfect oxide, PRF = {sci(r['PRF_perfect'], 3)}"), (r1, "No barrier, PRF = 1")],
          ncol=1)
     out.append(Panel("prf", fig, ax,
                      f"Permeation reduction factor of the oxide, PRF = $J_\\mathrm{{L1}}/J$ (the bare metal's flux over "
                      f"the coated one), against the defect area fraction for {system} at {_degC(c['T'])}. The perfect "
-                     f"oxide gives PRF = {hs.tex_num(r['PRF_perfect'], 4)}"
-                     + (f"; it halves at $f \\approx$ {hs.tex_num(r['f_half'] * 100)}~\\%." if halves else
-                        f"; it falls to {hs.tex_num(np.nanmin(r['PRF']), 4)} and does not halve over this range.")
+                     f"oxide gives PRF = {tex_num(r['PRF_perfect'], 4)}"
+                     + (f"; it halves at $f \\approx$ {tex_num(r['f_half'] * 100)}~\\%." if halves else
+                        f"; it falls to {tex_num(np.nanmin(r['PRF']), 4)} and does not halve over this range.")
                      + " PRF = 1 is no barrier (grey dashed).",
                      f100, np.asarray(r["PRF"], float), keyed=True))
 
     m = limit
     err = _rel_err(m["J_L3"], m["J_L2b"])
-    out.append(_parity("limit_check", [(f"L3, f = {hs.sci(m['f_check'], 1)}", s3, m["J_L2b"], m["J_L3"])],
+    out.append(_parity("limit_check", [(f"L3, f = {sci(m['f_check'], 1)}", s3, m["J_L2b"], m["J_L3"])],
                        r"Level 2b flux (mol m$^{-2}$ s$^{-1}$)", r"Level 3 flux (mol m$^{-2}$ s$^{-1}$)",
-                       f"Limit check of Level~3: with a vanishing defect fraction ($f$ = {hs.tex_num(m['f_check'])}) its "
+                       f"Limit check of Level~3: with a vanishing defect fraction ($f$ = {tex_num(m['f_check'])}) its "
                        f"flux against Level~2b at each temperature from {m['T'][0]:.0f} to {m['T'][-1]:.0f}~K, for "
                        f"{system}. The grey dashed line is perfect agreement; the largest relative difference is "
-                       f"{hs.tex_num(err)}~\\%" + (": Level~3 recovers Level~2b." if err < 0.01 else ", so the check fails."),
+                       f"{tex_num(err)}~\\%" + (": Level~3 recovers Level~2b." if err < 0.01 else ", so the check fails."),
                        [r"$f \to 0$: " + f"max error {_err_text(err)} %", None if err < 0.01 else "check failed"]))
     return out

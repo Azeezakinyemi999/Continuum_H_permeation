@@ -73,7 +73,7 @@ How to read them, and how a regime $n$ differs from the net $n$:
 
 Every notebook writes its figures into one folder beside it, named after it —
 `Proposal.ipynb` → `Proposal-results/`, and so on — created by
-`calculations.figures.results_dir()` relative to the working directory. Both the
+`calculations.plotting.output.results_dir()` relative to the working directory. Both the
 figures and the folders are gitignored; re-running the notebook regenerates them.
 
 The sensitivity notebooks additionally write scan CSVs into `sa_results*/` (`sa_results_L3/`
@@ -105,7 +105,7 @@ the documentation pages used. `--run-notebooks` writes the executed copies to
 ### Figures
 
 Every figure the notebooks write is drawn by the package in one house style
-(`calculations/house_style.py`): each panel is its own figure, 180 mm wide at final size, with a
+(`calculations/plotting/`): each panel is its own figure, 180 mm wide at final size, with a
 thick black frame, 17/20 pt black text (TeX Gyre Heros, or Nimbus Sans where TeX is missing), no
 titles or grids, each series labelled next to its data in its colour (a key below the plot only
 where the labels find no free space) and fitted values (E_a and pre-factors, exponents, slopes,
@@ -116,7 +116,7 @@ metal diffusion blue, metal surface purple, oxide surface green, mixed grey); fi
 thresholds are grey dashed lines.
 
 A notebook computes its data and hands it to a plot function, which returns the panels;
-`calculations.figures.save_panels` writes each one into the notebook's results folder as
+`calculations.plotting.output.save_panels` writes each one into the notebook's results folder as
 `<figure>-<panel>.pdf`, a 600 dpi `.png` and `<figure>-<panel>_caption.tex`, a LaTeX caption
 whose numbers come from the run, and removes what an earlier run left for that figure.
 
@@ -124,13 +124,17 @@ whose numbers come from the run, and removes what an earlier run left for that f
 | --- | --- |
 | `calculations/level_figures.py` | `Proposal`: Levels 1, 2a, 2b and 3 |
 | `calculations/surface_figures.py` | `Surface_proposal`: the surface-kinetics (+L6) levels |
-| `calculations/sweep_figures.py` | the four `effect-of-*` notebooks |
-| `calculations/sensitivity.py` | `sensitivity_regime_L3` and `sensitivity_regime_L3L6` |
+| `calculations/sweep_figures.py` | the four single-wall `effect-of-*` notebooks |
+| `calculations/two_sided_figures.py` | `effect-of-downstream-oxide`: the two-sided wall |
+| `calculations/report_figures.py` | the report's figure types: regime map, SA ranking, metal permeability and defect-path pressure figures against literature, an experiment check |
+| `calculations/sensitivity.py` | `sensitivity_regime_L3` and `sensitivity_regime_L3L6`, and the parallel-coordinates pages |
 
 A new study folder gets the same figures by copying the notebooks; nothing about the style lives
 in a notebook or a study file. The interactive parallel-coordinates pages
-(`regime_parallel_coords*-results/*.html`) are plotly and keep their own look.
-`calculations/research_style.py` is a copy of the research-plots style module (don't edit it).
+(`regime_parallel_coords*-results/*.html`) are plotly; they take the same face, black text and
+colours from `calculations.plotting.style.plotly_template`.
+`calculations/plotting/style.py` started as a copy of the research-plots style module and is now
+the package's own: change the style there, by pull request.
 
 ### Once per clone: commit notebooks without their outputs
 

@@ -28,6 +28,9 @@ Hydrogen_Model_Environment_1.2.0/
 └── README.md
 ```
 
+Besides the Python packages, the image holds one system package: Debian's `fonts-texgyre`,
+for TeX Gyre Heros, the typeface of every figure the model draws.
+
 ## Requirements
 
 - A Docker-compatible container runtime (Docker Engine, Docker Desktop, or

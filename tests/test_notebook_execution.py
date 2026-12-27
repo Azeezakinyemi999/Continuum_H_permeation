@@ -2,7 +2,7 @@
 
 Every other notebook test in this suite reads notebook *source* — that the first cell
 calls the locality guard, that no cell subscripts a retired config name, that figures are
-saved through ``calculations.figures``. None of them runs a cell, so a notebook could
+saved through ``calculations.plotting.output``. None of them runs a cell, so a notebook could
 import a module that no longer exists, or divide by a value that has become zero, and the
 whole suite would stay green. Both of those have happened: a quote-nesting fix produced a
 ``SyntaxError`` that only executing the notebook revealed.
@@ -90,6 +90,10 @@ def test_proposal_notebook_runs_and_draws_its_figures(tmp_path):
          "--execute", "--to", "notebook", f"--output-dir={tmp_path}",
          f"--ExecutePreprocessor.kernel_name={kernel}",
          "--ExecutePreprocessor.timeout=1800",
+         # A kernel normally answers in under 10 s, but in two full-suite runs on the Mac (2026-12-27)
+         # it took over nbclient's default 60 s; started alone it never did. Five minutes keeps a
+         # slow start from failing the run without hiding a kernel that never starts.
+         "--ExecutePreprocessor.startup_timeout=300",
          NOTEBOOK],
         cwd=study_dir, capture_output=True, text=True, timeout=3600, env=env,
     )

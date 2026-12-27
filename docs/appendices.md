@@ -141,16 +141,17 @@ there — add it to the list when a run is specifically about surface kinetics.
 
 | Setting | Value | Where it acts | Meaning |
 |---|---|---|---|
-| `DPI` | `450` | `calculations.figures` | raster resolution for notebook output |
-| `VECTOR_FORMAT` | `"pdf"` | `calculations.figures` | vector copy written beside each PNG |
-| `RESULTS_SUFFIX` | `"-results"` | `calculations.figures` | appended to a notebook's name |
-| `INLINE_FORMAT` | `"retina"` | `calculations.figures` | inline display density in Jupyter |
+| `DPI` | `600` | `calculations.plotting.output` | raster resolution for notebook output |
+| `VECTOR_FORMAT` | `"pdf"` | `calculations.plotting.output` | vector copy written beside each PNG |
+| `RESULTS_SUFFIX` | `"-results"` | `calculations.plotting.output` | appended to a notebook's name |
+| `INLINE_FORMAT` | `"retina"` | `calculations.plotting.output` | inline display density in Jupyter |
 
 ```{important}
-Matplotlib refuses an image above 2¹⁶ px in either direction, which at 450 dpi is
-145.6 inches. Because `bbox_inches="tight"` sizes the output from the **artists** and
-not from `figsize`, one annotation on a near-flat log axis can ask for thousands of
-inches. It has happened: a grain-size panel, in a level since removed, demanded 7415.
+Matplotlib refuses an image above 2¹⁶ px in either direction, which at 600 dpi is
+109.2 inches. The figures are drawn at their final 180 mm with `savefig.bbox` off, so the
+file is the size of the figure. With `bbox_inches="tight"` the output is sized from the
+**artists** instead, and one annotation on a near-flat log axis can ask for thousands of
+inches: a grain-size panel, in a level since removed, once demanded 7415.
 ```
 
 ### B.4 Numerics
@@ -267,7 +268,7 @@ python docs/figures/check_equations.py
 | Level 6 | $g(\theta)$, the closed-form $\sqrt{P_{int}}$, the rate law, flux balance at the solution, $0<\theta<1$, and that a finite surface rate costs flux |
 | permeability tiers | tier-1 values, the units each model assigns, that Model 1 **refuses** to combine, and the Model 2 series value |
 | pressure exponent | $n=\tfrac12$ for Sieverts, $n=1$ for Henry, and strictly between for the mixed wall |
-| documentation | the vendored palette matches `model_config.COLORS` |
+| documentation | every figure script takes its colours from `calculations.plotting`: no hex code, no matplotlib default colour, no named colour |
 
 Where no independent form exists — the Level 2b and Level 6 solves — the check is an
 **invariant** instead: flux balance must hold at the solution, and a limit must

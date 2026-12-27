@@ -1,12 +1,11 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
   "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
-<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="608.708375pt" height="286.206312pt" viewBox="0 0 608.708375 286.206312" xmlns="http://www.w3.org/2000/svg" version="1.1">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="510.23622pt" height="421.795276pt" viewBox="0 0 510.23622 421.795276" xmlns="http://www.w3.org/2000/svg" version="1.1">
  <metadata>
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-12-26T17:37:08.921499</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -21,554 +20,1368 @@
  </defs>
  <g id="figure_1">
   <g id="patch_1">
-   <path d="M 0 286.206312 
-L 608.708375 286.206312 
-L 608.708375 0 
+   <path d="M 0 421.795276 
+L 510.23622 421.795276 
+L 510.23622 0 
 L 0 0 
 z
 " style="fill: #ffffff"/>
   </g>
   <g id="axes_1">
    <g id="patch_2">
-    <path d="M 52.384375 249.496 
-L 299.371375 249.496 
-L 299.371375 59.856 
-L 52.384375 59.856 
+    <path d="M 65.723053 131.378868 
+L 507.23598 131.378868 
+L 507.23598 3.00024 
+L 65.723053 3.00024 
 z
 " style="fill: #ffffff"/>
    </g>
-   <g id="patch_3">
-    <path d="M 52.384375 225.026323 
-L 299.371375 225.026323 
-L 299.371375 90.443097 
-L 52.384375 90.443097 
-z
-" clip-path="url(#p40e2807896)" style="fill: #1baf7a; opacity: 0.16; stroke: #1baf7a; stroke-linejoin: miter"/>
-   </g>
-   <g id="matplotlib.axis_1"/>
-   <g id="matplotlib.axis_2">
-    <g id="ytick_1">
-     <g id="line2d_1">
-      <path d="M 52.384375 243.378581 
-L 299.371375 243.378581 
-" clip-path="url(#p40e2807896)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.25; stroke-width: 0.7; stroke-linecap: square"/>
-     </g>
-     <g id="line2d_2">
+   <g id="matplotlib.axis_1">
+    <g id="text_1">
+     <!-- $\log_{10} f_\mathrm{pinhole}$ -->
+     <g transform="translate(237.979516 150.178868) scale(0.2 -0.2)">
       <defs>
-       <path id="m442af10eae" d="M 0 0 
-L -3.5 0 
-" style="stroke: #000000; stroke-width: 1.1"/>
+       <path id="TeXGyreHeros-Regular-6c" d="M 966 0 
+L 966 4666 
+L 435 4666 
+L 435 0 
+L 966 0 
+z
+" transform="scale(0.015625)"/>
+       <path id="TeXGyreHeros-Regular-6f" d="M 3264 1651 
+C 3264 2810 2707 3450 1741 3450 
+C 800 3450 230 2803 230 1677 
+C 230 550 794 -96 1747 -96 
+C 2688 -96 3264 550 3264 1651 
+z
+M 2707 1658 
+C 2707 870 2336 397 1747 397 
+C 1152 397 787 864 787 1677 
+C 787 2483 1152 2957 1747 2957 
+C 2349 2957 2707 2490 2707 1658 
+z
+" transform="scale(0.015625)"/>
+       <path id="TeXGyreHeros-Regular-67" d="M 3130 550 
+L 3130 3354 
+L 2637 3354 
+L 2637 2867 
+C 2368 3264 2042 3450 1613 3450 
+C 762 3450 186 2733 186 1645 
+C 186 589 781 -96 1568 -96 
+C 1990 -96 2285 83 2637 506 
+L 2637 282 
+C 2637 -608 2272 -947 1651 -947 
+C 1229 -947 902 -794 838 -384 
+L 294 -384 
+C 352 -1018 845 -1395 1632 -1395 
+C 2682 -1395 3130 -928 3130 550 
+z
+M 2586 1658 
+C 2586 858 2240 397 1677 397 
+C 1094 397 742 864 742 1677 
+C 742 2483 1101 2957 1670 2957 
+C 2246 2957 2586 2470 2586 1658 
+z
+" transform="scale(0.015625)"/>
+       <path id="TeXGyreHeros-Regular-31" d="M 2221 0 
+L 2221 4538 
+L 1850 4538 
+C 1651 3840 1523 3744 653 3635 
+L 653 3232 
+L 1658 3232 
+L 1658 0 
+L 2221 0 
+z
+" transform="scale(0.015625)"/>
+       <path id="TeXGyreHeros-Regular-30" d="M 3245 2182 
+C 3245 3757 2746 4538 1760 4538 
+C 781 4538 275 3744 275 2221 
+C 275 691 787 -96 1760 -96 
+C 2720 -96 3245 691 3245 2182 
+z
+M 2669 2234 
+C 2669 947 2374 371 1747 371 
+C 1152 371 851 973 851 2214 
+C 851 3456 1152 4038 1760 4038 
+C 2368 4038 2669 3450 2669 2234 
+z
+" transform="scale(0.015625)"/>
+       <path id="TeXGyreHeros-Italic-66" d="M 1958 2925 
+L 2048 3354 
+L 1498 3354 
+L 1594 3795 
+C 1664 4115 1779 4224 2054 4224 
+C 2099 4224 2138 4224 2227 4211 
+L 2323 4653 
+C 2208 4678 2138 4685 2035 4685 
+C 1542 4685 1184 4397 1082 3923 
+L 960 3354 
+L 512 3354 
+L 422 2925 
+L 870 2925 
+L 250 0 
+L 787 0 
+L 1408 2925 
+L 1958 2925 
+z
+" transform="scale(0.015625)"/>
+       <path id="TeXGyreHeros-Regular-70" d="M 3347 1645 
+C 3347 2771 2797 3450 1907 3450 
+C 1453 3450 1088 3245 838 2848 
+L 838 3354 
+L 352 3354 
+L 352 -1395 
+L 883 -1395 
+L 883 403 
+C 1165 58 1478 -96 1914 -96 
+C 2778 -96 3347 576 3347 1645 
+z
+M 2790 1658 
+C 2790 896 2400 403 1818 403 
+C 1254 403 883 864 883 1651 
+C 883 2438 1254 2950 1818 2950 
+C 2406 2950 2790 2458 2790 1658 
+z
+" transform="scale(0.015625)"/>
+       <path id="TeXGyreHeros-Regular-69" d="M 979 0 
+L 979 3354 
+L 448 3354 
+L 448 0 
+L 979 0 
+z
+M 1050 3859 
+L 1050 4525 
+L 384 4525 
+L 384 3859 
+L 1050 3859 
+z
+" transform="scale(0.015625)"/>
+       <path id="TeXGyreHeros-Regular-6e" d="M 3117 0 
+L 3117 2534 
+C 3117 3091 2701 3450 2054 3450 
+C 1555 3450 1235 3258 941 2790 
+L 941 3354 
+L 448 3354 
+L 448 0 
+L 979 0 
+L 979 1850 
+C 979 2534 1350 2982 1894 2982 
+C 2317 2982 2586 2726 2586 2323 
+L 2586 0 
+L 3117 0 
+z
+" transform="scale(0.015625)"/>
+       <path id="TeXGyreHeros-Regular-68" d="M 3110 0 
+L 3110 2534 
+C 3110 3098 2707 3450 2054 3450 
+C 1581 3450 1293 3302 979 2893 
+L 979 4666 
+L 448 4666 
+L 448 0 
+L 979 0 
+L 979 1850 
+C 979 2534 1338 2982 1888 2982 
+C 2266 2982 2579 2765 2579 2323 
+L 2579 0 
+L 3110 0 
+z
+" transform="scale(0.015625)"/>
+       <path id="TeXGyreHeros-Regular-65" d="M 3283 1523 
+C 3283 2010 3245 2317 3149 2566 
+C 2931 3117 2419 3450 1792 3450 
+C 858 3450 256 2758 256 1658 
+C 256 557 838 -96 1779 -96 
+C 2547 -96 3078 339 3213 1018 
+L 2675 1018 
+C 2528 576 2227 397 1798 397 
+C 1242 397 826 755 813 1523 
+L 3283 1523 
+z
+M 2714 1997 
+C 2714 1997 2714 1971 2707 1958 
+L 826 1958 
+C 870 2554 1248 2957 1786 2957 
+C 2310 2957 2714 2522 2714 1997 
+z
+" transform="scale(0.015625)"/>
       </defs>
-      <g>
-       <use xlink:href="#m442af10eae" x="52.384375" y="243.378581" style="stroke: #000000; stroke-width: 1.1"/>
-      </g>
-     </g>
-     <g id="text_1">
-      <text style="font: 700 9px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end" x="45.384375" y="246.797878" transform="rotate(-0 45.384375 246.797878)">−2.5</text>
-     </g>
-    </g>
-    <g id="ytick_2">
-     <g id="line2d_3">
-      <path d="M 52.384375 212.791484 
-L 299.371375 212.791484 
-" clip-path="url(#p40e2807896)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.25; stroke-width: 0.7; stroke-linecap: square"/>
-     </g>
-     <g id="line2d_4">
-      <g>
-       <use xlink:href="#m442af10eae" x="52.384375" y="212.791484" style="stroke: #000000; stroke-width: 1.1"/>
-      </g>
-     </g>
-     <g id="text_2">
-      <text style="font: 700 9px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end" x="45.384375" y="216.210781" transform="rotate(-0 45.384375 216.210781)">−2.0</text>
-     </g>
-    </g>
-    <g id="ytick_3">
-     <g id="line2d_5">
-      <path d="M 52.384375 182.204387 
-L 299.371375 182.204387 
-" clip-path="url(#p40e2807896)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.25; stroke-width: 0.7; stroke-linecap: square"/>
-     </g>
-     <g id="line2d_6">
-      <g>
-       <use xlink:href="#m442af10eae" x="52.384375" y="182.204387" style="stroke: #000000; stroke-width: 1.1"/>
-      </g>
-     </g>
-     <g id="text_3">
-      <text style="font: 700 9px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end" x="45.384375" y="185.623684" transform="rotate(-0 45.384375 185.623684)">−1.5</text>
-     </g>
-    </g>
-    <g id="ytick_4">
-     <g id="line2d_7">
-      <path d="M 52.384375 151.61729 
-L 299.371375 151.61729 
-" clip-path="url(#p40e2807896)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.25; stroke-width: 0.7; stroke-linecap: square"/>
-     </g>
-     <g id="line2d_8">
-      <g>
-       <use xlink:href="#m442af10eae" x="52.384375" y="151.61729" style="stroke: #000000; stroke-width: 1.1"/>
-      </g>
-     </g>
-     <g id="text_4">
-      <text style="font: 700 9px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end" x="45.384375" y="155.036587" transform="rotate(-0 45.384375 155.036587)">−1.0</text>
-     </g>
-    </g>
-    <g id="ytick_5">
-     <g id="line2d_9">
-      <path d="M 52.384375 121.030194 
-L 299.371375 121.030194 
-" clip-path="url(#p40e2807896)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.25; stroke-width: 0.7; stroke-linecap: square"/>
-     </g>
-     <g id="line2d_10">
-      <g>
-       <use xlink:href="#m442af10eae" x="52.384375" y="121.030194" style="stroke: #000000; stroke-width: 1.1"/>
-      </g>
-     </g>
-     <g id="text_5">
-      <text style="font: 700 9px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end" x="45.384375" y="124.44949" transform="rotate(-0 45.384375 124.44949)">−0.5</text>
-     </g>
-    </g>
-    <g id="ytick_6">
-     <g id="line2d_11">
-      <path d="M 52.384375 90.443097 
-L 299.371375 90.443097 
-" clip-path="url(#p40e2807896)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.25; stroke-width: 0.7; stroke-linecap: square"/>
-     </g>
-     <g id="line2d_12">
-      <g>
-       <use xlink:href="#m442af10eae" x="52.384375" y="90.443097" style="stroke: #000000; stroke-width: 1.1"/>
-      </g>
-     </g>
-     <g id="text_6">
-      <text style="font: 700 9px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end" x="45.384375" y="93.862394" transform="rotate(-0 45.384375 93.862394)">0.0</text>
-     </g>
-    </g>
-    <g id="ytick_7">
-     <g id="line2d_13">
-      <path d="M 52.384375 59.856 
-L 299.371375 59.856 
-" clip-path="url(#p40e2807896)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.25; stroke-width: 0.7; stroke-linecap: square"/>
-     </g>
-     <g id="line2d_14">
-      <g>
-       <use xlink:href="#m442af10eae" x="52.384375" y="59.856" style="stroke: #000000; stroke-width: 1.1"/>
-      </g>
-     </g>
-     <g id="text_7">
-      <text style="font: 700 9px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end" x="45.384375" y="63.275297" transform="rotate(-0 45.384375 63.275297)">0.5</text>
-     </g>
-    </g>
-    <g id="text_8">
-     <!-- $\log_{10} f_{pinhole}$ -->
-     <g transform="translate(14.8 186.326) rotate(-90)">
-      <text>
-       <tspan style="font: 700 10px 'DejaVu Sans'" x="0 3.427734 10.297852" y="-0.40625">log</tspan>
-       <tspan style="font: 700 7px 'DejaVu Sans'" x="17.551758 22.422363" y="1.234375">10</tspan>
-       <tspan style="font: oblique 700 10px 'DejaVu Sans'" x="29.303095" y="-0.40625">f</tspan>
-       <tspan style="font: oblique 700 7px 'DejaVu Sans'" x="33.653681 38.664423 41.063837 46.047235 51.030634 55.839716 58.23913" y="1.234375">pinhole</tspan>
-      </text>
+      <use xlink:href="#TeXGyreHeros-Regular-6c" transform="translate(0 0.796875)"/>
+      <use xlink:href="#TeXGyreHeros-Regular-6f" transform="translate(22.199997 0.796875)"/>
+      <use xlink:href="#TeXGyreHeros-Regular-67" transform="translate(77.799988 0.796875)"/>
+      <use xlink:href="#TeXGyreHeros-Regular-31" transform="translate(134.317088 -14.925) scale(0.7)"/>
+      <use xlink:href="#TeXGyreHeros-Regular-30" transform="translate(173.237082 -14.925) scale(0.7)"/>
+      <use xlink:href="#TeXGyreHeros-Italic-66" transform="translate(228.660997 0.796875)"/>
+      <use xlink:href="#TeXGyreHeros-Regular-70" transform="translate(256.460984 -14.925) scale(0.7)"/>
+      <use xlink:href="#TeXGyreHeros-Regular-69" transform="translate(295.380978 -14.925) scale(0.7)"/>
+      <use xlink:href="#TeXGyreHeros-Regular-6e" transform="translate(310.920976 -14.925) scale(0.7)"/>
+      <use xlink:href="#TeXGyreHeros-Regular-68" transform="translate(349.84097 -14.925) scale(0.7)"/>
+      <use xlink:href="#TeXGyreHeros-Regular-6f" transform="translate(388.760963 -14.925) scale(0.7)"/>
+      <use xlink:href="#TeXGyreHeros-Regular-6c" transform="translate(427.680957 -14.925) scale(0.7)"/>
+      <use xlink:href="#TeXGyreHeros-Regular-65" transform="translate(443.220955 -14.925) scale(0.7)"/>
      </g>
     </g>
    </g>
-   <g id="line2d_15">
-    <path d="M 52.384375 225.026323 
-L 299.371375 225.026323 
-" clip-path="url(#p40e2807896)" style="fill: none; stroke: #1baf7a; stroke-width: 3; stroke-linecap: square"/>
-   </g>
-   <g id="line2d_16">
-    <path d="M 52.384375 90.443097 
-L 299.371375 90.443097 
-" clip-path="url(#p40e2807896)" style="fill: none; stroke: #1baf7a; stroke-width: 3; stroke-linecap: square"/>
+   <g id="matplotlib.axis_2"/>
+   <g id="patch_3">
+    <path d="M 65.723053 131.378868 
+L 65.723053 3.00024 
+" style="fill: none; stroke: #000000; stroke-width: 2.2; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="patch_4">
-    <path d="M 52.384375 249.496 
-L 52.384375 59.856 
-" style="fill: none; stroke: #000000; stroke-width: 1.1; stroke-linejoin: miter; stroke-linecap: square"/>
+    <path d="M 507.23598 131.378868 
+L 507.23598 3.00024 
+" style="fill: none; stroke: #000000; stroke-width: 2.2; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="patch_5">
-    <path d="M 299.371375 249.496 
-L 299.371375 59.856 
-" style="fill: none; stroke: #000000; stroke-width: 1.1; stroke-linejoin: miter; stroke-linecap: square"/>
+    <path d="M 65.723053 131.378868 
+L 507.23598 131.378868 
+" style="fill: none; stroke: #000000; stroke-width: 2.2; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="patch_6">
-    <path d="M 52.384375 249.496 
-L 299.371375 249.496 
-" style="fill: none; stroke: #000000; stroke-width: 1.1; stroke-linejoin: miter; stroke-linecap: square"/>
+    <path d="M 65.723053 3.00024 
+L 507.23598 3.00024 
+" style="fill: none; stroke: #000000; stroke-width: 2.2; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
-   <g id="patch_7">
-    <path d="M 52.384375 59.856 
-L 299.371375 59.856 
-" style="fill: none; stroke: #000000; stroke-width: 1.1; stroke-linejoin: miter; stroke-linecap: square"/>
+   <g id="line2d_1">
+    <path d="M 101.044087 67.189554 
+L 471.914946 67.189554 
+" clip-path="url(#p42a8cae29a)" style="fill: none; stroke: #000000; stroke-width: 4"/>
    </g>
-   <g id="patch_8">
-    <path d="M 175.877875 220.790071 
-Q 175.877875 157.736031 175.877875 94.681991 
-" style="fill: none; stroke: #1baf7a; stroke-width: 2; stroke-linecap: round"/>
-    <path d="M 177.877875 216.790071 
-L 175.877875 220.790071 
-L 173.877875 216.790071 
-z
-" style="fill: #1baf7a; stroke: #1baf7a; stroke-width: 2; stroke-linecap: round"/>
-    <path d="M 173.877875 98.681991 
-L 175.877875 94.681991 
-L 177.877875 98.681991 
-z
-" style="fill: #1baf7a; stroke: #1baf7a; stroke-width: 2; stroke-linecap: round"/>
+   <g id="line2d_2">
+    <path d="M 101.044087 82.594989 
+L 101.044087 51.784119 
+" clip-path="url(#p42a8cae29a)" style="fill: none; stroke: #000000; stroke-width: 4"/>
    </g>
-   <g id="text_9">
-    <text style="fill: #1baf7a; font: 700 9px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif" transform="translate(190.697095 155.108819)">real leverage</text>
-    <text style="fill: #1baf7a; font: 700 9px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif" transform="translate(190.697095 165.257163)">over its range</text>
+   <g id="line2d_3">
+    <path d="M 471.914946 82.594989 
+L 471.914946 51.784119 
+" clip-path="url(#p42a8cae29a)" style="fill: none; stroke: #000000; stroke-width: 4"/>
    </g>
-   <g id="text_10">
-    <text style="fill: #b3261e; font: 700 8.4px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif" transform="translate(104.055467 173.668949)">pinned here</text>
-    <text style="fill: #b3261e; font: 700 8.4px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif" transform="translate(97.465405 183.075111)">by the preset</text>
-   </g>
-   <g id="text_11">
-    <text style="font: 700 11px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="175.877875" y="53.856" transform="rotate(-0 175.877875 53.856)">(A) what the parameter could do</text>
-   </g>
-   <g id="line2d_17">
+   <g id="line2d_4">
     <defs>
-     <path id="m6231b2455e" d="M 0 6 
-C 1.591219 6 3.117479 5.367802 4.242641 4.242641 
-C 5.367802 3.117479 6 1.591219 6 0 
-C 6 -1.591219 5.367802 -3.117479 4.242641 -4.242641 
-C 3.117479 -5.367802 1.591219 -6 0 -6 
-C -1.591219 -6 -3.117479 -5.367802 -4.242641 -4.242641 
-C -5.367802 -3.117479 -6 -1.591219 -6 0 
-C -6 1.591219 -5.367802 3.117479 -4.242641 4.242641 
-C -3.117479 5.367802 -1.591219 6 0 6 
+     <path id="m7655cfa590" d="M 0 8 
+C 2.121625 8 4.156639 7.15707 5.656854 5.656854 
+C 7.15707 4.156639 8 2.121625 8 0 
+C 8 -2.121625 7.15707 -4.156639 5.656854 -5.656854 
+C 4.156639 -7.15707 2.121625 -8 0 -8 
+C -2.121625 -8 -4.156639 -7.15707 -5.656854 -5.656854 
+C -7.15707 -4.156639 -8 -2.121625 -8 0 
+C -8 2.121625 -7.15707 4.156639 -5.656854 5.656854 
+C -4.156639 7.15707 -2.121625 8 0 8 
 z
-" style="stroke: #ffffff; stroke-width: 1.5"/>
+" style="stroke: #000000; stroke-width: 2"/>
     </defs>
-    <g clip-path="url(#p40e2807896)">
-     <use xlink:href="#m6231b2455e" x="175.877875" y="176.086968" style="fill: #b3261e; stroke: #ffffff; stroke-width: 1.5"/>
+    <g clip-path="url(#p42a8cae29a)">
+     <use xlink:href="#m7655cfa590" x="339.461068" y="67.189554" style="fill: #5a5a5a; stroke: #000000; stroke-width: 2"/>
+    </g>
+   </g>
+   <g id="text_2">
+    <!-- Its sampled range: real leverage on the flux -->
+    <g transform="translate(101.044087 35.458756) scale(0.16 -0.16)">
+     <defs>
+      <path id="TeXGyreHeros-Bold-49" d="M 1363 0 
+L 1363 4666 
+L 403 4666 
+L 403 0 
+L 1363 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="TeXGyreHeros-Bold-74" d="M 1926 0 
+L 1926 627 
+C 1837 614 1786 608 1722 608 
+C 1485 608 1427 678 1427 986 
+L 1427 2790 
+L 1926 2790 
+L 1926 3386 
+L 1427 3386 
+L 1427 4314 
+L 531 4314 
+L 531 3386 
+L 90 3386 
+L 90 2790 
+L 531 2790 
+L 531 742 
+C 531 198 819 -26 1408 -26 
+C 1606 -26 1766 -6 1926 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="TeXGyreHeros-Bold-73" d="M 3328 1024 
+L 3328 1069 
+C 3328 1466 3104 1760 2650 1894 
+L 1517 2221 
+C 1267 2291 1203 2349 1203 2490 
+C 1203 2682 1408 2810 1722 2810 
+C 2150 2810 2362 2656 2368 2342 
+L 3232 2342 
+C 3219 3072 2656 3514 1728 3514 
+C 851 3514 307 3072 307 2362 
+C 307 1939 422 1709 1062 1510 
+L 2131 1178 
+C 2355 1107 2432 1037 2432 941 
+C 2432 730 2182 646 1766 646 
+C 1357 646 1139 723 1062 1094 
+L 186 1094 
+C 211 339 768 -58 1818 -58 
+C 2790 -58 3328 326 3328 1024 
+z
+" transform="scale(0.015625)"/>
+      <path id="TeXGyreHeros-Bold-20" transform="scale(0.015625)"/>
+      <path id="TeXGyreHeros-Bold-61" d="M 3354 0 
+L 3354 109 
+C 3194 256 3149 352 3149 531 
+L 3149 2451 
+C 3149 3155 2669 3514 1734 3514 
+C 800 3514 314 3117 256 2317 
+L 1120 2317 
+C 1165 2675 1312 2790 1754 2790 
+C 2099 2790 2272 2675 2272 2445 
+C 2272 2080 2003 2118 1555 2042 
+L 1197 1978 
+C 512 1856 179 1562 179 934 
+C 179 262 653 -58 1229 -58 
+C 1613 -58 1965 109 2278 435 
+C 2278 256 2298 102 2381 0 
+L 3354 0 
+z
+M 2272 1478 
+C 2272 960 2016 666 1562 666 
+C 1261 666 1075 781 1075 1037 
+C 1075 1299 1216 1395 1587 1466 
+L 1894 1523 
+C 2131 1568 2170 1581 2272 1632 
+L 2272 1478 
+z
+" transform="scale(0.015625)"/>
+      <path id="TeXGyreHeros-Bold-6d" d="M 5274 0 
+L 5274 2445 
+C 5274 3117 4864 3514 4173 3514 
+C 3738 3514 3430 3360 3162 3002 
+C 2995 3328 2650 3514 2221 3514 
+C 1824 3514 1568 3379 1274 3027 
+L 1274 3456 
+L 384 3456 
+L 384 0 
+L 1280 0 
+L 1280 2074 
+C 1280 2496 1510 2752 1894 2752 
+C 2195 2752 2381 2579 2381 2304 
+L 2381 0 
+L 3277 0 
+L 3277 2074 
+C 3277 2496 3507 2752 3891 2752 
+C 4192 2752 4378 2579 4378 2304 
+L 4378 0 
+L 5274 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="TeXGyreHeros-Bold-70" d="M 3674 1728 
+C 3674 2752 3130 3514 2227 3514 
+C 1792 3514 1485 3328 1267 2944 
+L 1267 3456 
+L 371 3456 
+L 371 -1395 
+L 1267 -1395 
+L 1267 461 
+C 1485 77 1792 -58 2227 -58 
+C 3059 -58 3674 678 3674 1728 
+z
+M 2778 1715 
+C 2778 1088 2464 691 2022 691 
+C 1574 691 1267 1082 1267 1728 
+C 1267 2374 1574 2765 2022 2765 
+C 2477 2765 2778 2374 2778 1715 
+z
+" transform="scale(0.015625)"/>
+      <path id="TeXGyreHeros-Bold-6c" d="M 1325 0 
+L 1325 4666 
+L 429 4666 
+L 429 0 
+L 1325 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="TeXGyreHeros-Bold-65" d="M 3360 1600 
+C 3360 2790 2758 3514 1741 3514 
+C 749 3514 141 2842 141 1683 
+C 141 576 742 -58 1722 -58 
+C 2496 -58 3123 294 3322 973 
+L 2438 973 
+C 2362 723 2080 627 1754 627 
+C 1331 627 1062 819 1037 1491 
+L 3354 1491 
+L 3360 1600 
+z
+M 2426 2086 
+L 1050 2086 
+C 1107 2566 1331 2829 1728 2829 
+C 2112 2829 2381 2579 2426 2086 
+z
+" transform="scale(0.015625)"/>
+      <path id="TeXGyreHeros-Bold-64" d="M 3488 0 
+L 3488 4666 
+L 2592 4666 
+L 2592 3008 
+C 2368 3354 2067 3514 1638 3514 
+C 813 3514 186 2765 186 1722 
+C 186 742 723 -58 1638 -58 
+C 2067 -58 2368 102 2592 397 
+L 2592 0 
+L 3488 0 
+z
+M 2592 1709 
+C 2592 1082 2285 691 1837 691 
+C 1389 691 1082 1088 1082 1722 
+C 1082 2362 1389 2765 1837 2765 
+C 2291 2765 2592 2368 2592 1709 
+z
+" transform="scale(0.015625)"/>
+      <path id="TeXGyreHeros-Bold-72" d="M 2368 2598 
+L 2368 3507 
+C 2317 3514 2285 3514 2259 3514 
+C 1850 3514 1491 3245 1299 2778 
+L 1299 3456 
+L 403 3456 
+L 403 0 
+L 1299 0 
+L 1299 1837 
+C 1299 2362 1562 2624 2086 2624 
+C 2182 2624 2246 2618 2368 2598 
+z
+" transform="scale(0.015625)"/>
+      <path id="TeXGyreHeros-Bold-6e" d="M 3494 0 
+L 3494 2317 
+C 3494 3078 3072 3514 2336 3514 
+C 1869 3514 1555 3341 1299 2957 
+L 1299 3456 
+L 403 3456 
+L 403 0 
+L 1299 0 
+L 1299 2074 
+C 1299 2483 1587 2752 2022 2752 
+C 2406 2752 2598 2541 2598 2131 
+L 2598 0 
+L 3494 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="TeXGyreHeros-Bold-67" d="M 3462 -115 
+L 3462 3456 
+L 2611 3456 
+L 2611 2925 
+C 2342 3334 2048 3514 1651 3514 
+C 832 3514 218 2758 218 1690 
+C 218 614 781 -58 1632 -58 
+C 2035 -58 2278 64 2611 397 
+L 2611 -115 
+C 2611 -531 2298 -819 1850 -819 
+C 1510 -819 1286 -678 1216 -416 
+L 288 -416 
+C 301 -979 870 -1395 1818 -1395 
+C 2861 -1395 3462 -928 3462 -115 
+z
+M 2624 1702 
+C 2624 1075 2298 691 1830 691 
+C 1408 691 1114 1075 1114 1702 
+C 1114 2355 1408 2765 1843 2765 
+C 2291 2765 2624 2342 2624 1702 
+z
+" transform="scale(0.015625)"/>
+      <path id="TeXGyreHeros-Bold-3a" d="M 1549 0 
+L 1549 934 
+L 589 934 
+L 589 0 
+L 1549 0 
+z
+M 1549 2394 
+L 1549 3328 
+L 589 3328 
+L 589 2394 
+L 1549 2394 
+z
+" transform="scale(0.015625)"/>
+      <path id="TeXGyreHeros-Bold-76" d="M 3430 3456 
+L 2483 3456 
+L 1786 928 
+L 1037 3456 
+L 90 3456 
+L 1299 0 
+L 2240 0 
+L 3430 3456 
+z
+" transform="scale(0.015625)"/>
+      <path id="TeXGyreHeros-Bold-6f" d="M 3642 1702 
+C 3642 2874 3008 3514 1926 3514 
+C 870 3514 224 2861 224 1728 
+C 224 589 870 -58 1933 -58 
+C 2982 -58 3642 595 3642 1702 
+z
+M 2746 1715 
+C 2746 1069 2413 666 1933 666 
+C 1446 666 1120 1069 1120 1728 
+C 1120 2387 1446 2790 1933 2790 
+C 2426 2790 2746 2394 2746 1715 
+z
+" transform="scale(0.015625)"/>
+      <path id="TeXGyreHeros-Bold-68" d="M 3462 0 
+L 3462 2317 
+C 3462 3123 2989 3514 2336 3514 
+C 1894 3514 1574 3334 1325 2957 
+L 1325 4666 
+L 429 4666 
+L 429 0 
+L 1325 0 
+L 1325 2074 
+C 1325 2470 1613 2752 2016 2752 
+C 2336 2752 2566 2579 2566 2112 
+L 2566 0 
+L 3462 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="TeXGyreHeros-Bold-66" d="M 2003 2790 
+L 2003 3386 
+L 1472 3386 
+L 1472 3725 
+C 1472 3904 1549 3994 1715 3994 
+C 1792 3994 1894 3987 1971 3974 
+L 1971 4646 
+C 1805 4659 1581 4666 1459 4666 
+C 864 4666 576 4384 576 3802 
+L 576 3386 
+L 90 3386 
+L 90 2790 
+L 576 2790 
+L 576 0 
+L 1472 0 
+L 1472 2790 
+L 2003 2790 
+z
+" transform="scale(0.015625)"/>
+      <path id="TeXGyreHeros-Bold-75" d="M 3462 0 
+L 3462 3456 
+L 2566 3456 
+L 2566 1382 
+C 2566 973 2278 704 1843 704 
+C 1459 704 1267 909 1267 1325 
+L 1267 3456 
+L 371 3456 
+L 371 1139 
+C 371 378 794 -58 1530 -58 
+C 1997 -58 2310 115 2566 454 
+L 2566 0 
+L 3462 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="TeXGyreHeros-Bold-78" d="M 3424 0 
+L 2272 1741 
+L 3398 3456 
+L 2323 3456 
+L 1766 2413 
+L 1203 3456 
+L 128 3456 
+L 1254 1741 
+L 102 0 
+L 1178 0 
+L 1766 1075 
+L 2349 0 
+L 3424 0 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#TeXGyreHeros-Bold-49"/>
+     <use xlink:href="#TeXGyreHeros-Bold-74" x="27.799988"/>
+     <use xlink:href="#TeXGyreHeros-Bold-73" x="61.099976"/>
+     <use xlink:href="#TeXGyreHeros-Bold-20" x="116.699966"/>
+     <use xlink:href="#TeXGyreHeros-Bold-73" x="144.499954"/>
+     <use xlink:href="#TeXGyreHeros-Bold-61" x="200.099945"/>
+     <use xlink:href="#TeXGyreHeros-Bold-6d" x="255.699936"/>
+     <use xlink:href="#TeXGyreHeros-Bold-70" x="344.59993"/>
+     <use xlink:href="#TeXGyreHeros-Bold-6c" x="405.699921"/>
+     <use xlink:href="#TeXGyreHeros-Bold-65" x="433.499908"/>
+     <use xlink:href="#TeXGyreHeros-Bold-64" x="489.099899"/>
+     <use xlink:href="#TeXGyreHeros-Bold-20" x="550.19989"/>
+     <use xlink:href="#TeXGyreHeros-Bold-72" x="577.999878"/>
+     <use xlink:href="#TeXGyreHeros-Bold-61" x="616.899872"/>
+     <use xlink:href="#TeXGyreHeros-Bold-6e" x="672.499863"/>
+     <use xlink:href="#TeXGyreHeros-Bold-67" x="733.599854"/>
+     <use xlink:href="#TeXGyreHeros-Bold-65" x="794.699844"/>
+     <use xlink:href="#TeXGyreHeros-Bold-3a" x="850.299835"/>
+     <use xlink:href="#TeXGyreHeros-Bold-20" x="883.599823"/>
+     <use xlink:href="#TeXGyreHeros-Bold-72" x="911.399811"/>
+     <use xlink:href="#TeXGyreHeros-Bold-65" x="950.299805"/>
+     <use xlink:href="#TeXGyreHeros-Bold-61" x="1005.899796"/>
+     <use xlink:href="#TeXGyreHeros-Bold-6c" x="1061.499786"/>
+     <use xlink:href="#TeXGyreHeros-Bold-20" x="1089.299774"/>
+     <use xlink:href="#TeXGyreHeros-Bold-6c" x="1117.099762"/>
+     <use xlink:href="#TeXGyreHeros-Bold-65" x="1144.89975"/>
+     <use xlink:href="#TeXGyreHeros-Bold-76" x="1200.499741"/>
+     <use xlink:href="#TeXGyreHeros-Bold-65" x="1256.099731"/>
+     <use xlink:href="#TeXGyreHeros-Bold-72" x="1311.699722"/>
+     <use xlink:href="#TeXGyreHeros-Bold-61" x="1350.599716"/>
+     <use xlink:href="#TeXGyreHeros-Bold-67" x="1406.199707"/>
+     <use xlink:href="#TeXGyreHeros-Bold-65" x="1467.299698"/>
+     <use xlink:href="#TeXGyreHeros-Bold-20" x="1522.899689"/>
+     <use xlink:href="#TeXGyreHeros-Bold-6f" x="1550.699677"/>
+     <use xlink:href="#TeXGyreHeros-Bold-6e" x="1611.799667"/>
+     <use xlink:href="#TeXGyreHeros-Bold-20" x="1672.899658"/>
+     <use xlink:href="#TeXGyreHeros-Bold-74" x="1700.699646"/>
+     <use xlink:href="#TeXGyreHeros-Bold-68" x="1733.999634"/>
+     <use xlink:href="#TeXGyreHeros-Bold-65" x="1795.099625"/>
+     <use xlink:href="#TeXGyreHeros-Bold-20" x="1850.699615"/>
+     <use xlink:href="#TeXGyreHeros-Bold-66" x="1878.499603"/>
+     <use xlink:href="#TeXGyreHeros-Bold-6c" x="1911.799591"/>
+     <use xlink:href="#TeXGyreHeros-Bold-75" x="1939.599579"/>
+     <use xlink:href="#TeXGyreHeros-Bold-78" x="2000.69957"/>
+    </g>
+   </g>
+   <g id="text_3">
+    <!-- Pinned here by the preset -->
+    <g transform="translate(241.661068 104.78528) scale(0.16 -0.16)">
+     <defs>
+      <path id="TeXGyreHeros-Bold-50" d="M 4051 3219 
+C 4051 4154 3520 4666 2547 4666 
+L 486 4666 
+L 486 0 
+L 1446 0 
+L 1446 1664 
+L 2643 1664 
+C 3501 1664 4051 2272 4051 3219 
+z
+M 3091 3162 
+C 3091 2688 2854 2464 2342 2464 
+L 1446 2464 
+L 1446 3866 
+L 2342 3866 
+C 2854 3866 3091 3642 3091 3162 
+z
+" transform="scale(0.015625)"/>
+      <path id="TeXGyreHeros-Bold-69" d="M 1325 0 
+L 1325 3456 
+L 429 3456 
+L 429 0 
+L 1325 0 
+z
+M 1338 3872 
+L 1338 4768 
+L 442 4768 
+L 442 3872 
+L 1338 3872 
+z
+" transform="scale(0.015625)"/>
+      <path id="TeXGyreHeros-Bold-62" d="M 3680 1683 
+C 3680 2662 3136 3514 2227 3514 
+C 1798 3514 1491 3354 1274 3008 
+L 1274 4666 
+L 378 4666 
+L 378 0 
+L 1274 0 
+L 1274 397 
+C 1491 102 1792 -58 2227 -58 
+C 3053 -58 3680 640 3680 1683 
+z
+M 2784 1722 
+C 2784 1094 2470 691 2029 691 
+C 1574 691 1274 1082 1274 1741 
+C 1274 2368 1581 2765 2029 2765 
+C 2470 2765 2784 2362 2784 1722 
+z
+" transform="scale(0.015625)"/>
+      <path id="TeXGyreHeros-Bold-79" d="M 3443 3456 
+L 2522 3456 
+L 1805 941 
+L 1043 3456 
+L 58 3456 
+L 1344 -147 
+L 1344 -166 
+C 1344 -493 1101 -742 787 -742 
+C 717 -742 666 -736 550 -704 
+L 550 -1376 
+C 685 -1395 762 -1402 870 -1402 
+C 1472 -1402 1786 -1293 2022 -634 
+L 3443 3456 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#TeXGyreHeros-Bold-50"/>
+     <use xlink:href="#TeXGyreHeros-Bold-69" x="66.699997"/>
+     <use xlink:href="#TeXGyreHeros-Bold-6e" x="94.499985"/>
+     <use xlink:href="#TeXGyreHeros-Bold-6e" x="155.599976"/>
+     <use xlink:href="#TeXGyreHeros-Bold-65" x="216.699966"/>
+     <use xlink:href="#TeXGyreHeros-Bold-64" x="272.299957"/>
+     <use xlink:href="#TeXGyreHeros-Bold-20" x="333.399948"/>
+     <use xlink:href="#TeXGyreHeros-Bold-68" x="361.199936"/>
+     <use xlink:href="#TeXGyreHeros-Bold-65" x="422.299927"/>
+     <use xlink:href="#TeXGyreHeros-Bold-72" x="477.899918"/>
+     <use xlink:href="#TeXGyreHeros-Bold-65" x="516.799911"/>
+     <use xlink:href="#TeXGyreHeros-Bold-20" x="572.399902"/>
+     <use xlink:href="#TeXGyreHeros-Bold-62" x="600.19989"/>
+     <use xlink:href="#TeXGyreHeros-Bold-79" x="661.299881"/>
+     <use xlink:href="#TeXGyreHeros-Bold-20" x="716.899872"/>
+     <use xlink:href="#TeXGyreHeros-Bold-74" x="744.69986"/>
+     <use xlink:href="#TeXGyreHeros-Bold-68" x="777.999847"/>
+     <use xlink:href="#TeXGyreHeros-Bold-65" x="839.099838"/>
+     <use xlink:href="#TeXGyreHeros-Bold-20" x="894.699829"/>
+     <use xlink:href="#TeXGyreHeros-Bold-70" x="922.499817"/>
+     <use xlink:href="#TeXGyreHeros-Bold-72" x="983.599808"/>
+     <use xlink:href="#TeXGyreHeros-Bold-65" x="1022.499802"/>
+     <use xlink:href="#TeXGyreHeros-Bold-73" x="1078.099792"/>
+     <use xlink:href="#TeXGyreHeros-Bold-65" x="1133.699783"/>
+     <use xlink:href="#TeXGyreHeros-Bold-74" x="1189.299774"/>
+    </g>
+   </g>
+   <g id="text_4">
+    <g id="patch_7">
+     <path d="M 473.061476 29.717903 
+L 504.820851 29.717903 
+L 504.820851 6.777278 
+L 473.061476 6.777278 
+z
+" style="fill: #ffffff"/>
+    </g>
+    <!-- (A) -->
+    <g transform="translate(475.061476 23.358528) scale(0.2 -0.2)">
+     <defs>
+      <path id="TeXGyreHeros-Bold-28" d="M 1939 -1280 
+C 1261 38 1043 755 1043 1696 
+C 1043 2630 1261 3360 1939 4666 
+L 1299 4666 
+C 563 3558 256 2675 256 1696 
+C 256 710 563 -173 1299 -1280 
+L 1939 -1280 
+z
+" transform="scale(0.015625)"/>
+      <path id="TeXGyreHeros-Bold-41" d="M 4499 0 
+L 2886 4666 
+L 1824 4666 
+L 166 0 
+L 1146 0 
+L 1459 941 
+L 3206 941 
+L 3514 0 
+L 4499 0 
+z
+M 2944 1741 
+L 1728 1741 
+L 2336 3565 
+L 2944 1741 
+z
+" transform="scale(0.015625)"/>
+      <path id="TeXGyreHeros-Bold-29" d="M 1824 1690 
+C 1824 2675 1517 3558 781 4666 
+L 141 4666 
+C 819 3347 1037 2630 1037 1690 
+C 1037 755 819 26 141 -1280 
+L 781 -1280 
+C 1517 -173 1824 710 1824 1690 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#TeXGyreHeros-Bold-28"/>
+     <use xlink:href="#TeXGyreHeros-Bold-41" x="33.299988"/>
+     <use xlink:href="#TeXGyreHeros-Bold-29" x="105.499969"/>
     </g>
    </g>
   </g>
   <g id="axes_2">
-   <g id="patch_9">
-    <path d="M 354.521375 249.496 
-L 601.508375 249.496 
-L 601.508375 59.856 
-L 354.521375 59.856 
+   <g id="patch_8">
+    <path d="M 65.723053 395.795036 
+L 507.23598 395.795036 
+L 507.23598 162.379348 
+L 65.723053 162.379348 
 z
 " style="fill: #ffffff"/>
    </g>
-   <g id="patch_10">
-    <path d="M 354.521375 240.876 
-L 589.747089 240.876 
-L 589.747089 211.348928 
-L 354.521375 211.348928 
-z
-" clip-path="url(#p7f6e50ab2c)" style="fill: #e34948; stroke: #ffffff; stroke-linejoin: miter"/>
-   </g>
-   <g id="patch_11">
-    <path d="M 354.521375 193.251691 
-L 543.849389 193.251691 
-L 543.849389 163.724619 
-L 354.521375 163.724619 
-z
-" clip-path="url(#p7f6e50ab2c)" style="fill: #e34948; stroke: #ffffff; stroke-linejoin: miter"/>
-   </g>
-   <g id="patch_12">
-    <path d="M 354.521375 145.627381 
-L 384.35488 145.627381 
-L 384.35488 116.100309 
-L 354.521375 116.100309 
-z
-" clip-path="url(#p7f6e50ab2c)" style="fill: #b3261e; stroke: #ffffff; stroke-linejoin: miter"/>
-   </g>
-   <g id="patch_13">
-    <path d="M 354.521375 98.003072 
-L 359.684866 98.003072 
-L 359.684866 68.476 
-L 354.521375 68.476 
-z
-" clip-path="url(#p7f6e50ab2c)" style="fill: #999999; stroke: #ffffff; stroke-linejoin: miter"/>
-   </g>
    <g id="matplotlib.axis_3">
-    <g id="xtick_1">
-     <g id="line2d_18">
-      <path d="M 354.521375 249.496 
-L 354.521375 59.856 
-" clip-path="url(#p7f6e50ab2c)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.25; stroke-width: 0.7; stroke-linecap: square"/>
-     </g>
-     <g id="line2d_19">
+    <g id="text_5">
+     <!-- Importance index $\delta$ -->
+     <g transform="translate(201.479516 414.395036) scale(0.2 -0.2)">
       <defs>
-       <path id="mf1cc2ecf7b" d="M 0 0 
-L 0 3.5 
-" style="stroke: #000000; stroke-width: 1.1"/>
+       <path id="TeXGyreHeros-Regular-49" d="M 1235 0 
+L 1235 4666 
+L 640 4666 
+L 640 0 
+L 1235 0 
+z
+" transform="scale(0.015625)"/>
+       <path id="TeXGyreHeros-Regular-6d" d="M 4864 0 
+L 4864 2515 
+C 4864 3117 4531 3450 3904 3450 
+C 3456 3450 3187 3315 2874 2938 
+C 2675 3296 2406 3450 1971 3450 
+C 1523 3450 1229 3283 941 2880 
+L 941 3354 
+L 454 3354 
+L 454 0 
+L 986 0 
+L 986 2106 
+C 986 2592 1338 2982 1773 2982 
+C 2170 2982 2394 2739 2394 2310 
+L 2394 0 
+L 2925 0 
+L 2925 2106 
+C 2925 2592 3283 2982 3718 2982 
+C 4109 2982 4333 2733 4333 2310 
+L 4333 0 
+L 4864 0 
+z
+" transform="scale(0.015625)"/>
+       <path id="TeXGyreHeros-Regular-72" d="M 2054 2886 
+L 2054 3430 
+C 1965 3443 1920 3450 1850 3450 
+C 1504 3450 1242 3245 934 2746 
+L 934 3354 
+L 448 3354 
+L 448 0 
+L 979 0 
+L 979 1741 
+C 979 2496 1229 2874 2054 2886 
+z
+" transform="scale(0.015625)"/>
+       <path id="TeXGyreHeros-Regular-74" d="M 1626 0 
+L 1626 448 
+C 1555 429 1472 422 1370 422 
+C 1139 422 1075 486 1075 723 
+L 1075 2918 
+L 1626 2918 
+L 1626 3354 
+L 1075 3354 
+L 1075 4275 
+L 544 4275 
+L 544 3354 
+L 90 3354 
+L 90 2918 
+L 544 2918 
+L 544 486 
+C 544 147 774 -45 1190 -45 
+C 1318 -45 1446 -32 1626 0 
+z
+" transform="scale(0.015625)"/>
+       <path id="TeXGyreHeros-Regular-61" d="M 3424 13 
+L 3424 416 
+C 3366 403 3341 403 3309 403 
+C 3123 403 3021 499 3021 666 
+L 3021 2534 
+C 3021 3130 2586 3450 1760 3450 
+C 947 3450 448 3136 416 2362 
+L 954 2362 
+C 998 2771 1242 2957 1741 2957 
+C 2221 2957 2490 2778 2490 2458 
+L 2490 2317 
+C 2490 2093 2355 1997 1933 1946 
+C 1178 1850 1062 1824 858 1741 
+C 467 1581 269 1280 269 870 
+C 269 262 691 -96 1370 -96 
+C 1798 -96 2214 83 2509 397 
+C 2566 141 2797 -45 3059 -45 
+C 3168 -45 3251 -32 3424 13 
+z
+M 2490 1158 
+C 2490 678 2003 371 1485 371 
+C 1069 371 826 518 826 883 
+C 826 1235 1062 1389 1632 1472 
+C 2195 1549 2310 1574 2490 1658 
+L 2490 1158 
+z
+" transform="scale(0.015625)"/>
+       <path id="TeXGyreHeros-Regular-63" d="M 3053 1152 
+L 2515 1152 
+C 2426 614 2150 397 1696 397 
+C 1107 397 755 851 755 1645 
+C 755 2483 1101 2957 1683 2957 
+C 2131 2957 2413 2694 2477 2227 
+L 3014 2227 
+C 2950 3046 2438 3450 1690 3450 
+C 787 3450 198 2758 198 1645 
+C 198 563 774 -96 1683 -96 
+C 2483 -96 2989 384 3053 1152 
+z
+" transform="scale(0.015625)"/>
+       <path id="TeXGyreHeros-Regular-20" transform="scale(0.015625)"/>
+       <path id="TeXGyreHeros-Regular-64" d="M 3168 0 
+L 3168 4666 
+L 2637 4666 
+L 2637 2931 
+C 2413 3270 2054 3450 1606 3450 
+C 736 3450 166 2778 166 1709 
+C 166 576 723 -96 1626 -96 
+C 2086 -96 2406 77 2694 493 
+L 2694 0 
+L 3168 0 
+z
+M 2637 1664 
+C 2637 890 2266 403 1702 403 
+C 1114 403 723 896 723 1677 
+C 723 2458 1114 2950 1696 2950 
+C 2272 2950 2637 2438 2637 1664 
+z
+" transform="scale(0.015625)"/>
+       <path id="TeXGyreHeros-Regular-78" d="M 3027 0 
+L 1869 1734 
+L 2995 3354 
+L 2394 3354 
+L 1587 2138 
+L 781 3354 
+L 173 3354 
+L 1293 1709 
+L 109 0 
+L 717 0 
+L 1568 1286 
+L 2406 0 
+L 3027 0 
+z
+" transform="scale(0.015625)"/>
+       <path id="TeXGyreHeros-Italic-3b4" d="M 3309 1427 
+C 3328 1517 3328 1574 3328 1658 
+C 3328 2144 3021 2547 2650 2848 
+C 2323 3104 1946 3366 1946 3782 
+C 1946 4102 2170 4237 2496 4237 
+C 2758 4237 2989 4128 3136 3942 
+L 3469 4211 
+C 3283 4499 2963 4666 2586 4666 
+C 1971 4666 1408 4320 1408 3725 
+C 1408 3328 1626 3059 1894 2790 
+C 960 2611 141 2029 141 1107 
+C 141 403 666 -96 1421 -96 
+C 2278 -96 3123 570 3309 1427 
+z
+M 2701 1427 
+C 2579 877 2074 435 1530 435 
+C 1069 435 762 749 762 1197 
+C 762 1946 1530 2451 2291 2451 
+C 2566 2278 2720 1984 2720 1645 
+C 2720 1562 2720 1510 2701 1427 
+z
+" transform="scale(0.015625)"/>
       </defs>
-      <g>
-       <use xlink:href="#mf1cc2ecf7b" x="354.521375" y="249.496" style="stroke: #000000; stroke-width: 1.1"/>
-      </g>
-     </g>
-     <g id="text_12">
-      <text style="font: 700 9px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="354.521375" y="263.334594" transform="rotate(-0 354.521375 263.334594)">0.00</text>
-     </g>
-    </g>
-    <g id="xtick_2">
-     <g id="line2d_20">
-      <path d="M 383.207438 249.496 
-L 383.207438 59.856 
-" clip-path="url(#p7f6e50ab2c)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.25; stroke-width: 0.7; stroke-linecap: square"/>
-     </g>
-     <g id="line2d_21">
-      <g>
-       <use xlink:href="#mf1cc2ecf7b" x="383.207438" y="249.496" style="stroke: #000000; stroke-width: 1.1"/>
-      </g>
-     </g>
-     <g id="text_13">
-      <text style="font: 700 9px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="383.207438" y="263.334594" transform="rotate(-0 383.207438 263.334594)">0.05</text>
-     </g>
-    </g>
-    <g id="xtick_3">
-     <g id="line2d_22">
-      <path d="M 411.8935 249.496 
-L 411.8935 59.856 
-" clip-path="url(#p7f6e50ab2c)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.25; stroke-width: 0.7; stroke-linecap: square"/>
-     </g>
-     <g id="line2d_23">
-      <g>
-       <use xlink:href="#mf1cc2ecf7b" x="411.8935" y="249.496" style="stroke: #000000; stroke-width: 1.1"/>
-      </g>
-     </g>
-     <g id="text_14">
-      <text style="font: 700 9px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="411.8935" y="263.334594" transform="rotate(-0 411.8935 263.334594)">0.10</text>
-     </g>
-    </g>
-    <g id="xtick_4">
-     <g id="line2d_24">
-      <path d="M 440.579563 249.496 
-L 440.579563 59.856 
-" clip-path="url(#p7f6e50ab2c)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.25; stroke-width: 0.7; stroke-linecap: square"/>
-     </g>
-     <g id="line2d_25">
-      <g>
-       <use xlink:href="#mf1cc2ecf7b" x="440.579563" y="249.496" style="stroke: #000000; stroke-width: 1.1"/>
-      </g>
-     </g>
-     <g id="text_15">
-      <text style="font: 700 9px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="440.579563" y="263.334594" transform="rotate(-0 440.579563 263.334594)">0.15</text>
-     </g>
-    </g>
-    <g id="xtick_5">
-     <g id="line2d_26">
-      <path d="M 469.265626 249.496 
-L 469.265626 59.856 
-" clip-path="url(#p7f6e50ab2c)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.25; stroke-width: 0.7; stroke-linecap: square"/>
-     </g>
-     <g id="line2d_27">
-      <g>
-       <use xlink:href="#mf1cc2ecf7b" x="469.265626" y="249.496" style="stroke: #000000; stroke-width: 1.1"/>
-      </g>
-     </g>
-     <g id="text_16">
-      <text style="font: 700 9px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="469.265626" y="263.334594" transform="rotate(-0 469.265626 263.334594)">0.20</text>
-     </g>
-    </g>
-    <g id="xtick_6">
-     <g id="line2d_28">
-      <path d="M 497.951689 249.496 
-L 497.951689 59.856 
-" clip-path="url(#p7f6e50ab2c)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.25; stroke-width: 0.7; stroke-linecap: square"/>
-     </g>
-     <g id="line2d_29">
-      <g>
-       <use xlink:href="#mf1cc2ecf7b" x="497.951689" y="249.496" style="stroke: #000000; stroke-width: 1.1"/>
-      </g>
-     </g>
-     <g id="text_17">
-      <text style="font: 700 9px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="497.951689" y="263.334594" transform="rotate(-0 497.951689 263.334594)">0.25</text>
-     </g>
-    </g>
-    <g id="xtick_7">
-     <g id="line2d_30">
-      <path d="M 526.637751 249.496 
-L 526.637751 59.856 
-" clip-path="url(#p7f6e50ab2c)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.25; stroke-width: 0.7; stroke-linecap: square"/>
-     </g>
-     <g id="line2d_31">
-      <g>
-       <use xlink:href="#mf1cc2ecf7b" x="526.637751" y="249.496" style="stroke: #000000; stroke-width: 1.1"/>
-      </g>
-     </g>
-     <g id="text_18">
-      <text style="font: 700 9px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="526.637751" y="263.334594" transform="rotate(-0 526.637751 263.334594)">0.30</text>
-     </g>
-    </g>
-    <g id="xtick_8">
-     <g id="line2d_32">
-      <path d="M 555.323814 249.496 
-L 555.323814 59.856 
-" clip-path="url(#p7f6e50ab2c)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.25; stroke-width: 0.7; stroke-linecap: square"/>
-     </g>
-     <g id="line2d_33">
-      <g>
-       <use xlink:href="#mf1cc2ecf7b" x="555.323814" y="249.496" style="stroke: #000000; stroke-width: 1.1"/>
-      </g>
-     </g>
-     <g id="text_19">
-      <text style="font: 700 9px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="555.323814" y="263.334594" transform="rotate(-0 555.323814 263.334594)">0.35</text>
-     </g>
-    </g>
-    <g id="xtick_9">
-     <g id="line2d_34">
-      <path d="M 584.009877 249.496 
-L 584.009877 59.856 
-" clip-path="url(#p7f6e50ab2c)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.25; stroke-width: 0.7; stroke-linecap: square"/>
-     </g>
-     <g id="line2d_35">
-      <g>
-       <use xlink:href="#mf1cc2ecf7b" x="584.009877" y="249.496" style="stroke: #000000; stroke-width: 1.1"/>
-      </g>
-     </g>
-     <g id="text_20">
-      <text style="font: 700 9px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="584.009877" y="263.334594" transform="rotate(-0 584.009877 263.334594)">0.40</text>
-     </g>
-    </g>
-    <g id="text_21">
-     <!-- importance index  $\delta$ -->
-     <g transform="translate(421.764875 276.906312)">
-      <text>
-       <tspan style="font: 700 10px 'DejaVu Sans'" x="0 3.427734 13.847656 21.005859 27.875977 32.807617 37.587891 44.335938 51.455078 57.382812 64.165039 67.646484 71.074219 78.193359 85.351562 92.133789 98.583984 102.06543" y="-0.328125">importance index  </tspan>
-       <tspan style="font: oblique 700 10px 'DejaVu Sans'" x="105.546875" y="-0.328125">δ</tspan>
-      </text>
+      <use xlink:href="#TeXGyreHeros-Regular-49" transform="translate(0 0.09375)"/>
+      <use xlink:href="#TeXGyreHeros-Regular-6d" transform="translate(27.799988 0.09375)"/>
+      <use xlink:href="#TeXGyreHeros-Regular-70" transform="translate(111.099976 0.09375)"/>
+      <use xlink:href="#TeXGyreHeros-Regular-6f" transform="translate(166.699966 0.09375)"/>
+      <use xlink:href="#TeXGyreHeros-Regular-72" transform="translate(222.299957 0.09375)"/>
+      <use xlink:href="#TeXGyreHeros-Regular-74" transform="translate(255.599945 0.09375)"/>
+      <use xlink:href="#TeXGyreHeros-Regular-61" transform="translate(283.399933 0.09375)"/>
+      <use xlink:href="#TeXGyreHeros-Regular-6e" transform="translate(338.999924 0.09375)"/>
+      <use xlink:href="#TeXGyreHeros-Regular-63" transform="translate(394.599915 0.09375)"/>
+      <use xlink:href="#TeXGyreHeros-Regular-65" transform="translate(444.599899 0.09375)"/>
+      <use xlink:href="#TeXGyreHeros-Regular-20" transform="translate(500.19989 0.09375)"/>
+      <use xlink:href="#TeXGyreHeros-Regular-69" transform="translate(527.999878 0.09375)"/>
+      <use xlink:href="#TeXGyreHeros-Regular-6e" transform="translate(550.199875 0.09375)"/>
+      <use xlink:href="#TeXGyreHeros-Regular-64" transform="translate(605.799866 0.09375)"/>
+      <use xlink:href="#TeXGyreHeros-Regular-65" transform="translate(661.399857 0.09375)"/>
+      <use xlink:href="#TeXGyreHeros-Regular-78" transform="translate(716.999847 0.09375)"/>
+      <use xlink:href="#TeXGyreHeros-Regular-20" transform="translate(766.999832 0.09375)"/>
+      <use xlink:href="#TeXGyreHeros-Italic-3b4" transform="translate(794.79982 0.09375)"/>
      </g>
     </g>
    </g>
    <g id="matplotlib.axis_4">
-    <g id="ytick_8">
-     <g id="line2d_36">
-      <path d="M 354.521375 226.112464 
-L 601.508375 226.112464 
-" clip-path="url(#p7f6e50ab2c)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0; stroke-width: 0.7; stroke-linecap: square"/>
-     </g>
-     <g id="line2d_37">
-      <g>
-       <use xlink:href="#m442af10eae" x="354.521375" y="226.112464" style="stroke: #000000; stroke-width: 1.1"/>
-      </g>
-     </g>
-     <g id="text_22">
-      <!-- $D_m$ -->
-      <g transform="translate(333.211375 229.531761)">
-       <text>
-        <tspan style="font: oblique 700 9px 'DejaVu Sans'" x="0" y="-0.4375">D</tspan>
-        <tspan style="font: oblique 700 6.3px 'DejaVu Sans'" x="7.470703" y="1.0390625">m</tspan>
-       </text>
+    <g id="ytick_1">
+     <g id="text_6">
+      <!-- $f_\mathrm{pinhole}$ -->
+      <g transform="translate(15.033053 368.739937) scale(0.17 -0.17)">
+       <use xlink:href="#TeXGyreHeros-Italic-66" transform="translate(0 0.796875)"/>
+       <use xlink:href="#TeXGyreHeros-Regular-70" transform="translate(27.799988 -14.925) scale(0.7)"/>
+       <use xlink:href="#TeXGyreHeros-Regular-69" transform="translate(66.719981 -14.925) scale(0.7)"/>
+       <use xlink:href="#TeXGyreHeros-Regular-6e" transform="translate(82.259979 -14.925) scale(0.7)"/>
+       <use xlink:href="#TeXGyreHeros-Regular-68" transform="translate(121.179973 -14.925) scale(0.7)"/>
+       <use xlink:href="#TeXGyreHeros-Regular-6f" transform="translate(160.099966 -14.925) scale(0.7)"/>
+       <use xlink:href="#TeXGyreHeros-Regular-6c" transform="translate(199.01996 -14.925) scale(0.7)"/>
+       <use xlink:href="#TeXGyreHeros-Regular-65" transform="translate(214.559958 -14.925) scale(0.7)"/>
       </g>
      </g>
     </g>
-    <g id="ytick_9">
-     <g id="line2d_38">
-      <path d="M 354.521375 178.488155 
-L 601.508375 178.488155 
-" clip-path="url(#p7f6e50ab2c)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0; stroke-width: 0.7; stroke-linecap: square"/>
-     </g>
-     <g id="line2d_39">
-      <g>
-       <use xlink:href="#m442af10eae" x="354.521375" y="178.488155" style="stroke: #000000; stroke-width: 1.1"/>
-      </g>
-     </g>
-     <g id="text_23">
-      <!-- $K_s$ -->
-      <g transform="translate(336.541375 181.907452)">
-       <text>
-        <tspan style="font: oblique 700 9px 'DejaVu Sans'" x="0" y="-0.4375">K</tspan>
-        <tspan style="font: oblique 700 6.3px 'DejaVu Sans'" x="6.974121" y="1.0390625">s</tspan>
-       </text>
+    <g id="ytick_2">
+     <g id="text_7">
+      <!-- dummy -->
+      <g transform="translate(3.00024 313.071805) scale(0.17 -0.17)">
+       <defs>
+        <path id="TeXGyreHeros-Regular-75" d="M 3085 0 
+L 3085 3354 
+L 2554 3354 
+L 2554 1504 
+C 2554 819 2195 371 1638 371 
+C 1216 371 947 627 947 1030 
+L 947 3354 
+L 416 3354 
+L 416 819 
+C 416 262 832 -96 1485 -96 
+C 1978 -96 2291 77 2605 518 
+L 2605 0 
+L 3085 0 
+z
+" transform="scale(0.015625)"/>
+        <path id="TeXGyreHeros-Regular-79" d="M 3059 3354 
+L 2483 3354 
+L 1555 742 
+L 698 3354 
+L 128 3354 
+L 1261 -13 
+L 1056 -544 
+C 966 -781 858 -870 627 -870 
+C 550 -870 461 -858 346 -832 
+L 346 -1312 
+C 454 -1370 563 -1395 704 -1395 
+C 1082 -1395 1389 -1184 1568 -704 
+L 3059 3354 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#TeXGyreHeros-Regular-64"/>
+       <use xlink:href="#TeXGyreHeros-Regular-75" x="55.599991"/>
+       <use xlink:href="#TeXGyreHeros-Regular-6d" x="111.199982"/>
+       <use xlink:href="#TeXGyreHeros-Regular-6d" x="194.499969"/>
+       <use xlink:href="#TeXGyreHeros-Regular-79" x="277.799957"/>
       </g>
      </g>
     </g>
-    <g id="ytick_10">
-     <g id="line2d_40">
-      <path d="M 354.521375 130.863845 
-L 601.508375 130.863845 
-" clip-path="url(#p7f6e50ab2c)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0; stroke-width: 0.7; stroke-linecap: square"/>
-     </g>
-     <g id="line2d_41">
-      <g>
-       <use xlink:href="#m442af10eae" x="354.521375" y="130.863845" style="stroke: #000000; stroke-width: 1.1"/>
+    <g id="ytick_3">
+     <g id="text_8">
+      <!-- $K_\mathrm{s}$ -->
+      <g transform="translate(40.873053 257.496641) scale(0.17 -0.17)">
+       <defs>
+        <path id="TeXGyreHeros-Italic-4b" d="M 4883 4666 
+L 4115 4666 
+L 1274 2278 
+L 1779 4666 
+L 1178 4666 
+L 186 0 
+L 787 0 
+L 1126 1594 
+L 2112 2406 
+L 3187 0 
+L 3891 0 
+L 2573 2758 
+L 4883 4666 
+z
+" transform="scale(0.015625)"/>
+        <path id="TeXGyreHeros-Regular-73" d="M 2938 941 
+C 2938 1440 2656 1690 1990 1850 
+L 1478 1971 
+C 1043 2074 858 2214 858 2451 
+C 858 2758 1133 2957 1568 2957 
+C 1997 2957 2227 2771 2240 2419 
+L 2803 2419 
+C 2797 3078 2362 3450 1587 3450 
+C 806 3450 301 3046 301 2426 
+C 301 1901 570 1651 1363 1459 
+L 1862 1338 
+C 2234 1248 2381 1139 2381 896 
+C 2381 582 2067 397 1600 397 
+C 1120 397 851 512 781 1024 
+L 218 1024 
+C 243 250 678 -96 1555 -96 
+C 2400 -96 2938 294 2938 941 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#TeXGyreHeros-Italic-4b" transform="translate(0 0.09375)"/>
+       <use xlink:href="#TeXGyreHeros-Regular-73" transform="translate(66.699997 -15.628125) scale(0.7)"/>
       </g>
-     </g>
-     <g id="text_24">
-      <text style="font: 700 9px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end" x="347.521375" y="134.283142" transform="rotate(-0 347.521375 134.283142)">dummy</text>
      </g>
     </g>
-    <g id="ytick_11">
-     <g id="line2d_42">
-      <path d="M 354.521375 83.239536 
-L 601.508375 83.239536 
-" clip-path="url(#p7f6e50ab2c)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0; stroke-width: 0.7; stroke-linecap: square"/>
-     </g>
-     <g id="line2d_43">
-      <g>
-       <use xlink:href="#m442af10eae" x="354.521375" y="83.239536" style="stroke: #000000; stroke-width: 1.1"/>
-      </g>
-     </g>
-     <g id="text_25">
-      <!-- $f_{pinhole}$ -->
-      <g transform="translate(316.921375 86.659536)">
-       <text>
-        <tspan style="font: oblique 700 9px 'DejaVu Sans'" x="0" y="-0.15625">f</tspan>
-        <tspan style="font: oblique 700 6.3px 'DejaVu Sans'" x="3.915527 8.425195 10.584668 15.069727 19.554785 23.882959 26.042432" y="1.3203125">pinhole</tspan>
-       </text>
+    <g id="ytick_4">
+     <g id="text_9">
+      <!-- $D_\mathrm{m}$ -->
+      <g transform="translate(35.943053 201.921478) scale(0.17 -0.17)">
+       <defs>
+        <path id="TeXGyreHeros-Italic-44" d="M 4538 3123 
+C 4538 4000 4000 4666 3046 4666 
+L 1242 4666 
+L 250 0 
+L 2054 0 
+C 3443 0 4538 1363 4538 3123 
+z
+M 3923 3072 
+C 3923 1606 3174 525 2061 525 
+L 960 525 
+L 1734 4141 
+L 2829 4141 
+C 3514 4141 3923 3738 3923 3072 
+z
+" transform="scale(0.015625)"/>
+       </defs>
+       <use xlink:href="#TeXGyreHeros-Italic-44" transform="translate(0 0.09375)"/>
+       <use xlink:href="#TeXGyreHeros-Regular-6d" transform="translate(72.199982 -15.628125) scale(0.7)"/>
       </g>
      </g>
     </g>
    </g>
-   <g id="line2d_44">
-    <path d="M 384.35488 249.496 
-L 384.35488 59.856 
-" clip-path="url(#p7f6e50ab2c)" style="fill: none; stroke-dasharray: 6.29,2.72; stroke-dashoffset: 0; stroke: #b3261e; stroke-width: 1.7"/>
+   <g id="patch_9">
+    <path d="M 65.723053 395.795036 
+L 65.723053 162.379348 
+" style="fill: none; stroke: #000000; stroke-width: 2.2; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 507.23598 395.795036 
+L 507.23598 162.379348 
+" style="fill: none; stroke: #000000; stroke-width: 2.2; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 65.723053 395.795036 
+L 507.23598 395.795036 
+" style="fill: none; stroke: #000000; stroke-width: 2.2; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 65.723053 162.379348 
+L 507.23598 162.379348 
+" style="fill: none; stroke: #000000; stroke-width: 2.2; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 65.723053 380.789741 
+L 73.667108 380.789741 
+L 73.667108 344.110133 
+L 65.723053 344.110133 
+z
+" clip-path="url(#p7f994c612a)" style="fill: #5a5a5a; stroke: #000000; stroke-width: 2.2; stroke-linejoin: miter"/>
    </g>
    <g id="patch_14">
-    <path d="M 354.521375 249.496 
-L 354.521375 59.856 
-" style="fill: none; stroke: #000000; stroke-width: 1.1; stroke-linejoin: miter; stroke-linecap: square"/>
+    <path d="M 65.723053 325.214578 
+L 111.622037 325.214578 
+L 111.622037 288.53497 
+L 65.723053 288.53497 
+z
+" clip-path="url(#p7f994c612a)" style="fill: url(#h8fa8bf7ffc); stroke: #000000; stroke-width: 2.2; stroke-linejoin: miter"/>
    </g>
    <g id="patch_15">
-    <path d="M 601.508375 249.496 
-L 601.508375 59.856 
-" style="fill: none; stroke: #000000; stroke-width: 1.1; stroke-linejoin: miter; stroke-linecap: square"/>
+    <path d="M 65.723053 269.639414 
+L 357.005072 269.639414 
+L 357.005072 232.959806 
+L 65.723053 232.959806 
+z
+" clip-path="url(#p7f994c612a)" style="stroke: #000000; stroke-width: 2.2; stroke-linejoin: miter"/>
    </g>
    <g id="patch_16">
-    <path d="M 354.521375 249.496 
-L 601.508375 249.496 
-" style="fill: none; stroke: #000000; stroke-width: 1.1; stroke-linejoin: miter; stroke-linecap: square"/>
-   </g>
-   <g id="patch_17">
-    <path d="M 354.521375 59.856 
-L 601.508375 59.856 
-" style="fill: none; stroke: #000000; stroke-width: 1.1; stroke-linejoin: miter; stroke-linecap: square"/>
-   </g>
-   <g id="patch_18">
-    <path d="M 439.948172 96.273444 
-Q 400.803644 89.916789 363.093767 83.793105 
-" style="fill: none; stroke: #b3261e; stroke-width: 1.3; stroke-linecap: round"/>
-    <path d="M 366.104759 85.963803 
-L 363.093767 83.793105 
-L 366.636921 82.686731 
+    <path d="M 65.723053 214.06425 
+L 427.618895 214.06425 
+L 427.618895 177.384642 
+L 65.723053 177.384642 
 z
-" style="fill: #b3261e; stroke: #b3261e; stroke-width: 1.3; stroke-linecap: round"/>
+" clip-path="url(#p7f994c612a)" style="stroke: #000000; stroke-width: 2.2; stroke-linejoin: miter"/>
    </g>
-   <g id="text_26">
-    <text style="fill: #b3261e; font: 700 8.3px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif" transform="translate(434.842351 104.901153)">reads as unimportant —</text>
-    <text style="fill: #b3261e; font: 700 8.3px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif" transform="translate(434.842351 114.195337)">but only because it was pinned</text>
+   <g id="line2d_5">
+    <path d="M 111.622037 395.795036 
+L 111.622037 162.379348 
+" clip-path="url(#p7f994c612a)" style="fill: none; stroke-dasharray: 15,9; stroke-dashoffset: 0; stroke: #5a5a5a; stroke-width: 3; stroke-linecap: round"/>
    </g>
-   <g id="text_27">
-    <text style="font: 700 11px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="478.014875" y="53.856" transform="rotate(-0 478.014875 53.856)">(B) what the analysis reports</text>
+   <g id="text_10">
+    <g id="patch_17">
+     <path d="M 85.267108 372.562437 
+L 474.144608 372.562437 
+L 474.144608 352.337437 
+L 85.267108 352.337437 
+z
+" style="fill: #ffffff"/>
+    </g>
+    <!-- Reads as unimportant, only because it was pinned -->
+    <g transform="translate(87.667108 366.657437) scale(0.16 -0.16)">
+     <defs>
+      <path id="TeXGyreHeros-Bold-52" d="M 4333 0 
+L 4333 173 
+C 4186 256 4128 352 4128 557 
+C 4102 1933 4077 1997 3482 2253 
+C 4006 2458 4269 2835 4269 3405 
+C 4269 4128 3840 4666 3014 4666 
+L 512 4666 
+L 512 0 
+L 1472 0 
+L 1472 1850 
+L 2573 1850 
+C 2989 1850 3168 1683 3168 1293 
+L 3155 800 
+C 3155 365 3181 224 3302 0 
+L 4333 0 
+z
+M 3309 3270 
+C 3309 2854 3174 2650 2630 2650 
+L 1472 2650 
+L 1472 3866 
+L 2630 3866 
+C 3155 3866 3309 3674 3309 3270 
+z
+" transform="scale(0.015625)"/>
+      <path id="TeXGyreHeros-Bold-2c" d="M 1370 58 
+L 1370 934 
+L 410 934 
+L 410 0 
+L 960 0 
+L 960 -19 
+C 960 -454 787 -678 410 -755 
+L 410 -1114 
+C 672 -1082 851 -1011 1024 -877 
+C 1280 -678 1370 -442 1370 58 
+z
+" transform="scale(0.015625)"/>
+      <path id="TeXGyreHeros-Bold-63" d="M 3341 1197 
+L 2483 1197 
+C 2368 838 2189 666 1843 666 
+C 1389 666 1114 1030 1114 1702 
+C 1114 2336 1280 2790 1843 2790 
+C 2208 2790 2381 2618 2483 2163 
+L 3341 2163 
+C 3277 3008 2714 3514 1850 3514 
+C 819 3514 218 2880 218 1702 
+C 218 563 813 -58 1837 -58 
+C 2675 -58 3258 461 3341 1197 
+z
+" transform="scale(0.015625)"/>
+      <path id="TeXGyreHeros-Bold-77" d="M 4902 3456 
+L 3974 3456 
+L 3450 1037 
+L 2931 3456 
+L 2035 3456 
+L 1510 1037 
+L 960 3456 
+L 32 3456 
+L 1005 0 
+L 1926 0 
+L 2477 2438 
+L 2995 0 
+L 3923 0 
+L 4902 3456 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#TeXGyreHeros-Bold-52"/>
+     <use xlink:href="#TeXGyreHeros-Bold-65" x="72.199982"/>
+     <use xlink:href="#TeXGyreHeros-Bold-61" x="127.799973"/>
+     <use xlink:href="#TeXGyreHeros-Bold-64" x="183.399963"/>
+     <use xlink:href="#TeXGyreHeros-Bold-73" x="244.499954"/>
+     <use xlink:href="#TeXGyreHeros-Bold-20" x="300.099945"/>
+     <use xlink:href="#TeXGyreHeros-Bold-61" x="327.899933"/>
+     <use xlink:href="#TeXGyreHeros-Bold-73" x="383.499924"/>
+     <use xlink:href="#TeXGyreHeros-Bold-20" x="439.099915"/>
+     <use xlink:href="#TeXGyreHeros-Bold-75" x="466.899902"/>
+     <use xlink:href="#TeXGyreHeros-Bold-6e" x="527.999893"/>
+     <use xlink:href="#TeXGyreHeros-Bold-69" x="589.099884"/>
+     <use xlink:href="#TeXGyreHeros-Bold-6d" x="616.899872"/>
+     <use xlink:href="#TeXGyreHeros-Bold-70" x="705.799866"/>
+     <use xlink:href="#TeXGyreHeros-Bold-6f" x="766.899857"/>
+     <use xlink:href="#TeXGyreHeros-Bold-72" x="827.999847"/>
+     <use xlink:href="#TeXGyreHeros-Bold-74" x="866.899841"/>
+     <use xlink:href="#TeXGyreHeros-Bold-61" x="900.199829"/>
+     <use xlink:href="#TeXGyreHeros-Bold-6e" x="955.79982"/>
+     <use xlink:href="#TeXGyreHeros-Bold-74" x="1016.899811"/>
+     <use xlink:href="#TeXGyreHeros-Bold-2c" x="1050.199799"/>
+     <use xlink:href="#TeXGyreHeros-Bold-20" x="1077.999786"/>
+     <use xlink:href="#TeXGyreHeros-Bold-6f" x="1105.799774"/>
+     <use xlink:href="#TeXGyreHeros-Bold-6e" x="1166.899765"/>
+     <use xlink:href="#TeXGyreHeros-Bold-6c" x="1227.999756"/>
+     <use xlink:href="#TeXGyreHeros-Bold-79" x="1255.799744"/>
+     <use xlink:href="#TeXGyreHeros-Bold-20" x="1311.399734"/>
+     <use xlink:href="#TeXGyreHeros-Bold-62" x="1339.199722"/>
+     <use xlink:href="#TeXGyreHeros-Bold-65" x="1400.299713"/>
+     <use xlink:href="#TeXGyreHeros-Bold-63" x="1455.899704"/>
+     <use xlink:href="#TeXGyreHeros-Bold-61" x="1511.499695"/>
+     <use xlink:href="#TeXGyreHeros-Bold-75" x="1567.099686"/>
+     <use xlink:href="#TeXGyreHeros-Bold-73" x="1628.199677"/>
+     <use xlink:href="#TeXGyreHeros-Bold-65" x="1683.799667"/>
+     <use xlink:href="#TeXGyreHeros-Bold-20" x="1739.399658"/>
+     <use xlink:href="#TeXGyreHeros-Bold-69" x="1767.199646"/>
+     <use xlink:href="#TeXGyreHeros-Bold-74" x="1794.999634"/>
+     <use xlink:href="#TeXGyreHeros-Bold-20" x="1828.299622"/>
+     <use xlink:href="#TeXGyreHeros-Bold-77" x="1856.099609"/>
+     <use xlink:href="#TeXGyreHeros-Bold-61" x="1933.899597"/>
+     <use xlink:href="#TeXGyreHeros-Bold-73" x="1989.499588"/>
+     <use xlink:href="#TeXGyreHeros-Bold-20" x="2045.099579"/>
+     <use xlink:href="#TeXGyreHeros-Bold-70" x="2072.899567"/>
+     <use xlink:href="#TeXGyreHeros-Bold-69" x="2133.999557"/>
+     <use xlink:href="#TeXGyreHeros-Bold-6e" x="2161.799545"/>
+     <use xlink:href="#TeXGyreHeros-Bold-6e" x="2222.899536"/>
+     <use xlink:href="#TeXGyreHeros-Bold-65" x="2283.999527"/>
+     <use xlink:href="#TeXGyreHeros-Bold-64" x="2339.599518"/>
+    </g>
    </g>
-  </g>
-  <g id="text_28">
-   <text style="font: 11px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="302.708375" y="15.558281" transform="rotate(-0 302.708375 15.558281)">Figure 20 — a preset can blind the analysis (schematic)</text>
+   <g id="text_11">
+    <g id="patch_18">
+     <path d="M 473.061476 193.823679 
+L 504.820851 193.823679 
+L 504.820851 170.883054 
+L 473.061476 170.883054 
+z
+" style="fill: #ffffff"/>
+    </g>
+    <!-- (B) -->
+    <g transform="translate(475.061476 187.464304) scale(0.2 -0.2)">
+     <defs>
+      <path id="TeXGyreHeros-Bold-42" d="M 4262 1344 
+C 4262 1805 4013 2170 3488 2477 
+C 3949 2771 4128 3040 4128 3437 
+C 4128 4096 3578 4666 2605 4666 
+L 525 4666 
+L 525 0 
+L 2624 0 
+C 3712 0 4262 576 4262 1344 
+z
+M 3206 3334 
+C 3206 2995 2970 2810 2528 2810 
+L 1485 2810 
+L 1485 3866 
+L 2528 3866 
+C 2970 3866 3206 3680 3206 3334 
+z
+M 3341 1402 
+C 3341 1011 3098 800 2630 800 
+L 1485 800 
+L 1485 2010 
+L 2630 2010 
+C 3098 2010 3341 1798 3341 1402 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#TeXGyreHeros-Bold-28"/>
+     <use xlink:href="#TeXGyreHeros-Bold-42" x="33.299988"/>
+     <use xlink:href="#TeXGyreHeros-Bold-29" x="105.499969"/>
+    </g>
+   </g>
   </g>
  </g>
  <defs>
-  <clipPath id="p40e2807896">
-   <rect x="52.384375" y="59.856" width="246.987" height="189.64"/>
+  <clipPath id="p42a8cae29a">
+   <rect x="65.723053" y="3.00024" width="441.512928" height="128.378628"/>
   </clipPath>
-  <clipPath id="p7f6e50ab2c">
-   <rect x="354.521375" y="59.856" width="246.987" height="189.64"/>
+  <clipPath id="p7f994c612a">
+   <rect x="65.723053" y="162.379348" width="441.512928" height="233.415687"/>
   </clipPath>
+ </defs>
+ <defs>
+  <pattern id="h8fa8bf7ffc" patternUnits="userSpaceOnUse" x="0" y="0" width="72" height="72">
+   <rect x="0" y="0" width="73" height="73" fill="#ffffff"/>
+   <path d="M -36 36 
+L 36 -36 
+M -32 40 
+L 40 -32 
+M -28 44 
+L 44 -28 
+M -24 48 
+L 48 -24 
+M -20 52 
+L 52 -20 
+M -16 56 
+L 56 -16 
+M -12 60 
+L 60 -12 
+M -8 64 
+L 64 -8 
+M -4 68 
+L 68 -4 
+M 0 72 
+L 72 0 
+M 4 76 
+L 76 4 
+M 8 80 
+L 80 8 
+M 12 84 
+L 84 12 
+M 16 88 
+L 88 16 
+M 20 92 
+L 92 20 
+M 24 96 
+L 96 24 
+M 28 100 
+L 100 28 
+M 32 104 
+L 104 32 
+M 36 108 
+L 108 36 
+" style="fill: #000000; stroke: #000000; stroke-width: 1.2; stroke-linecap: butt; stroke-linejoin: miter"/>
+  </pattern>
  </defs>
 </svg>

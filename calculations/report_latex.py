@@ -18,7 +18,7 @@ import subprocess
 
 
 #: The first hyphen of a figure file name that is not an exponent's ('1e-7Pa'): it starts the panel
-#: part, <figure>-<panel> (calculations.figures.save_panels).
+#: part, <figure>-<panel> (calculations.plotting.output.save_panels).
 PANEL_SEP = re.compile(r'(?<!\de)-')
 
 

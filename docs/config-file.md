@@ -62,7 +62,7 @@ There used to be two more sections — **4. Derived** (the `DEFAULT_PARAMS_*`,
 **5. Presentation** (`PLOT_STYLE`, `COLORS`, `CURVE_STYLES`, `apply_style`). They
 were byte-identical in all four studies, 408 lines duplicated four ways. The
 presentation names are gone: every figure now takes its style from
-`calculations/house_style.py` (see the README, "Figures"). The derived names
+`calculations/plotting/` (see {doc}`figures-and-style`). The derived names
 have moved into
 [`calculations/config/model_config.py`](https://github.com/Azeezakinyemi999/Continuum_H_permeation/blob/main/calculations/config/model_config.py).
 

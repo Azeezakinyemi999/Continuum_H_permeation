@@ -14,11 +14,11 @@ in the wrong place fails there, before anything is written to the wrong study.
 
 Usage, in the notebook's first cell::
 
-    from calculations.figures import results_dir, save_figure
+    from calculations.plotting.output import results_dir, save_figure
     FIGS = results_dir("Proposal")
 
 and then, wherever a figure's panels are drawn (each a ``Panel`` from a house-style
-plot function, calculations/house_style.py)::
+plot function)::
 
     save_panels(level1_panels(...), "Level1_Perfect_Metal", FIGS)
 
@@ -32,7 +32,12 @@ import os
 import pathlib
 import re
 
+import matplotlib as mpl
 import matplotlib.pyplot as plt
+
+from calculations.plotting.axes import points_outside
+from calculations.plotting.captions import caption_tex
+from calculations.plotting.style import FALLBACK_FACE, check_figure, current_face
 
 #: Appended to a notebook's name to make its results folder.
 RESULTS_SUFFIX = "-results"
@@ -115,7 +120,7 @@ def save_figure(fig, name, folder=None, dpi=DPI, close=True, verbose=False,
                 vector=VECTOR_FORMAT, caption=None, module="a notebook"):
     """Write one finished figure into ``folder`` as a PNG and a vector copy, and close it.
 
-    For a figure drawn in the house style at its final size (``house_style.new_figure``); a
+    For a figure drawn in the house style at its final size (``plotting.style.new_figure``); a
     figure with several panels is written panel by panel with :func:`save_panels` instead.
 
     Parameters
@@ -154,7 +159,6 @@ def save_figure(fig, name, folder=None, dpi=DPI, close=True, verbose=False,
     if vector:
         fig.savefig(f"{stem}.{vector.lstrip('.')}", facecolor="white")
     if caption is not None:
-        from calculations.house_style import caption_tex
         with open(f"{stem}_caption.tex", "w") as fh:
             fh.write(caption_tex(os.path.basename(stem), module, caption))
     if close:
@@ -192,7 +196,6 @@ def save_panels(panels, name, folder=None, module="a notebook", log=print):
     drawn) are removed. The drawing order is written to ``<name>_panels.txt`` (panel_order_file),
     so a report places the panels in that order whatever the files' timestamps. Problems found by
     the checks are printed, never raised. Returns the PNG paths, in drawing order."""
-    from calculations.house_style import finish
     panels = [p for p in (panels or []) if p is not None]
     folder = pathlib.Path(folder) if folder is not None else pathlib.Path.cwd()
     folder.mkdir(parents=True, exist_ok=True)
@@ -217,3 +220,50 @@ def save_panels(panels, name, folder=None, module="a notebook", log=print):
     elif order.exists():
         order.unlink()
     return written
+
+
+def figure_problems(fig, ax=None, x=None, y=None, keyed=False):
+    """What breaks the house style in a finished figure: ``check_figure``'s list, less a key below the
+    plot where the figure is ``keyed`` (expected there), less the typeface where the style fell back to
+    Nimbus Sans (the check knows only TeX Gyre Heros, Helvetica and Arial), plus the data points
+    (x, y) that fall outside ``ax``. An empty list means none found. ``save_panels`` reports these for
+    every panel it writes, and the tests require none."""
+    problems = [p for p in check_figure(fig) if not (keyed and "legend" in p)]
+    if current_face() == FALLBACK_FACE:
+        problems = [p for p in problems if not (p.startswith("text not in") and "DejaVu" not in p)]
+    n_out = points_outside(ax, x, y) if ax is not None else 0
+    if n_out:
+        problems.append(f"{n_out} data points fall outside the axes")
+    return problems
+
+
+def finish(fig, ax, outstem, module, caption, x=None, y=None, keyed=False):
+    """Frame on top, the checks, then <outstem>.pdf, <outstem>.png (600 dpi) and <outstem>_caption.tex.
+    Problems are returned, never raised: a figure must not stop a notebook. Returns (files, problems)."""
+    import matplotlib.pyplot as plt
+    for a in fig.axes:
+        for spine in a.spines.values():
+            spine.set_zorder(10)
+    name = os.path.basename(outstem)
+    problems = figure_problems(fig, ax, x, y, keyed)
+    os.makedirs(os.path.dirname(outstem) or ".", exist_ok=True)
+    files = []
+    for ext in ("pdf", "png"):                 # not pathlib's with_suffix: '1e-7Pa' is not an extension
+        fig.savefig(f"{outstem}.{ext}", dpi=600, facecolor="white")
+        files.append(f"{outstem}.{ext}")
+    with open(outstem + "_caption.tex", "w") as fh:
+        fh.write(caption_tex(name, module, caption))
+    files.append(outstem + "_caption.tex")
+    plt.close(fig)
+    return files, problems
+
+
+def save_svg(fig, path, salt="permeation-docs"):
+    """Write ``fig`` as SVG at its drawn size and close it. Text is converted to paths, so a
+    browser shows the package's typeface exactly; ids are stable and no date is written, so an
+    unchanged figure rewrites byte for byte. Returns the path."""
+    path = pathlib.Path(path)
+    with mpl.rc_context({"svg.fonttype": "path", "svg.hashsalt": salt}):
+        fig.savefig(path, format="svg", facecolor="white", metadata={"Date": None})
+    plt.close(fig)
+    return path

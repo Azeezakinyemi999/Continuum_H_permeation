@@ -70,6 +70,17 @@ large.
 Each is modelled by re-running the Level 2 series solve with one property modified,
 rather than by a separate physical model:
 
+```{figure} ../figures/schematic-defect-paths.svg
+:alt: Four small cross-sections of gas, oxide and metal, showing an intact oxide, a crack, an oxide grain boundary and a pinhole.
+:width: 100%
+
+**Schematic 4.** The paths through a defective oxide, each on the same perfect metal.
+Each is a separate path, and the total flux adds them up, weighted by area: (i) the
+intact oxide at full thickness, (ii) a crack, where the oxide is thinner, (iii) an
+oxide grain boundary, a faster path through the oxide, and (iv) a pinhole, where there
+is no oxide at all and the gas meets the metal.
+```
+
 | Type | Physical picture | Implementation | Configured |
 |---|---|---|---|
 | Pinhole | oxide absent; gas meets bare metal | Level 1 metal-only flux | $f = 0.01$ |
@@ -84,9 +95,9 @@ three at once, and `calculate_mixed_defect_flux_L6` exists for that case at Leve
 
 ```{figure} ../figures/fig-11-level3-threshold.svg
 :alt: The defect takeover fraction moving three decades between two oxide qualities.
-:width: 90%
+:width: 100%
 
-**Figure 11.** Look at how far the two crossings are apart. The takeover point — where
+**Figure 11.** Look at how far the two open markers are apart. The takeover point — where
 the defect path carries as much flux as the whole intact area — moves by orders of
 magnitude with the quality of the coating. **A threshold quoted without its oxide is
 meaningless**, and the better the oxide, the smaller the defect fraction that ruins it.

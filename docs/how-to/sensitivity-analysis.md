@@ -248,7 +248,7 @@ The analysis runs in `sensitivity_regime_L3L6.ipynb` and its Level 3 counterpart
 
 Each writes its figures into its own folder beside it — `sensitivity_regime_L3L6.ipynb`
 → `sensitivity_regime_L3L6-results/`, and the others likewise —
-via `calculations.figures.results_dir()`, resolved against the working directory. The
+via `calculations.plotting.output.results_dir()`, resolved against the working directory. The
 scan CSVs are separate and stay in `sa_results/` (`L3L6`) and `sa_results_L3/` (Level 3),
 because they are read by a *different* notebook than the one that writes them.
 

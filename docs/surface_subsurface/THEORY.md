@@ -34,6 +34,27 @@ existing code bases. It answers four questions:
    signature that could disprove it (section 9). Trapping is not among them: it does
    not change the steady-state flux, and no level includes it (section 9.2).
 
+```{figure} ../figures/schematic-wall-and-models.svg
+:alt: A cross-section of upstream gas, a pinholed oxide, the metal wall and the downstream gas, with brackets marking the parts the microkinetic, atomistic and continuum models describe.
+:width: 100%
+
+**Schematic 2.** The wall and the part each model describes. The microkinetic model
+(RMG and Cantera) covers the gas and the surface; the atomistic model (MACE) the
+surface, the oxide and the metal; the continuum model, this package, the whole wall at
+operating conditions. The metal is a perfect lattice, as at every level of the
+continuum model.
+```
+
+```{figure} ../figures/schematic-model-data-flow.svg
+:alt: The atomistic and microkinetic models each passing a list of parameters down to the continuum model, which returns the hydrogen permeation.
+:width: 100%
+
+**Schematic 3.** What each model passes to the continuum model. The atomistic model
+supplies the diffusivity, the solubility and the surface rates; the microkinetic model
+supplies the coverages and the effective rates on a surface shared with other gases.
+Combining them is the subject of this note.
+```
+
 # 1. Notation and counting
 
 | Symbol | Meaning | Units |
