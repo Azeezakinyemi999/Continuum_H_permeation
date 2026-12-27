@@ -147,6 +147,11 @@ self-contained — run them in any order. The `effect-of-*` notebooks and
 `sensitivity_regime_two_sided.ipynb` ship **without saved outputs**: they open blank
 and fill in when run.
 
+Measured inside this image for `Guo_etal_2025` on an 8-core 2019 Intel laptop:
+`Surface_proposal` and `Proposal` about 1 minute each, `effect-of-pinholes` 1,
+`effect-of-downstream-oxide` 1.5, `effect-of-pressure` 3, `effect-of-temperature` 3, and
+`effect-of-thickness` about 10.
+
 The four regime notebooks are a pipeline. The two `regime_parallel_coords*` notebooks
 only *plot* results; they read CSVs produced by the sensitivity notebooks and cannot
 regenerate them. **No precomputed scan results are shipped** (the two sensitivity
@@ -204,8 +209,12 @@ results, so they can be tied back to a known environment.
 
 ### Changes since 1.4.0
 
-The Python environment is the same specification: the same 106-package lock as 1.4.0.
-The `Dockerfile` adds one system package, `fonts-texgyre` (see "What you received").
+The Python environment is the same specification: the same 106-package lock as 1.4.0,
+and `pip freeze` inside the image returns a file byte-identical to 1.4.0's. The
+`Dockerfile` adds one system package, `fonts-texgyre` (see "What you received"). The base
+image, `python:3.12-slim`, is the tag's current build: Python 3.12.16 on Debian 13.8,
+where 1.4.0 has Python 3.12.14 on Debian 13.6. The lock pins the Python packages, not
+the base, which is why each release ships its image rather than only its `Dockerfile`.
 The major version changes because the model itself changed: two levels and every
 trapping input are gone, so **code and study files written for 1.4.0 fail here**, and
 some numbers moved.
