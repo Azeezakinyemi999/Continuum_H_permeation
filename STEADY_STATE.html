@@ -6,7 +6,7 @@
 <link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="Equation catalogue" href="theory/equations.html"><link rel="prev" title="Equilibrium models: Sieverts, Henry and Langmuir" href="theory/equilibrium-models.html">
 
     <!-- Generated with Sphinx 7.4.7 and Furo 2025.12.19 -->
-        <title>Steady State, Transients, and the Accumulation Model - Hierarchical Hydrogen Permeation Model 1.1.0</title>
+        <title>Steady State, Transients, and Why Trapping Is Not in the Model - Hierarchical Hydrogen Permeation Model 2.0.0</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="_static/styles/furo-extensions.css?v=8dab3a3b" />
@@ -161,7 +161,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="index.html"><div class="brand">Hierarchical Hydrogen Permeation Model 1.1.0</div></a>
+      <a href="index.html"><div class="brand">Hierarchical Hydrogen Permeation Model 2.0.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -182,7 +182,7 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="index.html">
   
-  <span class="sidebar-brand-text">Hierarchical Hydrogen Permeation Model 1.1.0</span>
+  <span class="sidebar-brand-text">Hierarchical Hydrogen Permeation Model 2.0.0</span>
   
 </a><form class="sidebar-search-container" method="get" action="search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -197,26 +197,38 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">How-to</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="how-to/switch-study.html">How to switch material study</a></li>
+<li class="toctree-l1"><a class="reference internal" href="how-to/switch-study.html">How to choose a study, or add one</a></li>
 <li class="toctree-l1"><a class="reference internal" href="how-to/sensitivity-analysis.html">How to run a regime-stratified sensitivity analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="how-to/parameter-sweeps.html">How to read the parameter sweeps</a></li>
 <li class="toctree-l1"><a class="reference internal" href="CONTAINER.html">Hydrogen Permeation Model — Offline Analysis Environment</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Part II — Theory</span></p>
 <ul class="current">
-<li class="toctree-l1"><a class="reference internal" href="theory/two-models.html">Two models, not six levels</a></li>
+<li class="toctree-l1"><a class="reference internal" href="theory/two-models.html">Two models of four levels each</a></li>
 <li class="toctree-l1"><a class="reference internal" href="theory/foundations.html">Foundations: chemical potential and the driving force</a></li>
 <li class="toctree-l1"><a class="reference internal" href="theory/equilibrium-models.html">Equilibrium models: Sieverts, Henry and Langmuir</a></li>
-<li class="toctree-l1 current current-page"><a class="current reference internal" href="#">Steady State, Transients, and the Accumulation Model</a></li>
+<li class="toctree-l1 current current-page"><a class="current reference internal" href="#">Steady State, Transients, and Why Trapping Is Not in the Model</a></li>
 <li class="toctree-l1"><a class="reference internal" href="theory/equations.html">Equation catalogue</a></li>
+<li class="toctree-l1"><a class="reference internal" href="surface_subsurface/THEORY.html">0. What this note is for</a></li>
+<li class="toctree-l1"><a class="reference internal" href="surface_subsurface/THEORY.html#notation-and-counting">1. Notation and counting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="surface_subsurface/THEORY.html#the-four-surface-steps">2. The four surface steps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="surface_subsurface/THEORY.html#equilibrium-the-four-steps-separate-exactly">3. Equilibrium: the four steps separate exactly</a></li>
+<li class="toctree-l1"><a class="reference internal" href="surface_subsurface/THEORY.html#steady-state-with-permeation-when-the-separation-holds">4. Steady state with permeation: when the separation holds</a></li>
+<li class="toctree-l1"><a class="reference internal" href="surface_subsurface/THEORY.html#one-equation-for-all-three-descriptions">5. One equation for all three descriptions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="surface_subsurface/THEORY.html#what-the-continuum-model-does-today">6. What the continuum model does today</a></li>
+<li class="toctree-l1"><a class="reference internal" href="surface_subsurface/THEORY.html#adding-a-kinetic-absorption-step">7. Adding a kinetic absorption step</a></li>
+<li class="toctree-l1"><a class="reference internal" href="surface_subsurface/THEORY.html#conditions-for-the-transfer-to-be-valid">8. Conditions for the transfer to be valid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="surface_subsurface/THEORY.html#validating-the-assumptions">9. Validating the assumptions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="surface_subsurface/THEORY.html#a-separate-module-that-calls-the-existing-code">10. A separate module that calls the existing code</a></li>
+<li class="toctree-l1"><a class="reference internal" href="surface_subsurface/THEORY.html#appendix-a-checks-already-run">Appendix A. Checks already run</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Part III — The levels</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="theory/level1-metal.html">Level 1 — the perfect metal</a></li>
 <li class="toctree-l1"><a class="reference internal" href="theory/level2-oxide.html">Level 2 — the oxide layer</a></li>
 <li class="toctree-l1"><a class="reference internal" href="theory/level3-defective-oxide.html">Level 3 — the defective oxide</a></li>
-<li class="toctree-l1"><a class="reference internal" href="theory/level4-microstructure.html">Level 4 — metal microstructure</a></li>
-<li class="toctree-l1"><a class="reference internal" href="theory/level5-full-system.html">Level 5 — the full system</a></li>
 <li class="toctree-l1"><a class="reference internal" href="theory/level6-surface-kinetics.html">Level 6 — surface kinetics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="theory/two-sided-wall.html">The two-sided wall</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Cross-cutting</span></p>
 <ul>
@@ -238,6 +250,7 @@
 <p class="caption" role="heading"><span class="caption-text">Part V — Practical</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="practical.html">Practical</a></li>
+<li class="toctree-l1"><a class="reference internal" href="figures-and-style.html">Figures and style</a></li>
 <li class="toctree-l1"><a class="reference internal" href="appendices.html">Appendices</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Reference</span></p>
@@ -251,21 +264,20 @@
 <li class="toctree-l2"><a class="reference internal" href="api/oxide_permeation.html"><code class="docutils literal notranslate"><span class="pre">oxide_permeation</span></code> — Levels 2-3: molecular transport through the oxide</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/interface_solver.html"><code class="docutils literal notranslate"><span class="pre">interface_solver</span></code> — the oxide/metal interface pressure solve</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/parallel_oxide_defect_paths.html"><code class="docutils literal notranslate"><span class="pre">parallel_oxide_defect_paths</span></code> — Level 3: defective oxide, parallel paths</a></li>
-<li class="toctree-l2"><a class="reference internal" href="api/defective_metal.html"><code class="docutils literal notranslate"><span class="pre">defective_metal</span></code> — Level 4: grain boundaries and trapping</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/surface_kinetics.html"><code class="docutils literal notranslate"><span class="pre">surface_kinetics</span></code> — Level 6: dissociation kinetics and Langmuir coverage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/two_sided.html"><code class="docutils literal notranslate"><span class="pre">two_sided</span></code> — an oxide on each face, a gas on each side</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/classify_regime.html"><code class="docutils literal notranslate"><span class="pre">classify_regime</span></code> — hierarchical regime classification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/wall_labels.html"><code class="docutils literal notranslate"><span class="pre">wall_labels</span></code> — dominant path and limiting step</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/sensitivity.html"><code class="docutils literal notranslate"><span class="pre">sensitivity</span></code> — regime-stratified sensitivity analysis</a></li>
-<li class="toctree-l2"><a class="reference internal" href="api/figures.html"><code class="docutils literal notranslate"><span class="pre">figures</span></code> — where a notebook’s figures go</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/plotting.html"><code class="docutils literal notranslate"><span class="pre">plotting</span></code> — the one plotting style</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/two_sided_figures.html"><code class="docutils literal notranslate"><span class="pre">two_sided_figures</span></code> — the figures of the two-sided wall</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/report_figures.html"><code class="docutils literal notranslate"><span class="pre">report_figures</span></code> — the report’s figure types</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/config.html"><code class="docutils literal notranslate"><span class="pre">config</span></code> — study selection</a></li>
 </ul>
 </li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Validation and release</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="TRAPPING_VALIDATION.html">Validating the Trapping Block Against TDS</a></li>
-<li class="toctree-l1"><a class="reference internal" href="TRAPPING_VALIDATION.html#appendix-a-symbols">Appendix A — Symbols</a></li>
-<li class="toctree-l1"><a class="reference internal" href="TRAPPING_VALIDATION.html#appendix-b-equation-reference">Appendix B — Equation reference</a></li>
-<li class="toctree-l1"><a class="reference internal" href="TRAPPING_VALIDATION.html#appendix-c-where-each-quantity-lives">Appendix C — Where each quantity lives</a></li>
 <li class="toctree-l1"><a class="reference internal" href="PACKAGING_1.0.0.html">Packaging decisions — <code class="docutils literal notranslate"><span class="pre">hydrogen-model:1.0.0</span></code> offline container</a></li>
 <li class="toctree-l1"><a class="reference internal" href="references.html">References</a></li>
 </ul>
@@ -306,10 +318,10 @@
           </label>
         </div>
         <article role="main" id="furo-main-content">
-          <section class="tex2jax_ignore mathjax_ignore" id="steady-state-transients-and-the-accumulation-model">
-<h1>Steady State, Transients, and the Accumulation Model<a class="headerlink" href="#steady-state-transients-and-the-accumulation-model" title="Link to this heading">¶</a></h1>
-<p><strong>Why the existing model needs no time axis, what it already computes, and the two conditions under which that would stop being true.</strong></p>
-<p>Verified against <code class="docutils literal notranslate"><span class="pre">ACTIVE_STUDY</span> <span class="pre">=</span> <span class="pre">'Guo_etal_2025_316L'</span></code> at the default operating point (873 K, 1 bar upstream, 1 mm wall, 48 nm Cr₂O₃).</p>
+          <section class="tex2jax_ignore mathjax_ignore" id="steady-state-transients-and-why-trapping-is-not-in-the-model">
+<h1>Steady State, Transients, and Why Trapping Is Not in the Model<a class="headerlink" href="#steady-state-transients-and-why-trapping-is-not-in-the-model" title="Link to this heading">¶</a></h1>
+<p><strong>Why the model needs no time axis, why hydrogen trapping therefore drops out of it, and the conditions under which that would stop being true.</strong></p>
+<p>Verified against the <code class="docutils literal notranslate"><span class="pre">Guo_etal_2025</span></code> study (316L / Cr₂O₃) at its default operating point: 873 K, 1 bar upstream, 1 mm metal, 1 µm Cr₂O₃.</p>
 <hr class="docutils" />
 <section id="the-three-model-classes">
 <h2>1. The three model classes<a class="headerlink" href="#the-three-model-classes" title="Link to this heading">¶</a></h2>
@@ -344,48 +356,17 @@
 </table>
 </div>
 <p>The permeation model sets the boundary condition, the accumulation model sets the driving variable, and the embrittlement index sets the failure criterion. A coating that cuts permeation by 10³ has <em>not</em> cut embrittlement risk by 10³ — inventory may already sit above the critical concentration.</p>
+<p><strong>This repository is a permeation model.</strong> Accumulation (how much hydrogen the wall holds, and where) and embrittlement are future work.</p>
 </section>
 <hr class="docutils" />
 <section id="what-the-model-has-today">
 <h2>2. What the model has today<a class="headerlink" href="#what-the-model-has-today" title="Link to this heading">¶</a></h2>
-<p>Everything in <a class="reference external" href="https://github.com/Azeezakinyemi999/Continuum_H_permeation/tree/main/calculations/"><code class="docutils literal notranslate"><span class="pre">calculations/</span></code></a> is <strong>steady state</strong>. That was verified, not assumed:</p>
+<p>Everything in <a class="reference external" href="https://github.com/Azeezakinyemi999/Continuum_H_permeation/tree/main/calculations/"><code class="docutils literal notranslate"><span class="pre">calculations/</span></code></a> is <strong>steady state</strong>:</p>
 <ul class="simple">
-<li><p>No time-integration machinery anywhere. A search for <code class="docutils literal notranslate"><span class="pre">solve_ivp</span></code>, <code class="docutils literal notranslate"><span class="pre">odeint</span></code>, <code class="docutils literal notranslate"><span class="pre">scipy.integrate</span></code>, <code class="docutils literal notranslate"><span class="pre">RK45</span></code>, Euler stepping, <code class="docutils literal notranslate"><span class="pre">time_step</span></code>, <code class="docutils literal notranslate"><span class="pre">erfc</span></code>, <code class="docutils literal notranslate"><span class="pre">t_lag</span></code> and <code class="docutils literal notranslate"><span class="pre">breakthrough</span></code> returns <strong>zero hits in executable code</strong>. The word “transient” appears twice, both times in docstrings as a caveat about what the model cannot do.</p></li>
-<li><p>All 26 solver call sites are <code class="docutils literal notranslate"><span class="pre">brentq</span></code> / <code class="docutils literal notranslate"><span class="pre">root_scalar</span></code> — <strong>root finders, not integrators</strong>. They solve algebraic flux-balance equations (“find the interface pressure at which flux in = flux out”), which is the definition of a steady state.</p></li>
+<li><p>There is no time integration anywhere: no <code class="docutils literal notranslate"><span class="pre">solve_ivp</span></code>, <code class="docutils literal notranslate"><span class="pre">odeint</span></code>, time stepping, <code class="docutils literal notranslate"><span class="pre">t_lag</span></code> or breakthrough time.</p></li>
+<li><p>Every solver call is a root finder (<code class="docutils literal notranslate"><span class="pre">brentq</span></code> / <code class="docutils literal notranslate"><span class="pre">root_scalar</span></code>) on an algebraic flux balance (“find the interface pressure, or the surface coverage, at which flux in = flux out”), which is the definition of a steady state.</p></li>
 </ul>
-<section id="beware-several-outputs-look-temporal-but-are-not">
-<h3>Beware: several outputs look temporal but are not<a class="headerlink" href="#beware-several-outputs-look-temporal-but-are-not" title="Link to this heading">¶</a></h3>
-<div class="table-wrapper colwidths-auto docutils container">
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Output</p></th>
-<th class="head"><p>What it actually counts</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">convergence_history</span></code></p></td>
-<td><p>root-solver iterations</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">iteration</span></code>, <code class="docutils literal notranslate"><span class="pre">iterations</span></code></p></td>
-<td><p>nonlinear-solve index</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">level4_iterations</span></code></p></td>
-<td><p><span class="math notranslate nohighlight">\(D_{eff}\)</span> self-consistency loop</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">max_iterations</span> <span class="pre">=</span> <span class="pre">15</span></code></p></td>
-<td><p>solver iteration cap</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">converged</span></code></p></td>
-<td><p>did the algebraic solve converge</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<p>Plotting <code class="docutils literal notranslate"><span class="pre">convergence_history</span></code> produces a settling curve, but its x-axis is solver iterations, not seconds. It carries no physical time information. Likewise <code class="docutils literal notranslate"><span class="pre">profiles['x']</span></code> is a <strong>spatial</strong> axis (0 → 1 mm), not time.</p>
-</section>
-<section id="steady-state-does-not-mean-zero-spatial-structure">
-<h3>Steady state does not mean zero spatial structure<a class="headerlink" href="#steady-state-does-not-mean-zero-spatial-structure" title="Link to this heading">¶</a></h3>
-<p>This distinction matters. The model is a genuine 1-D <strong>spatial</strong> model:</p>
+<p>The model is still a 1-D <strong>spatial</strong> model: the lattice concentration falls across each layer, and the interface pressure and surface coverage are solved for. What it does not have:</p>
 <div class="table-wrapper colwidths-auto docutils container">
 <table class="docutils align-default">
 <thead>
@@ -394,55 +375,68 @@
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(C_L\)</span> lattice concentration — <code class="docutils literal notranslate"><span class="pre">C_up</span></code>, <code class="docutils literal notranslate"><span class="pre">C_down</span></code>, <code class="docutils literal notranslate"><span class="pre">profiles['C']</span></code></p></td>
-<td><p>implemented</p></td>
-</tr>
-<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(C_T\)</span> trapped concentration, per trap population</p></td>
-<td><p>implemented</p></td>
-</tr>
-<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\theta(x)\)</span> trap occupancy profile</p></td>
-<td><p>implemented</p></td>
-</tr>
-<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(C_L(x)\)</span> spatial profile across the wall</p></td>
-<td><p>implemented</p></td>
-</tr>
 <tr class="row-even"><td><p><span class="math notranslate nohighlight">\(J\)</span>, <span class="math notranslate nohighlight">\(\Phi\)</span>, PRF, regime</p></td>
 <td><p>implemented</p></td>
 </tr>
-<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(D_{eff}\)</span> from grain boundaries + trapping</p></td>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(C_L\)</span> at each face, interface pressure, surface coverage <span class="math notranslate nohighlight">\(\theta\)</span></p></td>
 <td><p>implemented</p></td>
 </tr>
-<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\partial C/\partial t\)</span> — inventory history, filling transient</p></td>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(D_{metal}\)</span> with grain-boundary fast paths</p></td>
+<td><p>implemented</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(C_T\)</span>, trapped hydrogen; total inventory</p></td>
+<td><p><strong>not modelled</strong> — see below</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\partial C/\partial t\)</span>, <span class="math notranslate nohighlight">\(t_{lag}\)</span>, breakthrough, filling transient</p></td>
 <td><p><strong>absent</strong></p></td>
 </tr>
-<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\nabla\sigma_h\)</span> — stress-driven drift</p></td>
-<td><p><strong>absent</strong></p></td>
-</tr>
-<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(t_{lag}\)</span>, breakthrough time</p></td>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\nabla\sigma_h\)</span>, stress-driven drift</p></td>
 <td><p><strong>absent</strong></p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<p>At the default operating point the partition is:</p>
+<section id="why-hydrogen-trapping-is-not-in-the-model">
+<h3>Why hydrogen trapping is not in the model<a class="headerlink" href="#why-hydrogen-trapping-is-not-in-the-model" title="Link to this heading">¶</a></h3>
+<p>Hydrogen in an alloy sits either in ordinary interstitial lattice sites, where it is mobile, or in traps (dislocations, grain boundaries, vacancies, carbide interfaces), where it is held by a binding energy <span class="math notranslate nohighlight">\(E_b\)</span> and does not move. Only lattice hydrogen carries flux:</p>
 <div class="math-wrapper docutils container">
 <div class="math notranslate nohighlight">
 \[
-C_L = 12.33\ \mathrm{mol/m^3}, \qquad
-\sum_i C_{T,i} = 4.26\ \mathrm{mol/m^3}, \qquad
-C_{total} = 16.60\ \mathrm{mol/m^3}
+J = -D_L\,\frac{\partial C_L}{\partial x},
+\qquad
+\frac{\partial (C_L + C_T)}{\partial t} = -\frac{\partial J}{\partial x}.
 \]</div>
 </div>
-<p>so <strong>25.7 % of the hydrogen in the wall is trapped.</strong> Cross-check: the trapped fraction computed this way agrees with <code class="docutils literal notranslate"><span class="pre">mobile_fraction</span> <span class="pre">=</span> <span class="pre">0.7383</span></code> obtained independently from the <span class="math notranslate nohighlight">\(D_{eff}\)</span> route, to within 0.5 %.</p>
-<blockquote>
-<div><p>One correction worth recording. Although <span class="math notranslate nohighlight">\(D_{eff}\)</span> is evaluated at every grid point, the Oriani form as implemented, <span class="math notranslate nohighlight">\(D_{eff} = D_L/\left(1+\sum_i (N_{T,i}/N_L)e^{E_{b,i}/RT}\right)\)</span>, has <strong>no <span class="math notranslate nohighlight">\(C_L\)</span> dependence</strong> — only <span class="math notranslate nohighlight">\(N_T\)</span>, <span class="math notranslate nohighlight">\(E_b\)</span>, <span class="math notranslate nohighlight">\(N_L\)</span> and <span class="math notranslate nohighlight">\(T\)</span>. So <code class="docutils literal notranslate"><span class="pre">profiles['D']</span></code> comes out flat (2.069e-11 m²/s across the wall) while <code class="docutils literal notranslate"><span class="pre">profiles['theta']</span></code> varies. That is correct physics in the dilute-trap limit, but the docstring of <a class="reference external" href="https://github.com/Azeezakinyemi999/Continuum_H_permeation/blob/main/calculations/interface_solver.py"><code class="docutils literal notranslate"><span class="pre">solve_interface_pressure_defective_metal</span></code></a> claiming “<span class="math notranslate nohighlight">\(D_{eff}\)</span> depends on concentration” does not match the implementation.</p>
-</div></blockquote>
+<p>Traps add storage. If they are in local equilibrium with the lattice (Oriani), <span class="math notranslate nohighlight">\(C_T\)</span> is a function of <span class="math notranslate nohighlight">\(C_L\)</span> and the balance becomes a diffusion equation for <span class="math notranslate nohighlight">\(C_L\)</span> with an <strong>effective</strong> diffusivity</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[
+\frac{\partial C_L}{\partial t} = D_{eff}\,\frac{\partial^2 C_L}{\partial x^2},
+\qquad
+D_{eff} = \frac{D_L}{1 + \mathrm{d}C_T/\mathrm{d}C_L}.
+\]</div>
+</div>
+<p><span class="math notranslate nohighlight">\(D_{eff}\)</span> governs how fast the wall <em>fills</em>: the time lag <span class="math notranslate nohighlight">\(t_{lag} = L^2/6D_{eff}\)</span> and the build-up of inventory. At steady state, <span class="math notranslate nohighlight">\(\partial C/\partial t = 0\)</span>, the traps are full to their equilibrium occupancy and exchange no net hydrogen, and the flux is</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[
+J = \frac{D_L\,(C_{L,up} - C_{L,down})}{L}.
+\]</div>
+</div>
+<p>The same result holds with saturable traps, because <span class="math notranslate nohighlight">\(J = -D_{eff}\,\partial C_{total}/\partial x\)</span> integrated across the wall gives <span class="math notranslate nohighlight">\(J L = \int D_{eff}\,\mathrm{d}C_{total} = \int D_L\,\mathrm{d}C_L = D_L\,\Delta C_L\)</span>. It also holds for slow (McNabb–Foster) trapping, since once the profile stops changing the net trapping rate is zero. <strong>The steady-state permeation flux does not depend on trap density, binding energy or occupancy.</strong></p>
+<p>Until this was corrected, the code computed <span class="math notranslate nohighlight">\(J = D_{eff}\,\Delta C_L/L\)</span>, pairing the trap-reduced <span class="math notranslate nohighlight">\(D_{eff}\)</span> with the <em>lattice</em> concentrations. That counts trapping twice. At the 316L default point it lowered the Level 5 flux by about 26 % (4.30 → 3.18 µmol m⁻² s⁻¹), and at the top of the sensitivity range for vacancy density it lowered the bare-metal flux by up to 35×. It also gave the trap inputs a spurious place among the sensitivity rankings.</p>
+<p>Trapping was therefore removed, not switched off. It is still the right physics for <strong>inventory</strong> and <strong>time lag</strong>, which matter for hydrogen embrittlement and tritium accounting. Those are accumulation questions (§1) and outside this project’s scope. If they are taken up, trapping belongs in a separate step that takes the steady <span class="math notranslate nohighlight">\(C_L(x)\)</span> profile from this model and computes <span class="math notranslate nohighlight">\(C_T(x)\)</span>, the inventory and <span class="math notranslate nohighlight">\(t_{lag}\)</span>. It does not belong in the flux.</p>
+<p><strong>Two caveats.</strong></p>
+<ul class="simple">
+<li><p>Grain boundaries are both traps and fast paths. The fast-path part does change the steady flux; it stayed in the model as the Level 4 grain-boundary enhancement until Levels 4 and 5 were removed in December 2026 (the last release with them is v1.4.0). The metal is now a perfect lattice at every level.</p></li>
+<li><p>The diffusivity <em>data</em> can carry trapping. A diffusivity measured from a permeation time lag in a trap-rich specimen is an apparent <span class="math notranslate nohighlight">\(D_{eff}\)</span>, and a solubility computed as <span class="math notranslate nohighlight">\(\Phi/D_{app}\)</span> is an apparent total solubility. Their product, the permeability <span class="math notranslate nohighlight">\(\Phi\)</span>, is still right, so Levels 1–3 are unaffected. The Level 6 surface coupling, however, uses <span class="math notranslate nohighlight">\(D\)</span> and <span class="math notranslate nohighlight">\(K_s\)</span> separately and should be given lattice values.</p></li>
+</ul>
 </section>
 </section>
 <hr class="docutils" />
 <section id="the-argument-at-steady-state-time-is-not-needed">
 <h2>3. The argument: at steady state, time is not needed<a class="headerlink" href="#the-argument-at-steady-state-time-is-not-needed" title="Link to this heading">¶</a></h2>
-<p>The claim to test is whether the wall actually <em>is</em> at steady state for the duration that matters. Four characteristic times govern this.</p>
+<p>The claim to test is whether the wall actually <em>is</em> at steady state for the duration that matters. Three characteristic times govern this.</p>
 <p><strong>Diffusion lag</strong> — how long a concentration gradient takes to establish across a layer:</p>
 <div class="math-wrapper docutils container">
 <div class="math notranslate nohighlight">
@@ -450,14 +444,14 @@ C_{total} = 16.60\ \mathrm{mol/m^3}
 t_{\text{lag}} = \frac{L^{2}}{6D}
 \]</div>
 </div>
-<p><strong>Inventory fill time</strong> — how long the steady flux takes to deposit the stored hydrogen:</p>
+<p><strong>Lattice fill time</strong> — how long the steady flux takes to deposit the mobile hydrogen in the metal:</p>
 <div class="math-wrapper docutils container">
 <div class="math notranslate nohighlight">
 \[
-t_{\text{fill}} = \frac{C \cdot L}{J}
+t_{\text{fill}} = \frac{\bar{C}_L \cdot L}{J}
 \]</div>
 </div>
-<p>Evaluated at the default operating point, with <span class="math notranslate nohighlight">\(J = 3.197\times10^{-6}\)</span> mol m⁻² s⁻¹:</p>
+<p>Evaluated at the default operating point, with <span class="math notranslate nohighlight">\(J = 4.30\times10^{-6}\)</span> mol m⁻² s⁻¹:</p>
 <div class="table-wrapper colwidths-auto docutils container">
 <table class="docutils align-default">
 <thead>
@@ -469,27 +463,24 @@ t_{\text{fill}} = \frac{C \cdot L}{J}
 <tbody>
 <tr class="row-even"><td><p>Oxide diffusion lag</p></td>
 <td><p><span class="math notranslate nohighlight">\(L_{ox}^2/6D_{ox}\)</span></p></td>
-<td><p>28 s</p></td>
+<td><p>3.3 h</p></td>
 </tr>
 <tr class="row-odd"><td><p>Metal diffusion lag</p></td>
-<td><p><span class="math notranslate nohighlight">\(L_m^2/6D_{eff}\)</span></p></td>
-<td><p>16 min</p></td>
+<td><p><span class="math notranslate nohighlight">\(L_m^2/6D_{metal}\)</span></p></td>
+<td><p>12 min</p></td>
 </tr>
-<tr class="row-even"><td><p>Fill trap inventory</p></td>
-<td><p><span class="math notranslate nohighlight">\(\sum C_T \cdot L_m / J\)</span></p></td>
-<td><p>22 min</p></td>
+<tr class="row-even"><td><p>Fill lattice inventory</p></td>
+<td><p><span class="math notranslate nohighlight">\(\bar{C}_L \cdot L_m / J\)</span></p></td>
+<td><p>35 min</p></td>
 </tr>
-<tr class="row-odd"><td><p>Fill lattice inventory</p></td>
-<td><p><span class="math notranslate nohighlight">\(\bar{C_L} \cdot L_m / J\)</span></p></td>
-<td><p>32 min</p></td>
-</tr>
-<tr class="row-even"><td><p><strong>Time to reach steady state</strong></p></td>
+<tr class="row-odd"><td><p><strong>Time to reach steady state</strong></p></td>
 <td><p>max of the above</p></td>
-<td><p><strong>≈ 32 min</strong></p></td>
+<td><p><strong>≈ 3.3 h</strong></p></td>
 </tr>
 </tbody>
 </table>
 </div>
+<p>These are lower bounds. Traps slow the filling: the metal lag uses <span class="math notranslate nohighlight">\(D_{eff} \le D_L\)</span>, and the traps must be filled too. With the trap densities previously configured, that lengthened the metal terms by about a third, which is still far below the oxide lag.</p>
 <p>Compared against operating duration:</p>
 <div class="table-wrapper colwidths-auto docutils container">
 <table class="docutils align-default">
@@ -500,48 +491,30 @@ t_{\text{fill}} = \frac{C \cdot L}{J}
 </thead>
 <tbody>
 <tr class="row-even"><td><p>1 day</p></td>
-<td><p>2.2 %</p></td>
+<td><p>14 %</p></td>
 </tr>
 <tr class="row-odd"><td><p>1 year</p></td>
-<td><p>0.0061 %</p></td>
+<td><p>0.04 %</p></td>
 </tr>
 <tr class="row-even"><td><p>40-year design life</p></td>
-<td><p><strong>0.00015 %</strong></p></td>
+<td><p><strong>0.001 %</strong></p></td>
 </tr>
 </tbody>
 </table>
 </div>
 <p><strong>The system is at steady state for essentially all of its life.</strong> A steady-state model is therefore the <em>correct</em> model here, not an approximation requiring apology.</p>
-<section id="this-also-disposes-of-the-accumulation-question">
-<h3>This also disposes of the accumulation question<a class="headerlink" href="#this-also-disposes-of-the-accumulation-question" title="Link to this heading">¶</a></h3>
-<p>At steady state, <span class="math notranslate nohighlight">\(J\)</span> and <span class="math notranslate nohighlight">\(C\)</span> are constant in time, so the integrals collapse to multiplications:</p>
-<div class="math-wrapper docutils container">
-<div class="math notranslate nohighlight">
-\[
-\text{inventory} = \left(C_L + \sum_i C_{T,i}\right) \times \text{volume}
-\]</div>
-</div>
-<div class="math-wrapper docutils container">
-<div class="math notranslate nohighlight">
-\[
-\text{cumulative throughput} = J \times A \times t
-\]</div>
-</div>
-<p>Every term on the right already exists. Total trapped inventory is <span class="math notranslate nohighlight">\(4.26\ \mathrm{mol/m^3} \times 1\ \mathrm{mm} = 4.3\ \mathrm{mmol/m^2}\)</span> — obtainable today, with no new code and no time integration.</p>
-</section>
+<p>Cumulative throughput is then simply <span class="math notranslate nohighlight">\(J \times A \times t\)</span>.</p>
 </section>
 <hr class="docutils" />
-<section id="the-two-conditions-that-would-break-the-argument">
-<h2>4. The two conditions that would break the argument<a class="headerlink" href="#the-two-conditions-that-would-break-the-argument" title="Link to this heading">¶</a></h2>
-<p>Both are checkable with what exists.</p>
-<p><strong>Condition 1 — a duty cycle shorter than ~30 min.</strong> Start–stop cycling, thermal transients or pressure pulses on that timescale mean the wall never reaches steady state, and a steady-state flux would then over- or under-predict. For continuous high-temperature operation this does not apply.</p>
-<p><strong>Condition 2 — lower temperature, or a much thicker wall.</strong> Both lag terms scale as <span class="math notranslate nohighlight">\(L^2/D\)</span>, and <span class="math notranslate nohighlight">\(D\)</span> is Arrhenius. Dropping from 873 K to 573 K reduces <span class="math notranslate nohighlight">\(D_{eff}\)</span> by roughly two orders of magnitude, pushing the metal lag from 16 min toward a day or more. At the bottom of the configured <code class="docutils literal notranslate"><span class="pre">T_range</span></code> (623 K) the transient stops being negligible.</p>
-<p><strong>Recommendation:</strong> run the timescale calculation at the coldest and thickest condition of interest rather than assuming the 873 K result generalises. The deliverable is not the assumption but the number attached to it — <em>“the transient is 0.0002 % of design life at 873 K”</em> is a far stronger statement in a paper than <em>“steady state is assumed.”</em></p>
+<section id="the-conditions-that-would-break-the-argument">
+<h2>4. The conditions that would break the argument<a class="headerlink" href="#the-conditions-that-would-break-the-argument" title="Link to this heading">¶</a></h2>
+<p><strong>Condition 1 — a duty cycle shorter than a few hours.</strong> Start–stop cycling, thermal transients or pressure pulses on that timescale mean the wall never reaches steady state, and a steady-state flux would then over- or under-predict. For continuous high-temperature operation this does not apply.</p>
+<p><strong>Condition 2 — lower temperature, a thicker wall or coating, or heavy trapping.</strong> Every lag term scales as <span class="math notranslate nohighlight">\(L^2/D\)</span>, and <span class="math notranslate nohighlight">\(D\)</span> is Arrhenius. Dropping from 873 K to 573 K reduces the diffusivities by roughly two orders of magnitude, pushing the lag from hours toward weeks. Strong, dense traps lengthen the metal lag by the factor <span class="math notranslate nohighlight">\(1 + \mathrm{d}C_T/\mathrm{d}C_L\)</span>.</p>
+<p><strong>Recommendation:</strong> run the timescale calculation at the coldest and thickest condition of interest rather than assuming the 873 K result generalises. The deliverable is not the assumption but the number attached to it — <em>“the transient is 0.001 % of design life at 873 K”</em> is a far stronger statement in a paper than <em>“steady state is assumed.”</em></p>
 </section>
 <hr class="docutils" />
-<section id="when-a-time-axis-would-still-be-worth-adding">
-<h2>5. When a time axis would still be worth adding<a class="headerlink" href="#when-a-time-axis-would-still-be-worth-adding" title="Link to this heading">¶</a></h2>
-<p>Only for <strong>validation</strong>, not for the physics.</p>
+<section id="when-a-time-axis-would-be-worth-adding">
+<h2>5. When a time axis would be worth adding<a class="headerlink" href="#when-a-time-axis-would-be-worth-adding" title="Link to this heading">¶</a></h2>
 <div class="table-wrapper colwidths-auto docutils container">
 <table class="docutils align-default">
 <thead>
@@ -550,16 +523,16 @@ t_{\text{fill}} = \frac{C \cdot L}{J}
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>Flux, permeability, PRF, regime, inventory</p></td>
+<tr class="row-even"><td><p>Flux, permeability, PRF, regime</p></td>
 <td><p><strong>Nothing</strong> — already steady state, already correct</p></td>
 </tr>
-<tr class="row-odd"><td><p>Validate the trapping block against TDS</p></td>
-<td><p><strong>Nothing</strong> — needs <code class="docutils literal notranslate"><span class="pre">reduction_factor</span></code>, which exists</p></td>
+<tr class="row-odd"><td><p>Hydrogen inventory (lattice + trapped)</p></td>
+<td><p>Post-processing of the steady <span class="math notranslate nohighlight">\(C_L(x)\)</span> with a trap model — no time axis, but trap data</p></td>
 </tr>
 <tr class="row-even"><td><p>Predict <span class="math notranslate nohighlight">\(t_{lag}\)</span>, breakthrough, transient curves</p></td>
-<td><p>Transient 1-D: add <span class="math notranslate nohighlight">\(\partial C/\partial t\)</span> to the existing spatial grid</p></td>
+<td><p>Transient 1-D: <span class="math notranslate nohighlight">\(\partial C_L/\partial t = \partial_x(D_{eff}\,\partial_x C_L)\)</span> on the spatial grid</p></td>
 </tr>
-<tr class="row-odd"><td><p>Total H inventory over service life</p></td>
+<tr class="row-odd"><td><p>Inventory build-up over service life</p></td>
 <td><p>Transient + trap state variable</p></td>
 </tr>
 <tr class="row-even"><td><p>Crack-tip <span class="math notranslate nohighlight">\(C_{max}\)</span> → embrittlement index</p></td>
@@ -568,14 +541,7 @@ t_{\text{fill}} = \frac{C \cdot L}{J}
 </tbody>
 </table>
 </div>
-<p>The transient 1-D option is a convenience for comparing against measured permeation curves — it would let the model produce <span class="math notranslate nohighlight">\(D_{app}\)</span> the way an experimentalist does, from a lag time:</p>
-<div class="math-wrapper docutils container">
-<div class="math notranslate nohighlight">
-\[
-\frac{\partial C}{\partial t} = \frac{\partial}{\partial x}\left(D_{eff}\frac{\partial C}{\partial x}\right)
-\]</div>
-</div>
-<p>It is a modest extension, because the spatial grid, the boundary conditions and <span class="math notranslate nohighlight">\(D_{eff}\)</span> all already exist; only a time loop is added. It would <strong>not change a single steady-state prediction.</strong></p>
+<p>The transient 1-D option is a convenience for comparing against measured permeation curves. It would let the model produce <span class="math notranslate nohighlight">\(D_{app}\)</span> the way an experimentalist does, from a lag time, and it is where a trap model would first be needed. It would <strong>not change a single steady-state prediction.</strong></p>
 <p>The full accumulation model is a different scope entirely. The stress-driven drift term</p>
 <div class="math-wrapper docutils container">
 <div class="math notranslate nohighlight">
@@ -589,10 +555,10 @@ t_{\text{fill}} = \frac{C \cdot L}{J}
 <hr class="docutils" />
 <section id="bottom-line">
 <h2>6. Bottom line<a class="headerlink" href="#bottom-line" title="Link to this heading">¶</a></h2>
-<p>For the questions this model is built to answer — steady permeation flux, effective permeability, barrier effectiveness, rate-limiting regime, and hydrogen inventory — <strong>time is not needed, and adding it would not change any answer.</strong></p>
+<p>For the questions this model is built to answer — steady permeation flux, effective permeability, barrier effectiveness and rate-limiting regime — <strong>time is not needed, trapping does not enter, and adding either would not change any answer.</strong></p>
 <p>The honest way to state this in writing is not “steady state is assumed” but:</p>
 <blockquote>
-<div><p>The wall reaches steady state in approximately 32 minutes at 873 K, which is <span class="math notranslate nohighlight">\(1.5\times10^{-6}\)</span> of the 40-year design life. A steady-state formulation is therefore exact to within the accuracy of every other input.</p>
+<div><p>The wall reaches steady state in about 3 hours at 873 K, which is <span class="math notranslate nohighlight">\(10^{-5}\)</span> of the 40-year design life. A steady-state formulation is therefore exact to within the accuracy of every other input, and at steady state hydrogen trapping does not affect the permeation flux.</p>
 </div></blockquote>
 </section>
 </section>
@@ -652,19 +618,15 @@ t_{\text{fill}} = \frac{C \cdot L}{J}
         <div class="toc-tree-container">
           <div class="toc-tree">
             <ul>
-<li><a class="reference internal" href="#">Steady State, Transients, and the Accumulation Model</a><ul>
+<li><a class="reference internal" href="#">Steady State, Transients, and Why Trapping Is Not in the Model</a><ul>
 <li><a class="reference internal" href="#the-three-model-classes">1. The three model classes</a></li>
 <li><a class="reference internal" href="#what-the-model-has-today">2. What the model has today</a><ul>
-<li><a class="reference internal" href="#beware-several-outputs-look-temporal-but-are-not">Beware: several outputs look temporal but are not</a></li>
-<li><a class="reference internal" href="#steady-state-does-not-mean-zero-spatial-structure">Steady state does not mean zero spatial structure</a></li>
+<li><a class="reference internal" href="#why-hydrogen-trapping-is-not-in-the-model">Why hydrogen trapping is not in the model</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#the-argument-at-steady-state-time-is-not-needed">3. The argument: at steady state, time is not needed</a><ul>
-<li><a class="reference internal" href="#this-also-disposes-of-the-accumulation-question">This also disposes of the accumulation question</a></li>
-</ul>
-</li>
-<li><a class="reference internal" href="#the-two-conditions-that-would-break-the-argument">4. The two conditions that would break the argument</a></li>
-<li><a class="reference internal" href="#when-a-time-axis-would-still-be-worth-adding">5. When a time axis would still be worth adding</a></li>
+<li><a class="reference internal" href="#the-argument-at-steady-state-time-is-not-needed">3. The argument: at steady state, time is not needed</a></li>
+<li><a class="reference internal" href="#the-conditions-that-would-break-the-argument">4. The conditions that would break the argument</a></li>
+<li><a class="reference internal" href="#when-a-time-axis-would-be-worth-adding">5. When a time axis would be worth adding</a></li>
 <li><a class="reference internal" href="#bottom-line">6. Bottom line</a></li>
 </ul>
 </li>
@@ -677,7 +639,7 @@ t_{\text{fill}} = \frac{C \cdot L}{J}
       
     </aside>
   </div>
-</div><script src="_static/documentation_options.js?v=fc837d61"></script>
+</div><script src="_static/documentation_options.js?v=51b770b3"></script>
     <script src="_static/doctools.js?v=9a2dae69"></script>
     <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="_static/scripts/furo.js?v=46bd48cc"></script>

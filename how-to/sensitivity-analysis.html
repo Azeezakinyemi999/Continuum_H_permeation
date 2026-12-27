@@ -3,10 +3,10 @@
   <head><meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
-<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="Hydrogen Permeation Model — Offline Analysis Environment" href="../CONTAINER.html"><link rel="prev" title="How to switch material study" href="switch-study.html">
+<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="How to read the parameter sweeps" href="parameter-sweeps.html"><link rel="prev" title="How to choose a study, or add one" href="switch-study.html">
 
     <!-- Generated with Sphinx 7.4.7 and Furo 2025.12.19 -->
-        <title>How to run a regime-stratified sensitivity analysis - Hierarchical Hydrogen Permeation Model 1.1.0</title>
+        <title>How to run a regime-stratified sensitivity analysis - Hierarchical Hydrogen Permeation Model 2.0.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
@@ -161,7 +161,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">Hierarchical Hydrogen Permeation Model 1.1.0</div></a>
+      <a href="../index.html"><div class="brand">Hierarchical Hydrogen Permeation Model 2.0.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -182,7 +182,7 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
   
-  <span class="sidebar-brand-text">Hierarchical Hydrogen Permeation Model 1.1.0</span>
+  <span class="sidebar-brand-text">Hierarchical Hydrogen Permeation Model 2.0.0</span>
   
 </a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -197,26 +197,38 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">How-to</span></p>
 <ul class="current">
-<li class="toctree-l1"><a class="reference internal" href="switch-study.html">How to switch material study</a></li>
+<li class="toctree-l1"><a class="reference internal" href="switch-study.html">How to choose a study, or add one</a></li>
 <li class="toctree-l1 current current-page"><a class="current reference internal" href="#">How to run a regime-stratified sensitivity analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="parameter-sweeps.html">How to read the parameter sweeps</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../CONTAINER.html">Hydrogen Permeation Model — Offline Analysis Environment</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Part II — Theory</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../theory/two-models.html">Two models, not six levels</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../theory/two-models.html">Two models of four levels each</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../theory/foundations.html">Foundations: chemical potential and the driving force</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../theory/equilibrium-models.html">Equilibrium models: Sieverts, Henry and Langmuir</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../STEADY_STATE.html">Steady State, Transients, and the Accumulation Model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../STEADY_STATE.html">Steady State, Transients, and Why Trapping Is Not in the Model</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../theory/equations.html">Equation catalogue</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../surface_subsurface/THEORY.html">0. What this note is for</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../surface_subsurface/THEORY.html#notation-and-counting">1. Notation and counting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../surface_subsurface/THEORY.html#the-four-surface-steps">2. The four surface steps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../surface_subsurface/THEORY.html#equilibrium-the-four-steps-separate-exactly">3. Equilibrium: the four steps separate exactly</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../surface_subsurface/THEORY.html#steady-state-with-permeation-when-the-separation-holds">4. Steady state with permeation: when the separation holds</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../surface_subsurface/THEORY.html#one-equation-for-all-three-descriptions">5. One equation for all three descriptions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../surface_subsurface/THEORY.html#what-the-continuum-model-does-today">6. What the continuum model does today</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../surface_subsurface/THEORY.html#adding-a-kinetic-absorption-step">7. Adding a kinetic absorption step</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../surface_subsurface/THEORY.html#conditions-for-the-transfer-to-be-valid">8. Conditions for the transfer to be valid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../surface_subsurface/THEORY.html#validating-the-assumptions">9. Validating the assumptions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../surface_subsurface/THEORY.html#a-separate-module-that-calls-the-existing-code">10. A separate module that calls the existing code</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../surface_subsurface/THEORY.html#appendix-a-checks-already-run">Appendix A. Checks already run</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Part III — The levels</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../theory/level1-metal.html">Level 1 — the perfect metal</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../theory/level2-oxide.html">Level 2 — the oxide layer</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../theory/level3-defective-oxide.html">Level 3 — the defective oxide</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../theory/level4-microstructure.html">Level 4 — metal microstructure</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../theory/level5-full-system.html">Level 5 — the full system</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../theory/level6-surface-kinetics.html">Level 6 — surface kinetics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../theory/two-sided-wall.html">The two-sided wall</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Cross-cutting</span></p>
 <ul>
@@ -238,6 +250,7 @@
 <p class="caption" role="heading"><span class="caption-text">Part V — Practical</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../practical.html">Practical</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../figures-and-style.html">Figures and style</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../appendices.html">Appendices</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Reference</span></p>
@@ -251,21 +264,20 @@
 <li class="toctree-l2"><a class="reference internal" href="../api/oxide_permeation.html"><code class="docutils literal notranslate"><span class="pre">oxide_permeation</span></code> — Levels 2-3: molecular transport through the oxide</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../api/interface_solver.html"><code class="docutils literal notranslate"><span class="pre">interface_solver</span></code> — the oxide/metal interface pressure solve</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../api/parallel_oxide_defect_paths.html"><code class="docutils literal notranslate"><span class="pre">parallel_oxide_defect_paths</span></code> — Level 3: defective oxide, parallel paths</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../api/defective_metal.html"><code class="docutils literal notranslate"><span class="pre">defective_metal</span></code> — Level 4: grain boundaries and trapping</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../api/surface_kinetics.html"><code class="docutils literal notranslate"><span class="pre">surface_kinetics</span></code> — Level 6: dissociation kinetics and Langmuir coverage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/two_sided.html"><code class="docutils literal notranslate"><span class="pre">two_sided</span></code> — an oxide on each face, a gas on each side</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../api/classify_regime.html"><code class="docutils literal notranslate"><span class="pre">classify_regime</span></code> — hierarchical regime classification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/wall_labels.html"><code class="docutils literal notranslate"><span class="pre">wall_labels</span></code> — dominant path and limiting step</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../api/sensitivity.html"><code class="docutils literal notranslate"><span class="pre">sensitivity</span></code> — regime-stratified sensitivity analysis</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../api/figures.html"><code class="docutils literal notranslate"><span class="pre">figures</span></code> — where a notebook’s figures go</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/plotting.html"><code class="docutils literal notranslate"><span class="pre">plotting</span></code> — the one plotting style</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/two_sided_figures.html"><code class="docutils literal notranslate"><span class="pre">two_sided_figures</span></code> — the figures of the two-sided wall</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/report_figures.html"><code class="docutils literal notranslate"><span class="pre">report_figures</span></code> — the report’s figure types</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../api/config.html"><code class="docutils literal notranslate"><span class="pre">config</span></code> — study selection</a></li>
 </ul>
 </li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Validation and release</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../TRAPPING_VALIDATION.html">Validating the Trapping Block Against TDS</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../TRAPPING_VALIDATION.html#appendix-a-symbols">Appendix A — Symbols</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../TRAPPING_VALIDATION.html#appendix-b-equation-reference">Appendix B — Equation reference</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../TRAPPING_VALIDATION.html#appendix-c-where-each-quantity-lives">Appendix C — Where each quantity lives</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../PACKAGING_1.0.0.html">Packaging decisions — <code class="docutils literal notranslate"><span class="pre">hydrogen-model:1.0.0</span></code> offline container</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../references.html">References</a></li>
 </ul>
@@ -313,7 +325,7 @@
 <p>A sensitivity analysis asks: if each input is wiggled, how much does the output
 wiggle? Which parameters actually matter?</p>
 <p>The twist here is that <strong>the answer depends on which regime the system is in</strong>.
-The wall is three resistances in series:</p>
+Under <code class="docutils literal notranslate"><span class="pre">L3L6</span></code> the intact wall is three resistances in series:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>   gas ──[ R_surface ]──[ R_oxide ]──[ R_metal ]──&gt; downstream
           dissociation     oxide        metal
                          diffusion    diffusion
@@ -321,7 +333,9 @@ The wall is three resistances in series:</p>
 </div>
 <p>Whichever is largest is the bottleneck, and that is the regime. Surface-kinetics
 parameters matter in the surface regime; metal-transport parameters matter in the
-metal regime. A conventional SA averages over all regimes and reports a blend
+metal regime. Level 3 has no surface step, but its oxide defects add a third way
+through: hydrogen that bypasses the intact oxide through pinholes, cracks and oxide
+grain boundaries. When that bypass carries the largest share, the regime is <code class="docutils literal notranslate"><span class="pre">defect</span></code>. A conventional SA averages over all regimes and reports a blend
 that describes none of them. This pipeline computes sensitivity <strong>separately
 within each regime</strong>.</p>
 <div class="table-wrapper colwidths-auto docutils container">
@@ -332,10 +346,10 @@ within each regime</strong>.</p>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>L5L6</p></td>
+<tr class="row-even"><td><p>L3L6</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">surface</span></code>, <code class="docutils literal notranslate"><span class="pre">oxide</span></code>, <code class="docutils literal notranslate"><span class="pre">metal</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>L5 (no surface kinetics)</p></td>
+<tr class="row-odd"><td><p>L3 (no surface kinetics)</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">oxide</span></code>, <code class="docutils literal notranslate"><span class="pre">metal</span></code>, <code class="docutils literal notranslate"><span class="pre">defect</span></code></p></td>
 </tr>
 </tbody>
@@ -348,14 +362,16 @@ within each regime</strong>.</p>
   ┌──────────────────────────────────────────────────────┐
   │  LHS draw from the preset&#39;s ranges                   │
   │        ↓                                             │
-  │  run the model (calculate_full_model_flux_L346_v2)   │
+  │  run the model (level3L6_model_wrapper, or           │
+  │                 level3_model_wrapper)                │
   │        ↓                                             │
-  │  label the regime  (assign_regime: argmax of the     │
-  │                     flux-weighted fractions)         │
+  │  label the regime  (assign_regime, or                │
+  │                     assign_regime_L3: argmax of      │
+  │                     the resistance fractions)        │
   │        ↓                                             │
   │  keep the row only if label == target regime         │
   └──────────────────────────────────────────────────────┘
-        ↓  three clusters: metal / surface / oxide
+        ↓  three clusters: metal / surface / oxide  (L3: metal / oxide / defect)
 STAGE 2 — given-data SA (PAWN + Borgonovo δ) on each cluster
         ↓
 STAGE 3 — compare regimes side by side
@@ -365,16 +381,25 @@ STAGE 3 — compare regimes side by side
 <p class="admonition-title">Important</p>
 <p><strong>Regime labelling is not a stage that runs first.</strong> It is one line invoked once
 per draw, immediately after that draw’s model run, nested inside Stage 1’s loop.
-It cannot run earlier: labelling needs the flux-weighted resistance fractions,
-which exist only after a model run, which exists only after a parameter draw.</p>
+It cannot run earlier: labelling needs the resistance fractions, which exist only
+after a model run, which exists only after a parameter draw.</p>
 </div>
 <section id="why-the-sampling-has-to-be-aimed">
 <h3>Why the sampling has to be aimed<a class="headerlink" href="#why-the-sampling-has-to-be-aimed" title="Link to this heading">¶</a></h3>
-<p>Uniform random sampling almost never lands in the surface-limited regime — <strong>0
-hits in 1500 random runs</strong>. Without targeting there is simply no surface cluster
-to analyse. Each regime therefore gets a <em>preset</em>: a set of parameter ranges
-biased toward producing that regime, with every draw still labelled and filtered
-on its actual computed regime, so no row is assumed into its cluster.</p>
+<p>An untargeted draw over the default ranges reaches every regime, but unevenly. In
+1500 Latin-hypercube draws (seed 42, temperature drawn over 573–1273 K) <code class="docutils literal notranslate"><span class="pre">L3L6</span></code>
+lands surface / oxide / metal at 47 / 28 / 25%, and Level 3 lands defect / oxide /
+metal at 56 / 25 / 19%. The shares move with temperature, so a scan sized for one
+regime over- or under-fills the others.</p>
+<p>Each regime therefore gets a <em>preset</em>: a set of parameter ranges biased toward
+producing that regime, with every draw still labelled and filtered on its actual
+computed regime, so no row is assumed into its cluster. The surface, oxide and
+defect presets do concentrate their draws: in 250-draw probes at 773, 1073 and
+1273 K (seed 42) they land in their own regime 86–97% (<code class="docutils literal notranslate"><span class="pre">L3L6</span></code> surface and oxide),
+29–54% (Level 3 oxide) and 91–100% (Level 3 defect) of the time. The metal preset
+is the full default range in both models, so its yield is just the untargeted
+share: 26–31% under <code class="docutils literal notranslate"><span class="pre">L3L6</span></code> and 14–33% under Level 3. Phase 1 prints these probe
+yields on every run; read them there rather than from this page.</p>
 </section>
 <section id="why-not-morris-or-sobol">
 <h3>Why not Morris or Sobol<a class="headerlink" href="#why-not-morris-or-sobol" title="Link to this heading">¶</a></h3>
@@ -414,12 +439,15 @@ and no pairwise interaction terms.</p>
 exactly what a regime-filtered cluster is.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p><strong>Flux is analysed as log₁₀(flux).</strong> Flux spans roughly ten orders of magnitude,
-and density-based estimators get hijacked by a few enormous values — δ came out
+<p><strong>Flux is analysed as log₁₀(flux).</strong> Flux spans many orders of magnitude (19
+decades across 1500 untargeted <code class="docutils literal notranslate"><span class="pre">L3L6</span></code> draws, 18 under Level 3), and density-based estimators get hijacked by a few enormous values — δ came out
 as 46 and −93389 in early runs, impossible for an index defined on [0,1]. Taking
 the logarithm asks what controls the <em>order of magnitude</em> of flux, which is the
-question worth answering anyway. <code class="docutils literal notranslate"><span class="pre">theta</span></code> is already on [0,1] and stays linear.
-Controlled by <code class="docutils literal notranslate"><span class="pre">LOG_METRICS_DEFAULT</span></code>, currently <code class="docutils literal notranslate"><span class="pre">('flux',</span> <span class="pre">'permeability')</span></code>.</p>
+question worth answering anyway. <code class="docutils literal notranslate"><span class="pre">theta</span></code> is bounded but spans decades too, so it is
+analysed as <code class="docutils literal notranslate"><span class="pre">log10(theta</span> <span class="pre">/</span> <span class="pre">(1</span> <span class="pre">-</span> <span class="pre">theta))</span></code>. Controlled by <code class="docutils literal notranslate"><span class="pre">LOG_METRICS_DEFAULT</span></code>, currently
+<code class="docutils literal notranslate"><span class="pre">('flux',</span> <span class="pre">'permeability')</span></code>, and <code class="docutils literal notranslate"><span class="pre">LOGIT_METRICS_DEFAULT</span></code>, currently <code class="docutils literal notranslate"><span class="pre">('theta',)</span></code>. Level 3
+has no <code class="docutils literal notranslate"><span class="pre">theta</span></code>; its metrics are <code class="docutils literal notranslate"><span class="pre">REGIME_SA_METRICS_L3</span></code> = <code class="docutils literal notranslate"><span class="pre">flux</span></code>, <code class="docutils literal notranslate"><span class="pre">permeability</span></code>, <code class="docutils literal notranslate"><span class="pre">PRF</span></code>,
+all three taken as logarithms (<code class="docutils literal notranslate"><span class="pre">LOG_METRICS_L3</span></code>).</p>
 </div>
 </section>
 <section id="sizing-the-draws">
@@ -427,7 +455,7 @@ Controlled by <code class="docutils literal notranslate"><span class="pre">LOG_M
 <p>Cluster size is chosen adaptively rather than fixed. <code class="docutils literal notranslate"><span class="pre">size_draws_for_target</span></code>
 runs a short probe (<code class="docutils literal notranslate"><span class="pre">probe_n=250</span></code>) per preset to measure its yield — what
 fraction of draws actually land in the target regime — then scales up to reach
-<code class="docutils literal notranslate"><span class="pre">target_cluster=1500</span></code> rows, with a <code class="docutils literal notranslate"><span class="pre">safety=1.15</span></code> margin and an <code class="docutils literal notranslate"><span class="pre">n_max=200000</span></code>
+<code class="docutils literal notranslate"><span class="pre">target_cluster=5000</span></code> rows (<code class="docutils literal notranslate"><span class="pre">TARGET_CLUSTER_SIZE</span></code>), with a <code class="docutils literal notranslate"><span class="pre">safety=1.15</span></code> margin and an <code class="docutils literal notranslate"><span class="pre">n_max=200000</span></code>
 cap. <code class="docutils literal notranslate"><span class="pre">run_targeted_regime_scans(N_per_regime=None)</span></code> invokes this automatically
 and enforces <code class="docutils literal notranslate"><span class="pre">min_cluster=300</span></code>.</p>
 <div class="admonition note">
@@ -448,8 +476,15 @@ parameter</strong> the model never sees and treat its index as the noise floor. 
 scoring appreciably above the dummy are resolved as sensitive; the rest are not
 resolved.</p>
 <p><code class="docutils literal notranslate"><span class="pre">givendata_sensitivity_by_regime(...,</span> <span class="pre">n_dummy=N)</span></code> implements this, reporting
-<code class="docutils literal notranslate"><span class="pre">floor</span></code> and <code class="docutils literal notranslate"><span class="pre">delta_over_floor</span></code>. Because <code class="docutils literal notranslate"><span class="pre">floor</span> <span class="pre">=</span> <span class="pre">max(dummy</span> <span class="pre">indices)</span></code>, it is an
-order statistic over <code class="docutils literal notranslate"><span class="pre">n_dummy</span></code> samples.</p>
+<code class="docutils literal notranslate"><span class="pre">floor</span></code> / <code class="docutils literal notranslate"><span class="pre">delta_over_floor</span></code> for δ and <code class="docutils literal notranslate"><span class="pre">floor_pawn</span></code> / <code class="docutils literal notranslate"><span class="pre">pawn_over_floor</span></code> for PAWN.
+Because each floor is the maximum over the dummies, it is an order statistic over
+<code class="docutils literal notranslate"><span class="pre">n_dummy</span></code> samples and rises with <code class="docutils literal notranslate"><span class="pre">n_dummy</span></code>; the default and both notebooks use 20,
+so floors compare between runs.</p>
+<p>The two floors behave differently with cluster size. On a synthetic test δ’s floor
+went 0.13, 0.08, 0.08, 0.07 at n = 500, 1500, 3000, 6000 — its kernel-density bias
+does not shrink — while PAWN’s went 0.13, 0.075, 0.05, 0.036, roughly as <span class="math notranslate nohighlight">\(1/\sqrt{n}\)</span>.
+So δ cannot resolve an effect much below 0.07 however large the cluster, and at the
+5000-row clusters used here PAWN is the more discriminating of the two.</p>
 </section>
 <section id="below-the-floor-does-not-mean-no-physical-effect">
 <h3>Below the floor does not mean “no physical effect”<a class="headerlink" href="#below-the-floor-does-not-mean-no-physical-effect" title="Link to this heading">¶</a></h3>
@@ -464,24 +499,27 @@ fully through interactions</p>
 </div></blockquote>
 <p>So a below-floor score means <em>undetected by this estimator on this sample</em>, not
 <em>no effect</em>.</p>
-<p><strong>A worked example from this model.</strong> <code class="docutils literal notranslate"><span class="pre">f_pinhole</span></code> scores at or below the floor in
-the L5 metal cluster. Concluding that pinholes do not matter would be wrong. A
-pinhole exposes bare metal, so hydrogen enters as though the oxide were absent —
-which is exactly how the defect path is constructed. The effect is real but
-<em>interactive</em>: how much a bypass buys you depends on how much resistance the
-oxide was contributing. In the metal-limited regime the oxide was never the
-bottleneck, so the marginal gain is small. An interaction-driven input with a
-small marginal effect is precisely the documented blind spot.</p>
-<p>The same parameter is worth about 2.2 decades of flux in the oxide regime. The
-regime stratification is what makes that visible; a blended SA would have
-averaged it away.</p>
+<p><strong>A worked example from this model.</strong> A pinhole exposes bare metal, so hydrogen
+enters there as though the oxide were absent — which is exactly how the defect path
+is constructed. How much that bypass buys depends on how much resistance the oxide
+was contributing, so the effect of <code class="docutils literal notranslate"><span class="pre">f_pinhole</span></code> is <em>interactive</em>. Sweep it over its
+range (10⁻⁵ to 0.1) at Level 3 with everything else at the default. On the default
+wall, whose 1 µm oxide is the bottleneck, the flux rises by a factor of 6.2 (0.79
+decades) and the label turns from <code class="docutils literal notranslate"><span class="pre">oxide</span></code> to <code class="docutils literal notranslate"><span class="pre">defect</span></code>. Thin the same oxide to 10 nm,
+which makes the wall metal-limited, and the same sweep moves the flux by 3% (0.014
+decades): the oxide was never the bottleneck, so bypassing it gains almost nothing.</p>
+<p>So <code class="docutils literal notranslate"><span class="pre">f_pinhole</span></code> can score at or below the floor in a metal cluster and still matter a
+great deal elsewhere. Concluding from the metal cluster that pinholes do not matter
+would be wrong; an interaction-driven input with a small marginal effect is precisely
+the documented blind spot. The regime stratification is what keeps its large effect
+in the oxide and defect regimes visible; a blended SA would have averaged it away.</p>
 </section>
 <section id="high-dimensionality-is-a-flagged-risk">
 <h3>High dimensionality is a flagged risk<a class="headerlink" href="#high-dimensionality-is-a-flagged-risk" title="Link to this heading">¶</a></h3>
 <p>Puy et al. also report that PAWN “especially underperformed” on test functions
 with 8 and 20 inputs, and raise this as a red flag for models with tens of
-parameters. This pipeline varies <strong>36</strong>. Treat PAWN rankings as corroborating
-evidence alongside δ, not as a standalone verdict.</p>
+parameters. This pipeline varies <strong>24</strong> under <code class="docutils literal notranslate"><span class="pre">L3L6</span></code> and 16 under Level 3. Treat PAWN
+rankings as corroborating evidence alongside δ, not as a standalone verdict.</p>
 </section>
 </section>
 <section id="what-is-varied-and-what-is-not">
@@ -490,25 +528,33 @@ evidence alongside δ, not as a standalone verdict.</p>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p></p></th>
-<th class="head"><p>L5</p></th>
-<th class="head"><p>L5L6</p></th>
+<th class="head"><p>L3</p></th>
+<th class="head"><p>L3L6</p></th>
 </tr>
 </thead>
 <tbody>
 <tr class="row-even"><td><p>parameters with defaults</p></td>
-<td><p>36</p></td>
-<td><p>46</p></td>
+<td><p>20</p></td>
+<td><p>30</p></td>
 </tr>
-<tr class="row-odd"><td><p>parameters actually swept</p></td>
-<td><p>28</p></td>
-<td><p><strong>36</strong></p></td>
+<tr class="row-odd"><td><p>parameters with a range</p></td>
+<td><p>17</p></td>
+<td><p>25</p></td>
+</tr>
+<tr class="row-even"><td><p>parameters actually swept</p></td>
+<td><p>16</p></td>
+<td><p><strong>24</strong></p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<p>The four reference temperatures — <code class="docutils literal notranslate"><span class="pre">T_ref_metal</span></code>, <code class="docutils literal notranslate"><span class="pre">T_ref_oxide</span></code>,
-<code class="docutils literal notranslate"><span class="pre">T_ref_surface</span></code>, <code class="docutils literal notranslate"><span class="pre">T_ref_surface_metal</span></code> — are held <strong>fixed</strong> and appear in no
-swept range.</p>
+<p>The difference between the last two rows is <code class="docutils literal notranslate"><span class="pre">temperature</span></code>. It has a range
+(573–1273 K), but the notebooks pin it: each runs isothermally at 773, 1073 and
+1273 K (<code class="docutils literal notranslate"><span class="pre">DEFAULT_SWEEP_TEMPERATURES</span></code>) and removes it from the sampled set with
+<code class="docutils literal notranslate"><span class="pre">presets_without(...,</span> <span class="pre">'temperature')</span></code>. The other parameters never swept are
+<code class="docutils literal notranslate"><span class="pre">P_downstream</span></code> and the reference temperatures — <code class="docutils literal notranslate"><span class="pre">T_ref_metal</span></code>, <code class="docutils literal notranslate"><span class="pre">T_ref_oxide</span></code>, and
+under <code class="docutils literal notranslate"><span class="pre">L3L6</span></code> also <code class="docutils literal notranslate"><span class="pre">T_ref_surface</span></code>, <code class="docutils literal notranslate"><span class="pre">T_ref_surface_metal</span></code> — which are held <strong>fixed</strong>
+and appear in no range.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>This is deliberate, not an oversight. In
@@ -518,7 +564,7 @@ value was measured — and it is redundant with <span class="math notranslate no
 prefactor <span class="math notranslate nohighlight">\(A = X_{\text{ref}}\exp(E/RT_{\text{ref}})\)</span>. Varying it independently
 injects an artificial prefactor sweep of three to four orders of magnitude.</p>
 <p>Property uncertainty is captured through the <code class="docutils literal notranslate"><span class="pre">*_ref</span></code> values and the activation
-energies instead. The <em>operating</em> temperature is varied, over 573–1273 K.</p>
+energies instead.</p>
 </div>
 </section>
 <section id="validate-the-configuration-first">
@@ -527,11 +573,13 @@ energies instead. The <em>operating</em> temperature is varied, over 573–1273 
 <span class="n">check_against_config</span><span class="p">()</span>
 </pre></div>
 </div>
-<p>On the active study this currently reports <strong>four pre-existing problems</strong>:
-<code class="docutils literal notranslate"><span class="pre">D_ref</span></code>, <code class="docutils literal notranslate"><span class="pre">k_diss_metal_ref</span></code> and <code class="docutils literal notranslate"><span class="pre">E_diss_metal</span></code> defaults lying outside their own
-sweep ranges. A default outside its sweep range means the nominal case is never
-evaluated, so resolve these before trusting a sensitivity result on those
-parameters. See <a class="reference internal" href="switch-study.html"><span class="doc">How to switch material study</span></a>.</p>
+<p>On the active study this reports <strong>clean</strong>, then lists two presets that sample
+outside <code class="docutils literal notranslate"><span class="pre">CONDITIONS</span></code> on purpose: the <code class="docutils literal notranslate"><span class="pre">oxide</span></code> presets of <code class="docutils literal notranslate"><span class="pre">L3L6</span></code> and Level 3 draw
+<code class="docutils literal notranslate"><span class="pre">metal_thickness</span></code> from 5×10⁻⁵ to 5×10⁻⁴ m, below the study’s 10⁻⁴–5×10⁻³ m, to
+make the metal fast enough for the oxide to limit. A problem it can report is a
+default outside its own sweep range, which means the nominal case is never
+evaluated; resolve any such problem before trusting a sensitivity result on that
+parameter. See <a class="reference internal" href="switch-study.html"><span class="doc">How to choose a study, or add one</span></a>.</p>
 </section>
 <section id="stage-to-code-map">
 <h2>Stage-to-code map<a class="headerlink" href="#stage-to-code-map" title="Link to this heading">¶</a></h2>
@@ -544,10 +592,10 @@ parameters. See <a class="reference internal" href="switch-study.html"><span cla
 </thead>
 <tbody>
 <tr class="row-even"><td><p>label a draw</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">assign_regime</span></code>, <code class="docutils literal notranslate"><span class="pre">assign_regime_L5</span></code>, <code class="docutils literal notranslate"><span class="pre">level5L6_model_wrapper(return_full_record=True)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">assign_regime</span></code>, <code class="docutils literal notranslate"><span class="pre">assign_regime_L3</span></code>, <code class="docutils literal notranslate"><span class="pre">level3L6_model_wrapper(return_full_record=True)</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p>targeted scans</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">REGIME_PRESETS</span></code>, <code class="docutils literal notranslate"><span class="pre">size_draws_for_target</span></code>, <code class="docutils literal notranslate"><span class="pre">run_global_lhs_scan</span></code>, <code class="docutils literal notranslate"><span class="pre">run_targeted_regime_scans</span></code>, <code class="docutils literal notranslate"><span class="pre">load_regime_scans</span></code>, <code class="docutils literal notranslate"><span class="pre">partition_by_regime</span></code>, <code class="docutils literal notranslate"><span class="pre">plot_regime_exploration</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">REGIME_PRESETS</span></code>, <code class="docutils literal notranslate"><span class="pre">REGIME_PRESETS_L3</span></code>, <code class="docutils literal notranslate"><span class="pre">size_draws_for_target</span></code>, <code class="docutils literal notranslate"><span class="pre">run_global_lhs_scan</span></code>, <code class="docutils literal notranslate"><span class="pre">run_targeted_regime_scans</span></code>, <code class="docutils literal notranslate"><span class="pre">load_regime_scans</span></code>, <code class="docutils literal notranslate"><span class="pre">partition_by_regime</span></code>, <code class="docutils literal notranslate"><span class="pre">plot_regime_exploration</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p>given-data SA</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">givendata_sensitivity_by_regime</span></code>, <code class="docutils literal notranslate"><span class="pre">summarize_givendata</span></code>, <code class="docutils literal notranslate"><span class="pre">plot_givendata_results</span></code></p></td>
@@ -571,14 +619,14 @@ parameters. See <a class="reference internal" href="switch-study.html"><span cla
 </section>
 <section id="notebooks-and-outputs">
 <h2>Notebooks and outputs<a class="headerlink" href="#notebooks-and-outputs" title="Link to this heading">¶</a></h2>
-<p>The analysis runs in <code class="docutils literal notranslate"><span class="pre">sensitivity_regime_L5L6.ipynb</span></code> and its L5 counterpart; the
-parallel-coordinates views live in <code class="docutils literal notranslate"><span class="pre">regime_parallel_coords.ipynb</span></code> and
-<code class="docutils literal notranslate"><span class="pre">regime_parallel_coords_L5.ipynb</span></code>.</p>
-<p>Each writes its figures into its own folder beside it — <code class="docutils literal notranslate"><span class="pre">sensitivity_regime_L5L6.ipynb</span></code>
-→ <code class="docutils literal notranslate"><span class="pre">sensitivity_regime_L5L6-results/</span></code>, and the parallel-coordinates notebooks likewise —
-via <code class="docutils literal notranslate"><span class="pre">calculations.figures.results_dir()</span></code>, resolved against the working directory. The
-scan CSVs are separate and stay in <code class="docutils literal notranslate"><span class="pre">sa_results*/</span></code>, because they are read by a <em>different</em>
-notebook than the one that writes them.</p>
+<p>The analysis runs in <code class="docutils literal notranslate"><span class="pre">sensitivity_regime_L3L6.ipynb</span></code> and its Level 3 counterpart
+<code class="docutils literal notranslate"><span class="pre">sensitivity_regime_L3.ipynb</span></code>; the parallel-coordinates views live in
+<code class="docutils literal notranslate"><span class="pre">regime_parallel_coords_L3L6.ipynb</span></code> and <code class="docutils literal notranslate"><span class="pre">regime_parallel_coords_L3.ipynb</span></code>.</p>
+<p>Each writes its figures into its own folder beside it — <code class="docutils literal notranslate"><span class="pre">sensitivity_regime_L3L6.ipynb</span></code>
+→ <code class="docutils literal notranslate"><span class="pre">sensitivity_regime_L3L6-results/</span></code>, and the others likewise —
+via <code class="docutils literal notranslate"><span class="pre">calculations.plotting.output.results_dir()</span></code>, resolved against the working directory. The
+scan CSVs are separate and stay in <code class="docutils literal notranslate"><span class="pre">sa_results/</span></code> (<code class="docutils literal notranslate"><span class="pre">L3L6</span></code>) and <code class="docutils literal notranslate"><span class="pre">sa_results_L3/</span></code> (Level 3),
+because they are read by a <em>different</em> notebook than the one that writes them.</p>
 <p>Scans are cached on disk so a re-run does not repeat the model evaluations —
 <code class="docutils literal notranslate"><span class="pre">load_regime_scans</span></code> picks up an existing set. Given-data SA adds no model
 evaluations at all: it runs on the rows Stage 1 already produced.</p>
@@ -590,12 +638,12 @@ evaluations at all: it runs on the rows Stage 1 already produced.</p>
       <footer>
         
         <div class="related-pages">
-          <a class="next-page" href="../CONTAINER.html">
+          <a class="next-page" href="parameter-sweeps.html">
               <div class="page-info">
                 <div class="context">
                   <span>Next</span>
                 </div>
-                <div class="title">Hydrogen Permeation Model — Offline Analysis Environment</div>
+                <div class="title">How to read the parameter sweeps</div>
               </div>
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
             </a>
@@ -606,7 +654,7 @@ evaluations at all: it runs on the rows Stage 1 already produced.</p>
                   <span>Previous</span>
                 </div>
                 
-                <div class="title">How to switch material study</div>
+                <div class="title">How to choose a study, or add one</div>
                 
               </div>
             </a>
@@ -670,7 +718,7 @@ evaluations at all: it runs on the rows Stage 1 already produced.</p>
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=fc837d61"></script>
+</div><script src="../_static/documentation_options.js?v=51b770b3"></script>
     <script src="../_static/doctools.js?v=9a2dae69"></script>
     <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

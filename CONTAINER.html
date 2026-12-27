@@ -3,10 +3,10 @@
   <head><meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
-<link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="Two models, not six levels" href="theory/two-models.html"><link rel="prev" title="How to run a regime-stratified sensitivity analysis" href="how-to/sensitivity-analysis.html">
+<link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="Two models of four levels each" href="theory/two-models.html"><link rel="prev" title="How to read the parameter sweeps" href="how-to/parameter-sweeps.html">
 
     <!-- Generated with Sphinx 7.4.7 and Furo 2025.12.19 -->
-        <title>Hydrogen Permeation Model — Offline Analysis Environment - Hierarchical Hydrogen Permeation Model 1.1.0</title>
+        <title>Hydrogen Permeation Model — Offline Analysis Environment - Hierarchical Hydrogen Permeation Model 2.0.0</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="_static/styles/furo-extensions.css?v=8dab3a3b" />
@@ -161,7 +161,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="index.html"><div class="brand">Hierarchical Hydrogen Permeation Model 1.1.0</div></a>
+      <a href="index.html"><div class="brand">Hierarchical Hydrogen Permeation Model 2.0.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -182,7 +182,7 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="index.html">
   
-  <span class="sidebar-brand-text">Hierarchical Hydrogen Permeation Model 1.1.0</span>
+  <span class="sidebar-brand-text">Hierarchical Hydrogen Permeation Model 2.0.0</span>
   
 </a><form class="sidebar-search-container" method="get" action="search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -197,26 +197,38 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">How-to</span></p>
 <ul class="current">
-<li class="toctree-l1"><a class="reference internal" href="how-to/switch-study.html">How to switch material study</a></li>
+<li class="toctree-l1"><a class="reference internal" href="how-to/switch-study.html">How to choose a study, or add one</a></li>
 <li class="toctree-l1"><a class="reference internal" href="how-to/sensitivity-analysis.html">How to run a regime-stratified sensitivity analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="how-to/parameter-sweeps.html">How to read the parameter sweeps</a></li>
 <li class="toctree-l1 current current-page"><a class="current reference internal" href="#">Hydrogen Permeation Model — Offline Analysis Environment</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Part II — Theory</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="theory/two-models.html">Two models, not six levels</a></li>
+<li class="toctree-l1"><a class="reference internal" href="theory/two-models.html">Two models of four levels each</a></li>
 <li class="toctree-l1"><a class="reference internal" href="theory/foundations.html">Foundations: chemical potential and the driving force</a></li>
 <li class="toctree-l1"><a class="reference internal" href="theory/equilibrium-models.html">Equilibrium models: Sieverts, Henry and Langmuir</a></li>
-<li class="toctree-l1"><a class="reference internal" href="STEADY_STATE.html">Steady State, Transients, and the Accumulation Model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="STEADY_STATE.html">Steady State, Transients, and Why Trapping Is Not in the Model</a></li>
 <li class="toctree-l1"><a class="reference internal" href="theory/equations.html">Equation catalogue</a></li>
+<li class="toctree-l1"><a class="reference internal" href="surface_subsurface/THEORY.html">0. What this note is for</a></li>
+<li class="toctree-l1"><a class="reference internal" href="surface_subsurface/THEORY.html#notation-and-counting">1. Notation and counting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="surface_subsurface/THEORY.html#the-four-surface-steps">2. The four surface steps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="surface_subsurface/THEORY.html#equilibrium-the-four-steps-separate-exactly">3. Equilibrium: the four steps separate exactly</a></li>
+<li class="toctree-l1"><a class="reference internal" href="surface_subsurface/THEORY.html#steady-state-with-permeation-when-the-separation-holds">4. Steady state with permeation: when the separation holds</a></li>
+<li class="toctree-l1"><a class="reference internal" href="surface_subsurface/THEORY.html#one-equation-for-all-three-descriptions">5. One equation for all three descriptions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="surface_subsurface/THEORY.html#what-the-continuum-model-does-today">6. What the continuum model does today</a></li>
+<li class="toctree-l1"><a class="reference internal" href="surface_subsurface/THEORY.html#adding-a-kinetic-absorption-step">7. Adding a kinetic absorption step</a></li>
+<li class="toctree-l1"><a class="reference internal" href="surface_subsurface/THEORY.html#conditions-for-the-transfer-to-be-valid">8. Conditions for the transfer to be valid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="surface_subsurface/THEORY.html#validating-the-assumptions">9. Validating the assumptions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="surface_subsurface/THEORY.html#a-separate-module-that-calls-the-existing-code">10. A separate module that calls the existing code</a></li>
+<li class="toctree-l1"><a class="reference internal" href="surface_subsurface/THEORY.html#appendix-a-checks-already-run">Appendix A. Checks already run</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Part III — The levels</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="theory/level1-metal.html">Level 1 — the perfect metal</a></li>
 <li class="toctree-l1"><a class="reference internal" href="theory/level2-oxide.html">Level 2 — the oxide layer</a></li>
 <li class="toctree-l1"><a class="reference internal" href="theory/level3-defective-oxide.html">Level 3 — the defective oxide</a></li>
-<li class="toctree-l1"><a class="reference internal" href="theory/level4-microstructure.html">Level 4 — metal microstructure</a></li>
-<li class="toctree-l1"><a class="reference internal" href="theory/level5-full-system.html">Level 5 — the full system</a></li>
 <li class="toctree-l1"><a class="reference internal" href="theory/level6-surface-kinetics.html">Level 6 — surface kinetics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="theory/two-sided-wall.html">The two-sided wall</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Cross-cutting</span></p>
 <ul>
@@ -238,6 +250,7 @@
 <p class="caption" role="heading"><span class="caption-text">Part V — Practical</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="practical.html">Practical</a></li>
+<li class="toctree-l1"><a class="reference internal" href="figures-and-style.html">Figures and style</a></li>
 <li class="toctree-l1"><a class="reference internal" href="appendices.html">Appendices</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Reference</span></p>
@@ -251,21 +264,20 @@
 <li class="toctree-l2"><a class="reference internal" href="api/oxide_permeation.html"><code class="docutils literal notranslate"><span class="pre">oxide_permeation</span></code> — Levels 2-3: molecular transport through the oxide</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/interface_solver.html"><code class="docutils literal notranslate"><span class="pre">interface_solver</span></code> — the oxide/metal interface pressure solve</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/parallel_oxide_defect_paths.html"><code class="docutils literal notranslate"><span class="pre">parallel_oxide_defect_paths</span></code> — Level 3: defective oxide, parallel paths</a></li>
-<li class="toctree-l2"><a class="reference internal" href="api/defective_metal.html"><code class="docutils literal notranslate"><span class="pre">defective_metal</span></code> — Level 4: grain boundaries and trapping</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/surface_kinetics.html"><code class="docutils literal notranslate"><span class="pre">surface_kinetics</span></code> — Level 6: dissociation kinetics and Langmuir coverage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/two_sided.html"><code class="docutils literal notranslate"><span class="pre">two_sided</span></code> — an oxide on each face, a gas on each side</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/classify_regime.html"><code class="docutils literal notranslate"><span class="pre">classify_regime</span></code> — hierarchical regime classification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/wall_labels.html"><code class="docutils literal notranslate"><span class="pre">wall_labels</span></code> — dominant path and limiting step</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/sensitivity.html"><code class="docutils literal notranslate"><span class="pre">sensitivity</span></code> — regime-stratified sensitivity analysis</a></li>
-<li class="toctree-l2"><a class="reference internal" href="api/figures.html"><code class="docutils literal notranslate"><span class="pre">figures</span></code> — where a notebook’s figures go</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/plotting.html"><code class="docutils literal notranslate"><span class="pre">plotting</span></code> — the one plotting style</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/two_sided_figures.html"><code class="docutils literal notranslate"><span class="pre">two_sided_figures</span></code> — the figures of the two-sided wall</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/report_figures.html"><code class="docutils literal notranslate"><span class="pre">report_figures</span></code> — the report’s figure types</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/config.html"><code class="docutils literal notranslate"><span class="pre">config</span></code> — study selection</a></li>
 </ul>
 </li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Validation and release</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="TRAPPING_VALIDATION.html">Validating the Trapping Block Against TDS</a></li>
-<li class="toctree-l1"><a class="reference internal" href="TRAPPING_VALIDATION.html#appendix-a-symbols">Appendix A — Symbols</a></li>
-<li class="toctree-l1"><a class="reference internal" href="TRAPPING_VALIDATION.html#appendix-b-equation-reference">Appendix B — Equation reference</a></li>
-<li class="toctree-l1"><a class="reference internal" href="TRAPPING_VALIDATION.html#appendix-c-where-each-quantity-lives">Appendix C — Where each quantity lives</a></li>
 <li class="toctree-l1"><a class="reference internal" href="PACKAGING_1.0.0.html">Packaging decisions — <code class="docutils literal notranslate"><span class="pre">hydrogen-model:1.0.0</span></code> offline container</a></li>
 <li class="toctree-l1"><a class="reference internal" href="references.html">References</a></li>
 </ul>
@@ -315,10 +327,10 @@ packages are installed, and no internet access is required, at any point.</stron
 <hr class="docutils" />
 <section id="what-you-received">
 <h2>What you received<a class="headerlink" href="#what-you-received" title="Link to this heading">¶</a></h2>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>Hydrogen_Model_Environment_1.2.0/
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>Hydrogen_Model_Environment_2.0.0/
 ├── image/
-│   ├── hydrogen-model-1.2.0.tar      the container image
-│   └── hydrogen-model-1.2.0.sha256   checksum for the above
+│   ├── hydrogen-model-2.0.0.tar      the container image
+│   └── hydrogen-model-2.0.0.sha256   checksum for the above
 ├── scripts/
 │   ├── verify.sh                     run the two acceptance gates
 │   └── start.sh                      launch JupyterLab
@@ -326,12 +338,18 @@ packages are installed, and no internet access is required, at any point.</stron
 ├── requirements.in                    what we deliberately depend on
 ├── requirements.lock.txt              the exact 106 packages the image installs
 ├── installed-packages.txt             pip freeze taken from inside the built
-│                                      image; byte-identical to the lock, which
+│                                      image; identical to the lock apart from
+│                                      the lock&#39;s two header comment lines, which
 │                                      is the evidence the build honoured it
+├── docker-image-inspect.json          the built image&#39;s metadata (id, layers, user)
+├── SHA256SUMS.txt                     a checksum for every other file in the package
+├── LICENSE                            MIT
 ├── Dockerfile                         how the image was built
 └── README.md
 </pre></div>
 </div>
+<p>Besides the Python packages, the image holds one system package: Debian’s <code class="docutils literal notranslate"><span class="pre">fonts-texgyre</span></code>,
+for TeX Gyre Heros, the typeface of every figure the model draws.</p>
 </section>
 <section id="requirements">
 <h2>Requirements<a class="headerlink" href="#requirements" title="Link to this heading">¶</a></h2>
@@ -346,13 +364,15 @@ Podman in Docker-compatible mode) able to run <strong>Linux <code class="docutil
 <section id="first-time-setup">
 <h2>First-time setup<a class="headerlink" href="#first-time-setup" title="Link to this heading">¶</a></h2>
 <p><strong>1. Check the archive is intact.</strong> From the package root:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>shasum<span class="w"> </span>-a<span class="w"> </span><span class="m">256</span><span class="w"> </span>-c<span class="w"> </span>image/hydrogen-model-1.2.0.sha256
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>shasum<span class="w"> </span>-a<span class="w"> </span><span class="m">256</span><span class="w"> </span>-c<span class="w"> </span>image/hydrogen-model-2.0.0.sha256
 </pre></div>
 </div>
-<p>Expect <code class="docutils literal notranslate"><span class="pre">image/hydrogen-model-1.2.0.tar:</span> <span class="pre">OK</span></code>. On Linux without <code class="docutils literal notranslate"><span class="pre">shasum</span></code>, use
+<p>Expect <code class="docutils literal notranslate"><span class="pre">image/hydrogen-model-2.0.0.tar:</span> <span class="pre">OK</span></code>. On Linux without <code class="docutils literal notranslate"><span class="pre">shasum</span></code>, use
 <code class="docutils literal notranslate"><span class="pre">sha256sum</span> <span class="pre">-c</span></code>. If this fails, the transfer was corrupted — do not proceed.</p>
+<p>To check every file in the package rather than just the image, run
+<code class="docutils literal notranslate"><span class="pre">shasum</span> <span class="pre">-a</span> <span class="pre">256</span> <span class="pre">-c</span> <span class="pre">SHA256SUMS.txt</span></code> from the package root.</p>
 <p><strong>2. Load the image.</strong></p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>load<span class="w"> </span>-i<span class="w"> </span>image/hydrogen-model-1.2.0.tar
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>load<span class="w"> </span>-i<span class="w"> </span>image/hydrogen-model-2.0.0.tar
 docker<span class="w"> </span>images<span class="w"> </span>hydrogen-model
 </pre></div>
 </div>
@@ -361,7 +381,7 @@ docker<span class="w"> </span>images<span class="w"> </span>hydrogen-model
 </pre></div>
 </div>
 <p>This runs with <code class="docutils literal notranslate"><span class="pre">--network</span> <span class="pre">none</span></code> and must end with:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>VERIFICATION PASSED — hydrogen-model:1.2.0 is the validated environment.
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>VERIFICATION PASSED — hydrogen-model:2.0.0 is the validated environment.
 </pre></div>
 </div>
 <p>It checks two separate things: that all 106 pinned packages are exactly the
@@ -382,50 +402,82 @@ is new each time the server starts.</p>
 <h2>The workspace<a class="headerlink" href="#the-workspace" title="Link to this heading">¶</a></h2>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span>workspace/
 ├── calculations/          the model. Python package; do not rename.
-├── Guo_etal_2025/         316L / Cr2O3 (Guo et al. 2025)
-├── Fuerst_et_al_2024/     Hastelloy N / Cr2O3 (Fuerst et al. 2024)
-└── incoloy802_cr2o3/      Incoloy 802 / Cr2O3
+└── Guo_etal_2025/         316L / Cr2O3 (Guo et al. 2025)
 </pre></div>
 </div>
-<p>Each study folder is self-contained and holds the same six notebooks plus its own
-input file:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>&lt;study&gt;/
-├── study_config.py                 THE INPUT FILE — every number this study runs on
-├── Proposal.ipynb                  levels 1-5, self-contained
-├── Surface_proposal.ipynb          surface kinetics (level 6), self-contained
-├── sensitivity_regime_L5.ipynb     regime sensitivity analysis
-├── sensitivity_regime_L5L6.ipynb   regime sensitivity incl. surface
-├── regime_parallel_coords.ipynb    visualises sensitivity_regime_L5L6 output
-├── regime_parallel_coords_L5.ipynb visualises sensitivity_regime_L5 output
-├── sa_results/                     scan CSVs land here (starts empty)
-└── sa_results_L5/                  scan CSVs land here (starts empty)
+<p>The 1.4.0 package’s <code class="docutils literal notranslate"><span class="pre">workspace/</span></code> also held <code class="docutils literal notranslate"><span class="pre">Fuerst_et_al_2024/</span></code> (Hastelloy N),
+<code class="docutils literal notranslate"><span class="pre">incoloy802_cr2o3/</span></code> (Incoloy 802) and <code class="docutils literal notranslate"><span class="pre">Comparisons/</span></code>. Those were archived at tag
+<code class="docutils literal notranslate"><span class="pre">studies-2026-final</span></code> of the source repository and do not ship from 2.0.0 on.</p>
+<p>The study folder is self-contained and holds twelve notebooks plus its own input file:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>Guo_etal_2025/
+├── study_config.py                     THE INPUT FILE — every number this study runs on
+├── Proposal.ipynb                      levels 1, 2a, 2b and 3, self-contained
+├── Surface_proposal.ipynb              the same levels with surface kinetics (level 6), self-contained
+├── effect-of-pressure.ipynb            flux and apparent permeability vs upstream pressure
+├── effect-of-temperature.ipynb         the same vs temperature
+├── effect-of-thickness.ipynb           the same vs metal and oxide thickness
+├── effect-of-pinholes.ipynb            the same vs oxide pinhole area fraction
+├── effect-of-downstream-oxide.ipynb    an oxide on the downstream face too, and the gas on each side
+├── sensitivity_regime_L3.ipynb         regime sensitivity analysis, level 3
+├── sensitivity_regime_L3L6.ipynb       regime sensitivity incl. surface, level 3L6
+├── sensitivity_regime_two_sided.ipynb  regime sensitivity of the two-sided wall
+├── regime_parallel_coords_L3.ipynb     visualises sensitivity_regime_L3 output
+└── regime_parallel_coords_L3L6.ipynb   visualises sensitivity_regime_L3L6 output
 </pre></div>
 </div>
 <p>A notebook picks up the <code class="docutils literal notranslate"><span class="pre">study_config.py</span></code> in its own folder by virtue of running
 there — there is no switch to set. Edit that file and you change that study alone.
-To add a study, copy a folder.</p>
+To add a study, copy the folder. A script run from anywhere else names its study in
+<code class="docutils literal notranslate"><span class="pre">$PERMEATION_STUDY</span></code>.</p>
 <p>Anything you put in <code class="docutils literal notranslate"><span class="pre">workspace/</span></code> is visible inside JupyterLab, and anything the
-notebooks write appears on your own filesystem. Figures are written into a folder
-per notebook beside it — <code class="docutils literal notranslate"><span class="pre">Proposal.ipynb</span></code> writes <code class="docutils literal notranslate"><span class="pre">Proposal-results/</span></code> — not to a
-central output directory.</p>
+notebooks write appears on your own filesystem. Each notebook writes into a folder
+of its own beside it — <code class="docutils literal notranslate"><span class="pre">Proposal.ipynb</span></code> writes <code class="docutils literal notranslate"><span class="pre">Proposal-results/</span></code> — not into a
+central output directory. The sensitivity notebooks write their scans into
+<code class="docutils literal notranslate"><span class="pre">sa_results_L3/</span></code>, <code class="docutils literal notranslate"><span class="pre">sa_results/</span></code> (level 3L6) and <code class="docutils literal notranslate"><span class="pre">sa_results_two_sided/</span></code>.</p>
+<section id="figures">
+<h3>Figures<a class="headerlink" href="#figures" title="Link to this heading">¶</a></h3>
+<p>Every figure is drawn by the package, not by the notebook, and each panel is its own
+figure. For every panel a notebook writes <code class="docutils literal notranslate"><span class="pre">&lt;figure&gt;-&lt;panel&gt;.pdf</span></code> (vector), a 600 dpi
+<code class="docutils literal notranslate"><span class="pre">&lt;figure&gt;-&lt;panel&gt;.png</span></code>, and a LaTeX caption whose numbers come from that run. Re-running
+a notebook removes what the previous run left for the same figure.</p>
+</section>
 <section id="run-order-matters">
 <h3>Run order matters<a class="headerlink" href="#run-order-matters" title="Link to this heading">¶</a></h3>
-<p><code class="docutils literal notranslate"><span class="pre">Proposal.ipynb</span></code> and <code class="docutils literal notranslate"><span class="pre">Surface_proposal.ipynb</span></code> are self-contained — run them in
-any order.</p>
-<p>The other four are a pipeline. The two <code class="docutils literal notranslate"><span class="pre">regime_parallel_coords*</span></code> notebooks only
-<em>plot</em> results; they read CSVs produced by the sensitivity notebooks and cannot
-regenerate them. <strong>No precomputed results are shipped</strong>, so run the producer
-first:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>sensitivity_regime_L5.ipynb    ──&gt;  regime_parallel_coords_L5.ipynb
-sensitivity_regime_L5L6.ipynb  ──&gt;  regime_parallel_coords.ipynb
+<p><code class="docutils literal notranslate"><span class="pre">Proposal.ipynb</span></code>, <code class="docutils literal notranslate"><span class="pre">Surface_proposal.ipynb</span></code> and the five <code class="docutils literal notranslate"><span class="pre">effect-of-*</span></code> notebooks are
+self-contained — run them in any order. The <code class="docutils literal notranslate"><span class="pre">effect-of-*</span></code> notebooks and
+<code class="docutils literal notranslate"><span class="pre">sensitivity_regime_two_sided.ipynb</span></code> ship <strong>without saved outputs</strong>: they open blank
+and fill in when run.</p>
+<p>Measured inside this image for <code class="docutils literal notranslate"><span class="pre">Guo_etal_2025</span></code> on an 8-core 2019 Intel laptop:
+<code class="docutils literal notranslate"><span class="pre">Surface_proposal</span></code> and <code class="docutils literal notranslate"><span class="pre">Proposal</span></code> about 1 minute each, <code class="docutils literal notranslate"><span class="pre">effect-of-pinholes</span></code> 1,
+<code class="docutils literal notranslate"><span class="pre">effect-of-downstream-oxide</span></code> 1.5, <code class="docutils literal notranslate"><span class="pre">effect-of-pressure</span></code> 3, <code class="docutils literal notranslate"><span class="pre">effect-of-temperature</span></code> 3, and
+<code class="docutils literal notranslate"><span class="pre">effect-of-thickness</span></code> about 10.</p>
+<p>The four regime notebooks are a pipeline. The two <code class="docutils literal notranslate"><span class="pre">regime_parallel_coords*</span></code> notebooks
+only <em>plot</em> results; they read CSVs produced by the sensitivity notebooks and cannot
+regenerate them. <strong>No precomputed scan results are shipped</strong> (the two sensitivity
+notebooks carry the outputs of their last run in the source repository, for reading,
+but not its CSVs), so run the producer first:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>sensitivity_regime_L3.ipynb    ──&gt;  regime_parallel_coords_L3.ipynb
+sensitivity_regime_L3L6.ipynb  ──&gt;  regime_parallel_coords_L3L6.ipynb
 </pre></div>
 </div>
 <p>Running a <code class="docutils literal notranslate"><span class="pre">parallel_coords</span></code> notebook first fails with
-<code class="docutils literal notranslate"><span class="pre">FileNotFoundError:</span> <span class="pre">sa_results_L5/master_clusters.csv</span></code>. That is expected, not a
-fault — run its producer.</p>
+<code class="docutils literal notranslate"><span class="pre">FileNotFoundError:</span> <span class="pre">sa_results_L3/master_clusters.csv</span></code>. That is expected, not a
+fault — run its producer. <code class="docutils literal notranslate"><span class="pre">sensitivity_regime_two_sided.ipynb</span></code> draws its own figures
+and needs no second notebook.</p>
 <p>The sensitivity notebooks run a large parameter scan and take a while. Once they
 have run, their CSVs are cached in <code class="docutils literal notranslate"><span class="pre">sa_results*/scans/</span></code>, and re-running the plots
 is fast.</p>
+</section>
+<section id="the-study-report-needs-tex-which-the-image-does-not-have">
+<h3>The study report needs TeX, which the image does not have<a class="headerlink" href="#the-study-report-needs-tex-which-the-image-does-not-have" title="Link to this heading">¶</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">calculations/report.py</span></code> gathers a study’s notebook outputs into one PDF
+(<code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">calculations.report</span> <span class="pre">&lt;study&gt;</span></code>, run from <code class="docutils literal notranslate"><span class="pre">workspace/</span></code>). It typesets with
+<code class="docutils literal notranslate"><span class="pre">latexmk</span></code>, and the image carries no TeX installation, so <strong>inside this container it
+stops at the LaTeX source</strong>: it writes <code class="docutils literal notranslate"><span class="pre">&lt;study&gt;/report/&lt;study&gt;_report.tex</span></code>, says
+<code class="docutils literal notranslate"><span class="pre">LaTeX</span> <span class="pre">(latexmk)</span> <span class="pre">not</span> <span class="pre">found</span></code>, and prints the <code class="docutils literal notranslate"><span class="pre">latexmk</span></code> command to typeset it on a
+machine that has TeX. It also lists each pointer into <code class="docutils literal notranslate"><span class="pre">docs/</span></code> as not found, because
+the documentation is not part of this package; those pointers resolve against a full
+checkout of the source repository.</p>
 </section>
 </section>
 <section id="adding-a-python-package">
@@ -443,14 +495,266 @@ reconstructed exactly.</p>
 <ul class="simple">
 <li><p>the output of <code class="docutils literal notranslate"><span class="pre">./scripts/verify.sh</span></code> in full</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">docker</span> <span class="pre">--version</span></code> and your OS</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">docker</span> <span class="pre">image</span> <span class="pre">inspect</span> <span class="pre">hydrogen-model:1.2.0</span> <span class="pre">--format</span> <span class="pre">'{{.Id}}</span> <span class="pre">{{.Architecture}}'</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">docker</span> <span class="pre">image</span> <span class="pre">inspect</span> <span class="pre">hydrogen-model:2.0.0</span> <span class="pre">--format</span> <span class="pre">'{{.Id}}</span> <span class="pre">{{.Architecture}}'</span></code></p></li>
 <li><p>which notebook and which cell, with the error text</p></li>
 </ul>
 </section>
 <section id="version">
 <h2>Version<a class="headerlink" href="#version" title="Link to this heading">¶</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">hydrogen-model:1.2.0</span></code> — Python 3.12, linux/amd64. Cite this tag alongside any
+<p><code class="docutils literal notranslate"><span class="pre">hydrogen-model:2.0.0</span></code> — Python 3.12, linux/amd64. Cite this tag alongside any
 results, so they can be tied back to a known environment.</p>
+<section id="changes-since-1-4-0">
+<h3>Changes since 1.4.0<a class="headerlink" href="#changes-since-1-4-0" title="Link to this heading">¶</a></h3>
+<p>The Python environment is the same specification: the same 106-package lock as 1.4.0,
+and <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">freeze</span></code> inside the image returns a file byte-identical to 1.4.0’s. The
+<code class="docutils literal notranslate"><span class="pre">Dockerfile</span></code> adds one system package, <code class="docutils literal notranslate"><span class="pre">fonts-texgyre</span></code> (see “What you received”). The base
+image, <code class="docutils literal notranslate"><span class="pre">python:3.12-slim</span></code>, is the tag’s current build: Python 3.12.16 on Debian 13.8,
+where 1.4.0 has Python 3.12.14 on Debian 13.6. The lock pins the Python packages, not
+the base, which is why each release ships its image rather than only its <code class="docutils literal notranslate"><span class="pre">Dockerfile</span></code>.
+The major version changes because the model itself changed: two levels and every
+trapping input are gone, so <strong>code and study files written for 1.4.0 fail here</strong>, and
+some numbers moved.</p>
+<p><strong>Hydrogen trapping is removed.</strong> Every release up to 1.4.0 computed the metal flux as
+D_eff ΔC_L / L, with D_eff the Oriani trap-reduced diffusivity and C_L the lattice
+(Sieverts) concentration. That pairing counts trapping twice. At steady state the traps
+exchange no net hydrogen, so the flux is D ΔC_L / L whatever their density, binding
+energy or saturation; trapping sets the time lag and the inventory, which a
+steady-state model does not predict. Gone with it: the trap inputs (<code class="docutils literal notranslate"><span class="pre">trap_list</span></code>),
+<code class="docutils literal notranslate"><span class="pre">lattice_density</span></code>, <code class="docutils literal notranslate"><span class="pre">D_eff_method</span></code>, the <code class="docutils literal notranslate"><span class="pre">enable_trapping</span></code> and <code class="docutils literal notranslate"><span class="pre">enable_gb_as_trap</span></code>
+switches, the <code class="docutils literal notranslate"><span class="pre">mode</span></code> argument, and 1.4.0’s hydrogen-inventory output.</p>
+<p><strong>Levels 4 and 5 are removed.</strong> The metal is a perfect lattice at every level, and the
+highest level is a defective oxide on a perfect metal: Level 3, with or without surface
+kinetics (L3L6). Grain boundaries in the <em>oxide</em> stay, as a Level 3 defect path.
+<code class="docutils literal notranslate"><span class="pre">calculations/defective_metal.py</span></code>, <code class="docutils literal notranslate"><span class="pre">MICROSTRUCTURE</span></code>, <code class="docutils literal notranslate"><span class="pre">enable_gb_enhancement</span></code> and every
+Level 4 and 5 solver are gone. The regime analysis moves to Level 3:</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>1.4.0</p></th>
+<th class="head"><p>2.0.0</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sensitivity_regime_L5.ipynb</span></code>, <code class="docutils literal notranslate"><span class="pre">sa_results_L5/</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">sensitivity_regime_L3.ipynb</span></code>, <code class="docutils literal notranslate"><span class="pre">sa_results_L3/</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">sensitivity_regime_L5L6.ipynb</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">sensitivity_regime_L3L6.ipynb</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">regime_parallel_coords_L5.ipynb</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">regime_parallel_coords_L3.ipynb</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">regime_parallel_coords.ipynb</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">regime_parallel_coords_L3L6.ipynb</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">level5_model_wrapper</span></code>, <code class="docutils literal notranslate"><span class="pre">level5L6_model_wrapper</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">level3_model_wrapper</span></code>, <code class="docutils literal notranslate"><span class="pre">level3L6_model_wrapper</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The renamed wrappers reproduce 1.4.0’s Level 5 wrappers run with the grain-boundary
+enhancement off, to 1e-12; at the default microstructure that enhancement was about
+1.00001×. The last release with Levels 4 and 5 is 1.4.0.</p>
+<p><strong>The Cr2O3 data changed, and the Level 2b numbers moved.</strong> Three corrections to the
+oxide entry <code class="docutils literal notranslate"><span class="pre">Cr2O3_sample4</span></code>, all in the direction of a less permeable oxide:</p>
+<ul class="simple">
+<li><p><em>Henry and Sieverts forms are separate.</em> <code class="docutils literal notranslate"><span class="pre">K_ox_ref</span></code> was fitted in Sieverts form
+(mol m⁻³ Pa⁻½), but Model 1 read it as a Henry constant (mol m⁻³ Pa⁻¹), so Model 1’s
+oxide was √P too permeable: 316× at 1 bar. Model 1 now reads its own pair,
+<code class="docutils literal notranslate"><span class="pre">K_ox_henry_ref</span></code> and <code class="docutils literal notranslate"><span class="pre">H_sol_ox_henry</span></code>; Model 2 still reads <code class="docutils literal notranslate"><span class="pre">K_ox_ref</span></code> and
+<code class="docutils literal notranslate"><span class="pre">H_sol_ox</span></code>. No measured molecular H₂ solubility in Cr2O3 was found, so the Henry
+constant is an equivalent one, <code class="docutils literal notranslate"><span class="pre">K_ox_ref</span> <span class="pre">/</span> <span class="pre">√P_cal</span></code> with <code class="docutils literal notranslate"><span class="pre">P_cal</span></code> = 1e5 Pa, marked
+provisional. A study file without the Henry pair raises at import.</p></li>
+<li><p><em>One sample throughout.</em> <code class="docutils literal notranslate"><span class="pre">D_ox_ref</span></code> is now Nemanič 2023 Sample 4’s diffusivity,
+9.6e-19 m² s⁻¹, as the rest of the entry is, not Sample 3’s 7.8e-19.</p></li>
+<li><p><em>A lower activation energy.</em> The oxide’s permeation activation energy is 160 kJ mol⁻¹,
+from a two-point fit through Nemanič 2023 and Tanaka 2011, not the 234 kJ mol⁻¹ taken
+from Stover 1986. At 873 K the oxide is about 20× less permeable.</p></li>
+</ul>
+<p>Model 2’s oxide surface also changed: the dissociation rate on the oxide comes from
+Serra and Perujo 1997 (D₂ on 25–30 nm Cr2O3), not from Grant 1988’s oxidised 316, which
+was 10²–10⁴× faster than surfaces measured on chromium oxides.</p>
+<p>Together these move the gate’s Level 2b values for Guo at 700 K: the flux falls from
+1.302e-7 to 3.240e-10 mol m⁻² s⁻¹, the interface pressure from 6,069 Pa to 0.038 Pa, and
+the resistance ratio rises from 7.7 to 1.33e6. Its Level 1 and Level 1L6 values are
+unchanged from 1.4.0.</p>
+<p><strong>Regime labels changed.</strong> A label loses its third part (<code class="docutils literal notranslate"><span class="pre">traps</span></code> or <code class="docutils literal notranslate"><span class="pre">lattice</span></code>). Its
+second part, the process that controls the rate, is now the one holding more than half
+of the <em>whole wall’s</em> degree of rate control, X_k = ∂ln J / ∂ln k, by one rule in both
+models. In 1.4.0 it was the dominant path’s own limiting step, which Model 1 found with
+the cut-offs R_ox/R_m &gt; 10 and &lt; 0.5. A label quoted from 1.4.0 may not match one from
+2.0.0.</p>
+<p><strong>New: a two-sided wall.</strong> <code class="docutils literal notranslate"><span class="pre">calculations/two_sided.py</span></code> solves
+gas | face | metal | face | gas, with each face set on its own (an oxide or none, its
+thickness, its defects, its surface kinetics) and each side’s gas set by its H₂
+pressure, in both models. With defects on both faces it reports two bounds: separate
+columns (no sideways diffusion in the metal, the lower bound) and a mixed metal (the
+upper bound). The new notebooks are <code class="docutils literal notranslate"><span class="pre">effect-of-downstream-oxide.ipynb</span></code> and
+<code class="docutils literal notranslate"><span class="pre">sensitivity_regime_two_sided.ipynb</span></code>. The study keys it reads
+(<code class="docutils literal notranslate"><span class="pre">CONDITIONS['L_oxide_downstream']</span></code>, <code class="docutils literal notranslate"><span class="pre">OXIDE_DOWNSTREAM</span></code>, <code class="docutils literal notranslate"><span class="pre">OXIDE_DEFECTS_DOWNSTREAM</span></code> and
+others) are optional, with defaults that leave the downstream face bare.</p>
+<p><strong>The sensitivity analysis was redesigned.</strong></p>
+<ul class="simple">
+<li><p>Every positive scale input is sampled log-uniformly; energies and temperature stay
+linear. A linear draw over a pinhole fraction from 1e-5 to 0.1 put 99.9 % of the
+samples above 1e-4.</p></li>
+<li><p>Regime fractions are degrees of rate control, X_i = ∂ln J / ∂ln k_i: unit-free, and
+summing to 1.</p></li>
+<li><p>PAWN has its own noise floor, from 20 dummy inputs, as δ has. Clusters aim at 5,000
+rows. The indices are regional: they hold for the preset and output selection they
+were computed on.</p></li>
+<li><p>θ is analysed as its logit, log10(θ/(1−θ)).</p></li>
+<li><p>Scans run in parallel worker processes, with bit-identical results. The scan cache
+carries a version and refuses a scan written by older code, so 1.4.0 CSVs are
+recomputed rather than reused.</p></li>
+</ul>
+<p><strong>One solver fix.</strong> The interface solver’s absolute tolerance (1e-12 Pa) could exceed
+the root at very low pressure, and its fallback assumed an oxide-dominated wall. Both
+now use the exact quadratic root; in a 6,000-draw scan, 15 rows had been wrong by up to
+11.8 decades.</p>
+<p><strong>One plotting style.</strong> <code class="docutils literal notranslate"><span class="pre">calculations/plotting/</span></code> (<code class="docutils literal notranslate"><span class="pre">style</span></code>, <code class="docutils literal notranslate"><span class="pre">colours</span></code>, <code class="docutils literal notranslate"><span class="pre">axes</span></code>,
+<code class="docutils literal notranslate"><span class="pre">captions</span></code>, <code class="docutils literal notranslate"><span class="pre">output</span></code>) replaces <code class="docutils literal notranslate"><span class="pre">house_style.py</span></code>, <code class="docutils literal notranslate"><span class="pre">figures.py</span></code> and <code class="docutils literal notranslate"><span class="pre">research_style.py</span></code>.
+Code that imports those modules fails with <code class="docutils literal notranslate"><span class="pre">ModuleNotFoundError</span></code>; import each name from
+the <code class="docutils literal notranslate"><span class="pre">calculations.plotting</span></code> module that owns it.</p>
+<p><strong>One study ships</strong> (see “The workspace”).</p>
+<p><strong>The gate pins Guo only</strong>: eight model values plus the metal and oxide names, against
+13 per study for three studies in 1.4.0. Its Level 4 and regime-classification checks
+went with Levels 4 and 5 and with trapping.</p>
+</section>
+<section id="changes-since-1-3-0">
+<h3>Changes since 1.3.0<a class="headerlink" href="#changes-since-1-3-0" title="Link to this heading">¶</a></h3>
+<p>The environment is the same specification: identical 106-package lock, and <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">freeze</span></code> inside the image returns a file byte-identical to 1.3.0’s. The <code class="docutils literal notranslate"><span class="pre">Dockerfile</span></code>
+differs only in its opening comment. Every reference value the gate pins, 13 per
+study for all three studies, is unchanged from 1.3.0. What changed is the names the
+model uses, one solver fix, new studies, and how every figure is drawn.</p>
+<p><strong>Code written for 1.3.0 needs updating.</strong> Four kinds of name changed:</p>
+<ul>
+<li><p><strong>The study variable is now <code class="docutils literal notranslate"><span class="pre">$PERMEATION_STUDY</span></code></strong>, not <code class="docutils literal notranslate"><span class="pre">$MHI_STUDY</span></code>. Notebooks are
+unaffected, since they find their study by running in its folder. A script that
+sets <code class="docutils literal notranslate"><span class="pre">MHI_STUDY</span></code> is not told the name is unknown: the variable is simply not read,
+and the study is looked for in the working directory instead. Run from inside one
+study folder with <code class="docutils literal notranslate"><span class="pre">MHI_STUDY</span></code> pointing at another, it gets the folder’s study.</p></li>
+<li><p><strong>Model switches and keys.</strong></p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>1.3.0</p></th>
+<th class="head"><p>1.4.0</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">include_gb_enhancement</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">enable_gb_enhancement</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">include_gb_trapping</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">enable_gb_as_trap</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">include_trapping</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">enable_trapping</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">METALS[...]['pressure_range']</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">METALS[...]['data_pressure_range']</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>A study file written for 1.3.0 fails at import with
+<code class="docutils literal notranslate"><span class="pre">KeyError:</span> <span class="pre">'enable_gb_enhancement'</span></code>, so it cannot run on the old names by accident.
+Anywhere else the old names are <strong>silently ignored, not rejected</strong>, because the
+model reads them with a default: <code class="docutils literal notranslate"><span class="pre">include_trapping=False</span></code> passed in a parameter
+dict leaves trapping on and the flux unchanged, and an <code class="docutils literal notranslate"><span class="pre">include_gb_trapping</span></code> key
+left in <code class="docutils literal notranslate"><span class="pre">MICROSTRUCTURE</span></code> is not read, so grain-boundary trapping falls back to its
+default, which is <em>on</em>. Rename them in any study file or script you have written.</p>
+</li>
+<li><p><strong>Function arguments.</strong> <code class="docutils literal notranslate"><span class="pre">thickness=</span></code> is now <code class="docutils literal notranslate"><span class="pre">metal_thickness=</span></code> or
+<code class="docutils literal notranslate"><span class="pre">oxide_thickness=</span></code> (or <code class="docutils literal notranslate"><span class="pre">layer_thickness=</span></code> in <code class="docutils literal notranslate"><span class="pre">fick_flux</span></code>), naming the layer it
+means. The wall-discretisation count <code class="docutils literal notranslate"><span class="pre">n_points=</span></code> is now <code class="docutils literal notranslate"><span class="pre">n_profile_points=</span></code>. In
+<code class="docutils literal notranslate"><span class="pre">permeability.py</span></code>, <code class="docutils literal notranslate"><span class="pre">gamma</span></code>, <code class="docutils literal notranslate"><span class="pre">beta</span></code> and <code class="docutils literal notranslate"><span class="pre">f_gb</span></code> are now <code class="docutils literal notranslate"><span class="pre">crack_thickness_ratio</span></code>,
+<code class="docutils literal notranslate"><span class="pre">gb_diffusivity_ratio</span></code> and <code class="docutils literal notranslate"><span class="pre">f_gb_defect</span></code>. An old argument name raises a
+<code class="docutils literal notranslate"><span class="pre">TypeError</span></code>. The dict key <code class="docutils literal notranslate"><span class="pre">metal_props['thickness']</span></code> and <code class="docutils literal notranslate"><span class="pre">CONDITIONS['n_points']</span></code>
+(sweep samples) are unchanged.</p></li>
+<li><p><strong>Plot styling moved into the package.</strong> <code class="docutils literal notranslate"><span class="pre">PLOT_STYLE</span></code>, <code class="docutils literal notranslate"><span class="pre">COLORS</span></code>, <code class="docutils literal notranslate"><span class="pre">CURVE_STYLES</span></code>
+and <code class="docutils literal notranslate"><span class="pre">apply_style</span></code> are gone from <code class="docutils literal notranslate"><span class="pre">model_config</span></code>, and <code class="docutils literal notranslate"><span class="pre">TEXT_STYLE</span></code> from
+<code class="docutils literal notranslate"><span class="pre">calculations.figures</span></code>. The house style lives in <code class="docutils literal notranslate"><span class="pre">calculations/house_style.py</span></code>.</p></li>
+</ul>
+<p>A new check catches the most dangerous half of a rename: a <code class="docutils literal notranslate"><span class="pre">REGIME_PRESETS</span></code> key that
+names no parameter in <code class="docutils literal notranslate"><span class="pre">DEFAULT_PARAMS</span></code> now raises a <code class="docutils literal notranslate"><span class="pre">ValueError</span></code>, rather than being
+stored and never read — a preset that silently pins nothing.</p>
+<p><strong>One fix that moves numbers, only where 1.3.0 had none.</strong> The surface-coverage
+solve searched for a root between 1e-10 and 1 − 1e-10. When dissociation cannot keep
+up with transport — very low upstream pressure, high temperature, weak adsorption —
+the true coverage lies below 1e-10 (9e-11 at 923 K and 1e-7 Pa on the Fuerst wall),
+the search found no root, and Level 6 returned NaN for that point. The search now
+reaches 1e-300, so those points solve, and very small coverages are resolved to full
+precision rather than to an absolute 2e-12.</p>
+<p><strong>New studies.</strong></p>
+<ul class="simple">
+<li><p><strong>Four parameter-sweep notebooks per study</strong> — pressure, temperature, thickness,
+and oxide pinholes — plus <code class="docutils literal notranslate"><span class="pre">Comparisons/study-comparison.ipynb</span></code>, which overlays the
+three studies. The pinhole sweep checks its own result: the paths are uncoupled,
+so the wall passes exactly <code class="docutils literal notranslate"><span class="pre">J</span> <span class="pre">=</span> <span class="pre">(1-f)</span> <span class="pre">J_i</span> <span class="pre">+</span> <span class="pre">f</span> <span class="pre">J_p</span></code>, and the notebook asserts it.</p></li>
+<li><p><strong>Every point is labelled the same way at every level, in both models</strong>: by its
+dominant path (the one carrying more than half the flux) and that path’s own
+limiting step, e.g. <code class="docutils literal notranslate"><span class="pre">pinholes/metal</span> <span class="pre">surface</span></code>, <code class="docutils literal notranslate"><span class="pre">intact/oxide</span> <span class="pre">diffusion</span></code>,
+<code class="docutils literal notranslate"><span class="pre">metal</span> <span class="pre">diffusion/traps</span></code>. No flux changes, but labels do: 1.3.0’s Model 1 reported
+the intact oxide’s limiting step even where pinholes carried the flux. A regime
+label quoted from 1.3.0 may not match one from 1.4.0.</p></li>
+</ul>
+<p><strong>Removed.</strong> The six Model 2 “Extended Analysis” cells in <code class="docutils literal notranslate"><span class="pre">Surface_proposal.ipynb</span></code>,
+one per level, and their seven figures. Each level keeps its core validation figure.</p>
+<p><strong>Figures.</strong> All of them are now drawn in one house style by the package (see
+“Figures” above): one figure per panel instead of multi-panel figures, 600 dpi PNG
+instead of 450, a LaTeX caption beside each, and curve labels placed next to the
+data, with a key below the plot only where a label finds no room.</p>
+<p><strong>Licence.</strong> The package now carries the source repository’s MIT <code class="docutils literal notranslate"><span class="pre">LICENSE</span></code>.</p>
+</section>
+<section id="changes-since-1-2-0">
+<h3>Changes since 1.2.0<a class="headerlink" href="#changes-since-1-2-0" title="Link to this heading">¶</a></h3>
+<p>The environment is byte-for-byte the same specification – identical Dockerfile,
+identical 106-package lock, and <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">freeze</span></code> inside the image returns a file
+identical to 1.2.0’s. Any result computed under 1.2.0 reproduces here. What changed
+is the model and the figures.</p>
+<ul>
+<li><p><strong>Grain-boundary enhancement now comes from the metal.</strong> It was interpolated from a
+hardcoded five-point table of austenitic-steel data applied to whatever metal was
+loaded. It is now computed from the active metal’s own activation energy,
+<code class="docutils literal notranslate"><span class="pre">alpha</span> <span class="pre">=</span> <span class="pre">A</span> <span class="pre">exp[(1</span> <span class="pre">-</span> <span class="pre">Q_gb/Q_bulk)</span> <span class="pre">E_D</span> <span class="pre">/</span> <span class="pre">RT]</span></code> – the formula the docstring always
+described but nothing implemented. The old table was interpolated with a function
+that CLAMPS outside its range rather than extrapolating, so alpha was constant below
+873.15 K, which is the whole range these studies run in.</p>
+<p><strong>This moves numbers.</strong> The pinned <code class="docutils literal notranslate"><span class="pre">micro_D_eff</span></code> and <code class="docutils literal notranslate"><span class="pre">micro_overall_factor</span></code> are
+re-measured for all three studies. Flux conclusions are unaffected – the boundary
+volume fraction is 1.5e-5 at a 100 um grain, so the enhancement is under 0.08%
+either way – but a result quoted from 1.2.0 is not identical to one quoted here.
+Cite the image tag with any result computed from it.</p>
+<p><code class="docutils literal notranslate"><span class="pre">vacancy_concentration()</span></code> is removed: it carried its own materials database whose
+lattice site count contradicted the study configuration by 21%, and nothing called
+it.</p>
+</li>
+<li><p><strong>Figures are sharper and the palette is checked.</strong> Saved images go from 300 to 450
+dpi and a vector PDF is written beside every PNG. The inline preview in Jupyter now
+renders at twice the pixel density – that was the genuinely soft part, since the
+saved files were always 300 dpi. Text is bold throughout, and panel titles are no
+longer set smaller than the axis labels beneath them.</p>
+<p>The curve colours were chosen against a validator rather than by eye, and checked
+per panel, because what has to be separable is what is drawn together. Three of the
+old choices were defects: <code class="docutils literal notranslate"><span class="pre">cyan</span></code> is nearly invisible on white; <code class="docutils literal notranslate"><span class="pre">crimson</span></code> and <code class="docutils literal notranslate"><span class="pre">red</span></code>
+sat on two curves of the same panel that the reader is asked to compare; and the
+trapping and grain-boundary curves, also one panel, were indistinguishable to a
+protanopic reader.</p>
+</li>
+<li><p><strong>A Level 4 figure that could not be saved.</strong> With the weaker enhancement the
+grain-size panel moves the flux by about 0.01%, its logarithmic axis collapsed, and
+three rotated labels forced the saved figure to a canvas over seven thousand inches
+tall. The panel now widens its axis when the data are nearly flat, and the labels
+are anchored to the axes rather than to the data.</p></li>
+<li><p><strong>Hydrogen inventory.</strong> The trapping result now reports the total hydrogen held in
+traps and the wall’s total, alongside the per-trap figures it always carried.</p></li>
+</ul>
+<p>1.3.0 deliberately did not include the parameter renames that followed it in the
+source repository; 1.4.0 does (see “Changes since 1.3.0”).</p>
+</section>
 <section id="changes-since-1-1-0">
 <h3>Changes since 1.1.0<a class="headerlink" href="#changes-since-1-1-0" title="Link to this heading">¶</a></h3>
 <p>The environment is unchanged again — same Dockerfile, same 106-package lock — so a
@@ -459,25 +763,22 @@ model, and two of the changes move numbers:</p>
 <ul class="simple">
 <li><p><strong>There is no <code class="docutils literal notranslate"><span class="pre">ACTIVE_STUDY</span></code> switch any more, and no <code class="docutils literal notranslate"><span class="pre">calculations/config/studies/</span></code>.</strong>
 Each study folder holds its own <code class="docutils literal notranslate"><span class="pre">study_config.py</span></code> — the real input file — and it is
-selected by running in that folder, or by naming one in <code class="docutils literal notranslate"><span class="pre">$PERMEATION_STUDY</span></code>. Running from
-the workspace root, which belongs to no study, is an error rather than a silent
-default.</p></li>
-<li><p><strong>1.1.0 results will not reproduce under 1.2.0.</strong> Two changes are responsible. The
-operating point in <code class="docutils literal notranslate"><span class="pre">CONDITIONS</span></code> is now the authority for the wall being simulated,
-so the oxide layer is its 1 µm <code class="docutils literal notranslate"><span class="pre">L_oxide</span></code> rather than the 48 nm coupon thickness
-recorded on the material — which drops the Level 5L6 flux about threefold and
-flips that level from metal-limited to oxide-limited. And <code class="docutils literal notranslate"><span class="pre">permeability</span></code> is now an
-<em>apparent</em> permeability derived from the flux each level actually solved, rather
-than a harmonic mean of two bulk material constants: a factor of 775 at the default
-operating point, and it no longer reports the same value for two levels whose
-fluxes differ.</p></li>
+selected by running in that folder, or by naming one in <code class="docutils literal notranslate"><span class="pre">$MHI_STUDY</span></code> (now
+<code class="docutils literal notranslate"><span class="pre">$PERMEATION_STUDY</span></code>). Running from the workspace root, which belongs to no study, is
+an error rather than a silent default.</p></li>
+<li><p><strong>1.1.0 results will not reproduce under 1.2.0 or later.</strong> Two changes are
+responsible. The operating point in <code class="docutils literal notranslate"><span class="pre">CONDITIONS</span></code> is now the authority for the wall
+being simulated, so the oxide layer is its 1 µm <code class="docutils literal notranslate"><span class="pre">L_oxide</span></code> rather than the 48 nm
+coupon thickness recorded on the material — which drops the Level 5L6 flux about
+threefold and flips that level from metal-limited to oxide-limited. And
+<code class="docutils literal notranslate"><span class="pre">permeability</span></code> is now an <em>apparent</em> permeability derived from the flux each level
+actually solved, rather than a harmonic mean of two bulk material constants: a
+factor of 775 at the default operating point, and it no longer reports the same
+value for two levels whose fluxes differ.</p></li>
 <li><p><strong>Figures are written into a folder per notebook</strong>, <code class="docutils literal notranslate"><span class="pre">&lt;notebook&gt;-results/</span></code>, rather
 than beside the notebook.</p></li>
-<li><p><strong>Three studies ship, one folder each.</strong> <code class="docutils literal notranslate"><span class="pre">Guo_etal_2025/</span></code>, <code class="docutils literal notranslate"><span class="pre">Fuerst_et_al_2024/</span></code>
-and <code class="docutils literal notranslate"><span class="pre">incoloy802_cr2o3/</span></code>, each self-contained. A fourth folder, <code class="docutils literal notranslate"><span class="pre">Application/</span></code>,
-was withdrawn on 2026-09-28: its <code class="docutils literal notranslate"><span class="pre">study_config.py</span></code> was a delivery copy of the Guo
-study — identical bar the docstring, same <code class="docutils literal notranslate"><span class="pre">STUDY_NAME</span></code> — so it advertised a fourth
-study that reproduced a third one’s numbers. Use <code class="docutils literal notranslate"><span class="pre">Guo_etal_2025/</span></code> for 316L / Cr2O3.</p></li>
+<li><p><strong>A fourth study shipped</strong> in 1.2.0, <code class="docutils literal notranslate"><span class="pre">Application/</span></code>. It was withdrawn in the 1.2.0
+respin and has not shipped since; it was a delivery copy of <code class="docutils literal notranslate"><span class="pre">Guo_etal_2025/</span></code>.</p></li>
 <li><p><strong>The derived parameter block lives in one place.</strong> It used to be duplicated
 verbatim in every study file; it is now in <code class="docutils literal notranslate"><span class="pre">calculations/config/model_config.py</span></code>,
 so a study file holds only its own data.</p></li>
@@ -531,18 +832,18 @@ reference value are identical.</p>
                 <div class="context">
                   <span>Next</span>
                 </div>
-                <div class="title">Two models, not six levels</div>
+                <div class="title">Two models of four levels each</div>
               </div>
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
             </a>
-          <a class="prev-page" href="how-to/sensitivity-analysis.html">
+          <a class="prev-page" href="how-to/parameter-sweeps.html">
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
               <div class="page-info">
                 <div class="context">
                   <span>Previous</span>
                 </div>
                 
-                <div class="title">How to run a regime-stratified sensitivity analysis</div>
+                <div class="title">How to read the parameter sweeps</div>
                 
               </div>
             </a>
@@ -582,12 +883,17 @@ reference value are identical.</p>
 <li><a class="reference internal" href="#first-time-setup">First-time setup</a></li>
 <li><a class="reference internal" href="#daily-use">Daily use</a></li>
 <li><a class="reference internal" href="#the-workspace">The workspace</a><ul>
+<li><a class="reference internal" href="#figures">Figures</a></li>
 <li><a class="reference internal" href="#run-order-matters">Run order matters</a></li>
+<li><a class="reference internal" href="#the-study-report-needs-tex-which-the-image-does-not-have">The study report needs TeX, which the image does not have</a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#adding-a-python-package">Adding a Python package</a></li>
 <li><a class="reference internal" href="#reporting-a-problem">Reporting a problem</a></li>
 <li><a class="reference internal" href="#version">Version</a><ul>
+<li><a class="reference internal" href="#changes-since-1-4-0">Changes since 1.4.0</a></li>
+<li><a class="reference internal" href="#changes-since-1-3-0">Changes since 1.3.0</a></li>
+<li><a class="reference internal" href="#changes-since-1-2-0">Changes since 1.2.0</a></li>
 <li><a class="reference internal" href="#changes-since-1-1-0">Changes since 1.1.0</a></li>
 <li><a class="reference internal" href="#changes-since-1-0-1">Changes since 1.0.1</a></li>
 <li><a class="reference internal" href="#changes-since-1-0-0">Changes since 1.0.0</a></li>
@@ -604,7 +910,7 @@ reference value are identical.</p>
       
     </aside>
   </div>
-</div><script src="_static/documentation_options.js?v=fc837d61"></script>
+</div><script src="_static/documentation_options.js?v=51b770b3"></script>
     <script src="_static/doctools.js?v=9a2dae69"></script>
     <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="_static/scripts/furo.js?v=46bd48cc"></script>

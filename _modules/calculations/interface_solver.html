@@ -5,7 +5,7 @@
     <meta name="color-scheme" content="light dark"><link rel="index" title="Index" href="../../genindex.html"><link rel="search" title="Search" href="../../search.html">
 
     <!-- Generated with Sphinx 7.4.7 and Furo 2025.12.19 -->
-        <title>calculations.interface_solver - Hierarchical Hydrogen Permeation Model 1.1.0</title>
+        <title>calculations.interface_solver - Hierarchical Hydrogen Permeation Model 2.0.0</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/furo-extensions.css?v=8dab3a3b" />
@@ -160,7 +160,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../index.html"><div class="brand">Hierarchical Hydrogen Permeation Model 1.1.0</div></a>
+      <a href="../../index.html"><div class="brand">Hierarchical Hydrogen Permeation Model 2.0.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -181,7 +181,7 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="../../index.html">
   
-  <span class="sidebar-brand-text">Hierarchical Hydrogen Permeation Model 1.1.0</span>
+  <span class="sidebar-brand-text">Hierarchical Hydrogen Permeation Model 2.0.0</span>
   
 </a><form class="sidebar-search-container" method="get" action="../../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -196,26 +196,38 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">How-to</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../../how-to/switch-study.html">How to switch material study</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../how-to/switch-study.html">How to choose a study, or add one</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../how-to/sensitivity-analysis.html">How to run a regime-stratified sensitivity analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../how-to/parameter-sweeps.html">How to read the parameter sweeps</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../CONTAINER.html">Hydrogen Permeation Model — Offline Analysis Environment</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Part II — Theory</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../../theory/two-models.html">Two models, not six levels</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../theory/two-models.html">Two models of four levels each</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../theory/foundations.html">Foundations: chemical potential and the driving force</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../theory/equilibrium-models.html">Equilibrium models: Sieverts, Henry and Langmuir</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../STEADY_STATE.html">Steady State, Transients, and the Accumulation Model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../STEADY_STATE.html">Steady State, Transients, and Why Trapping Is Not in the Model</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../theory/equations.html">Equation catalogue</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../surface_subsurface/THEORY.html">0. What this note is for</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../surface_subsurface/THEORY.html#notation-and-counting">1. Notation and counting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../surface_subsurface/THEORY.html#the-four-surface-steps">2. The four surface steps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../surface_subsurface/THEORY.html#equilibrium-the-four-steps-separate-exactly">3. Equilibrium: the four steps separate exactly</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../surface_subsurface/THEORY.html#steady-state-with-permeation-when-the-separation-holds">4. Steady state with permeation: when the separation holds</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../surface_subsurface/THEORY.html#one-equation-for-all-three-descriptions">5. One equation for all three descriptions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../surface_subsurface/THEORY.html#what-the-continuum-model-does-today">6. What the continuum model does today</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../surface_subsurface/THEORY.html#adding-a-kinetic-absorption-step">7. Adding a kinetic absorption step</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../surface_subsurface/THEORY.html#conditions-for-the-transfer-to-be-valid">8. Conditions for the transfer to be valid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../surface_subsurface/THEORY.html#validating-the-assumptions">9. Validating the assumptions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../surface_subsurface/THEORY.html#a-separate-module-that-calls-the-existing-code">10. A separate module that calls the existing code</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../surface_subsurface/THEORY.html#appendix-a-checks-already-run">Appendix A. Checks already run</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Part III — The levels</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../theory/level1-metal.html">Level 1 — the perfect metal</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../theory/level2-oxide.html">Level 2 — the oxide layer</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../theory/level3-defective-oxide.html">Level 3 — the defective oxide</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../theory/level4-microstructure.html">Level 4 — metal microstructure</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../theory/level5-full-system.html">Level 5 — the full system</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../theory/level6-surface-kinetics.html">Level 6 — surface kinetics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../theory/two-sided-wall.html">The two-sided wall</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Cross-cutting</span></p>
 <ul>
@@ -237,6 +249,7 @@
 <p class="caption" role="heading"><span class="caption-text">Part V — Practical</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../practical.html">Practical</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../figures-and-style.html">Figures and style</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../appendices.html">Appendices</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Reference</span></p>
@@ -250,21 +263,20 @@
 <li class="toctree-l2"><a class="reference internal" href="../../api/oxide_permeation.html"><code class="docutils literal notranslate"><span class="pre">oxide_permeation</span></code> — Levels 2-3: molecular transport through the oxide</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../api/interface_solver.html"><code class="docutils literal notranslate"><span class="pre">interface_solver</span></code> — the oxide/metal interface pressure solve</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../api/parallel_oxide_defect_paths.html"><code class="docutils literal notranslate"><span class="pre">parallel_oxide_defect_paths</span></code> — Level 3: defective oxide, parallel paths</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../api/defective_metal.html"><code class="docutils literal notranslate"><span class="pre">defective_metal</span></code> — Level 4: grain boundaries and trapping</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../api/surface_kinetics.html"><code class="docutils literal notranslate"><span class="pre">surface_kinetics</span></code> — Level 6: dissociation kinetics and Langmuir coverage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/two_sided.html"><code class="docutils literal notranslate"><span class="pre">two_sided</span></code> — an oxide on each face, a gas on each side</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../api/classify_regime.html"><code class="docutils literal notranslate"><span class="pre">classify_regime</span></code> — hierarchical regime classification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/wall_labels.html"><code class="docutils literal notranslate"><span class="pre">wall_labels</span></code> — dominant path and limiting step</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../api/sensitivity.html"><code class="docutils literal notranslate"><span class="pre">sensitivity</span></code> — regime-stratified sensitivity analysis</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../api/figures.html"><code class="docutils literal notranslate"><span class="pre">figures</span></code> — where a notebook’s figures go</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/plotting.html"><code class="docutils literal notranslate"><span class="pre">plotting</span></code> — the one plotting style</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/two_sided_figures.html"><code class="docutils literal notranslate"><span class="pre">two_sided_figures</span></code> — the figures of the two-sided wall</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/report_figures.html"><code class="docutils literal notranslate"><span class="pre">report_figures</span></code> — the report’s figure types</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../api/config.html"><code class="docutils literal notranslate"><span class="pre">config</span></code> — study selection</a></li>
 </ul>
 </li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Validation and release</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../../TRAPPING_VALIDATION.html">Validating the Trapping Block Against TDS</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../TRAPPING_VALIDATION.html#appendix-a-symbols">Appendix A — Symbols</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../TRAPPING_VALIDATION.html#appendix-b-equation-reference">Appendix B — Equation reference</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../TRAPPING_VALIDATION.html#appendix-c-where-each-quantity-lives">Appendix C — Where each quantity lives</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../PACKAGING_1.0.0.html">Packaging decisions — <code class="docutils literal notranslate"><span class="pre">hydrogen-model:1.0.0</span></code> offline container</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../references.html">References</a></li>
 </ul>
@@ -403,6 +415,36 @@
 
 <span class="c1"># Handle edge case where upstream pressure is too low</span>
 <span class="n">min_pressure</span> <span class="o">=</span> <span class="mf">1e-20</span>  <span class="c1"># Minimum meaningful pressure</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_interface_closed_form</span><span class="p">(</span><span class="n">P_upstream</span><span class="p">,</span> <span class="n">P_downstream</span><span class="p">,</span> <span class="n">oxide_props</span><span class="p">,</span> <span class="n">metal_props</span><span class="p">):</span>
+<span class="w">    </span><span class="sa">r</span><span class="sd">&quot;&quot;&quot;Exact oxide/metal interface pressure and flux (Henry oxide, Sieverts metal).</span>
+
+<span class="sd">    With :math:`a = D_{ox}K_{ox}/L_{ox}`, :math:`b = D_mK_s/L_m` and</span>
+<span class="sd">    :math:`u = \sqrt{P_{int}} - \sqrt{P_{down}}`, the flux balance</span>
+<span class="sd">    :math:`a(P_{up} - P_{int}) = b\,u` is a quadratic in u,</span>
+<span class="sd">    :math:`a u^2 + \beta u - a\Delta P = 0` with :math:`\beta = b + 2a\sqrt{P_{down}}`</span>
+<span class="sd">    and :math:`\Delta P = P_{up} - P_{down}`, whose positive root is written in the</span>
+<span class="sd">    cancellation-free form</span>
+
+<span class="sd">    .. math::</span>
+
+<span class="sd">        u = \frac{2a\Delta P}{\beta + \sqrt{\beta^2 + 4a^2\Delta P}}</span>
+
+<span class="sd">    Solving for u rather than :math:`\sqrt{P_{int}}` keeps the flux :math:`J = b\,u`</span>
+<span class="sd">    accurate when the interface sits next to P_downstream (oxide-dominated), where</span>
+<span class="sd">    :math:`\sqrt{P_{int}} - \sqrt{P_{down}}` would cancel.</span>
+
+<span class="sd">    Used where brentq cannot bracket, i.e. when the root lies within 1e-10 of</span>
+<span class="sd">    P_downstream or P_upstream. Returns ``(P_interface, flux)``.</span>
+<span class="sd">    &quot;&quot;&quot;</span>
+    <span class="n">a</span> <span class="o">=</span> <span class="n">oxide_props</span><span class="p">[</span><span class="s1">&#39;D_ox&#39;</span><span class="p">]</span> <span class="o">*</span> <span class="n">oxide_props</span><span class="p">[</span><span class="s1">&#39;K_ox&#39;</span><span class="p">]</span> <span class="o">/</span> <span class="n">oxide_props</span><span class="p">[</span><span class="s1">&#39;thickness&#39;</span><span class="p">]</span>
+    <span class="n">b</span> <span class="o">=</span> <span class="n">metal_props</span><span class="p">[</span><span class="s1">&#39;D_metal&#39;</span><span class="p">]</span> <span class="o">*</span> <span class="n">metal_props</span><span class="p">[</span><span class="s1">&#39;K_s_metal&#39;</span><span class="p">]</span> <span class="o">/</span> <span class="n">metal_props</span><span class="p">[</span><span class="s1">&#39;thickness&#39;</span><span class="p">]</span>
+    <span class="n">s_d</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="n">P_downstream</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">))</span>
+    <span class="n">dP</span> <span class="o">=</span> <span class="n">P_upstream</span> <span class="o">-</span> <span class="nb">max</span><span class="p">(</span><span class="n">P_downstream</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>
+    <span class="n">beta</span> <span class="o">=</span> <span class="n">b</span> <span class="o">+</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="n">a</span> <span class="o">*</span> <span class="n">s_d</span>
+    <span class="n">u</span> <span class="o">=</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="n">a</span> <span class="o">*</span> <span class="n">dP</span> <span class="o">/</span> <span class="p">(</span><span class="n">beta</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">beta</span> <span class="o">*</span> <span class="n">beta</span> <span class="o">+</span> <span class="mf">4.0</span> <span class="o">*</span> <span class="n">a</span> <span class="o">*</span> <span class="n">a</span> <span class="o">*</span> <span class="n">dP</span><span class="p">))</span>
+    <span class="k">return</span> <span class="nb">float</span><span class="p">((</span><span class="n">s_d</span> <span class="o">+</span> <span class="n">u</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">),</span> <span class="nb">float</span><span class="p">(</span><span class="n">b</span> <span class="o">*</span> <span class="n">u</span><span class="p">)</span>
+
+
 <div class="viewcode-block" id="solve_interface_pressure">
 <a class="viewcode-back" href="../../api/interface_solver.html#calculations.interface_solver.solve_interface_pressure">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">solve_interface_pressure</span><span class="p">(</span><span class="n">P_upstream</span><span class="p">,</span> <span class="n">P_downstream</span><span class="p">,</span> <span class="n">oxide_props</span><span class="p">,</span> <span class="n">metal_props</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s1">&#39;brentq&#39;</span><span class="p">):</span>
@@ -431,21 +473,14 @@
     <span class="n">min_pressure</span> <span class="o">=</span> <span class="mf">1e-20</span>  <span class="c1"># Minimum meaningful pressure</span>
     
     <span class="k">if</span> <span class="n">P_upstream</span> <span class="o">&lt;=</span> <span class="n">min_pressure</span><span class="p">:</span>
-        <span class="c1"># For extremely low pressures, interface pressure ≈ downstream pressure</span>
-        <span class="n">P_interface</span> <span class="o">=</span> <span class="n">P_downstream</span> <span class="o">+</span> <span class="n">min_pressure</span>
-        <span class="n">flux</span> <span class="o">=</span> <span class="n">molecular_diffusion_flux</span><span class="p">(</span>
-            <span class="n">oxide_props</span><span class="p">[</span><span class="s1">&#39;D_ox&#39;</span><span class="p">],</span>
-            <span class="n">oxide_props</span><span class="p">[</span><span class="s1">&#39;K_ox&#39;</span><span class="p">],</span>
-            <span class="n">oxide_props</span><span class="p">[</span><span class="s1">&#39;thickness&#39;</span><span class="p">],</span>
-            <span class="n">P_upstream</span><span class="p">,</span>
-            <span class="n">P_interface</span>
-        <span class="p">)</span>
-        
+        <span class="c1"># No upstream gas, no driving force: zero flux. (This used to evaluate the</span>
+        <span class="c1"># oxide flux against an interface pressure placed ABOVE P_upstream, which</span>
+        <span class="c1"># raised; the trapping solver that used to wrap this hid it by returning 0.)</span>
         <span class="k">return</span> <span class="p">{</span>
-            <span class="s1">&#39;P_interface&#39;</span><span class="p">:</span> <span class="n">P_interface</span><span class="p">,</span>
+            <span class="s1">&#39;P_interface&#39;</span><span class="p">:</span> <span class="n">P_downstream</span><span class="p">,</span>
             <span class="s1">&#39;P_upstream&#39;</span><span class="p">:</span> <span class="n">P_upstream</span><span class="p">,</span>
             <span class="s1">&#39;P_downstream&#39;</span><span class="p">:</span> <span class="n">P_downstream</span><span class="p">,</span>
-            <span class="s1">&#39;flux&#39;</span><span class="p">:</span> <span class="n">flux</span><span class="p">,</span>
+            <span class="s1">&#39;flux&#39;</span><span class="p">:</span> <span class="mf">0.0</span><span class="p">,</span>
             <span class="s1">&#39;flux_error&#39;</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
             <span class="s1">&#39;converged&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>  <span class="c1"># Not actually solved, just approximated</span>
             <span class="s1">&#39;P_interface_normalized&#39;</span><span class="p">:</span> <span class="mi">0</span>
@@ -476,24 +511,32 @@
             <span class="s1">&#39;P_interface_normalized&#39;</span><span class="p">:</span> <span class="p">(</span><span class="n">P_interface</span> <span class="o">-</span> <span class="n">P_downstream</span><span class="p">)</span> <span class="o">/</span> <span class="nb">max</span><span class="p">(</span><span class="n">P_upstream</span> <span class="o">-</span> <span class="n">P_downstream</span><span class="p">,</span> <span class="n">min_pressure</span><span class="p">)</span>
         <span class="p">}</span>
     
+    <span class="n">fallback</span> <span class="o">=</span> <span class="kc">False</span>
     <span class="k">try</span><span class="p">:</span>
         <span class="c1"># Check if the function has different signs at boundaries</span>
         <span class="n">f_min</span> <span class="o">=</span> <span class="n">flux_balance_equation</span><span class="p">(</span><span class="n">P_min</span><span class="p">,</span> <span class="n">P_upstream</span><span class="p">,</span> <span class="n">P_downstream</span><span class="p">,</span> <span class="n">oxide_props</span><span class="p">,</span> <span class="n">metal_props</span><span class="p">)</span>
         <span class="n">f_max</span> <span class="o">=</span> <span class="n">flux_balance_equation</span><span class="p">(</span><span class="n">P_max</span><span class="p">,</span> <span class="n">P_upstream</span><span class="p">,</span> <span class="n">P_downstream</span><span class="p">,</span> <span class="n">oxide_props</span><span class="p">,</span> <span class="n">metal_props</span><span class="p">)</span>
         
         <span class="k">if</span> <span class="n">f_min</span> <span class="o">*</span> <span class="n">f_max</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
-            <span class="c1"># Same sign at boundaries - no solution in this interval</span>
-            <span class="c1"># This typically means oxide is completely dominant</span>
-            <span class="n">P_interface</span> <span class="o">=</span> <span class="n">P_min</span>  <span class="c1"># Interface pressure drops to minimum</span>
+            <span class="c1"># Same sign at both ends: the root lies within 1e-10 * P_upstream of a</span>
+            <span class="c1"># physical limit, outside the bracket. The root may be at either limit</span>
+            <span class="c1"># (oxide-dominated: near P_downstream; metal-dominated: near</span>
+            <span class="c1"># P_upstream), so take the exact root; see _interface_closed_form.</span>
+            <span class="n">P_interface</span><span class="p">,</span> <span class="n">flux_fallback</span> <span class="o">=</span> <span class="n">_interface_closed_form</span><span class="p">(</span>
+                <span class="n">P_upstream</span><span class="p">,</span> <span class="n">P_downstream</span><span class="p">,</span> <span class="n">oxide_props</span><span class="p">,</span> <span class="n">metal_props</span><span class="p">)</span>
             <span class="n">converged</span> <span class="o">=</span> <span class="kc">False</span>
+            <span class="n">fallback</span> <span class="o">=</span> <span class="kc">True</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="k">if</span> <span class="n">method</span> <span class="o">==</span> <span class="s1">&#39;brentq&#39;</span><span class="p">:</span>
                 <span class="c1"># Brent&#39;s method - robust and fast</span>
+                <span class="c1"># xtol is ABSOLUTE, in Pa, and the root can be far below 1 Pa</span>
+                <span class="c1"># (near 1e-14 Pa at P_up = 1e-6 Pa). Every root is &gt;= P_min, so an</span>
+                <span class="c1"># xtol far below P_min leaves rtol in charge at every pressure.</span>
                 <span class="n">P_interface</span> <span class="o">=</span> <span class="n">brentq</span><span class="p">(</span>
                     <span class="n">flux_balance_equation</span><span class="p">,</span>
                     <span class="n">P_min</span><span class="p">,</span> <span class="n">P_max</span><span class="p">,</span>
                     <span class="n">args</span><span class="o">=</span><span class="p">(</span><span class="n">P_upstream</span><span class="p">,</span> <span class="n">P_downstream</span><span class="p">,</span> <span class="n">oxide_props</span><span class="p">,</span> <span class="n">metal_props</span><span class="p">),</span>
-                    <span class="n">xtol</span><span class="o">=</span><span class="mf">1e-12</span><span class="p">,</span>
+                    <span class="n">xtol</span><span class="o">=</span><span class="n">P_min</span> <span class="o">*</span> <span class="mf">1e-6</span><span class="p">,</span>
                     <span class="n">rtol</span><span class="o">=</span><span class="mf">1e-12</span>
                 <span class="p">)</span>
                 <span class="n">converged</span> <span class="o">=</span> <span class="kc">True</span>
@@ -512,19 +555,24 @@
                 <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Unknown method: </span><span class="si">{</span><span class="n">method</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
             
     <span class="k">except</span> <span class="p">(</span><span class="ne">ValueError</span><span class="p">,</span> <span class="ne">RuntimeError</span><span class="p">)</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-        <span class="c1"># If solver fails, use approximation</span>
-        <span class="c1"># For oxide-dominated case, interface pressure is very low</span>
-        <span class="n">P_interface</span> <span class="o">=</span> <span class="n">P_min</span>
+        <span class="n">P_interface</span><span class="p">,</span> <span class="n">flux_fallback</span> <span class="o">=</span> <span class="n">_interface_closed_form</span><span class="p">(</span>
+            <span class="n">P_upstream</span><span class="p">,</span> <span class="n">P_downstream</span><span class="p">,</span> <span class="n">oxide_props</span><span class="p">,</span> <span class="n">metal_props</span><span class="p">)</span>
         <span class="n">converged</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="n">fallback</span> <span class="o">=</span> <span class="kc">True</span>
     
-    <span class="c1"># Calculate actual flux at solution</span>
-    <span class="n">flux</span> <span class="o">=</span> <span class="n">molecular_diffusion_flux</span><span class="p">(</span>
-        <span class="n">oxide_props</span><span class="p">[</span><span class="s1">&#39;D_ox&#39;</span><span class="p">],</span>
-        <span class="n">oxide_props</span><span class="p">[</span><span class="s1">&#39;K_ox&#39;</span><span class="p">],</span>
-        <span class="n">oxide_props</span><span class="p">[</span><span class="s1">&#39;thickness&#39;</span><span class="p">],</span>
-        <span class="n">P_upstream</span><span class="p">,</span>
-        <span class="n">P_interface</span>
-    <span class="p">)</span>
+    <span class="c1"># Calculate actual flux at solution. On the fallback the interface sits within</span>
+    <span class="c1"># 1e-10 of a limit, where either pressure difference is a difference of nearly</span>
+    <span class="c1"># equal numbers, so use the flux the closed form computes without one.</span>
+    <span class="k">if</span> <span class="n">fallback</span><span class="p">:</span>
+        <span class="n">flux</span> <span class="o">=</span> <span class="n">flux_fallback</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">flux</span> <span class="o">=</span> <span class="n">molecular_diffusion_flux</span><span class="p">(</span>
+            <span class="n">oxide_props</span><span class="p">[</span><span class="s1">&#39;D_ox&#39;</span><span class="p">],</span>
+            <span class="n">oxide_props</span><span class="p">[</span><span class="s1">&#39;K_ox&#39;</span><span class="p">],</span>
+            <span class="n">oxide_props</span><span class="p">[</span><span class="s1">&#39;thickness&#39;</span><span class="p">],</span>
+            <span class="n">P_upstream</span><span class="p">,</span>
+            <span class="n">P_interface</span>
+        <span class="p">)</span>
     
     <span class="c1"># Verify flux continuity (only if we have a valid solution)</span>
     <span class="k">if</span> <span class="n">P_interface</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
@@ -679,472 +727,6 @@
         <span class="s1">&#39;C_discontinuity&#39;</span><span class="p">:</span> <span class="n">C_oxide_interface</span> <span class="o">-</span> <span class="n">C_metal_interface</span>
     <span class="p">}</span></div>
 
-
-
-
-<span class="c1"># =============================================================================</span>
-<span class="c1"># LEVEL 4: Interface Solvers for Defective Metal</span>
-<span class="c1"># =============================================================================</span>
-
-<div class="viewcode-block" id="calculate_defective_metal_flux_sieverts">
-<a class="viewcode-back" href="../../api/interface_solver.html#calculations.interface_solver.calculate_defective_metal_flux_sieverts">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">calculate_defective_metal_flux_sieverts</span><span class="p">(</span><span class="n">D_lattice</span><span class="p">,</span> <span class="n">K_s_metal</span><span class="p">,</span> <span class="n">metal_thickness</span><span class="p">,</span> 
-                                            <span class="n">P_interface</span><span class="p">,</span> <span class="n">P_downstream</span><span class="p">,</span>
-                                            <span class="n">temperature</span><span class="p">,</span> <span class="n">microstructure_params</span><span class="p">,</span>
-                                            <span class="n">lattice_density</span><span class="p">,</span>
-                                            <span class="n">method</span><span class="o">=</span><span class="s1">&#39;average&#39;</span><span class="p">,</span> <span class="n">n_profile_points</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s1">&#39;both&#39;</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">    Calculate flux through defective metal using Sieverts&#39; law boundary conditions.</span>
-<span class="sd">    </span>
-<span class="sd">    This is the Level 4 equivalent of calculate_metal_flux_sieverts().</span>
-<span class="sd">    Designed for use in iterative interface pressure solving.</span>
-<span class="sd">    </span>
-<span class="sd">    Parameters</span>
-<span class="sd">    ----------</span>
-<span class="sd">    D_lattice : float</span>
-<span class="sd">        Intrinsic lattice diffusion coefficient [m²/s]</span>
-<span class="sd">    K_s_metal : float</span>
-<span class="sd">        Sieverts&#39; constant [mol/m³/Pa^0.5]</span>
-<span class="sd">    metal_thickness : float</span>
-<span class="sd">        Metal metal_thickness [m]</span>
-<span class="sd">    P_interface : float</span>
-<span class="sd">        Pressure at oxide/metal interface [Pa]</span>
-<span class="sd">    P_downstream : float</span>
-<span class="sd">        Downstream pressure [Pa]</span>
-<span class="sd">    temperature : float</span>
-<span class="sd">        Operating temperature [K] (properties should be pre-calculated at this T)</span>
-<span class="sd">    microstructure_params : dict</span>
-<span class="sd">        Microstructure specification (grain_size, grain_shape, gb_type, trap_list)</span>
-<span class="sd">    lattice_density : float, optional</span>
-<span class="sd">        Lattice site density [m⁻³]</span>
-<span class="sd">    method : str, optional</span>
-<span class="sd">        D_eff averaging method (&#39;average&#39;, &#39;harmonic&#39;, &#39;inlet&#39;, &#39;outlet&#39;)</span>
-<span class="sd">    n_profile_points : int, optional</span>
-<span class="sd">        Points for integration</span>
-<span class="sd">    </span>
-<span class="sd">    Returns</span>
-<span class="sd">    -------</span>
-<span class="sd">    float</span>
-<span class="sd">        Flux through defective metal [mol/m²/s]</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">calculations.permeation_calc</span><span class="w"> </span><span class="kn">import</span> <span class="n">calculate_defective_metal_flux</span>
-    
-    <span class="n">result</span> <span class="o">=</span> <span class="n">calculate_defective_metal_flux</span><span class="p">(</span>
-        <span class="n">D_lattice</span><span class="o">=</span><span class="n">D_lattice</span><span class="p">,</span>
-        <span class="n">K_s</span><span class="o">=</span><span class="n">K_s_metal</span><span class="p">,</span>
-        <span class="n">metal_thickness</span><span class="o">=</span><span class="n">metal_thickness</span><span class="p">,</span>
-        <span class="n">P_up</span><span class="o">=</span><span class="n">P_interface</span><span class="p">,</span>
-        <span class="n">P_down</span><span class="o">=</span><span class="n">P_downstream</span><span class="p">,</span>
-        <span class="n">temperature</span><span class="o">=</span><span class="n">temperature</span><span class="p">,</span>
-        <span class="n">microstructure_params</span><span class="o">=</span><span class="n">microstructure_params</span><span class="p">,</span>
-        <span class="n">lattice_density</span><span class="o">=</span><span class="n">lattice_density</span><span class="p">,</span>
-        <span class="n">method</span><span class="o">=</span><span class="n">method</span><span class="p">,</span>
-        <span class="n">n_profile_points</span><span class="o">=</span><span class="n">n_profile_points</span><span class="p">,</span>
-        <span class="n">mode</span><span class="o">=</span><span class="n">mode</span>
-    <span class="p">)</span>
-    
-    <span class="k">return</span> <span class="n">result</span><span class="p">[</span><span class="s1">&#39;flux&#39;</span><span class="p">]</span></div>
-
-
-
-<div class="viewcode-block" id="flux_balance_equation_defective_metal">
-<a class="viewcode-back" href="../../api/interface_solver.html#calculations.interface_solver.flux_balance_equation_defective_metal">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">flux_balance_equation_defective_metal</span><span class="p">(</span><span class="n">P_interface</span><span class="p">,</span> <span class="n">P_upstream</span><span class="p">,</span> <span class="n">P_downstream</span><span class="p">,</span> 
-                                          <span class="n">oxide_props</span><span class="p">,</span> <span class="n">metal_props</span><span class="p">,</span> <span class="n">temperature</span><span class="p">,</span>
-                                          <span class="n">microstructure_params</span><span class="p">,</span> <span class="n">lattice_density</span><span class="p">,</span>
-                                          <span class="n">method</span><span class="o">=</span><span class="s1">&#39;average&#39;</span><span class="p">,</span> <span class="n">n_profile_points</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s1">&#39;both&#39;</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">    Flux balance equation for oxide + defective metal system.</span>
-<span class="sd">    </span>
-<span class="sd">    Returns zero when oxide flux equals defective metal flux.</span>
-<span class="sd">    Used by brentq solver.</span>
-<span class="sd">    </span>
-<span class="sd">    Parameters</span>
-<span class="sd">    ----------</span>
-<span class="sd">    P_interface : float</span>
-<span class="sd">        Interface pressure to solve for [Pa]</span>
-<span class="sd">    P_upstream : float</span>
-<span class="sd">        Upstream pressure [Pa]</span>
-<span class="sd">    P_downstream : float</span>
-<span class="sd">        Downstream pressure [Pa]</span>
-<span class="sd">    oxide_props : dict</span>
-<span class="sd">        Oxide properties (D_ox, K_ox, thickness)</span>
-<span class="sd">    metal_props : dict</span>
-<span class="sd">        Metal properties (D_metal/D_lattice, K_s_metal, thickness)</span>
-<span class="sd">    temperature : float</span>
-<span class="sd">        Operating temperature [K] (properties should be pre-calculated at this T)</span>
-<span class="sd">    microstructure_params : dict</span>
-<span class="sd">        Microstructure specification</span>
-<span class="sd">    lattice_density : float</span>
-<span class="sd">        Lattice site density [m⁻³]</span>
-<span class="sd">    method : str</span>
-<span class="sd">        D_eff averaging method</span>
-<span class="sd">    n_profile_points : int</span>
-<span class="sd">        Points for integration</span>
-<span class="sd">    </span>
-<span class="sd">    Returns</span>
-<span class="sd">    -------</span>
-<span class="sd">    float</span>
-<span class="sd">        Flux difference (oxide - metal), should be zero at solution</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">calculations.oxide_permeation</span><span class="w"> </span><span class="kn">import</span> <span class="n">molecular_diffusion_flux</span>
-    
-    <span class="c1"># Oxide flux (molecular diffusion - same as Level 2)</span>
-    <span class="n">flux_oxide</span> <span class="o">=</span> <span class="n">molecular_diffusion_flux</span><span class="p">(</span>
-        <span class="n">oxide_props</span><span class="p">[</span><span class="s1">&#39;D_ox&#39;</span><span class="p">],</span>
-        <span class="n">oxide_props</span><span class="p">[</span><span class="s1">&#39;K_ox&#39;</span><span class="p">],</span>
-        <span class="n">oxide_props</span><span class="p">[</span><span class="s1">&#39;thickness&#39;</span><span class="p">],</span>
-        <span class="n">P_upstream</span><span class="p">,</span>
-        <span class="n">P_interface</span>
-    <span class="p">)</span>
-    
-    <span class="c1"># Defective metal flux (Level 4)</span>
-    <span class="n">flux_metal</span> <span class="o">=</span> <span class="n">calculate_defective_metal_flux_sieverts</span><span class="p">(</span>
-        <span class="n">D_lattice</span><span class="o">=</span><span class="n">metal_props</span><span class="p">[</span><span class="s1">&#39;D_metal&#39;</span><span class="p">],</span>  <span class="c1"># This is D_lattice for Level 4</span>
-        <span class="n">K_s_metal</span><span class="o">=</span><span class="n">metal_props</span><span class="p">[</span><span class="s1">&#39;K_s_metal&#39;</span><span class="p">],</span>
-        <span class="n">metal_thickness</span><span class="o">=</span><span class="n">metal_props</span><span class="p">[</span><span class="s1">&#39;thickness&#39;</span><span class="p">],</span>
-        <span class="n">P_interface</span><span class="o">=</span><span class="n">P_interface</span><span class="p">,</span>
-        <span class="n">P_downstream</span><span class="o">=</span><span class="n">P_downstream</span><span class="p">,</span>
-        <span class="n">temperature</span><span class="o">=</span><span class="n">temperature</span><span class="p">,</span>
-        <span class="n">microstructure_params</span><span class="o">=</span><span class="n">microstructure_params</span><span class="p">,</span>
-        <span class="n">lattice_density</span><span class="o">=</span><span class="n">lattice_density</span><span class="p">,</span>
-        <span class="n">method</span><span class="o">=</span><span class="n">method</span><span class="p">,</span>
-        <span class="n">n_profile_points</span><span class="o">=</span><span class="n">n_profile_points</span><span class="p">,</span>
-        <span class="n">mode</span><span class="o">=</span><span class="n">mode</span>
-    <span class="p">)</span>
-    
-    <span class="k">return</span> <span class="n">flux_oxide</span> <span class="o">-</span> <span class="n">flux_metal</span></div>
-
-
-
-<div class="viewcode-block" id="solve_interface_pressure_defective_metal">
-<a class="viewcode-back" href="../../api/interface_solver.html#calculations.interface_solver.solve_interface_pressure_defective_metal">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">solve_interface_pressure_defective_metal</span><span class="p">(</span><span class="n">P_upstream</span><span class="p">,</span> <span class="n">P_downstream</span><span class="p">,</span> <span class="n">oxide_props</span><span class="p">,</span> 
-                                             <span class="n">metal_props</span><span class="p">,</span> <span class="n">temperature</span><span class="p">,</span> <span class="n">microstructure_params</span><span class="p">,</span>
-                                             <span class="n">lattice_density</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s1">&#39;average&#39;</span><span class="p">,</span>
-                                             <span class="n">n_profile_points</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">solver_method</span><span class="o">=</span><span class="s1">&#39;brentq&#39;</span><span class="p">,</span>
-                                             <span class="n">max_iterations</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">tolerance</span><span class="o">=</span><span class="mf">1e-6</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s1">&#39;both&#39;</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">    Solve for interface pressure with Level 4 defective metal (iterative).</span>
-<span class="sd">    </span>
-<span class="sd">    This is the Level 4 equivalent of solve_interface_pressure().</span>
-<span class="sd">    Uses iterative approach since D_eff depends on concentration which</span>
-<span class="sd">    depends on P_interface.</span>
-<span class="sd">    </span>
-<span class="sd">    Parameters</span>
-<span class="sd">    ----------</span>
-<span class="sd">    P_upstream : float</span>
-<span class="sd">        Upstream pressure [Pa]</span>
-<span class="sd">    P_downstream : float</span>
-<span class="sd">        Downstream pressure [Pa]</span>
-<span class="sd">    oxide_props : dict</span>
-<span class="sd">        Oxide layer properties (D_ox, K_ox, thickness)</span>
-<span class="sd">    metal_props : dict</span>
-<span class="sd">        Metal properties (D_metal as D_lattice, K_s_metal, thickness)</span>
-<span class="sd">    temperature : float</span>
-<span class="sd">        Operating temperature [K] (properties should be pre-calculated at this T)</span>
-<span class="sd">    microstructure_params : dict</span>
-<span class="sd">        Microstructure specification:</span>
-<span class="sd">        - &#39;grain_size&#39;: Average grain diameter [m]</span>
-<span class="sd">        - &#39;grain_shape&#39;: &#39;equiaxed&#39;, &#39;columnar&#39;, or &#39;planar&#39;</span>
-<span class="sd">        - &#39;gb_type&#39;: &#39;HAGB&#39;, &#39;LAGB&#39;, &#39;twin&#39;, or &#39;special&#39;</span>
-<span class="sd">        - &#39;trap_list&#39;: List of trap dictionaries</span>
-<span class="sd">    lattice_density : float, optional</span>
-<span class="sd">        Lattice site density [m⁻³] (default 1.06e29 for FCC)</span>
-<span class="sd">    method : str, optional</span>
-<span class="sd">        D_eff averaging method (&#39;average&#39;, &#39;harmonic&#39;, &#39;inlet&#39;, &#39;outlet&#39;)</span>
-<span class="sd">    n_profile_points : int, optional</span>
-<span class="sd">        Points for D_eff integration (default 10)</span>
-<span class="sd">    solver_method : str, optional</span>
-<span class="sd">        Root finding method (&#39;brentq&#39; or &#39;root_scalar&#39;)</span>
-<span class="sd">    max_iterations : int, optional</span>
-<span class="sd">        Maximum outer iterations for D_eff convergence (default 10)</span>
-<span class="sd">    tolerance : float, optional</span>
-<span class="sd">        Relative convergence tolerance for P_interface (default 1e-6)</span>
-<span class="sd">    </span>
-<span class="sd">    Returns</span>
-<span class="sd">    -------</span>
-<span class="sd">    dict</span>
-<span class="sd">        Solution dictionary containing:</span>
-<span class="sd">        - &#39;P_interface&#39;: Solved interface pressure [Pa]</span>
-<span class="sd">        - &#39;P_upstream&#39;: Input upstream pressure [Pa]</span>
-<span class="sd">        - &#39;P_downstream&#39;: Input downstream pressure [Pa]</span>
-<span class="sd">        - &#39;flux&#39;: Steady-state flux [mol/m²/s]</span>
-<span class="sd">        - &#39;flux_error&#39;: Relative flux mismatch [-]</span>
-<span class="sd">        - &#39;converged&#39;: True if solver converged</span>
-<span class="sd">        - &#39;P_interface_normalized&#39;: (P_int - P_down)/(P_up - P_down)</span>
-<span class="sd">        </span>
-<span class="sd">        Level 4 specific:</span>
-<span class="sd">        - &#39;D_eff&#39;: Final effective metal diffusivity [m²/s]</span>
-<span class="sd">        - &#39;D_lattice&#39;: Input lattice diffusivity [m²/s]</span>
-<span class="sd">        - &#39;modification_factor&#39;: D_eff/D_lattice [-]</span>
-<span class="sd">        - &#39;level4_iterations&#39;: Number of outer iterations</span>
-<span class="sd">        - &#39;level4_converged&#39;: True if D_eff iteration converged</span>
-<span class="sd">        - &#39;microstructure_details&#39;: Dict with GB and trapping info</span>
-<span class="sd">    </span>
-<span class="sd">    Notes</span>
-<span class="sd">    -----</span>
-<span class="sd">    The iterative approach works as follows:</span>
-<span class="sd">    1. Initial guess: Use D_lattice to estimate P_interface</span>
-<span class="sd">    2. Calculate D_eff at estimated concentration profile</span>
-<span class="sd">    3. Re-solve for P_interface with updated D_eff</span>
-<span class="sd">    4. Repeat until P_interface converges</span>
-<span class="sd">    </span>
-<span class="sd">    This accounts for the coupling between interface pressure and</span>
-<span class="sd">    concentration-dependent effective diffusivity.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">calculations.oxide_permeation</span><span class="w"> </span><span class="kn">import</span> <span class="n">molecular_diffusion_flux</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">calculations.permeation_calc</span><span class="w"> </span><span class="kn">import</span> <span class="n">calculate_defective_metal_flux</span>
-    
-    <span class="c1"># Handle edge cases</span>
-    <span class="n">min_pressure</span> <span class="o">=</span> <span class="mf">1e-20</span>
-    
-    <span class="k">if</span> <span class="n">P_upstream</span> <span class="o">&lt;=</span> <span class="n">min_pressure</span><span class="p">:</span>
-        <span class="k">return</span> <span class="p">{</span>
-            <span class="s1">&#39;P_interface&#39;</span><span class="p">:</span> <span class="n">P_downstream</span> <span class="o">+</span> <span class="n">min_pressure</span><span class="p">,</span>
-            <span class="s1">&#39;P_upstream&#39;</span><span class="p">:</span> <span class="n">P_upstream</span><span class="p">,</span>
-            <span class="s1">&#39;P_downstream&#39;</span><span class="p">:</span> <span class="n">P_downstream</span><span class="p">,</span>
-            <span class="s1">&#39;flux&#39;</span><span class="p">:</span> <span class="mf">0.0</span><span class="p">,</span>
-            <span class="s1">&#39;flux_error&#39;</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
-            <span class="s1">&#39;converged&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-            <span class="s1">&#39;P_interface_normalized&#39;</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
-            <span class="s1">&#39;D_eff&#39;</span><span class="p">:</span> <span class="n">metal_props</span><span class="p">[</span><span class="s1">&#39;D_metal&#39;</span><span class="p">],</span>
-            <span class="s1">&#39;D_lattice&#39;</span><span class="p">:</span> <span class="n">metal_props</span><span class="p">[</span><span class="s1">&#39;D_metal&#39;</span><span class="p">],</span>
-            <span class="s1">&#39;modification_factor&#39;</span><span class="p">:</span> <span class="mf">1.0</span><span class="p">,</span>
-            <span class="s1">&#39;level4_iterations&#39;</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
-            <span class="s1">&#39;level4_converged&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-            <span class="s1">&#39;microstructure_details&#39;</span><span class="p">:</span> <span class="p">{}</span>
-        <span class="p">}</span>
-    
-    <span class="c1"># Initial guess for P_interface (from Level 2 behavior)</span>
-    <span class="n">P_interface_old</span> <span class="o">=</span> <span class="n">P_upstream</span> <span class="o">/</span> <span class="mi">2</span>
-    <span class="n">D_eff_current</span> <span class="o">=</span> <span class="n">metal_props</span><span class="p">[</span><span class="s1">&#39;D_metal&#39;</span><span class="p">]</span>  <span class="c1"># Start with lattice value</span>
-    
-    <span class="c1"># Outer iteration loop for Level 4 coupling</span>
-    <span class="k">for</span> <span class="n">iteration</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">max_iterations</span><span class="p">):</span>
-        
-        <span class="c1"># Create effective metal props with current D_eff estimate</span>
-        <span class="n">effective_metal_props</span> <span class="o">=</span> <span class="p">{</span>
-            <span class="s1">&#39;D_metal&#39;</span><span class="p">:</span> <span class="n">D_eff_current</span><span class="p">,</span>
-            <span class="s1">&#39;K_s_metal&#39;</span><span class="p">:</span> <span class="n">metal_props</span><span class="p">[</span><span class="s1">&#39;K_s_metal&#39;</span><span class="p">],</span>
-            <span class="s1">&#39;thickness&#39;</span><span class="p">:</span> <span class="n">metal_props</span><span class="p">[</span><span class="s1">&#39;thickness&#39;</span><span class="p">]</span>
-        <span class="p">}</span>
-        
-        <span class="c1"># Solve for interface pressure using brentq</span>
-        <span class="n">P_min</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">P_downstream</span> <span class="o">+</span> <span class="n">P_upstream</span> <span class="o">*</span> <span class="mf">1e-10</span><span class="p">,</span> <span class="n">min_pressure</span><span class="p">)</span>
-        <span class="n">P_max</span> <span class="o">=</span> <span class="n">P_upstream</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="mf">1e-10</span><span class="p">)</span>
-        
-        <span class="k">if</span> <span class="n">P_min</span> <span class="o">&gt;=</span> <span class="n">P_max</span><span class="p">:</span>
-            <span class="n">P_interface_new</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="n">P_upstream</span> <span class="o">*</span> <span class="n">P_downstream</span><span class="p">,</span> <span class="n">min_pressure</span><span class="p">))</span>
-            <span class="n">converged</span> <span class="o">=</span> <span class="kc">False</span>
-        <span class="k">else</span><span class="p">:</span>
-            <span class="k">try</span><span class="p">:</span>
-                <span class="c1"># Check if function has different signs at boundaries</span>
-                <span class="n">f_min</span> <span class="o">=</span> <span class="n">flux_balance_equation_defective_metal</span><span class="p">(</span>
-                    <span class="n">P_min</span><span class="p">,</span> <span class="n">P_upstream</span><span class="p">,</span> <span class="n">P_downstream</span><span class="p">,</span> <span class="n">oxide_props</span><span class="p">,</span> <span class="n">metal_props</span><span class="p">,</span>
-                    <span class="n">temperature</span><span class="p">,</span> <span class="n">microstructure_params</span><span class="p">,</span> <span class="n">lattice_density</span><span class="p">,</span> <span class="n">method</span><span class="p">,</span> <span class="n">n_profile_points</span><span class="p">,</span> <span class="n">mode</span>
-                <span class="p">)</span>
-                <span class="n">f_max</span> <span class="o">=</span> <span class="n">flux_balance_equation_defective_metal</span><span class="p">(</span>
-                    <span class="n">P_max</span><span class="p">,</span> <span class="n">P_upstream</span><span class="p">,</span> <span class="n">P_downstream</span><span class="p">,</span> <span class="n">oxide_props</span><span class="p">,</span> <span class="n">metal_props</span><span class="p">,</span>
-                    <span class="n">temperature</span><span class="p">,</span> <span class="n">microstructure_params</span><span class="p">,</span> <span class="n">lattice_density</span><span class="p">,</span> <span class="n">method</span><span class="p">,</span> <span class="n">n_profile_points</span><span class="p">,</span> <span class="n">mode</span>
-                <span class="p">)</span>
-                
-                <span class="k">if</span> <span class="n">f_min</span> <span class="o">*</span> <span class="n">f_max</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
-                    <span class="c1"># Same sign - no solution in interval</span>
-                    <span class="n">P_interface_new</span> <span class="o">=</span> <span class="n">P_min</span>
-                    <span class="n">converged</span> <span class="o">=</span> <span class="kc">False</span>
-                <span class="k">else</span><span class="p">:</span>
-                    <span class="n">P_interface_new</span> <span class="o">=</span> <span class="n">brentq</span><span class="p">(</span>
-                        <span class="n">flux_balance_equation_defective_metal</span><span class="p">,</span>
-                        <span class="n">P_min</span><span class="p">,</span> <span class="n">P_max</span><span class="p">,</span>
-                        <span class="n">args</span><span class="o">=</span><span class="p">(</span><span class="n">P_upstream</span><span class="p">,</span> <span class="n">P_downstream</span><span class="p">,</span> <span class="n">oxide_props</span><span class="p">,</span> <span class="n">metal_props</span><span class="p">,</span>
-                              <span class="n">temperature</span><span class="p">,</span> <span class="n">microstructure_params</span><span class="p">,</span> <span class="n">lattice_density</span><span class="p">,</span> 
-                              <span class="n">method</span><span class="p">,</span> <span class="n">n_profile_points</span><span class="p">,</span> <span class="n">mode</span><span class="p">),</span>
-                        <span class="n">xtol</span><span class="o">=</span><span class="mf">1e-12</span><span class="p">,</span>
-                        <span class="n">rtol</span><span class="o">=</span><span class="mf">1e-12</span>
-                    <span class="p">)</span>
-                    <span class="n">converged</span> <span class="o">=</span> <span class="kc">True</span>
-                    
-            <span class="k">except</span> <span class="p">(</span><span class="ne">ValueError</span><span class="p">,</span> <span class="ne">RuntimeError</span><span class="p">):</span>
-                <span class="n">P_interface_new</span> <span class="o">=</span> <span class="n">P_min</span>
-                <span class="n">converged</span> <span class="o">=</span> <span class="kc">False</span>
-        
-        <span class="c1"># Update D_eff based on new P_interface</span>
-        <span class="n">metal_result</span> <span class="o">=</span> <span class="n">calculate_defective_metal_flux</span><span class="p">(</span>
-            <span class="n">D_lattice</span><span class="o">=</span><span class="n">metal_props</span><span class="p">[</span><span class="s1">&#39;D_metal&#39;</span><span class="p">],</span>
-            <span class="n">K_s</span><span class="o">=</span><span class="n">metal_props</span><span class="p">[</span><span class="s1">&#39;K_s_metal&#39;</span><span class="p">],</span>
-            <span class="n">metal_thickness</span><span class="o">=</span><span class="n">metal_props</span><span class="p">[</span><span class="s1">&#39;thickness&#39;</span><span class="p">],</span>
-            <span class="n">P_up</span><span class="o">=</span><span class="n">P_interface_new</span><span class="p">,</span>
-            <span class="n">P_down</span><span class="o">=</span><span class="n">P_downstream</span><span class="p">,</span>
-            <span class="n">temperature</span><span class="o">=</span><span class="n">temperature</span><span class="p">,</span>
-            <span class="n">microstructure_params</span><span class="o">=</span><span class="n">microstructure_params</span><span class="p">,</span>
-            <span class="n">lattice_density</span><span class="o">=</span><span class="n">lattice_density</span><span class="p">,</span>
-            <span class="n">method</span><span class="o">=</span><span class="n">method</span><span class="p">,</span>
-            <span class="n">n_profile_points</span><span class="o">=</span><span class="n">n_profile_points</span><span class="p">,</span>
-            <span class="n">mode</span><span class="o">=</span><span class="n">mode</span>
-        <span class="p">)</span>
-        
-        <span class="n">D_eff_new</span> <span class="o">=</span> <span class="n">metal_result</span><span class="p">[</span><span class="s1">&#39;D_eff&#39;</span><span class="p">]</span>
-        
-        <span class="c1"># Check convergence of P_interface</span>
-        <span class="k">if</span> <span class="n">P_interface_old</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
-            <span class="n">rel_change</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">P_interface_new</span> <span class="o">-</span> <span class="n">P_interface_old</span><span class="p">)</span> <span class="o">/</span> <span class="n">P_interface_old</span>
-        <span class="k">else</span><span class="p">:</span>
-            <span class="n">rel_change</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">P_interface_new</span> <span class="o">-</span> <span class="n">P_interface_old</span><span class="p">)</span>
-        
-        <span class="k">if</span> <span class="n">rel_change</span> <span class="o">&lt;</span> <span class="n">tolerance</span> <span class="ow">and</span> <span class="n">iteration</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
-            <span class="c1"># Converged</span>
-            <span class="k">break</span>
-        
-        <span class="c1"># Update for next iteration</span>
-        <span class="n">P_interface_old</span> <span class="o">=</span> <span class="n">P_interface_new</span>
-        <span class="n">D_eff_current</span> <span class="o">=</span> <span class="n">D_eff_new</span>
-    
-    <span class="n">level4_converged</span> <span class="o">=</span> <span class="p">(</span><span class="n">rel_change</span> <span class="o">&lt;</span> <span class="n">tolerance</span><span class="p">)</span> <span class="k">if</span> <span class="n">iteration</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="kc">True</span>
-    
-    <span class="c1"># Calculate final flux</span>
-    <span class="n">flux</span> <span class="o">=</span> <span class="n">molecular_diffusion_flux</span><span class="p">(</span>
-        <span class="n">oxide_props</span><span class="p">[</span><span class="s1">&#39;D_ox&#39;</span><span class="p">],</span>
-        <span class="n">oxide_props</span><span class="p">[</span><span class="s1">&#39;K_ox&#39;</span><span class="p">],</span>
-        <span class="n">oxide_props</span><span class="p">[</span><span class="s1">&#39;thickness&#39;</span><span class="p">],</span>
-        <span class="n">P_upstream</span><span class="p">,</span>
-        <span class="n">P_interface_new</span>
-    <span class="p">)</span>
-    
-    <span class="c1"># Verify flux continuity</span>
-    <span class="n">flux_metal_check</span> <span class="o">=</span> <span class="n">metal_result</span><span class="p">[</span><span class="s1">&#39;flux&#39;</span><span class="p">]</span>
-    <span class="n">flux_error</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">flux</span> <span class="o">-</span> <span class="n">flux_metal_check</span><span class="p">)</span> <span class="o">/</span> <span class="n">flux</span> <span class="k">if</span> <span class="n">flux</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="mi">0</span>
-    
-    <span class="c1"># Calculate normalized position</span>
-    <span class="k">if</span> <span class="n">P_upstream</span> <span class="o">&gt;</span> <span class="n">P_downstream</span><span class="p">:</span>
-        <span class="n">P_interface_normalized</span> <span class="o">=</span> <span class="p">(</span><span class="n">P_interface_new</span> <span class="o">-</span> <span class="n">P_downstream</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">P_upstream</span> <span class="o">-</span> <span class="n">P_downstream</span><span class="p">)</span>
-    <span class="k">else</span><span class="p">:</span>
-        <span class="n">P_interface_normalized</span> <span class="o">=</span> <span class="mi">0</span>
-    
-    <span class="k">return</span> <span class="p">{</span>
-        <span class="c1"># Standard interface solver outputs</span>
-        <span class="s1">&#39;P_interface&#39;</span><span class="p">:</span> <span class="n">P_interface_new</span><span class="p">,</span>
-        <span class="s1">&#39;P_upstream&#39;</span><span class="p">:</span> <span class="n">P_upstream</span><span class="p">,</span>
-        <span class="s1">&#39;P_downstream&#39;</span><span class="p">:</span> <span class="n">P_downstream</span><span class="p">,</span>
-        <span class="s1">&#39;flux&#39;</span><span class="p">:</span> <span class="n">flux</span><span class="p">,</span>
-        <span class="s1">&#39;flux_error&#39;</span><span class="p">:</span> <span class="n">flux_error</span><span class="p">,</span>
-        <span class="s1">&#39;converged&#39;</span><span class="p">:</span> <span class="n">converged</span><span class="p">,</span>
-        <span class="s1">&#39;P_interface_normalized&#39;</span><span class="p">:</span> <span class="n">P_interface_normalized</span><span class="p">,</span>
-        
-        <span class="c1"># Level 4 specific outputs</span>
-        <span class="s1">&#39;D_eff&#39;</span><span class="p">:</span> <span class="n">D_eff_new</span><span class="p">,</span>
-        <span class="s1">&#39;D_lattice&#39;</span><span class="p">:</span> <span class="n">metal_props</span><span class="p">[</span><span class="s1">&#39;D_metal&#39;</span><span class="p">],</span>
-        <span class="s1">&#39;modification_factor&#39;</span><span class="p">:</span> <span class="n">D_eff_new</span> <span class="o">/</span> <span class="n">metal_props</span><span class="p">[</span><span class="s1">&#39;D_metal&#39;</span><span class="p">],</span>
-        <span class="s1">&#39;level4_iterations&#39;</span><span class="p">:</span> <span class="n">iteration</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span>
-        <span class="s1">&#39;level4_converged&#39;</span><span class="p">:</span> <span class="n">level4_converged</span><span class="p">,</span>
-        <span class="s1">&#39;microstructure_details&#39;</span><span class="p">:</span> <span class="n">metal_result</span><span class="p">[</span><span class="s1">&#39;microstructure_details&#39;</span><span class="p">],</span>
-        
-        <span class="c1"># Temperature for reference</span>
-        <span class="s1">&#39;temperature&#39;</span><span class="p">:</span> <span class="n">temperature</span>
-    <span class="p">}</span></div>
-
-
-
-<div class="viewcode-block" id="calculate_oxide_defective_metal_system">
-<a class="viewcode-back" href="../../api/interface_solver.html#calculations.interface_solver.calculate_oxide_defective_metal_system">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">calculate_oxide_defective_metal_system</span><span class="p">(</span><span class="n">P_upstream</span><span class="p">,</span> <span class="n">P_downstream</span><span class="p">,</span> <span class="n">oxide_props</span><span class="p">,</span> 
-                                           <span class="n">metal_props</span><span class="p">,</span> <span class="n">temperature</span><span class="p">,</span> <span class="n">microstructure_params</span><span class="p">,</span>
-                                           <span class="n">lattice_density</span><span class="p">,</span> <span class="n">method</span><span class="o">=</span><span class="s1">&#39;average&#39;</span><span class="p">,</span>
-                                           <span class="n">n_profile_points</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">max_iterations</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">tolerance</span><span class="o">=</span><span class="mf">1e-6</span><span class="p">,</span><span class="n">mode</span><span class="o">=</span><span class="s1">&#39;both&#39;</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">    Main function to calculate flux through oxide + defective metal system.</span>
-<span class="sd">    </span>
-<span class="sd">    This is the Level 4 equivalent of calculate_oxide_metal_system().</span>
-<span class="sd">    Includes regime identification and resistance calculations.</span>
-<span class="sd">    </span>
-<span class="sd">    Parameters</span>
-<span class="sd">    ----------</span>
-<span class="sd">    P_upstream : float</span>
-<span class="sd">        Upstream pressure [Pa]</span>
-<span class="sd">    P_downstream : float</span>
-<span class="sd">        Downstream pressure [Pa]</span>
-<span class="sd">    oxide_props : dict</span>
-<span class="sd">        Oxide properties (D_ox, K_ox, thickness)</span>
-<span class="sd">    metal_props : dict</span>
-<span class="sd">        Metal properties (D_metal as D_lattice, K_s_metal, thickness)</span>
-<span class="sd">    temperature : float</span>
-<span class="sd">        Operating temperature [K] (properties should be pre-calculated at this T)</span>
-<span class="sd">    microstructure_params : dict</span>
-<span class="sd">        Microstructure specification</span>
-<span class="sd">    lattice_density : float, optional</span>
-<span class="sd">        Lattice site density [m⁻³]</span>
-<span class="sd">    method : str, optional</span>
-<span class="sd">        D_eff averaging method</span>
-<span class="sd">    n_profile_points : int, optional</span>
-<span class="sd">        Points for integration</span>
-<span class="sd">    max_iterations : int, optional</span>
-<span class="sd">        Max iterations for D_eff convergence</span>
-<span class="sd">    tolerance : float, optional</span>
-<span class="sd">        Convergence tolerance</span>
-<span class="sd">    </span>
-<span class="sd">    Returns</span>
-<span class="sd">    -------</span>
-<span class="sd">    dict</span>
-<span class="sd">        Complete system solution including:</span>
-<span class="sd">        - All outputs from solve_interface_pressure_defective_metal()</span>
-<span class="sd">        - &#39;R_oxide&#39;: Oxide resistance</span>
-<span class="sd">        - &#39;R_metal&#39;: Effective metal resistance</span>
-<span class="sd">        - &#39;resistance_ratio&#39;: R_oxide/R_metal</span>
-<span class="sd">        - &#39;regime&#39;: Operating regime classification</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">calculations.oxide_permeation</span><span class="w"> </span><span class="kn">import</span> <span class="n">calculate_oxide_resistance</span><span class="p">,</span> <span class="n">calculate_metal_resistance</span>
-    
-    <span class="c1"># Solve for interface pressure with Level 4</span>
-    <span class="n">solution</span> <span class="o">=</span> <span class="n">solve_interface_pressure_defective_metal</span><span class="p">(</span>
-        <span class="n">P_upstream</span><span class="p">,</span> <span class="n">P_downstream</span><span class="p">,</span> <span class="n">oxide_props</span><span class="p">,</span> <span class="n">metal_props</span><span class="p">,</span>
-        <span class="n">temperature</span><span class="p">,</span> <span class="n">microstructure_params</span><span class="p">,</span>
-        <span class="n">lattice_density</span><span class="o">=</span><span class="n">lattice_density</span><span class="p">,</span>
-        <span class="n">method</span><span class="o">=</span><span class="n">method</span><span class="p">,</span>
-        <span class="n">n_profile_points</span><span class="o">=</span><span class="n">n_profile_points</span><span class="p">,</span>
-        <span class="n">max_iterations</span><span class="o">=</span><span class="n">max_iterations</span><span class="p">,</span>
-        <span class="n">tolerance</span><span class="o">=</span><span class="n">tolerance</span><span class="p">,</span>
-        <span class="n">mode</span><span class="o">=</span><span class="n">mode</span>
-    <span class="p">)</span>
-    
-    <span class="c1"># Calculate resistances for regime identification</span>
-    <span class="n">R_oxide</span> <span class="o">=</span> <span class="n">calculate_oxide_resistance</span><span class="p">(</span>
-        <span class="n">oxide_props</span><span class="p">[</span><span class="s1">&#39;D_ox&#39;</span><span class="p">],</span>
-        <span class="n">oxide_props</span><span class="p">[</span><span class="s1">&#39;K_ox&#39;</span><span class="p">],</span>
-        <span class="n">oxide_props</span><span class="p">[</span><span class="s1">&#39;thickness&#39;</span><span class="p">]</span>
-    <span class="p">)</span>
-    
-    <span class="c1"># Use effective D_metal for resistance calculation</span>
-    <span class="n">P_interface_for_resistance</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">solution</span><span class="p">[</span><span class="s1">&#39;P_interface&#39;</span><span class="p">],</span> <span class="mf">1e-20</span><span class="p">)</span>
-    
-    <span class="n">R_metal</span> <span class="o">=</span> <span class="n">calculate_metal_resistance</span><span class="p">(</span>
-        <span class="n">solution</span><span class="p">[</span><span class="s1">&#39;D_eff&#39;</span><span class="p">],</span>  <span class="c1"># Use effective diffusivity!</span>
-        <span class="n">metal_props</span><span class="p">[</span><span class="s1">&#39;K_s_metal&#39;</span><span class="p">],</span>
-        <span class="n">metal_props</span><span class="p">[</span><span class="s1">&#39;thickness&#39;</span><span class="p">],</span>
-        <span class="n">P_interface_for_resistance</span>
-    <span class="p">)</span>
-    
-    <span class="c1"># Identify limiting mechanism</span>
-    <span class="n">ratio</span> <span class="o">=</span> <span class="n">R_oxide</span> <span class="o">/</span> <span class="n">R_metal</span> <span class="k">if</span> <span class="n">R_metal</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="nb">float</span><span class="p">(</span><span class="s1">&#39;inf&#39;</span><span class="p">)</span>
-    
-    <span class="k">if</span> <span class="n">ratio</span> <span class="o">&gt;</span> <span class="mi">10</span><span class="p">:</span>
-        <span class="n">regime</span> <span class="o">=</span> <span class="s2">&quot;oxide_limited&quot;</span>
-    <span class="k">elif</span> <span class="n">ratio</span> <span class="o">&lt;</span> <span class="mf">0.1</span><span class="p">:</span>
-        <span class="n">regime</span> <span class="o">=</span> <span class="s2">&quot;metal_limited&quot;</span>
-    <span class="k">else</span><span class="p">:</span>
-        <span class="n">regime</span> <span class="o">=</span> <span class="s2">&quot;transition&quot;</span>
-    
-    <span class="c1"># Add resistance info to solution</span>
-    <span class="n">solution</span><span class="o">.</span><span class="n">update</span><span class="p">({</span>
-        <span class="s1">&#39;R_oxide&#39;</span><span class="p">:</span> <span class="n">R_oxide</span><span class="p">,</span>
-        <span class="s1">&#39;R_metal&#39;</span><span class="p">:</span> <span class="n">R_metal</span><span class="p">,</span>
-        <span class="s1">&#39;resistance_ratio&#39;</span><span class="p">:</span> <span class="n">ratio</span><span class="p">,</span>
-        <span class="s1">&#39;regime&#39;</span><span class="p">:</span> <span class="n">regime</span>
-    <span class="p">})</span>
-    
-    <span class="k">return</span> <span class="n">solution</span></div>
-
-
-
 </pre></div>
         </article>
       </div>
@@ -1177,7 +759,7 @@
       
     </aside>
   </div>
-</div><script src="../../_static/documentation_options.js?v=fc837d61"></script>
+</div><script src="../../_static/documentation_options.js?v=51b770b3"></script>
     <script src="../../_static/doctools.js?v=9a2dae69"></script>
     <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../_static/scripts/furo.js?v=46bd48cc"></script>

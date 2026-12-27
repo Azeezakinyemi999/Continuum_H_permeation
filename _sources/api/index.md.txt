@@ -1,6 +1,6 @@
 # API Reference
 
-Eleven modules, no classes. Ordered by model Level rather than alphabetically, to
+Thirteen modules and the `plotting` subpackage; two classes (`two_sided.FacePath` and `plotting.output.Panel`). Ordered by model Level rather than alphabetically, to
 match the hierarchy described in {doc}`../getting-started`.
 
 ```{toctree}
@@ -11,11 +11,14 @@ permeation_calc
 oxide_permeation
 interface_solver
 parallel_oxide_defect_paths
-defective_metal
 surface_kinetics
+two_sided
 classify_regime
+wall_labels
 sensitivity
-figures
+plotting
+two_sided_figures
+report_figures
 config
 ```
 

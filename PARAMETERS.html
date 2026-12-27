@@ -6,7 +6,7 @@
 <link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="Complete Output Reference" href="OUTPUTS.html"><link rel="prev" title="The study configuration file" href="config-file.html">
 
     <!-- Generated with Sphinx 7.4.7 and Furo 2025.12.19 -->
-        <title>Complete Parameter Reference - Hierarchical Hydrogen Permeation Model 1.1.0</title>
+        <title>Complete Parameter Reference - Hierarchical Hydrogen Permeation Model 2.0.0</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="_static/styles/furo-extensions.css?v=8dab3a3b" />
@@ -161,7 +161,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="index.html"><div class="brand">Hierarchical Hydrogen Permeation Model 1.1.0</div></a>
+      <a href="index.html"><div class="brand">Hierarchical Hydrogen Permeation Model 2.0.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -182,7 +182,7 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="index.html">
   
-  <span class="sidebar-brand-text">Hierarchical Hydrogen Permeation Model 1.1.0</span>
+  <span class="sidebar-brand-text">Hierarchical Hydrogen Permeation Model 2.0.0</span>
   
 </a><form class="sidebar-search-container" method="get" action="search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -197,26 +197,38 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">How-to</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="how-to/switch-study.html">How to switch material study</a></li>
+<li class="toctree-l1"><a class="reference internal" href="how-to/switch-study.html">How to choose a study, or add one</a></li>
 <li class="toctree-l1"><a class="reference internal" href="how-to/sensitivity-analysis.html">How to run a regime-stratified sensitivity analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="how-to/parameter-sweeps.html">How to read the parameter sweeps</a></li>
 <li class="toctree-l1"><a class="reference internal" href="CONTAINER.html">Hydrogen Permeation Model — Offline Analysis Environment</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Part II — Theory</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="theory/two-models.html">Two models, not six levels</a></li>
+<li class="toctree-l1"><a class="reference internal" href="theory/two-models.html">Two models of four levels each</a></li>
 <li class="toctree-l1"><a class="reference internal" href="theory/foundations.html">Foundations: chemical potential and the driving force</a></li>
 <li class="toctree-l1"><a class="reference internal" href="theory/equilibrium-models.html">Equilibrium models: Sieverts, Henry and Langmuir</a></li>
-<li class="toctree-l1"><a class="reference internal" href="STEADY_STATE.html">Steady State, Transients, and the Accumulation Model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="STEADY_STATE.html">Steady State, Transients, and Why Trapping Is Not in the Model</a></li>
 <li class="toctree-l1"><a class="reference internal" href="theory/equations.html">Equation catalogue</a></li>
+<li class="toctree-l1"><a class="reference internal" href="surface_subsurface/THEORY.html">0. What this note is for</a></li>
+<li class="toctree-l1"><a class="reference internal" href="surface_subsurface/THEORY.html#notation-and-counting">1. Notation and counting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="surface_subsurface/THEORY.html#the-four-surface-steps">2. The four surface steps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="surface_subsurface/THEORY.html#equilibrium-the-four-steps-separate-exactly">3. Equilibrium: the four steps separate exactly</a></li>
+<li class="toctree-l1"><a class="reference internal" href="surface_subsurface/THEORY.html#steady-state-with-permeation-when-the-separation-holds">4. Steady state with permeation: when the separation holds</a></li>
+<li class="toctree-l1"><a class="reference internal" href="surface_subsurface/THEORY.html#one-equation-for-all-three-descriptions">5. One equation for all three descriptions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="surface_subsurface/THEORY.html#what-the-continuum-model-does-today">6. What the continuum model does today</a></li>
+<li class="toctree-l1"><a class="reference internal" href="surface_subsurface/THEORY.html#adding-a-kinetic-absorption-step">7. Adding a kinetic absorption step</a></li>
+<li class="toctree-l1"><a class="reference internal" href="surface_subsurface/THEORY.html#conditions-for-the-transfer-to-be-valid">8. Conditions for the transfer to be valid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="surface_subsurface/THEORY.html#validating-the-assumptions">9. Validating the assumptions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="surface_subsurface/THEORY.html#a-separate-module-that-calls-the-existing-code">10. A separate module that calls the existing code</a></li>
+<li class="toctree-l1"><a class="reference internal" href="surface_subsurface/THEORY.html#appendix-a-checks-already-run">Appendix A. Checks already run</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Part III — The levels</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="theory/level1-metal.html">Level 1 — the perfect metal</a></li>
 <li class="toctree-l1"><a class="reference internal" href="theory/level2-oxide.html">Level 2 — the oxide layer</a></li>
 <li class="toctree-l1"><a class="reference internal" href="theory/level3-defective-oxide.html">Level 3 — the defective oxide</a></li>
-<li class="toctree-l1"><a class="reference internal" href="theory/level4-microstructure.html">Level 4 — metal microstructure</a></li>
-<li class="toctree-l1"><a class="reference internal" href="theory/level5-full-system.html">Level 5 — the full system</a></li>
 <li class="toctree-l1"><a class="reference internal" href="theory/level6-surface-kinetics.html">Level 6 — surface kinetics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="theory/two-sided-wall.html">The two-sided wall</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Cross-cutting</span></p>
 <ul>
@@ -238,6 +250,7 @@
 <p class="caption" role="heading"><span class="caption-text">Part V — Practical</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="practical.html">Practical</a></li>
+<li class="toctree-l1"><a class="reference internal" href="figures-and-style.html">Figures and style</a></li>
 <li class="toctree-l1"><a class="reference internal" href="appendices.html">Appendices</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Reference</span></p>
@@ -251,21 +264,20 @@
 <li class="toctree-l2"><a class="reference internal" href="api/oxide_permeation.html"><code class="docutils literal notranslate"><span class="pre">oxide_permeation</span></code> — Levels 2-3: molecular transport through the oxide</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/interface_solver.html"><code class="docutils literal notranslate"><span class="pre">interface_solver</span></code> — the oxide/metal interface pressure solve</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/parallel_oxide_defect_paths.html"><code class="docutils literal notranslate"><span class="pre">parallel_oxide_defect_paths</span></code> — Level 3: defective oxide, parallel paths</a></li>
-<li class="toctree-l2"><a class="reference internal" href="api/defective_metal.html"><code class="docutils literal notranslate"><span class="pre">defective_metal</span></code> — Level 4: grain boundaries and trapping</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/surface_kinetics.html"><code class="docutils literal notranslate"><span class="pre">surface_kinetics</span></code> — Level 6: dissociation kinetics and Langmuir coverage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/two_sided.html"><code class="docutils literal notranslate"><span class="pre">two_sided</span></code> — an oxide on each face, a gas on each side</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/classify_regime.html"><code class="docutils literal notranslate"><span class="pre">classify_regime</span></code> — hierarchical regime classification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/wall_labels.html"><code class="docutils literal notranslate"><span class="pre">wall_labels</span></code> — dominant path and limiting step</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/sensitivity.html"><code class="docutils literal notranslate"><span class="pre">sensitivity</span></code> — regime-stratified sensitivity analysis</a></li>
-<li class="toctree-l2"><a class="reference internal" href="api/figures.html"><code class="docutils literal notranslate"><span class="pre">figures</span></code> — where a notebook’s figures go</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/plotting.html"><code class="docutils literal notranslate"><span class="pre">plotting</span></code> — the one plotting style</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/two_sided_figures.html"><code class="docutils literal notranslate"><span class="pre">two_sided_figures</span></code> — the figures of the two-sided wall</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/report_figures.html"><code class="docutils literal notranslate"><span class="pre">report_figures</span></code> — the report’s figure types</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/config.html"><code class="docutils literal notranslate"><span class="pre">config</span></code> — study selection</a></li>
 </ul>
 </li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Validation and release</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="TRAPPING_VALIDATION.html">Validating the Trapping Block Against TDS</a></li>
-<li class="toctree-l1"><a class="reference internal" href="TRAPPING_VALIDATION.html#appendix-a-symbols">Appendix A — Symbols</a></li>
-<li class="toctree-l1"><a class="reference internal" href="TRAPPING_VALIDATION.html#appendix-b-equation-reference">Appendix B — Equation reference</a></li>
-<li class="toctree-l1"><a class="reference internal" href="TRAPPING_VALIDATION.html#appendix-c-where-each-quantity-lives">Appendix C — Where each quantity lives</a></li>
 <li class="toctree-l1"><a class="reference internal" href="PACKAGING_1.0.0.html">Packaging decisions — <code class="docutils literal notranslate"><span class="pre">hydrogen-model:1.0.0</span></code> offline container</a></li>
 <li class="toctree-l1"><a class="reference internal" href="references.html">References</a></li>
 </ul>
@@ -309,8 +321,9 @@
           <section class="tex2jax_ignore mathjax_ignore" id="complete-parameter-reference">
 <h1>Complete Parameter Reference<a class="headerlink" href="#complete-parameter-reference" title="Link to this heading">¶</a></h1>
 <p>Every input required to run the model, extracted from <a class="reference external" href="https://github.com/Azeezakinyemi999/Continuum_H_permeation/tree/main/calculations/"><code class="docutils literal notranslate"><span class="pre">calculations/</span></code></a> and the active study config. Generated against <code class="docutils literal notranslate"><span class="pre">ACTIVE_STUDY</span> <span class="pre">=</span> <span class="pre">'Guo_etal_2025_316L'</span></code>; values change per study, names and units do not.</p>
-<p><strong>The authoritative flat set is <code class="docutils literal notranslate"><span class="pre">DEFAULT_PARAMS_LEVEL5L6</span></code> — 46 parameters.</strong> <code class="docutils literal notranslate"><span class="pre">DEFAULT_PARAMS_LEVEL5</span></code> is the same set minus the 10 surface-kinetics entries (36 parameters).</p>
-<p>Counts: <strong>46 total</strong> = 36 sampled in the L5L6 SA + 10 never sampled.</p>
+<p><strong>The authoritative flat set is <code class="docutils literal notranslate"><span class="pre">DEFAULT_PARAMS_LEVEL3L6</span></code> — 30 parameters.</strong> <code class="docutils literal notranslate"><span class="pre">DEFAULT_PARAMS_LEVEL3</span></code> is the same set minus the 10 surface-kinetics entries, with the Henry-form oxide solubility pair (<code class="docutils literal notranslate"><span class="pre">K_ox_henry_ref</span></code>, <code class="docutils literal notranslate"><span class="pre">H_sol_ox_henry</span></code>) in place of the Sieverts pair (20 parameters).</p>
+<p>Counts: <strong>30 total</strong> = 25 with a range in the L3L6 SA + 5 never sampled.</p>
+<p>The metal is a perfect lattice at every level, so it has only lattice-transport parameters. There are no trap or lattice-site-density parameters: hydrogen trapping does not change the steady-state flux and was removed from the model (see <a class="reference internal" href="STEADY_STATE.html"><span class="std std-doc">STEADY_STATE.md</span></a>). There are no metal grain-boundary parameters either; grain boundaries appear only in the oxide, as a defect path (section E).</p>
 <hr class="docutils" />
 <section id="a-metal-bulk-transport-5">
 <h2>A. Metal bulk transport — 5<a class="headerlink" href="#a-metal-bulk-transport-5" title="Link to this heading">¶</a></h2>
@@ -366,7 +379,7 @@
 </thead>
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">D_ox_ref</span></code></p></td>
-<td><p>7.8e-19</p></td>
+<td><p>9.6e-19</p></td>
 <td><p>m²/s</p></td>
 <td><p>oxide diffusivity at <code class="docutils literal notranslate"><span class="pre">T_ref_oxide</span></code></p></td>
 </tr>
@@ -375,15 +388,39 @@
 <td><p>J/mol</p></td>
 <td><p>oxide diffusion activation energy</p></td>
 </tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">K_ox_henry_ref</span></code></p></td>
+<td><p>1.12e-3</p></td>
+<td><p>mol m⁻³ <strong>Pa⁻¹</strong></p></td>
+<td><p>oxide solubility, Henry form (Model 1). An equivalent constant, <code class="docutils literal notranslate"><span class="pre">K_ox_ref</span> <span class="pre">/</span> <span class="pre">sqrt(P_cal_henry)</span></code> with <code class="docutils literal notranslate"><span class="pre">P_cal_henry</span></code> = 1e5 Pa (the pressure of the Nemanič 2023 data), not a measurement; see docs/caveats.md</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">H_sol_ox_henry</span></code></p></td>
+<td><p>89566</p></td>
+<td><p>J/mol</p></td>
+<td><p>oxide heat of solution, Henry form (Model 1)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Level 3L6 (Model 2) replaces these two with the Sieverts pair, which is the fit to the data:</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Value</p></th>
+<th class="head"><p>Units</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">K_ox_ref</span></code></p></td>
 <td><p>0.35417</p></td>
 <td><p>mol m⁻³ Pa⁻⁰·⁵</p></td>
-<td><p>oxide solubility constant</p></td>
+<td><p>oxide solubility, Sieverts form (Model 2)</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">H_sol_ox</span></code></p></td>
-<td><p>163566</p></td>
+<td><p>89566</p></td>
 <td><p>J/mol</p></td>
-<td><p>oxide heat of solution</p></td>
+<td><p>oxide heat of solution, Sieverts form (Model 2): Q_p − E_D_ox with Q_p = 160 kJ/mol, from Nemanič 2023 (673 K) and Tanaka 2011 (1273 K)</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">T_ref_oxide</span></code></p></td>
 <td><p>673</p></td>
@@ -495,137 +532,8 @@
 </table>
 </div>
 </section>
-<section id="f-metal-grain-structure-level-4-5">
-<h2>F. Metal grain structure (Level 4) — 5<a class="headerlink" href="#f-metal-grain-structure-level-4-5" title="Link to this heading">¶</a></h2>
-<div class="table-wrapper colwidths-auto docutils container">
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Parameter</p></th>
-<th class="head"><p>Value</p></th>
-<th class="head"><p>Units</p></th>
-<th class="head"><p>Meaning</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">grain_size</span></code></p></td>
-<td><p>1e-4</p></td>
-<td><p>m</p></td>
-<td><p>mean grain diameter (100 µm)</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gb_thickness</span></code></p></td>
-<td><p>5e-10</p></td>
-<td><p>m</p></td>
-<td><p>grain-boundary width</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">grain_shape</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">'equiaxed'</span></code></p></td>
-<td><p>–</p></td>
-<td><p>stereology model — <strong>fixed</strong></p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gb_type</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">'LAGB'</span></code></p></td>
-<td><p>–</p></td>
-<td><p>selects GB enhancement data — <strong>fixed</strong></p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">lattice_density</span></code></p></td>
-<td><p>8.774e28</p></td>
-<td><p>m⁻³</p></td>
-<td><p>interstitial site density <span class="math notranslate nohighlight">\(N_L\)</span></p></td>
-</tr>
-</tbody>
-</table>
-</div>
-</section>
-<section id="g-traps-level-4-8">
-<h2>G. Traps (Level 4) — 8<a class="headerlink" href="#g-traps-level-4-8" title="Link to this heading">¶</a></h2>
-<p>Four populations × (binding energy, density).</p>
-<div class="table-wrapper colwidths-auto docutils container">
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Parameter</p></th>
-<th class="head"><p>Value</p></th>
-<th class="head"><p>Units</p></th>
-<th class="head"><p>Source</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">trap_vacancy_E_b</span></code></p></td>
-<td><p>41489</p></td>
-<td><p>J/mol</p></td>
-<td><p>Ni estimate (0.43 eV) — <strong>no alloy data</strong></p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">trap_vacancy_N_T</span></code></p></td>
-<td><p>1e26</p></td>
-<td><p>m⁻³</p></td>
-<td><p>model default — <strong>no measurement</strong></p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">trap_dislocation_E_b</span></code></p></td>
-<td><p>19297</p></td>
-<td><p>J/mol</p></td>
-<td><p>Lu 2022 TDS Peak 1 (0.20 eV)</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">trap_dislocation_N_T</span></code></p></td>
-<td><p>8.16e12</p></td>
-<td><p>m⁻³</p></td>
-<td><p>Zhu 2021 GND — <strong>see units warning</strong></p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">trap_gb_E_b</span></code></p></td>
-<td><p>26051</p></td>
-<td><p>J/mol</p></td>
-<td><p>Lu 2022 TDS Peak 2 (0.27 eV)</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">trap_gb_N_T</span></code></p></td>
-<td><p>6e14</p></td>
-<td><p>m⁻³</p></td>
-<td><p>geometric estimate — <strong>see units warning</strong></p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">trap_carbide_E_b</span></code></p></td>
-<td><p>26051</p></td>
-<td><p>J/mol</p></td>
-<td><p>Lu 2022 M6C TDS (0.27 eV)</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">trap_carbide_N_T</span></code></p></td>
-<td><p>2e25</p></td>
-<td><p>m⁻³</p></td>
-<td><p>Young 1997 upper bound</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<blockquote>
-<div><p>⚠️ <strong>Two densities look dimensionally inconsistent.</strong> <code class="docutils literal notranslate"><span class="pre">grain_boundary_density(grain_size=1e-4)</span></code> in <a class="reference external" href="https://github.com/Azeezakinyemi999/Continuum_H_permeation/blob/main/calculations/defective_metal.py"><code class="docutils literal notranslate"><span class="pre">defective_metal.py</span></code></a> returns <strong>3.0e23 m⁻³</strong>, while the config hardcodes 6e14 — a factor of 5e8. And EBSD GND density is reported in m⁻² (line length per volume); converting to trap sites needs <span class="math notranslate nohighlight">\(\rho/b \approx 3.3\times10^{22}\,\mathrm{m^{-3}}\)</span>, not the raw 8.16e12 used as m⁻³. Consequence: <code class="docutils literal notranslate"><span class="pre">vacancies</span></code> carries 97–99 % of the trapping term at every temperature, so the two TDS-derived traps currently contribute nothing.</p>
-</div></blockquote>
-</section>
-<section id="h-model-options-3">
-<h2>H. Model options — 3<a class="headerlink" href="#h-model-options-3" title="Link to this heading">¶</a></h2>
-<p>Switches, not physical quantities. All <strong>fixed</strong> (never sampled).</p>
-<div class="table-wrapper colwidths-auto docutils container">
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Parameter</p></th>
-<th class="head"><p>Value</p></th>
-<th class="head"><p>Meaning</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">enable_gb_enhancement</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">True</span></code></p></td>
-<td><p>enable GB short-circuit diffusion path</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">enable_trapping</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">True</span></code></p></td>
-<td><p>enable Oriani trapping reduction</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">D_eff_method</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">'average'</span></code></p></td>
-<td><p>how <span class="math notranslate nohighlight">\(D_{eff}(x)\)</span> is collapsed to a scalar</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-</section>
-<section id="i-oxide-surface-kinetics-level-6-5">
-<h2>I. Oxide surface kinetics (Level 6) — 5<a class="headerlink" href="#i-oxide-surface-kinetics-level-6-5" title="Link to this heading">¶</a></h2>
+<section id="f-oxide-surface-kinetics-level-6-5">
+<h2>F. Oxide surface kinetics (Level 6) — 5<a class="headerlink" href="#f-oxide-surface-kinetics-level-6-5" title="Link to this heading">¶</a></h2>
 <div class="table-wrapper colwidths-auto docutils container">
 <table class="docutils align-default">
 <thead>
@@ -637,19 +545,19 @@
 </thead>
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">k_diss_ref</span></code></p></td>
-<td><p>9.487e-8</p></td>
+<td><p>3.387e-10</p></td>
 <td><p>mol m⁻² s⁻¹ Pa⁻¹</p></td>
-<td><p>dissociation rate constant at <code class="docutils literal notranslate"><span class="pre">T_ref_surface</span></code></p></td>
+<td><p>dissociation rate constant at <code class="docutils literal notranslate"><span class="pre">T_ref_surface</span></code> (Serra &amp; Perujo 1997 Eq. 4, Cr₂O₃ on MANET)</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">E_diss</span></code></p></td>
-<td><p>57950</p></td>
+<td><p>58383</p></td>
 <td><p>J/mol</p></td>
 <td><p>dissociation activation energy</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">K_eq_ref</span></code></p></td>
-<td><p>1e-4</p></td>
+<td><p>3.64e-5</p></td>
 <td><p>Pa⁻¹</p></td>
-<td><p>Langmuir adsorption equilibrium constant</p></td>
+<td><p>Langmuir adsorption equilibrium constant (placeholder)</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">H_eq</span></code></p></td>
 <td><p>20000</p></td>
@@ -657,7 +565,7 @@
 <td><p>adsorption enthalpy</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">T_ref_surface</span></code></p></td>
-<td><p>1623</p></td>
+<td><p>965</p></td>
 <td><p>K</p></td>
 <td><p>reference temperature — <strong>fixed</strong></p></td>
 </tr>
@@ -665,8 +573,8 @@
 </table>
 </div>
 </section>
-<section id="j-metal-surface-kinetics-level-6-5">
-<h2>J. Metal surface kinetics (Level 6) — 5<a class="headerlink" href="#j-metal-surface-kinetics-level-6-5" title="Link to this heading">¶</a></h2>
+<section id="g-metal-surface-kinetics-level-6-5">
+<h2>G. Metal surface kinetics (Level 6) — 5<a class="headerlink" href="#g-metal-surface-kinetics-level-6-5" title="Link to this heading">¶</a></h2>
 <div class="table-wrapper colwidths-auto docutils container">
 <table class="docutils align-default">
 <thead>
@@ -707,15 +615,15 @@
 </div>
 </section>
 <hr class="docutils" />
-<section id="k-never-sampled-in-the-sa-10">
-<h2>K. Never sampled in the SA — 10<a class="headerlink" href="#k-never-sampled-in-the-sa-10" title="Link to this heading">¶</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">T_ref_metal</span></code>, <code class="docutils literal notranslate"><span class="pre">T_ref_oxide</span></code>, <code class="docutils literal notranslate"><span class="pre">P_downstream</span></code>, <code class="docutils literal notranslate"><span class="pre">grain_shape</span></code>, <code class="docutils literal notranslate"><span class="pre">gb_type</span></code>, <code class="docutils literal notranslate"><span class="pre">enable_gb_enhancement</span></code>, <code class="docutils literal notranslate"><span class="pre">enable_trapping</span></code>, <code class="docutils literal notranslate"><span class="pre">D_eff_method</span></code>, <code class="docutils literal notranslate"><span class="pre">T_ref_surface</span></code>, <code class="docutils literal notranslate"><span class="pre">T_ref_surface_metal</span></code></p>
-<p>Reference temperatures are measurement anchors (varying them is meaningless), <code class="docutils literal notranslate"><span class="pre">P_downstream</span></code> is 0 by construction, and the rest are switches or categorical choices.</p>
-<p><code class="docutils literal notranslate"><span class="pre">temperature</span></code> <strong>is</strong> in <code class="docutils literal notranslate"><span class="pre">SUGGESTED_RANGES_*</span></code> but is removed before sampling by <code class="docutils literal notranslate"><span class="pre">presets_without(REGIME_PRESETS,</span> <span class="pre">'temperature')</span></code> and pinned via <code class="docutils literal notranslate"><span class="pre">fixed_params</span></code> — see <a class="reference external" href="https://github.com/Azeezakinyemi999/Continuum_H_permeation/blob/main/calculations/sensitivity.py"><code class="docutils literal notranslate"><span class="pre">sensitivity.py</span></code></a>. So the SA samples <strong>35</strong> parameters, not 36.</p>
+<section id="h-never-sampled-in-the-sa-5">
+<h2>H. Never sampled in the SA — 5<a class="headerlink" href="#h-never-sampled-in-the-sa-5" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">T_ref_metal</span></code>, <code class="docutils literal notranslate"><span class="pre">T_ref_oxide</span></code>, <code class="docutils literal notranslate"><span class="pre">P_downstream</span></code>, <code class="docutils literal notranslate"><span class="pre">T_ref_surface</span></code>, <code class="docutils literal notranslate"><span class="pre">T_ref_surface_metal</span></code></p>
+<p>Reference temperatures are measurement anchors (varying them is meaningless), and <code class="docutils literal notranslate"><span class="pre">P_downstream</span></code> is 0 by construction.</p>
+<p><code class="docutils literal notranslate"><span class="pre">temperature</span></code> <strong>is</strong> in <code class="docutils literal notranslate"><span class="pre">SUGGESTED_RANGES_*</span></code> but is removed before sampling by <code class="docutils literal notranslate"><span class="pre">presets_without(REGIME_PRESETS,</span> <span class="pre">'temperature')</span></code> and pinned via <code class="docutils literal notranslate"><span class="pre">fixed_params</span></code> — see <a class="reference external" href="https://github.com/Azeezakinyemi999/Continuum_H_permeation/blob/main/calculations/sensitivity.py"><code class="docutils literal notranslate"><span class="pre">sensitivity.py</span></code></a>. So the L3L6 SA samples <strong>24</strong> parameters, not 25 (and the L3 SA 16, not 17).</p>
 </section>
 <hr class="docutils" />
-<section id="l-additional-inputs-not-in-the-flat-dict">
-<h2>L. Additional inputs not in the flat dict<a class="headerlink" href="#l-additional-inputs-not-in-the-flat-dict" title="Link to this heading">¶</a></h2>
+<section id="i-additional-inputs-not-in-the-flat-dict">
+<h2>I. Additional inputs not in the flat dict<a class="headerlink" href="#i-additional-inputs-not-in-the-flat-dict" title="Link to this heading">¶</a></h2>
 <p>These live in structured config dicts or as function defaults, and never appear in <code class="docutils literal notranslate"><span class="pre">DEFAULT_PARAMS_*</span></code>.</p>
 <section id="structured-dict-only">
 <h3>Structured-dict only<a class="headerlink" href="#structured-dict-only" title="Link to this heading">¶</a></h3>
@@ -734,25 +642,15 @@
 <td><p><code class="docutils literal notranslate"><span class="pre">OXIDE_DEFECTS</span></code></p></td>
 <td><p>pinhole boundary-condition mode</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">enable_gb_as_trap</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">MICROSTRUCTURE</span></code></p></td>
-<td><p>adds grain boundaries as a <strong>trap</strong> population (slows diffusion). Renamed from <code class="docutils literal notranslate"><span class="pre">include_gb_trapping</span></code>, which sat one word away from <code class="docutils literal notranslate"><span class="pre">include_gb_enhancement</span></code> while doing the opposite: enhancement is a fast path that speeds diffusion up.</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">area_fraction</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">area_fraction</span></code></p></td>
 <td><p>0.02</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">OXIDE_DEFECTS</span></code></p></td>
 <td><p>total defect fraction (= sum of components)</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">type</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">type</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">'mixed'</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">OXIDE_DEFECTS</span></code></p></td>
 <td><p>defect-population label</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">N_L</span></code></p></td>
-<td><p>8.774e28</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">MICROSTRUCTURE</span></code></p></td>
-<td><p>alias of <code class="docutils literal notranslate"><span class="pre">lattice_density</span></code></p></td>
 </tr>
 </tbody>
 </table>
@@ -769,43 +667,15 @@
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sites_per_area</span></code></p></td>
-<td><p>1e19 m⁻²</p></td>
-<td><p><a class="reference external" href="https://github.com/Azeezakinyemi999/Continuum_H_permeation/blob/main/calculations/defective_metal.py"><code class="docutils literal notranslate"><span class="pre">grain_boundary_density</span></code></a></p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">n_points</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">n_profile_points</span></code></p></td>
 <td><p>100</p></td>
 <td><p><a class="reference external" href="https://github.com/Azeezakinyemi999/Continuum_H_permeation/blob/main/calculations/interface_solver.py"><code class="docutils literal notranslate"><span class="pre">calculate_concentration_profile</span></code></a></p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">threshold_traps</span></code></p></td>
-<td><p>0.5</p></td>
-<td><p><a class="reference external" href="https://github.com/Azeezakinyemi999/Continuum_H_permeation/blob/main/calculations/classify_regime.py"><code class="docutils literal notranslate"><span class="pre">classify_regime_level4_metal</span></code></a></p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rule</span></code>, <code class="docutils literal notranslate"><span class="pre">threshold</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">'argmax'</span></code>, 0.5</p></td>
 <td><p><a class="reference external" href="https://github.com/Azeezakinyemi999/Continuum_H_permeation/blob/main/calculations/sensitivity.py"><code class="docutils literal notranslate"><span class="pre">assign_regime</span></code></a></p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">temperature_unit</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">'K'</span></code></p></td>
-<td><p><a class="reference external" href="https://github.com/Azeezakinyemi999/Continuum_H_permeation/blob/main/calculations/defective_metal.py"><code class="docutils literal notranslate"><span class="pre">gb_enhancement_factor</span></code></a></p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">data_source</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">'default'</span></code></p></td>
-<td><p><a class="reference external" href="https://github.com/Azeezakinyemi999/Continuum_H_permeation/blob/main/calculations/defective_metal.py"><code class="docutils literal notranslate"><span class="pre">gb_enhancement_factor</span></code></a></p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">material</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">'Incoloy800'</span></code></p></td>
-<td><p><a class="reference external" href="https://github.com/Azeezakinyemi999/Continuum_H_permeation/blob/main/calculations/defective_metal.py"><code class="docutils literal notranslate"><span class="pre">vacancy_concentration</span></code></a></p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">condition</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">'equilibrium'</span></code></p></td>
-<td><p><a class="reference external" href="https://github.com/Azeezakinyemi999/Continuum_H_permeation/blob/main/calculations/defective_metal.py"><code class="docutils literal notranslate"><span class="pre">vacancy_concentration</span></code></a></p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">quench_temperature</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
-<td><p><a class="reference external" href="https://github.com/Azeezakinyemi999/Continuum_H_permeation/blob/main/calculations/defective_metal.py"><code class="docutils literal notranslate"><span class="pre">vacancy_concentration</span></code></a></p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">method</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">method</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">'brentq'</span></code></p></td>
 <td><p><a class="reference external" href="https://github.com/Azeezakinyemi999/Continuum_H_permeation/blob/main/calculations/interface_solver.py"><code class="docutils literal notranslate"><span class="pre">solve_interface_pressure</span></code></a></p></td>
 </tr>
@@ -858,15 +728,63 @@
 </section>
 </section>
 <hr class="docutils" />
-<section id="m-outputs-not-inputs">
-<h2>M. Outputs — not inputs<a class="headerlink" href="#m-outputs-not-inputs" title="Link to this heading">¶</a></h2>
+<section id="i2-two-sided-wall-two-sided-model-wrapper">
+<h2>I2. Two-sided wall (<code class="docutils literal notranslate"><span class="pre">two_sided_model_wrapper</span></code>)<a class="headerlink" href="#i2-two-sided-wall-two-sided-model-wrapper" title="Link to this heading">¶</a></h2>
+<p>Everything in A–H, plus the downstream face. The upstream oxide keeps the names above; the
+downstream oxide has the same names with suffix <code class="docutils literal notranslate"><span class="pre">_dn</span></code>. All of these are optional in a study
+file: <code class="docutils literal notranslate"><span class="pre">model_config.py</span></code> supplies the fallback shown.</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Fallback</p></th>
+<th class="head"><p>Source in <code class="docutils literal notranslate"><span class="pre">study_config.py</span></code></p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">oxide_thickness_dn</span></code></p></td>
+<td><p>0 (bare face)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">CONDITIONS['L_oxide_downstream']</span></code></p></td>
+<td><p>downstream oxide thickness, m</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">D_ox_ref_dn</span></code>, <code class="docutils literal notranslate"><span class="pre">E_D_ox_dn</span></code>, <code class="docutils literal notranslate"><span class="pre">K_ox_ref_dn</span></code>, <code class="docutils literal notranslate"><span class="pre">H_sol_ox_dn</span></code>, <code class="docutils literal notranslate"><span class="pre">K_ox_henry_ref_dn</span></code>, <code class="docutils literal notranslate"><span class="pre">H_sol_ox_henry_dn</span></code>, <code class="docutils literal notranslate"><span class="pre">T_ref_oxide_dn</span></code></p></td>
+<td><p>upstream oxide</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">OXIDES[OXIDE_DOWNSTREAM]</span></code></p></td>
+<td><p>downstream oxide transport</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">f_pinhole_dn</span></code>, <code class="docutils literal notranslate"><span class="pre">f_crack_dn</span></code>, <code class="docutils literal notranslate"><span class="pre">f_gb_defect_dn</span></code>, <code class="docutils literal notranslate"><span class="pre">crack_thickness_factor_dn</span></code>, <code class="docutils literal notranslate"><span class="pre">gb_diffusivity_factor_dn</span></code></p></td>
+<td><p>upstream defects</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">OXIDE_DEFECTS_DOWNSTREAM</span></code></p></td>
+<td><p>downstream oxide defects</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">k_diss_ref_dn</span></code>, <code class="docutils literal notranslate"><span class="pre">E_diss_dn</span></code>, <code class="docutils literal notranslate"><span class="pre">K_eq_ref_dn</span></code>, <code class="docutils literal notranslate"><span class="pre">H_eq_dn</span></code>, <code class="docutils literal notranslate"><span class="pre">T_ref_surface_dn</span></code></p></td>
+<td><p>upstream oxide</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">OXIDES[OXIDE_DOWNSTREAM]['surface_kinetics']</span></code></p></td>
+<td><p>downstream oxide surface (Model 2)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">downstream_recombination</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">'finite'</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">MODEL_OPTIONS</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">'instant'</span></code> = the one-sided wall’s boundary</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Each side’s gas is its H₂ partial pressure only (<code class="docutils literal notranslate"><span class="pre">P_upstream</span></code>, <code class="docutils literal notranslate"><span class="pre">P_downstream</span></code>); other
+gases are not modelled. Ranges and regime presets:
+<code class="docutils literal notranslate"><span class="pre">SUGGESTED_RANGES_TWO_SIDED</span></code>, <code class="docutils literal notranslate"><span class="pre">REGIME_PRESETS_TWO_SIDED</span></code>. Theory: <code class="docutils literal notranslate"><span class="pre">docs/theory/two-sided-wall.md</span></code>.</p>
+</section>
+<hr class="docutils" />
+<section id="j-outputs-not-inputs">
+<h2>J. Outputs — not inputs<a class="headerlink" href="#j-outputs-not-inputs" title="Link to this heading">¶</a></h2>
 <p>Do not supply these; the model computes them.</p>
-<p><span class="math notranslate nohighlight">\(D_{eff}\)</span>, <code class="docutils literal notranslate"><span class="pre">reduction_factor</span></code>, <code class="docutils literal notranslate"><span class="pre">mobile_fraction</span></code>, <code class="docutils literal notranslate"><span class="pre">trapping_term</span></code>, <span class="math notranslate nohighlight">\(\theta_i\)</span> (trap occupancy), <code class="docutils literal notranslate"><span class="pre">dominant_trap</span></code>, <span class="math notranslate nohighlight">\(\Phi\)</span>, <code class="docutils literal notranslate"><span class="pre">PRF</span></code>, <code class="docutils literal notranslate"><span class="pre">flux</span></code>, <code class="docutils literal notranslate"><span class="pre">permeability</span></code>, <code class="docutils literal notranslate"><span class="pre">C_up</span></code>/<code class="docutils literal notranslate"><span class="pre">C_down</span></code>/<code class="docutils literal notranslate"><span class="pre">C_array</span></code>, <code class="docutils literal notranslate"><span class="pre">P_interface</span></code>, <code class="docutils literal notranslate"><span class="pre">regime</span></code> / <code class="docutils literal notranslate"><span class="pre">regime_hierarchy</span></code>, <code class="docutils literal notranslate"><span class="pre">frac_surface</span></code>/<code class="docutils literal notranslate"><span class="pre">frac_oxide</span></code>/<code class="docutils literal notranslate"><span class="pre">frac_metal</span></code>/<code class="docutils literal notranslate"><span class="pre">frac_defect</span></code>.</p>
+<p><span class="math notranslate nohighlight">\(\theta\)</span> (surface coverage), <span class="math notranslate nohighlight">\(\Phi\)</span>, <code class="docutils literal notranslate"><span class="pre">PRF</span></code>, <code class="docutils literal notranslate"><span class="pre">flux</span></code>, <code class="docutils literal notranslate"><span class="pre">permeability</span></code>, <code class="docutils literal notranslate"><span class="pre">C_up</span></code>/<code class="docutils literal notranslate"><span class="pre">C_down</span></code>/<code class="docutils literal notranslate"><span class="pre">C_array</span></code>, <code class="docutils literal notranslate"><span class="pre">P_interface</span></code>, <code class="docutils literal notranslate"><span class="pre">regime</span></code> / <code class="docutils literal notranslate"><span class="pre">regime_hierarchy</span></code>, <code class="docutils literal notranslate"><span class="pre">frac_surface</span></code>/<code class="docutils literal notranslate"><span class="pre">frac_oxide</span></code>/<code class="docutils literal notranslate"><span class="pre">frac_metal</span></code>/<code class="docutils literal notranslate"><span class="pre">frac_defect</span></code>.</p>
 <p>Also derived, not independent: <code class="docutils literal notranslate"><span class="pre">D_0</span></code>, <code class="docutils literal notranslate"><span class="pre">K_s0</span></code>, <code class="docutils literal notranslate"><span class="pre">Phi_0</span></code>, <code class="docutils literal notranslate"><span class="pre">Phi_ref</span></code>, <code class="docutils literal notranslate"><span class="pre">Q_p</span></code> in <code class="docutils literal notranslate"><span class="pre">METALS</span></code>, and <code class="docutils literal notranslate"><span class="pre">D_ox_0</span></code>, <code class="docutils literal notranslate"><span class="pre">K_ox_0</span></code>, <code class="docutils literal notranslate"><span class="pre">Phi_ox_ref</span></code>, <code class="docutils literal notranslate"><span class="pre">Q_p_ox_J_per_mol</span></code> in <code class="docutils literal notranslate"><span class="pre">OXIDES</span></code>. These are alternate Arrhenius parameterisations of the same transport data — the model reads the <code class="docutils literal notranslate"><span class="pre">*_ref</span></code> + <code class="docutils literal notranslate"><span class="pre">E_*</span></code>/<code class="docutils literal notranslate"><span class="pre">H_*</span></code> form.</p>
 </section>
 <hr class="docutils" />
-<section id="n-minimum-set-per-level">
-<h2>N. Minimum set per level<a class="headerlink" href="#n-minimum-set-per-level" title="Link to this heading">¶</a></h2>
+<section id="k-minimum-set-per-level">
+<h2>K. Minimum set per level<a class="headerlink" href="#k-minimum-set-per-level" title="Link to this heading">¶</a></h2>
 <div class="table-wrapper colwidths-auto docutils container">
 <table class="docutils align-default">
 <thead>
@@ -892,17 +810,9 @@
 <td><p>+ E</p></td>
 <td><p>20</p></td>
 </tr>
-<tr class="row-even"><td><p>L4 — defective metal</p></td>
-<td><p>A + C(metal) + D + F + G + H</p></td>
-<td><p>25</p></td>
-</tr>
-<tr class="row-odd"><td><p>L5 — full system</p></td>
-<td><p>A–H</p></td>
-<td><p>36</p></td>
-</tr>
-<tr class="row-even"><td><p>L5L6 — + surface kinetics</p></td>
-<td><p>A–J</p></td>
-<td><p>46</p></td>
+<tr class="row-even"><td><p>L3L6 — + surface kinetics</p></td>
+<td><p>A–G, with the Sieverts oxide pair</p></td>
+<td><p>30</p></td>
 </tr>
 </tbody>
 </table>
@@ -971,20 +881,18 @@
 <li><a class="reference internal" href="#c-geometry-2">C. Geometry — 2</a></li>
 <li><a class="reference internal" href="#d-operating-conditions-3">D. Operating conditions — 3</a></li>
 <li><a class="reference internal" href="#e-oxide-defects-level-3-5">E. Oxide defects (Level 3) — 5</a></li>
-<li><a class="reference internal" href="#f-metal-grain-structure-level-4-5">F. Metal grain structure (Level 4) — 5</a></li>
-<li><a class="reference internal" href="#g-traps-level-4-8">G. Traps (Level 4) — 8</a></li>
-<li><a class="reference internal" href="#h-model-options-3">H. Model options — 3</a></li>
-<li><a class="reference internal" href="#i-oxide-surface-kinetics-level-6-5">I. Oxide surface kinetics (Level 6) — 5</a></li>
-<li><a class="reference internal" href="#j-metal-surface-kinetics-level-6-5">J. Metal surface kinetics (Level 6) — 5</a></li>
-<li><a class="reference internal" href="#k-never-sampled-in-the-sa-10">K. Never sampled in the SA — 10</a></li>
-<li><a class="reference internal" href="#l-additional-inputs-not-in-the-flat-dict">L. Additional inputs not in the flat dict</a><ul>
+<li><a class="reference internal" href="#f-oxide-surface-kinetics-level-6-5">F. Oxide surface kinetics (Level 6) — 5</a></li>
+<li><a class="reference internal" href="#g-metal-surface-kinetics-level-6-5">G. Metal surface kinetics (Level 6) — 5</a></li>
+<li><a class="reference internal" href="#h-never-sampled-in-the-sa-5">H. Never sampled in the SA — 5</a></li>
+<li><a class="reference internal" href="#i-additional-inputs-not-in-the-flat-dict">I. Additional inputs not in the flat dict</a><ul>
 <li><a class="reference internal" href="#structured-dict-only">Structured-dict only</a></li>
 <li><a class="reference internal" href="#function-defaults">Function defaults</a></li>
 <li><a class="reference internal" href="#sweep-and-sa-controls">Sweep and SA controls</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#m-outputs-not-inputs">M. Outputs — not inputs</a></li>
-<li><a class="reference internal" href="#n-minimum-set-per-level">N. Minimum set per level</a></li>
+<li><a class="reference internal" href="#i2-two-sided-wall-two-sided-model-wrapper">I2. Two-sided wall (<code class="docutils literal notranslate"><span class="pre">two_sided_model_wrapper</span></code>)</a></li>
+<li><a class="reference internal" href="#j-outputs-not-inputs">J. Outputs — not inputs</a></li>
+<li><a class="reference internal" href="#k-minimum-set-per-level">K. Minimum set per level</a></li>
 </ul>
 </li>
 </ul>
@@ -996,7 +904,7 @@
       
     </aside>
   </div>
-</div><script src="_static/documentation_options.js?v=fc837d61"></script>
+</div><script src="_static/documentation_options.js?v=51b770b3"></script>
     <script src="_static/doctools.js?v=9a2dae69"></script>
     <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="_static/scripts/furo.js?v=46bd48cc"></script>

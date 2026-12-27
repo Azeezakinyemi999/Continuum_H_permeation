@@ -6,7 +6,7 @@
 <link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="Getting started" href="getting-started.html"><link rel="prev" title="Hierarchical Hydrogen Permeation Model" href="index.html">
 
     <!-- Generated with Sphinx 7.4.7 and Furo 2025.12.19 -->
-        <title>Part I — Overview - Hierarchical Hydrogen Permeation Model 1.1.0</title>
+        <title>Part I — Overview - Hierarchical Hydrogen Permeation Model 2.0.0</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="_static/styles/furo-extensions.css?v=8dab3a3b" />
@@ -161,7 +161,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="index.html"><div class="brand">Hierarchical Hydrogen Permeation Model 1.1.0</div></a>
+      <a href="index.html"><div class="brand">Hierarchical Hydrogen Permeation Model 2.0.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -182,7 +182,7 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="index.html">
   
-  <span class="sidebar-brand-text">Hierarchical Hydrogen Permeation Model 1.1.0</span>
+  <span class="sidebar-brand-text">Hierarchical Hydrogen Permeation Model 2.0.0</span>
   
 </a><form class="sidebar-search-container" method="get" action="search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -197,26 +197,38 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">How-to</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="how-to/switch-study.html">How to switch material study</a></li>
+<li class="toctree-l1"><a class="reference internal" href="how-to/switch-study.html">How to choose a study, or add one</a></li>
 <li class="toctree-l1"><a class="reference internal" href="how-to/sensitivity-analysis.html">How to run a regime-stratified sensitivity analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="how-to/parameter-sweeps.html">How to read the parameter sweeps</a></li>
 <li class="toctree-l1"><a class="reference internal" href="CONTAINER.html">Hydrogen Permeation Model — Offline Analysis Environment</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Part II — Theory</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="theory/two-models.html">Two models, not six levels</a></li>
+<li class="toctree-l1"><a class="reference internal" href="theory/two-models.html">Two models of four levels each</a></li>
 <li class="toctree-l1"><a class="reference internal" href="theory/foundations.html">Foundations: chemical potential and the driving force</a></li>
 <li class="toctree-l1"><a class="reference internal" href="theory/equilibrium-models.html">Equilibrium models: Sieverts, Henry and Langmuir</a></li>
-<li class="toctree-l1"><a class="reference internal" href="STEADY_STATE.html">Steady State, Transients, and the Accumulation Model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="STEADY_STATE.html">Steady State, Transients, and Why Trapping Is Not in the Model</a></li>
 <li class="toctree-l1"><a class="reference internal" href="theory/equations.html">Equation catalogue</a></li>
+<li class="toctree-l1"><a class="reference internal" href="surface_subsurface/THEORY.html">0. What this note is for</a></li>
+<li class="toctree-l1"><a class="reference internal" href="surface_subsurface/THEORY.html#notation-and-counting">1. Notation and counting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="surface_subsurface/THEORY.html#the-four-surface-steps">2. The four surface steps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="surface_subsurface/THEORY.html#equilibrium-the-four-steps-separate-exactly">3. Equilibrium: the four steps separate exactly</a></li>
+<li class="toctree-l1"><a class="reference internal" href="surface_subsurface/THEORY.html#steady-state-with-permeation-when-the-separation-holds">4. Steady state with permeation: when the separation holds</a></li>
+<li class="toctree-l1"><a class="reference internal" href="surface_subsurface/THEORY.html#one-equation-for-all-three-descriptions">5. One equation for all three descriptions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="surface_subsurface/THEORY.html#what-the-continuum-model-does-today">6. What the continuum model does today</a></li>
+<li class="toctree-l1"><a class="reference internal" href="surface_subsurface/THEORY.html#adding-a-kinetic-absorption-step">7. Adding a kinetic absorption step</a></li>
+<li class="toctree-l1"><a class="reference internal" href="surface_subsurface/THEORY.html#conditions-for-the-transfer-to-be-valid">8. Conditions for the transfer to be valid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="surface_subsurface/THEORY.html#validating-the-assumptions">9. Validating the assumptions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="surface_subsurface/THEORY.html#a-separate-module-that-calls-the-existing-code">10. A separate module that calls the existing code</a></li>
+<li class="toctree-l1"><a class="reference internal" href="surface_subsurface/THEORY.html#appendix-a-checks-already-run">Appendix A. Checks already run</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Part III — The levels</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="theory/level1-metal.html">Level 1 — the perfect metal</a></li>
 <li class="toctree-l1"><a class="reference internal" href="theory/level2-oxide.html">Level 2 — the oxide layer</a></li>
 <li class="toctree-l1"><a class="reference internal" href="theory/level3-defective-oxide.html">Level 3 — the defective oxide</a></li>
-<li class="toctree-l1"><a class="reference internal" href="theory/level4-microstructure.html">Level 4 — metal microstructure</a></li>
-<li class="toctree-l1"><a class="reference internal" href="theory/level5-full-system.html">Level 5 — the full system</a></li>
 <li class="toctree-l1"><a class="reference internal" href="theory/level6-surface-kinetics.html">Level 6 — surface kinetics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="theory/two-sided-wall.html">The two-sided wall</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Cross-cutting</span></p>
 <ul>
@@ -238,6 +250,7 @@
 <p class="caption" role="heading"><span class="caption-text">Part V — Practical</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="practical.html">Practical</a></li>
+<li class="toctree-l1"><a class="reference internal" href="figures-and-style.html">Figures and style</a></li>
 <li class="toctree-l1"><a class="reference internal" href="appendices.html">Appendices</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Reference</span></p>
@@ -251,21 +264,20 @@
 <li class="toctree-l2"><a class="reference internal" href="api/oxide_permeation.html"><code class="docutils literal notranslate"><span class="pre">oxide_permeation</span></code> — Levels 2-3: molecular transport through the oxide</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/interface_solver.html"><code class="docutils literal notranslate"><span class="pre">interface_solver</span></code> — the oxide/metal interface pressure solve</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/parallel_oxide_defect_paths.html"><code class="docutils literal notranslate"><span class="pre">parallel_oxide_defect_paths</span></code> — Level 3: defective oxide, parallel paths</a></li>
-<li class="toctree-l2"><a class="reference internal" href="api/defective_metal.html"><code class="docutils literal notranslate"><span class="pre">defective_metal</span></code> — Level 4: grain boundaries and trapping</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/surface_kinetics.html"><code class="docutils literal notranslate"><span class="pre">surface_kinetics</span></code> — Level 6: dissociation kinetics and Langmuir coverage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/two_sided.html"><code class="docutils literal notranslate"><span class="pre">two_sided</span></code> — an oxide on each face, a gas on each side</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/classify_regime.html"><code class="docutils literal notranslate"><span class="pre">classify_regime</span></code> — hierarchical regime classification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/wall_labels.html"><code class="docutils literal notranslate"><span class="pre">wall_labels</span></code> — dominant path and limiting step</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/sensitivity.html"><code class="docutils literal notranslate"><span class="pre">sensitivity</span></code> — regime-stratified sensitivity analysis</a></li>
-<li class="toctree-l2"><a class="reference internal" href="api/figures.html"><code class="docutils literal notranslate"><span class="pre">figures</span></code> — where a notebook’s figures go</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/plotting.html"><code class="docutils literal notranslate"><span class="pre">plotting</span></code> — the one plotting style</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/two_sided_figures.html"><code class="docutils literal notranslate"><span class="pre">two_sided_figures</span></code> — the figures of the two-sided wall</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/report_figures.html"><code class="docutils literal notranslate"><span class="pre">report_figures</span></code> — the report’s figure types</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/config.html"><code class="docutils literal notranslate"><span class="pre">config</span></code> — study selection</a></li>
 </ul>
 </li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Validation and release</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="TRAPPING_VALIDATION.html">Validating the Trapping Block Against TDS</a></li>
-<li class="toctree-l1"><a class="reference internal" href="TRAPPING_VALIDATION.html#appendix-a-symbols">Appendix A — Symbols</a></li>
-<li class="toctree-l1"><a class="reference internal" href="TRAPPING_VALIDATION.html#appendix-b-equation-reference">Appendix B — Equation reference</a></li>
-<li class="toctree-l1"><a class="reference internal" href="TRAPPING_VALIDATION.html#appendix-c-where-each-quantity-lives">Appendix C — Where each quantity lives</a></li>
 <li class="toctree-l1"><a class="reference internal" href="PACKAGING_1.0.0.html">Packaging decisions — <code class="docutils literal notranslate"><span class="pre">hydrogen-model:1.0.0</span></code> offline container</a></li>
 <li class="toctree-l1"><a class="reference internal" href="references.html">References</a></li>
 </ul>
@@ -338,7 +350,7 @@ ranks. See <a class="reference internal" href="sensitivity/index.html"><span cla
 <h3>What it is not asked<a class="headerlink" href="#what-it-is-not-asked" title="Link to this heading">¶</a></h3>
 <p>The model is steady-state and closed-form. It carries no time axis, so it cannot
 answer how long a wall takes to reach that steady state, how much hydrogen it holds on
-the way, or what happens when the operating point changes. <a class="reference internal" href="STEADY_STATE.html"><span class="doc">Steady State, Transients, and the Accumulation Model</span></a> sets out
+the way, or what happens when the operating point changes. <a class="reference internal" href="STEADY_STATE.html"><span class="doc">Steady State, Transients, and Why Trapping Is Not in the Model</span></a> sets out
 why that is sufficient here and the two conditions under which it would stop being.</p>
 </section>
 </section>
@@ -360,7 +372,7 @@ why that is sufficient here and the two conditions under which it would stop bei
 </tr>
 <tr class="row-odd"><td><p><strong>Python API</strong></p></td>
 <td><p>A single answer, or embedding in other code</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">level5_model_wrapper</span></code>, from <code class="docutils literal notranslate"><span class="pre">calculations.sensitivity</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">level3_model_wrapper</span></code>, from <code class="docutils literal notranslate"><span class="pre">calculations.sensitivity</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Sensitivity workflow</strong></p></td>
 <td><p>Which parameters matter, per regime</p></td>
@@ -382,19 +394,21 @@ at a time and none of them can silently read another’s numbers.</p>
 <figure class="align-default" id="id1">
 <a class="reference internal image-reference" href="_images/fig-01-the-wall.svg"><img alt="Cross-section of the wall from gas through oxide and metal to the sweep side, with symbols placed where they act." src="_images/fig-01-the-wall.svg" style="width: 100%;" /></a>
 <figcaption>
-<p><span class="caption-text"><strong>Figure 1.</strong> The wall in cross-section. Read left to right: hydrogen arrives as H₂,
-dissociates (or does not) at a surface, crosses the oxide, crosses the metal, and
-leaves. Each symbol is drawn at the place it applies. Look at the marked boundary: the
-sorption law changes at the oxide/metal interface, which is the single most
-consequential fact about this model.</span><a class="headerlink" href="#id1" title="Link to this image">¶</a></p>
+<p><span class="caption-text"><strong>Figure 1.</strong> The wall in cross-section, under Model 1. Read left to right: hydrogen
+arrives as H₂, crosses the oxide, crosses the metal, and leaves. Each symbol is drawn at
+the place it applies. Look at the purple boundary: the sorption law changes at the
+oxide/metal interface, where Model 1 dissociates H₂ and solves for <span class="math notranslate nohighlight">\(P_{int}\)</span> — the single
+most consequential fact about this model. Model 2 dissociates H₂ at the green boundary,
+the gas/oxide surface, instead.</span><a class="headerlink" href="#id1" title="Link to this image">¶</a></p>
 </figcaption>
 </figure>
 <p>The levels are cumulative — each adds one physical effect to the one before — but they
 do not form a single ladder.</p>
 <figure class="align-default" id="id2">
-<a class="reference internal image-reference" href="_images/fig-02-level-fork.svg"><img alt="The level hierarchy drawn as two branches, Levels 1 to 5 under Model 1 and the L6 family under Model 2." src="_images/fig-02-level-fork.svg" style="width: 100%;" /></a>
+<a class="reference internal image-reference" href="_images/fig-02-level-fork.svg"><img alt="The level hierarchy drawn as two branches, Levels 1, 2a, 2b and 3 under Model 1 and L1L6, L2aL6, L2bL6 and L3L6 under Model 2." src="_images/fig-02-level-fork.svg" style="width: 100%;" /></a>
 <figcaption>
-<p><span class="caption-text"><strong>Figure 2.</strong> Two branches, not one ladder. Look at the dashed branch: adding surface
+<p><span class="caption-text"><strong>Figure 2.</strong> Two models of four levels each, not one ladder; each level keeps its
+colour, and its Model 2 counterpart is dashed. Look at the dashed row: adding surface
 kinetics does not simply add a resistance, it changes which sorption law the oxide
 obeys. A result does not carry across that fork.</span><a class="headerlink" href="#id2" title="Link to this image">¶</a></p>
 </figcaption>
@@ -431,22 +445,10 @@ obeys. A result does not carry across that fork.</span><a class="headerlink" hre
 <td><p><a class="reference internal" href="api/interface_solver.html"><span class="doc std std-doc"><code class="docutils literal notranslate"><span class="pre">interface_solver</span></code></span></a></p></td>
 </tr>
 <tr class="row-odd"><td><p>3</p></td>
-<td><p>Defects short-circuiting the oxide</p></td>
+<td><p>Defects short-circuiting the oxide: pinholes, cracks, oxide grain boundaries</p></td>
 <td><p><span class="math notranslate nohighlight">\(f_d\)</span>, defect type</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">flux_total</span></code>, <code class="docutils literal notranslate"><span class="pre">PRF</span></code>, <code class="docutils literal notranslate"><span class="pre">dominant_path</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">flux_total</span></code>, <code class="docutils literal notranslate"><span class="pre">PRF</span></code>, <code class="docutils literal notranslate"><span class="pre">dominant_path</span></code>; from the wrapper <code class="docutils literal notranslate"><span class="pre">frac_*</span></code>, <code class="docutils literal notranslate"><span class="pre">regime</span></code></p></td>
 <td><p><a class="reference internal" href="api/parallel_oxide_defect_paths.html"><span class="doc std std-doc"><code class="docutils literal notranslate"><span class="pre">parallel_oxide_defect_paths</span></code></span></a></p></td>
-</tr>
-<tr class="row-even"><td><p>4</p></td>
-<td><p>Metal microstructure: traps and grain boundaries</p></td>
-<td><p><span class="math notranslate nohighlight">\(N_T, E_b, d\)</span></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">D_eff</span></code>, <code class="docutils literal notranslate"><span class="pre">reduction_factor</span></code></p></td>
-<td><p><a class="reference internal" href="api/defective_metal.html"><span class="doc std std-doc"><code class="docutils literal notranslate"><span class="pre">defective_metal</span></code></span></a></p></td>
-</tr>
-<tr class="row-odd"><td><p>5</p></td>
-<td><p>The full wall — defective oxide over defective metal</p></td>
-<td><p>all of the above</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">flux</span></code>, <code class="docutils literal notranslate"><span class="pre">frac_*</span></code>, <code class="docutils literal notranslate"><span class="pre">regime</span></code></p></td>
-<td><p>all of the above</p></td>
 </tr>
 <tr class="row-even"><td><p>6</p></td>
 <td><p>Finite-rate dissociation, Langmuir coverage</p></td>
@@ -457,9 +459,10 @@ obeys. A result does not carry across that fork.</span><a class="headerlink" hre
 </tbody>
 </table>
 </div>
-<p>Level 6 composes with the others rather than sitting on top of them, which is why
-combinations are written <code class="docutils literal notranslate"><span class="pre">L1L6</span></code>, <code class="docutils literal notranslate"><span class="pre">L2aL6</span></code>, <code class="docutils literal notranslate"><span class="pre">L5L6</span></code>. <code class="docutils literal notranslate"><span class="pre">L5L6</span></code> is the most complete
-configuration.</p>
+<p>The metal is a perfect lattice at every level. Level 3 — a defective oxide on a perfect
+metal — is the highest level. Level 6 composes with the others rather than sitting on
+top of them, which is why combinations are written <code class="docutils literal notranslate"><span class="pre">L1L6</span></code>, <code class="docutils literal notranslate"><span class="pre">L2aL6</span></code>, <code class="docutils literal notranslate"><span class="pre">L2bL6</span></code>, <code class="docutils literal notranslate"><span class="pre">L3L6</span></code>.
+<code class="docutils literal notranslate"><span class="pre">L3L6</span></code> is the most complete configuration.</p>
 </section>
 <section id="what-is-in-series-and-what-is-in-parallel">
 <h3>1.3.2 What is in series and what is in parallel<a class="headerlink" href="#what-is-in-series-and-what-is-in-parallel" title="Link to this heading">¶</a></h3>
@@ -467,7 +470,8 @@ configuration.</p>
 <a class="reference internal image-reference" href="_images/fig-03-resistance-network.svg"><img alt="The wall drawn as a resistance network, with surface, oxide and metal in series and a defect path in parallel." src="_images/fig-03-resistance-network.svg" style="width: 100%;" /></a>
 <figcaption>
 <p><span class="caption-text"><strong>Figure 3.</strong> Look at how the parallel branch combines. Surface, oxide and metal are in
-series, so their resistances add. Defect paths are in parallel with the intact oxide —
+series, so their resistances add; the surface resistance (dashed) exists only in the L6
+family. Defect paths are in parallel with the intact oxide —
 but because flux is extensive, those paths combine as an <strong>area-weighted sum of
 fluxes</strong>, not as the reciprocal sum used for parallel electrical resistors.</span><a class="headerlink" href="#id3" title="Link to this image">¶</a></p>
 </figcaption>
@@ -502,7 +506,7 @@ result will mislead if the assumption does not hold.</p>
 </tr>
 <tr class="row-odd"><td><p>Dilute hydrogen</p></td>
 <td><p>Lattice occupancy stays low</p></td>
-<td><p>Trap occupancy θ &gt; 0.9, where Oriani’s model is warned against</p></td>
+<td><p>Very high pressure or solubility, where Sieverts’ law itself fails</p></td>
 </tr>
 <tr class="row-even"><td><p>Sorption laws fixed per layer</p></td>
 <td><p>H₂ stays molecular in the oxide (Model 1), or atomic (Model 2)</p></td>
@@ -528,8 +532,8 @@ result will mislead if the assumption does not hold.</p>
 <p>Two limits bite more often than the rest. <strong>Extrapolation</strong> beyond the measured
 temperature window happens silently, and the sensitivity analysis extrapolates much
 further than a single run does. And <strong>the fork</strong> between Model 1 and Model 2 is not a
-refinement: the same wall can be metal-limited under Level 5 and oxide-limited under
-Level 5L6. Both are written up in <a class="reference internal" href="caveats.html"><span class="doc">Warnings and caveats</span></a>.</p>
+refinement: the active study’s wall at 10³ Pa upstream is defect-dominated under Level 3
+and oxide-limited under L3L6. Both are written up in <a class="reference internal" href="caveats.html"><span class="doc">Warnings and caveats</span></a>.</p>
 </div>
 </section>
 <hr class="docutils" />
@@ -585,10 +589,16 @@ are machine-checked rather than trusted:</p>
 </thead>
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">docs/figures/check_equations.py</span></code></p></td>
-<td><p>An equation in Part II disagrees with the code — 44 checks</p></td>
+<td><p>An equation in Part II disagrees with the code — 39 checks</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">docs/figures/make_figures.py</span></code></p></td>
-<td><p>A figure cannot be regenerated — 20 figures</p></td>
+<td><p>A figure cannot be regenerated, or breaks the house style — 18 figures</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">docs/figures/draw_schematics.py</span></code></p></td>
+<td><p>A schematic cannot be regenerated, or breaks the house style — 4 schematics</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">tests/test_plot_style.py</span></code></p></td>
+<td><p>Code outside <code class="docutils literal notranslate"><span class="pre">calculations/plotting/</span></code> sets a font size, an rcParams value, a title or a colour of its own (written out: a hex code, a colour name, a format string, a colour map)</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">docs/_tools/verify_docs.py</span></code></p></td>
 <td><p>A page names a function, module or parameter that does not exist</p></td>
@@ -610,7 +620,7 @@ are machine-checked rather than trusted:</p>
 <ul class="simple">
 <li><p><strong>The physics from the ground up</strong> — <a class="reference internal" href="theory/foundations.html"><span class="doc">Foundations: chemical potential and the driving force</span></a>, which starts at
 chemical potential and builds to the driving force the code uses.</p></li>
-<li><p><strong>The fork most results depend on</strong> — <a class="reference internal" href="theory/two-models.html"><span class="doc">Two models, not six levels</span></a>. Read this before
+<li><p><strong>The fork most results depend on</strong> — <a class="reference internal" href="theory/two-models.html"><span class="doc">Two models of four levels each</span></a>. Read this before
 comparing any two levels.</p></li>
 <li><p><strong>Running something</strong> — <a class="reference internal" href="getting-started.html"><span class="doc">Getting started</span></a>.</p></li>
 <li><p><strong>Which parameters matter</strong> — <a class="reference internal" href="sensitivity/index.html"><span class="doc">Part IV — The sensitivity workflow</span></a>.</p></li>
@@ -702,7 +712,7 @@ comparing any two levels.</p></li>
       
     </aside>
   </div>
-</div><script src="_static/documentation_options.js?v=fc837d61"></script>
+</div><script src="_static/documentation_options.js?v=51b770b3"></script>
     <script src="_static/doctools.js?v=9a2dae69"></script>
     <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="_static/scripts/furo.js?v=46bd48cc"></script>

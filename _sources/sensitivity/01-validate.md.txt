@@ -4,14 +4,14 @@
 
 Catch a configuration that disagrees with itself before spending hours sampling it. The
 material values cannot drift — they are derived from `METALS`, `OXIDES`,
-`MICROSTRUCTURE`, `OXIDE_DEFECTS` and `CONDITIONS`, so drift is impossible by
+`OXIDE_DEFECTS` and `CONDITIONS`, so drift is impossible by
 construction. What this stage checks is everything derivation does *not* guarantee.
 
 ## At a glance
 
 | | |
 |---|---|
-| **Inputs** | `DEFAULT_PARAMS_LEVEL5`, `DEFAULT_PARAMS_LEVEL5L6`, `SUGGESTED_RANGES_*`, the presets |
+| **Inputs** | `DEFAULT_PARAMS_LEVEL3`, `DEFAULT_PARAMS_LEVEL3L6`, `SUGGESTED_RANGES_*`, the presets |
 | **Outputs** | A list of problem strings, empty when clean |
 | **Code** | [`check_against_config`](../api/sensitivity), `preset_range_divergence` |
 | **Cost** | Seconds |
@@ -37,8 +37,8 @@ In the order the code runs them:
 3. **Every default lies strictly inside its own range.** Strictly, not loosely — a
    default sitting exactly *on* a bound is only half-sampled. That is how
    `K_eq_metal_ref` once slipped through.
-4. **L5 and L5L6 agree on everything they share** — the inherited defaults and ranges,
-   and the preset overrides both levels have in common.
+4. **Level 3 and L3L6 agree on everything they share** — the inherited defaults and
+   ranges, and the preset overrides both levels have in common.
 5. Problems are returned as strings; `raise_on_fail=True` turns them into an exception.
 
 ## Design choices
@@ -63,6 +63,6 @@ indistinguishable from an unaimed one. Silence made that look like a result.
 | `X is a list — expected a scalar` | A config entry is a sweep range or a sample list. Check its `model_config` source. |
 | `X is swept but has no default` | A range exists with nothing to hold the parameter at. |
 | `X default sits on a bound` | Half-sampled. Move the default inside, or widen the range. |
-| `L5 and L5L6 disagree on X` | The two levels inherited different values for a shared quantity. |
+| `L3 and L3L6 disagree on X` | The two levels inherited different values for a shared quantity. |
 | A preset that pins nothing | The preset constrains no parameter, so it does not aim anything. |
 | Clean, but the scan still yields one regime | Not a configuration fault. The ranges are self-consistent and simply do not reach the other regimes — stage 4. |

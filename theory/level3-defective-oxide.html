@@ -3,10 +3,10 @@
   <head><meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
-<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="Level 4 — metal microstructure" href="level4-microstructure.html"><link rel="prev" title="Level 2 — the oxide layer" href="level2-oxide.html">
+<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="Level 6 — surface kinetics" href="level6-surface-kinetics.html"><link rel="prev" title="Level 2 — the oxide layer" href="level2-oxide.html">
 
     <!-- Generated with Sphinx 7.4.7 and Furo 2025.12.19 -->
-        <title>Level 3 — the defective oxide - Hierarchical Hydrogen Permeation Model 1.1.0</title>
+        <title>Level 3 — the defective oxide - Hierarchical Hydrogen Permeation Model 2.0.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
@@ -161,7 +161,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">Hierarchical Hydrogen Permeation Model 1.1.0</div></a>
+      <a href="../index.html"><div class="brand">Hierarchical Hydrogen Permeation Model 2.0.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -182,7 +182,7 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
   
-  <span class="sidebar-brand-text">Hierarchical Hydrogen Permeation Model 1.1.0</span>
+  <span class="sidebar-brand-text">Hierarchical Hydrogen Permeation Model 2.0.0</span>
   
 </a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -197,26 +197,38 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">How-to</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../how-to/switch-study.html">How to switch material study</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../how-to/switch-study.html">How to choose a study, or add one</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../how-to/sensitivity-analysis.html">How to run a regime-stratified sensitivity analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../how-to/parameter-sweeps.html">How to read the parameter sweeps</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../CONTAINER.html">Hydrogen Permeation Model — Offline Analysis Environment</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Part II — Theory</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="two-models.html">Two models, not six levels</a></li>
+<li class="toctree-l1"><a class="reference internal" href="two-models.html">Two models of four levels each</a></li>
 <li class="toctree-l1"><a class="reference internal" href="foundations.html">Foundations: chemical potential and the driving force</a></li>
 <li class="toctree-l1"><a class="reference internal" href="equilibrium-models.html">Equilibrium models: Sieverts, Henry and Langmuir</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../STEADY_STATE.html">Steady State, Transients, and the Accumulation Model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../STEADY_STATE.html">Steady State, Transients, and Why Trapping Is Not in the Model</a></li>
 <li class="toctree-l1"><a class="reference internal" href="equations.html">Equation catalogue</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../surface_subsurface/THEORY.html">0. What this note is for</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../surface_subsurface/THEORY.html#notation-and-counting">1. Notation and counting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../surface_subsurface/THEORY.html#the-four-surface-steps">2. The four surface steps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../surface_subsurface/THEORY.html#equilibrium-the-four-steps-separate-exactly">3. Equilibrium: the four steps separate exactly</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../surface_subsurface/THEORY.html#steady-state-with-permeation-when-the-separation-holds">4. Steady state with permeation: when the separation holds</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../surface_subsurface/THEORY.html#one-equation-for-all-three-descriptions">5. One equation for all three descriptions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../surface_subsurface/THEORY.html#what-the-continuum-model-does-today">6. What the continuum model does today</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../surface_subsurface/THEORY.html#adding-a-kinetic-absorption-step">7. Adding a kinetic absorption step</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../surface_subsurface/THEORY.html#conditions-for-the-transfer-to-be-valid">8. Conditions for the transfer to be valid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../surface_subsurface/THEORY.html#validating-the-assumptions">9. Validating the assumptions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../surface_subsurface/THEORY.html#a-separate-module-that-calls-the-existing-code">10. A separate module that calls the existing code</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../surface_subsurface/THEORY.html#appendix-a-checks-already-run">Appendix A. Checks already run</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Part III — The levels</span></p>
 <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="level1-metal.html">Level 1 — the perfect metal</a></li>
 <li class="toctree-l1"><a class="reference internal" href="level2-oxide.html">Level 2 — the oxide layer</a></li>
 <li class="toctree-l1 current current-page"><a class="current reference internal" href="#">Level 3 — the defective oxide</a></li>
-<li class="toctree-l1"><a class="reference internal" href="level4-microstructure.html">Level 4 — metal microstructure</a></li>
-<li class="toctree-l1"><a class="reference internal" href="level5-full-system.html">Level 5 — the full system</a></li>
 <li class="toctree-l1"><a class="reference internal" href="level6-surface-kinetics.html">Level 6 — surface kinetics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="two-sided-wall.html">The two-sided wall</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Cross-cutting</span></p>
 <ul>
@@ -238,6 +250,7 @@
 <p class="caption" role="heading"><span class="caption-text">Part V — Practical</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../practical.html">Practical</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../figures-and-style.html">Figures and style</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../appendices.html">Appendices</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Reference</span></p>
@@ -251,21 +264,20 @@
 <li class="toctree-l2"><a class="reference internal" href="../api/oxide_permeation.html"><code class="docutils literal notranslate"><span class="pre">oxide_permeation</span></code> — Levels 2-3: molecular transport through the oxide</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../api/interface_solver.html"><code class="docutils literal notranslate"><span class="pre">interface_solver</span></code> — the oxide/metal interface pressure solve</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../api/parallel_oxide_defect_paths.html"><code class="docutils literal notranslate"><span class="pre">parallel_oxide_defect_paths</span></code> — Level 3: defective oxide, parallel paths</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../api/defective_metal.html"><code class="docutils literal notranslate"><span class="pre">defective_metal</span></code> — Level 4: grain boundaries and trapping</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../api/surface_kinetics.html"><code class="docutils literal notranslate"><span class="pre">surface_kinetics</span></code> — Level 6: dissociation kinetics and Langmuir coverage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/two_sided.html"><code class="docutils literal notranslate"><span class="pre">two_sided</span></code> — an oxide on each face, a gas on each side</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../api/classify_regime.html"><code class="docutils literal notranslate"><span class="pre">classify_regime</span></code> — hierarchical regime classification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/wall_labels.html"><code class="docutils literal notranslate"><span class="pre">wall_labels</span></code> — dominant path and limiting step</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../api/sensitivity.html"><code class="docutils literal notranslate"><span class="pre">sensitivity</span></code> — regime-stratified sensitivity analysis</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../api/figures.html"><code class="docutils literal notranslate"><span class="pre">figures</span></code> — where a notebook’s figures go</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/plotting.html"><code class="docutils literal notranslate"><span class="pre">plotting</span></code> — the one plotting style</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/two_sided_figures.html"><code class="docutils literal notranslate"><span class="pre">two_sided_figures</span></code> — the figures of the two-sided wall</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/report_figures.html"><code class="docutils literal notranslate"><span class="pre">report_figures</span></code> — the report’s figure types</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../api/config.html"><code class="docutils literal notranslate"><span class="pre">config</span></code> — study selection</a></li>
 </ul>
 </li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Validation and release</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../TRAPPING_VALIDATION.html">Validating the Trapping Block Against TDS</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../TRAPPING_VALIDATION.html#appendix-a-symbols">Appendix A — Symbols</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../TRAPPING_VALIDATION.html#appendix-b-equation-reference">Appendix B — Equation reference</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../TRAPPING_VALIDATION.html#appendix-c-where-each-quantity-lives">Appendix C — Where each quantity lives</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../PACKAGING_1.0.0.html">Packaging decisions — <code class="docutils literal notranslate"><span class="pre">hydrogen-model:1.0.0</span></code> offline container</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../references.html">References</a></li>
 </ul>
@@ -312,21 +324,22 @@
 <p class="admonition-title">Note</p>
 <p><strong>Model 1.</strong> Dissociation sits at the oxide/metal interface, so the oxide carries
 intact H₂ under Henry’s law. The Level 6 family makes a different choice — see
-<a class="reference internal" href="two-models.html"><span class="doc">Two models, not six levels</span></a> before comparing results across the two.</p>
+<a class="reference internal" href="two-models.html"><span class="doc">Two models of four levels each</span></a> before comparing results across the two.</p>
 </div>
 <section id="purpose">
 <h2>Purpose<a class="headerlink" href="#purpose" title="Link to this heading">¶</a></h2>
 <p>Real oxide layers are not continuous. They contain pinholes where the coating never
 formed or spalled off, cracks from thermal cycling and growth stress, and grain
-boundaries that conduct faster than the lattice. Level 3 adds those paths.</p>
+boundaries that conduct faster than the oxide lattice. Level 3 adds those paths. It is
+the highest level of Model 1: a defective oxide on a perfect metal.</p>
 <p>The standard claim about coating defects is that a tiny area fraction dominates
 transport. That claim is <strong>conditional</strong>, and the condition is the subject of this
 chapter.</p>
-<p><strong>What it cannot tell you.</strong> The metal beneath every path is still a perfect lattice:
-no traps, no grain-boundary enhancement, a diffusivity that is a pure material constant.
-For the active study that is the dominant remaining approximation, precisely because the
-wall is metal-limited — the layer being modelled most crudely is the one carrying 97% of
-the resistance. <a class="reference internal" href="level4-microstructure.html"><span class="doc">Level 4 — metal microstructure</span></a> addresses it. Dissociation is also still
+<p><strong>What it cannot tell you.</strong> The metal beneath every path is a perfect lattice, with a
+diffusivity that is a pure material constant; no level of the model changes that. For
+the active study the metal carries only about 0.06% of the rate control on the intact
+path (the oxide carries the rest), but it is the only layer under the pinholes, which
+pass 35% of the flux, so its lattice diffusivity still matters. Dissociation is still
 infinitely fast, which <a class="reference internal" href="level6-surface-kinetics.html"><span class="doc">Level 6 — surface kinetics</span></a> addresses.</p>
 </section>
 <section id="at-a-glance">
@@ -343,10 +356,10 @@ infinitely fast, which <a class="reference internal" href="level6-surface-kineti
 <td><p>Level 2b inputs, plus <code class="docutils literal notranslate"><span class="pre">area_fraction</span></code>, defect <code class="docutils literal notranslate"><span class="pre">type</span></code>, and per-type modifiers</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Outputs</strong></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">flux_total</span></code>, <code class="docutils literal notranslate"><span class="pre">flux_*_contribution</span></code>, <code class="docutils literal notranslate"><span class="pre">flux_*_per_area</span></code>, <code class="docutils literal notranslate"><span class="pre">defect_enhancement_factor</span></code>, <code class="docutils literal notranslate"><span class="pre">dominant_path</span></code>, <code class="docutils literal notranslate"><span class="pre">PRF</span></code>, <code class="docutils literal notranslate"><span class="pre">PRF_perfect</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">flux_total</span></code>, <code class="docutils literal notranslate"><span class="pre">flux_*_contribution</span></code>, <code class="docutils literal notranslate"><span class="pre">flux_*_per_area</span></code>, <code class="docutils literal notranslate"><span class="pre">defect_enhancement_factor</span></code>, <code class="docutils literal notranslate"><span class="pre">dominant_path</span></code>, <code class="docutils literal notranslate"><span class="pre">PRF</span></code>, <code class="docutils literal notranslate"><span class="pre">PRF_perfect</span></code>; from the wrapper also <code class="docutils literal notranslate"><span class="pre">frac_oxide</span></code>, <code class="docutils literal notranslate"><span class="pre">frac_metal</span></code>, <code class="docutils literal notranslate"><span class="pre">frac_defect</span></code>, <code class="docutils literal notranslate"><span class="pre">regime</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p><strong>Code</strong></p></td>
-<td><p><a class="reference internal" href="../api/parallel_oxide_defect_paths.html"><span class="doc std std-doc"><code class="docutils literal notranslate"><span class="pre">parallel_oxide_defect_paths</span></code></span></a></p></td>
+<td><p><a class="reference internal" href="../api/parallel_oxide_defect_paths.html"><span class="doc std std-doc"><code class="docutils literal notranslate"><span class="pre">parallel_oxide_defect_paths</span></code></span></a>; <code class="docutils literal notranslate"><span class="pre">level3_model_wrapper</span></code> in <a class="reference internal" href="../api/sensitivity.html"><span class="doc std std-doc"><code class="docutils literal notranslate"><span class="pre">sensitivity</span></code></span></a>, the canonical entry point</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Solver</strong></p></td>
 <td><p>One Level 2b solve per path; no new solver</p></td>
@@ -394,6 +407,16 @@ large.</p>
 <h3>The three defect types<a class="headerlink" href="#the-three-defect-types" title="Link to this heading">¶</a></h3>
 <p>Each is modelled by re-running the Level 2 series solve with one property modified,
 rather than by a separate physical model:</p>
+<figure class="align-default" id="id1">
+<a class="reference internal image-reference" href="../_images/schematic-defect-paths.svg"><img alt="Four small cross-sections of gas, oxide and metal, showing an intact oxide, a crack, an oxide grain boundary and a pinhole." src="../_images/schematic-defect-paths.svg" style="width: 100%;" /></a>
+<figcaption>
+<p><span class="caption-text"><strong>Schematic 4.</strong> The paths through a defective oxide, each on the same perfect metal.
+Each is a separate path, and the total flux adds them up, weighted by area: (i) the
+intact oxide at full thickness, (ii) a crack, where the oxide is thinner, (iii) an
+oxide grain boundary, a faster path through the oxide, and (iv) a pinhole, where there
+is no oxide at all and the gas meets the metal.</span><a class="headerlink" href="#id1" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
 <div class="table-wrapper colwidths-auto docutils container">
 <table class="docutils align-default">
 <thead>
@@ -414,8 +437,8 @@ rather than by a separate physical model:</p>
 <td><p>Level 2b with <span class="math notranslate nohighlight">\(L_{\text{crack}} = \phi L_{ox}\)</span></p></td>
 <td><p><span class="math notranslate nohighlight">\(f = 0.005\)</span>, <span class="math notranslate nohighlight">\(\phi = 0.1\)</span></p></td>
 </tr>
-<tr class="row-even"><td><p>Grain boundary</p></td>
-<td><p>faster diffusion path through oxide</p></td>
+<tr class="row-even"><td><p>Oxide grain boundary</p></td>
+<td><p>faster diffusion path through the oxide</p></td>
 <td><p>Level 2b with <span class="math notranslate nohighlight">\(D_{gb} = \psi D_{ox}\)</span></p></td>
 <td><p><span class="math notranslate nohighlight">\(f = 0.005\)</span>, <span class="math notranslate nohighlight">\(\psi = 10\)</span></p></td>
 </tr>
@@ -428,13 +451,13 @@ three at once, and <code class="docutils literal notranslate"><span class="pre">
 </section>
 <section id="when-do-defects-actually-matter">
 <h3>When do defects actually matter?<a class="headerlink" href="#when-do-defects-actually-matter" title="Link to this heading">¶</a></h3>
-<figure class="align-default" id="id1">
-<a class="reference internal image-reference" href="../_images/fig-11-level3-threshold.svg"><img alt="The defect takeover fraction moving three decades between two oxide qualities." src="../_images/fig-11-level3-threshold.svg" style="width: 90%;" /></a>
+<figure class="align-default" id="id2">
+<a class="reference internal image-reference" href="../_images/fig-11-level3-threshold.svg"><img alt="The defect takeover fraction moving three decades between two oxide qualities." src="../_images/fig-11-level3-threshold.svg" style="width: 100%;" /></a>
 <figcaption>
-<p><span class="caption-text"><strong>Figure 11.</strong> Look at how far the two crossings are apart. The takeover point — where
+<p><span class="caption-text"><strong>Figure 11.</strong> Look at how far the two open markers are apart. The takeover point — where
 the defect path carries as much flux as the whole intact area — moves by orders of
 magnitude with the quality of the coating. <strong>A threshold quoted without its oxide is
-meaningless</strong>, and the better the oxide, the smaller the defect fraction that ruins it.</span><a class="headerlink" href="#id1" title="Link to this image">¶</a></p>
+meaningless</strong>, and the better the oxide, the smaller the defect fraction that ruins it.</span><a class="headerlink" href="#id2" title="Link to this image">¶</a></p>
 </figcaption>
 </figure>
 <p>Here is the conditional claim made concrete. Holding the defect population fixed at the
@@ -452,48 +475,53 @@ configured 2% and varying only the intact oxide thickness:</p>
 </thead>
 <tbody>
 <tr class="row-even"><td><p>1 µm (as configured)</p></td>
-<td><p>1.005</p></td>
-<td><p>2.010%</p></td>
-<td><p>1.000103</p></td>
-<td><p>1.0053</p></td>
-<td><p>1.0054</p></td>
+<td><p>33.62</p></td>
+<td><p>40.69%</p></td>
+<td><p>1.652</p></td>
+<td><p>34.81</p></td>
+<td><p>57.52</p></td>
 </tr>
 <tr class="row-odd"><td><p>48 µm (×48)</p></td>
-<td><p>1.276</p></td>
-<td><p>2.538%</p></td>
-<td><p>1.0055</p></td>
-<td><p>1.2856</p></td>
-<td><p>1.2927</p></td>
+<td><p>1385</p></td>
+<td><p>96.58%</p></td>
+<td><p>28.68</p></td>
+<td><p>96.23</p></td>
+<td><p>2760</p></td>
 </tr>
 <tr class="row-even"><td><p>4.8 mm (×4800)</p></td>
-<td><p>30.79</p></td>
-<td><p>38.59%</p></td>
-<td><p>1.5959</p></td>
-<td><p>32.54</p></td>
-<td><p>51.93</p></td>
+<td><p>1.380×10⁵</p></td>
+<td><p>99.96%</p></td>
+<td><p>2761</p></td>
+<td><p>99.96</p></td>
+<td><p>2.76×10⁵</p></td>
 </tr>
 </tbody>
 </table>
 </div>
 <p>Read the third column against the fact that the defects occupy <strong>2% of the area in every
-row</strong>. At the configured thickness they carry 2.01% of the flux — no leverage
-whatsoever. At 4.8 mm they carry 38.6%, nineteen times their area share.</p>
+row</strong>. At the configured thickness they already carry 41% of the flux, twenty times their
+area share. At 48 µm they carry 97%, and at 4.8 mm 99.96%: the coating has become a sieve
+whose PRF can never exceed about 100, set by the 1% of pinholes.</p>
 <div class="admonition important">
 <p class="admonition-title">Important</p>
 <p><strong>Defect leverage is a property of the barrier, not of the defects.</strong> The reason 2% of
-the area can carry 39% of the flux is that the intact path is bad at its job; the defect
-path wins by comparison. When the intact oxide is already more permeable than the metal
-underneath it — as the active study’s 1 µm layer is, by a factor of 92 — there is
-nothing for a defect to short-circuit, and <span class="math notranslate nohighlight">\(j_{\text{defect}} \approx j_{\text{intact}}\)</span>.</p>
-<p>So for the active study, Level 3 changes essentially nothing: <span class="math notranslate nohighlight">\(\eta = 1.000103\)</span>, and PRF
-moves only from a perfect-coating 1.0054 to an achieved 1.0053. Any sensitivity analysis
-on this study will correctly report the defect parameters as unimportant, and <strong>that is
-a statement about this operating point, not about defects in general.</strong></p>
+the area can carry 41% of the flux is that the intact path is good at its job; the defect
+path wins by comparison. When the intact oxide is more permeable than the metal
+underneath it there is nothing for a defect to short-circuit, and
+<span class="math notranslate nohighlight">\(j_{\text{defect}} \approx j_{\text{intact}}\)</span>. The active study’s 1 µm layer passes 58×
+less than the metal alone, so the defects have real leverage.</p>
+<p>So for the active study, Level 3 changes the answer substantially: <span class="math notranslate nohighlight">\(\eta = 1.652\)</span>, and PRF
+falls from a perfect-coating 57.5 to an achieved 34.8. <strong>That is a statement about this
+operating point, not about defects in general</strong>, and it rests on a calibrated, not measured, oxide
+constant: the Model 1 <code class="docutils literal notranslate"><span class="pre">K_ox</span></code> is an equivalent Henry constant matched to Sieverts-form data
+at <span class="math notranslate nohighlight">\(P_{cal} = 10^5\)</span> Pa (see <a class="reference internal" href="../caveats.html"><span class="doc">Warnings and caveats</span></a>). A calibration at a lower pressure makes
+the intact oxide a better barrier and gives the defects more leverage.</p>
 </div>
 <p>The last two columns separate two different questions. <code class="docutils literal notranslate"><span class="pre">PRF_perfect</span></code> is what the coating
 <em>could</em> deliver if it were flawless; <code class="docutils literal notranslate"><span class="pre">PRF</span></code> is what it actually delivers. At 4.8 mm the
-defects cost 37% of the achievable protection (32.5 against 51.9) — which is the regime
-where defect control is worth engineering effort.</p>
+defects cost almost all of the achievable protection (100 against 276,000); at 48 µm they
+cost 97% (96 against 2,760); even at the configured 1 µm they cost 40% (35 against 58). That is the regime where defect control is worth engineering
+effort.</p>
 </section>
 <section id="permeation-reduction-factor">
 <h3>Permeation Reduction Factor<a class="headerlink" href="#permeation-reduction-factor" title="Link to this heading">¶</a></h3>
@@ -506,6 +534,54 @@ the coating is there. PRF = 1 means no benefit, PRF = 100 means a hundredfold re
 <code class="docutils literal notranslate"><span class="pre">calculate_PRF</span></code> returns both the achieved <code class="docutils literal notranslate"><span class="pre">PRF</span></code> and <code class="docutils literal notranslate"><span class="pre">PRF_perfect</span></code> for the same oxide
 without defects, so the gap between them attributes the shortfall to the defects
 specifically.</p>
+<p>The canonical wrapper’s <code class="docutils literal notranslate"><span class="pre">flux_bare_metal</span></code> is the Level 1 flux of the same metal,
+<code class="docutils literal notranslate"><span class="pre">4.327598e-06</span></code>, so its <code class="docutils literal notranslate"><span class="pre">PRF</span></code> is the same number as <code class="docutils literal notranslate"><span class="pre">calculate_PRF</span></code>’s, 34.81. PRF stays
+finite here but is <code class="docutils literal notranslate"><span class="pre">nan</span></code> from the L3L6 wrapper, so use the Level 3 value when you need a
+coating number.</p>
+</section>
+<section id="reading-the-resistance-fractions">
+<h3>Reading the resistance fractions<a class="headerlink" href="#reading-the-resistance-fractions" title="Link to this heading">¶</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">level3_model_wrapper</span></code> reports three fractions which sum to exactly 1:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>frac_oxide    0.592730
+frac_metal    0.000358
+frac_defect   0.406911
+sum           1.000000000
+</pre></div>
+</div>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<p>These are not three of a kind. <code class="docutils literal notranslate"><span class="pre">frac_oxide</span></code> and <code class="docutils literal notranslate"><span class="pre">frac_metal</span></code> describe a <strong>series</strong>
+split — which of the two layers controls the flux on the intact path — while
+<code class="docutils literal notranslate"><span class="pre">frac_defect</span></code> describes a <strong>parallel</strong> split: the share of flux that bypasses the
+intact oxide entirely.</p>
+<p>The code makes them commensurable deliberately, by scaling the series split by
+the share of flux that actually travels the series path. That is what allows all
+three to sum to 1 and lets the parallel axis compete directly against the two
+series terms when <code class="docutils literal notranslate"><span class="pre">assign_regime_L3</span></code> picks a winner.</p>
+<p>The series split is each layer’s <strong>degree of rate control</strong>,
+<span class="math notranslate nohighlight">\(X_i = \partial\ln J/\partial\ln k_i\)</span> for that layer’s permeance
+(<code class="docutils literal notranslate"><span class="pre">series_rate_control_L3</span></code>). The oxide is linear in <span class="math notranslate nohighlight">\(P\)</span> and the metal in
+<span class="math notranslate nohighlight">\(\sqrt{P}\)</span>, so the share of the <em>pressure</em> each drops is not their share of
+the control: with <span class="math notranslate nohighlight">\(P_{\text{down}} = 0\)</span>,</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[X_{ox} = \frac{P_{up} - P_{int}}{P_{up} + P_{int}},\]</div>
+</div>
+<p>and the layers hand over at <span class="math notranslate nohighlight">\(P_{int} = P_{up}/3\)</span>, not <span class="math notranslate nohighlight">\(P_{up}/2\)</span>. The metal’s
+differential resistance here is the <span class="math notranslate nohighlight">\(2L\sqrt{P}/(DK_s)\)</span> form of
+<code class="docutils literal notranslate"><span class="pre">calculate_metal_resistance</span></code>, evaluated at the solved interface pressure, where
+it is exact. Level 2b’s <code class="docutils literal notranslate"><span class="pre">resistance_ratio</span></code> evaluates that
+form at the upstream pressure instead, so the two diagnostics should not be
+expected to agree numerically.</p>
+</div>
+<p>For the active study <code class="docutils literal notranslate"><span class="pre">frac_oxide</span> <span class="pre">=</span> <span class="pre">0.59</span></code>: the oxide carries most of the rate control, so
+the wrapper’s <code class="docutils literal notranslate"><span class="pre">regime</span> <span class="pre">=</span> <span class="pre">oxide</span></code>. But the defect bypass is close behind at 41%, and the
+metal keeps only 0.04%. The oxide is so good a barrier at 873 K that 2% of defect area
+carries 41% of the flux, and half as many defects again — 3% of the area instead of
+2% — tips the label to <code class="docutils literal notranslate"><span class="pre">defect</span></code>.</p>
+<p>The wrapper’s <code class="docutils literal notranslate"><span class="pre">regime</span></code> is the largest of these three fractions. The direct solver’s
+<code class="docutils literal notranslate"><span class="pre">regime</span></code> is the hierarchical label described under <em>Design choices</em>; the two are
+different readings of the same wall and use different words.</p>
 </section>
 </section>
 <section id="procedure">
@@ -523,7 +599,7 @@ bare-metal Level 1 flux, a crack is Level 2b with <span class="math notranslate 
 <li><p>Sum them into <code class="docutils literal notranslate"><span class="pre">flux_total</span></code>.</p></li>
 <li><p>Compare the contributions to set <code class="docutils literal notranslate"><span class="pre">dominant_path</span></code>.</p></li>
 <li><p>Form <code class="docutils literal notranslate"><span class="pre">defect_enhancement_factor</span></code> <span class="math notranslate nohighlight">\(= J_{\text{total}}/j_{\text{intact}}\)</span>.</p></li>
-<li><p>Classify hierarchically with <code class="docutils literal notranslate"><span class="pre">classify_regime_level34</span></code>.</p></li>
+<li><p>Classify hierarchically with <code class="docutils literal notranslate"><span class="pre">classify_regime_level3</span></code>.</p></li>
 </ol>
 </section>
 <section id="design-choices">
@@ -534,12 +610,13 @@ modified. Writing three physical models would triple the surface area for a bug 
 guarantee they drift apart; re-running the Level 2 solve with one property changed keeps
 exactly one series solver in the codebase.</p>
 <p><strong>Why the regime label is hierarchical.</strong> <code class="docutils literal notranslate"><span class="pre">regime</span></code> reads
-<code class="docutils literal notranslate"><span class="pre">metal_limited/lattice_limited</span></code>: tier 1 resolved to <code class="docutils literal notranslate"><span class="pre">metal_limited</span></code> rather than
-<code class="docutils literal notranslate"><span class="pre">oxide_limited</span></code>, so the defect-versus-intact comparison was <strong>never applied</strong> — that
-test only subdivides an oxide-limited wall. This is intended, and
-<a class="reference internal" href="../api/classify_regime.html#module-calculations.classify_regime" title="calculations.classify_regime"><code class="xref py py-mod docutils literal notranslate"><span class="pre">calculations.classify_regime</span></code></a> explains why, but it means a reader looking for a
-defect verdict in <code class="docutils literal notranslate"><span class="pre">regime</span></code> will not find one for this study. The answer is in
-<code class="docutils literal notranslate"><span class="pre">dominant_path</span></code>, which reports <code class="docutils literal notranslate"><span class="pre">intact_oxide</span></code>.</p>
+<code class="docutils literal notranslate"><span class="pre">oxide_limited/regime_intact_oxide</span></code>: tier 1 resolved to <code class="docutils literal notranslate"><span class="pre">oxide_limited</span></code> (resistance ratio
+1.7×10³, far above the threshold of 10), so the defect-versus-intact comparison was
+applied, and the intact area still carries the larger share (59% against 41%). At 48 µm
+the defects carry 97% and the label becomes <code class="docutils literal notranslate"><span class="pre">oxide_limited/defect_limited</span></code>. The comparison only ever subdivides an oxide-limited wall; below that
+threshold a reader looking for a defect verdict in <code class="docutils literal notranslate"><span class="pre">regime</span></code> will not find one, which
+<a class="reference internal" href="../api/classify_regime.html#module-calculations.classify_regime" title="calculations.classify_regime"><code class="xref py py-mod docutils literal notranslate"><span class="pre">calculations.classify_regime</span></code></a> explains. <code class="docutils literal notranslate"><span class="pre">dominant_path</span></code> reports <code class="docutils literal notranslate"><span class="pre">intact_oxide</span></code>
+here.</p>
 <p><strong>Why both <code class="docutils literal notranslate"><span class="pre">PRF</span></code> and <code class="docutils literal notranslate"><span class="pre">PRF_perfect</span></code> are returned.</strong> One number cannot answer both “is
 this coating worth having” and “how much is the defect population costing me”. Returning
 the pair makes the attribution explicit instead of leaving it to be reconstructed.</p>
@@ -564,7 +641,7 @@ the pair makes the attribution explicit instead of leaving it to be reconstructe
 <td><p><em>L3: contributions sum</em></p></td>
 </tr>
 <tr class="row-even"><td><p><span class="math notranslate nohighlight">\(f_{\text{defect}} \to 0\)</span> recovers Level 2b</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">4.304261e-06</span></code> both</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">7.523759e-08</span></code> both</p></td>
 <td><p><em>L3 → L2b</em></p></td>
 </tr>
 <tr class="row-odd"><td><p>component fractions sum to the declared total</p></td>
@@ -605,10 +682,7 @@ contribution understates the defect path by a factor of <span class="math notran
 <tr class="row-even"><td><p>No defect verdict in <code class="docutils literal notranslate"><span class="pre">regime</span></code></p></td>
 <td><p>Expected when tier 1 is not <code class="docutils literal notranslate"><span class="pre">oxide_limited</span></code>; read <code class="docutils literal notranslate"><span class="pre">dominant_path</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">D_eff_metal</span></code>, <code class="docutils literal notranslate"><span class="pre">modification_factor</span></code>, <code class="docutils literal notranslate"><span class="pre">level4_converged</span></code> are <code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
-<td><p>A signal that no microstructural calculation ran, not that it failed — these are the Level 3+4 keys</p></td>
-</tr>
-<tr class="row-even"><td><p>Defects report as unimportant in a sensitivity run</p></td>
+<tr class="row-odd"><td><p>Defects report as unimportant in a sensitivity run</p></td>
 <td><p>Check the oxide first. On a non-limiting coating this is correct and uninformative.</p></td>
 </tr>
 </tbody>
@@ -619,24 +693,93 @@ contribution understates the defect path by a factor of <span class="math notran
 <p><strong>Worked values.</strong> Active study, 1 µm coating, defects at the configured 2%.
 Regenerated by <code class="docutils literal notranslate"><span class="pre">docs/_tools/worked_values.py</span></code>.</p>
 </div>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>flux_total                  4.304704e-06  mol/m²/s
-flux_intact_contribution    4.218176e-06     (area-weighted)
-flux_defect_contribution    8.652857e-08     (area-weighted)
-flux_intact_per_area        4.304261e-06
-flux_defect_per_area        4.326428e-06
-defect_enhancement_factor   1.000103
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>flux_total                  1.243200e-07  mol/m²/s
+flux_intact_contribution    7.373283e-08     (area-weighted)
+flux_defect_contribution    5.058720e-08     (area-weighted)
+flux_intact_per_area        7.523759e-08
+flux_defect_per_area        2.529360e-06
+defect_enhancement_factor   1.652366
 dominant_path               intact_oxide
-PRF                         1.005318
-PRF_perfect                 1.005422
-regime                      metal_limited/lattice_limited
+PRF                         3.481014e+01
+PRF_perfect                 5.751910e+01
+regime                      oxide_limited/regime_intact_oxide
 </pre></div>
 </div>
+<section id="verified-recovery-limits">
+<h3>Verified recovery limits<a class="headerlink" href="#verified-recovery-limits" title="Link to this heading">¶</a></h3>
+<p>The level should reduce to its parents when its own physics is switched off, and the
+canonical wrapper should agree with the direct call. All three hold exactly:</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Limit</p></th>
+<th class="head"><p>Should recover</p></th>
+<th class="head"><p>Result</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>all defect fractions → 0, through the wrapper</p></td>
+<td><p>Level 2b</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">7.523759e-08</span></code> — exact</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">level3_model_wrapper</span></code> vs <code class="docutils literal notranslate"><span class="pre">calculate_parallel_path_flux</span></code></p></td>
+<td><p>each other</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1.243200e-07</span></code> from both — exact</p></td>
+</tr>
+<tr class="row-even"><td><p>the wrapper’s <code class="docutils literal notranslate"><span class="pre">flux_bare_metal</span></code></p></td>
+<td><p>Level 1</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">4.327598e-06</span></code> — exact</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>These are the checks worth re-running after touching the parallel-path module or the
+wrapper, because they fail loudly and locally, whereas a wrong flux looks plausible.</p>
 </section>
-<section id="level-4-metal-underneath">
-<h2>Level 4 metal underneath<a class="headerlink" href="#level-4-metal-underneath" title="Link to this heading">¶</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">calculate_parallel_path_flux_defective_metal</span></code> and <code class="docutils literal notranslate"><span class="pre">calculate_PRF_defective_metal</span></code> are
-the Level 3+4 versions, which replace the perfect-lattice metal beneath each path with
-the microstructural model of <a class="reference internal" href="level4-microstructure.html"><span class="doc">Level 4 — metal microstructure</span></a>.</p>
+<section id="worked-values-at-the-default-operating-point">
+<h3>Worked values at the default operating point<a class="headerlink" href="#worked-values-at-the-default-operating-point" title="Link to this heading">¶</a></h3>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><strong>Worked values.</strong> Real numbers from the active study — 316L / Cr₂O₃ at 873 K, 1 bar
+upstream, vacuum downstream, a 1 mm wall and a 1 µm coating — from
+<code class="docutils literal notranslate"><span class="pre">level3_model_wrapper(DEFAULT_PARAMS_LEVEL3)</span></code>. They are specific to that study and are
+regenerated by <code class="docutils literal notranslate"><span class="pre">docs/_tools/worked_values.py</span></code>, whose <code class="docutils literal notranslate"><span class="pre">--check</span></code> mode diffs them so a model
+change surfaces here rather than as quietly wrong prose.</p>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>flux                  1.243200e-07  mol/m²/s
+flux_intact           7.373283e-08
+flux_defect           5.058720e-08     (intact + defect = flux, exact)
+flux_bare_metal       4.327598e-06
+PRF                   34.81014
+P_interface           3.022567e+01  Pa
+D_metal               2.363871e-10  m²/s
+defect_enhancement    1.652366
+permeability          3.935276e-13
+permeance             3.931345e-10
+regime                oxide
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">permeability</span></code> is the <em>apparent</em> permeability <span class="math notranslate nohighlight">\(J L_{\text{tot}}/\Delta\sqrt{P}\)</span>,
+backed out of the flux above, so it agrees with <code class="docutils literal notranslate"><span class="pre">flux</span></code> and <code class="docutils literal notranslate"><span class="pre">regime</span></code> instead of
+contradicting them. Note where it lands: <span class="math notranslate nohighlight">\(3.935276\times10^{-13}\)</span> against a bare
+metal <span class="math notranslate nohighlight">\(\Phi_m = 1.368507\times10^{-11}\)</span>, a ratio of <span class="math notranslate nohighlight">\(0.0288\)</span>. The gap is the coating:
+at 1 µm the oxide carries <code class="docutils literal notranslate"><span class="pre">frac_oxide</span></code> <span class="math notranslate nohighlight">\(= 0.59\)</span> of the rate control and the defects most
+of the rest, so the wall is nowhere near <span class="math notranslate nohighlight">\(D_mK_s\)</span>. The number reads oxide-controlled,
+just as <code class="docutils literal notranslate"><span class="pre">regime</span></code> does. It is not a material constant; see <a class="reference internal" href="permeability.html"><span class="doc">Permeability — two models, four tiers</span></a>.</p>
+<p>The oxide’s <code class="docutils literal notranslate"><span class="pre">K_ox</span></code> here is Model 1’s equivalent Henry constant, matched to the
+Sieverts-form data at <span class="math notranslate nohighlight">\(P_{cal} = 10^5\)</span> Pa, the pressure of the data (see
+<a class="reference internal" href="../caveats.html"><span class="doc">Warnings and caveats</span></a>); these numbers move with that calibration.</p>
+</section>
+</section>
+<section id="what-level-3-still-cannot-tell-you">
+<h2>What Level 3 still cannot tell you<a class="headerlink" href="#what-level-3-still-cannot-tell-you" title="Link to this heading">¶</a></h2>
+<p>Dissociation at the gas-facing surface is still infinitely fast. Every level so far has
+assumed that the surface imposes no resistance — that H₂ arrives, splits and dissolves
+without delay. On an oxide with a high dissociation barrier that assumption can be the
+worst one in the model, and it is the last one the hierarchy removes.</p>
+<p>That is Level 6. Adding it to this wall gives L3L6 — a defective oxide on a perfect
+metal with surface kinetics, the most complete configuration the project offers. L3L6
+belongs to Model 2, so read <a class="reference internal" href="two-models.html"><span class="doc">Two models of four levels each</span></a> before comparing it with Level 3.</p>
 </section>
 </section>
 
@@ -645,12 +788,12 @@ the microstructural model of <a class="reference internal" href="level4-microstr
       <footer>
         
         <div class="related-pages">
-          <a class="next-page" href="level4-microstructure.html">
+          <a class="next-page" href="level6-surface-kinetics.html">
               <div class="page-info">
                 <div class="context">
                   <span>Next</span>
                 </div>
-                <div class="title">Level 4 — metal microstructure</div>
+                <div class="title">Level 6 — surface kinetics</div>
               </div>
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
             </a>
@@ -703,12 +846,17 @@ the microstructural model of <a class="reference internal" href="level4-microstr
 <li><a class="reference internal" href="#the-three-defect-types">The three defect types</a></li>
 <li><a class="reference internal" href="#when-do-defects-actually-matter">When do defects actually matter?</a></li>
 <li><a class="reference internal" href="#permeation-reduction-factor">Permeation Reduction Factor</a></li>
+<li><a class="reference internal" href="#reading-the-resistance-fractions">Reading the resistance fractions</a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#procedure">Procedure</a></li>
 <li><a class="reference internal" href="#design-choices">Design choices</a></li>
-<li><a class="reference internal" href="#checks-and-failure-modes">Checks and failure modes</a></li>
-<li><a class="reference internal" href="#level-4-metal-underneath">Level 4 metal underneath</a></li>
+<li><a class="reference internal" href="#checks-and-failure-modes">Checks and failure modes</a><ul>
+<li><a class="reference internal" href="#verified-recovery-limits">Verified recovery limits</a></li>
+<li><a class="reference internal" href="#worked-values-at-the-default-operating-point">Worked values at the default operating point</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#what-level-3-still-cannot-tell-you">What Level 3 still cannot tell you</a></li>
 </ul>
 </li>
 </ul>
@@ -720,7 +868,7 @@ the microstructural model of <a class="reference internal" href="level4-microstr
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=fc837d61"></script>
+</div><script src="../_static/documentation_options.js?v=51b770b3"></script>
     <script src="../_static/doctools.js?v=9a2dae69"></script>
     <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

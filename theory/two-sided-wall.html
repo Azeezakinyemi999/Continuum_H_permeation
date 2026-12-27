@@ -1,0 +1,692 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="Permeability — two models, four tiers" href="permeability.html"><link rel="prev" title="Level 6 — surface kinetics" href="level6-surface-kinetics.html">
+
+    <!-- Generated with Sphinx 7.4.7 and Furo 2025.12.19 -->
+        <title>The two-sided wall - Hierarchical Hydrogen Permeation Model 2.0.0</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../index.html"><div class="brand">Hierarchical Hydrogen Permeation Model 2.0.0</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
+  
+  <span class="sidebar-brand-text">Hierarchical Hydrogen Permeation Model 2.0.0</span>
+  
+</a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Overview</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../overview.html">Part I — Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../getting-started.html">Getting started</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">How-to</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../how-to/switch-study.html">How to choose a study, or add one</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../how-to/sensitivity-analysis.html">How to run a regime-stratified sensitivity analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../how-to/parameter-sweeps.html">How to read the parameter sweeps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../CONTAINER.html">Hydrogen Permeation Model — Offline Analysis Environment</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Part II — Theory</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="two-models.html">Two models of four levels each</a></li>
+<li class="toctree-l1"><a class="reference internal" href="foundations.html">Foundations: chemical potential and the driving force</a></li>
+<li class="toctree-l1"><a class="reference internal" href="equilibrium-models.html">Equilibrium models: Sieverts, Henry and Langmuir</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../STEADY_STATE.html">Steady State, Transients, and Why Trapping Is Not in the Model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="equations.html">Equation catalogue</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../surface_subsurface/THEORY.html">0. What this note is for</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../surface_subsurface/THEORY.html#notation-and-counting">1. Notation and counting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../surface_subsurface/THEORY.html#the-four-surface-steps">2. The four surface steps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../surface_subsurface/THEORY.html#equilibrium-the-four-steps-separate-exactly">3. Equilibrium: the four steps separate exactly</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../surface_subsurface/THEORY.html#steady-state-with-permeation-when-the-separation-holds">4. Steady state with permeation: when the separation holds</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../surface_subsurface/THEORY.html#one-equation-for-all-three-descriptions">5. One equation for all three descriptions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../surface_subsurface/THEORY.html#what-the-continuum-model-does-today">6. What the continuum model does today</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../surface_subsurface/THEORY.html#adding-a-kinetic-absorption-step">7. Adding a kinetic absorption step</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../surface_subsurface/THEORY.html#conditions-for-the-transfer-to-be-valid">8. Conditions for the transfer to be valid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../surface_subsurface/THEORY.html#validating-the-assumptions">9. Validating the assumptions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../surface_subsurface/THEORY.html#a-separate-module-that-calls-the-existing-code">10. A separate module that calls the existing code</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../surface_subsurface/THEORY.html#appendix-a-checks-already-run">Appendix A. Checks already run</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Part III — The levels</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="level1-metal.html">Level 1 — the perfect metal</a></li>
+<li class="toctree-l1"><a class="reference internal" href="level2-oxide.html">Level 2 — the oxide layer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="level3-defective-oxide.html">Level 3 — the defective oxide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="level6-surface-kinetics.html">Level 6 — surface kinetics</a></li>
+<li class="toctree-l1 current current-page"><a class="current reference internal" href="#">The two-sided wall</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Cross-cutting</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="permeability.html">Permeability — two models, four tiers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="parameter-map.html">Parameter map</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../caveats.html">Warnings and caveats</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Part IV — Sensitivity</span></p>
+<ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../sensitivity/index.html">Part IV — The sensitivity workflow</a><input aria-label="Toggle navigation of Part IV — The sensitivity workflow" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../sensitivity/01-validate.html">Stage 1 — Validate the configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../sensitivity/02-scan.html">Stage 2 — The global scan</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../sensitivity/03-partition.html">Stage 3 — Partition by regime</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../sensitivity/04-target.html">Stage 4 — Aim the sampling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../sensitivity/05-indices.html">Stage 5 — Indices, and reading them</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Part V — Practical</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../practical.html">Practical</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../figures-and-style.html">Figures and style</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../appendices.html">Appendices</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../config-file.html">The study configuration file</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../PARAMETERS.html">Complete Parameter Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../OUTPUTS.html">Complete Output Reference</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../api/index.html">API Reference</a><input aria-label="Toggle navigation of API Reference" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../api/utils.html"><code class="docutils literal notranslate"><span class="pre">utils</span></code> — shared Arrhenius helpers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/permeation_calc.html"><code class="docutils literal notranslate"><span class="pre">permeation_calc</span></code> — Levels 1-2: Sieverts solubility and bulk diffusion</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/oxide_permeation.html"><code class="docutils literal notranslate"><span class="pre">oxide_permeation</span></code> — Levels 2-3: molecular transport through the oxide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/interface_solver.html"><code class="docutils literal notranslate"><span class="pre">interface_solver</span></code> — the oxide/metal interface pressure solve</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/parallel_oxide_defect_paths.html"><code class="docutils literal notranslate"><span class="pre">parallel_oxide_defect_paths</span></code> — Level 3: defective oxide, parallel paths</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/surface_kinetics.html"><code class="docutils literal notranslate"><span class="pre">surface_kinetics</span></code> — Level 6: dissociation kinetics and Langmuir coverage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/two_sided.html"><code class="docutils literal notranslate"><span class="pre">two_sided</span></code> — an oxide on each face, a gas on each side</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/classify_regime.html"><code class="docutils literal notranslate"><span class="pre">classify_regime</span></code> — hierarchical regime classification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/wall_labels.html"><code class="docutils literal notranslate"><span class="pre">wall_labels</span></code> — dominant path and limiting step</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/sensitivity.html"><code class="docutils literal notranslate"><span class="pre">sensitivity</span></code> — regime-stratified sensitivity analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/plotting.html"><code class="docutils literal notranslate"><span class="pre">plotting</span></code> — the one plotting style</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/two_sided_figures.html"><code class="docutils literal notranslate"><span class="pre">two_sided_figures</span></code> — the figures of the two-sided wall</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/report_figures.html"><code class="docutils literal notranslate"><span class="pre">report_figures</span></code> — the report’s figure types</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/config.html"><code class="docutils literal notranslate"><span class="pre">config</span></code> — study selection</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Validation and release</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../PACKAGING_1.0.0.html">Packaging decisions — <code class="docutils literal notranslate"><span class="pre">hydrogen-model:1.0.0</span></code> offline container</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../references.html">References</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="../_sources/theory/two-sided-wall.md.txt" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div>
+<div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section class="tex2jax_ignore mathjax_ignore" id="the-two-sided-wall">
+<h1>The two-sided wall<a class="headerlink" href="#the-two-sided-wall" title="Link to this heading">¶</a></h1>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><strong>Both models.</strong> The two-sided wall is built for Model 1 (Henry oxide, Levels 1–3) and
+for Model 2 (surface kinetics, the L6 family). The fork described in <a class="reference internal" href="two-models.html"><span class="doc">Two models of four levels each</span></a>
+applies unchanged: do not compare a Model 1 number with a Model 2 number.</p>
+</div>
+<section id="purpose">
+<h2>Purpose<a class="headerlink" href="#purpose" title="Link to this heading">¶</a></h2>
+<p>The one-sided wall — Levels 1–3, with or without the Level 6 surface kinetics — puts an
+oxide on the upstream face only. The downstream metal surface is held
+at <span class="math notranslate nohighlight">\(K_s\sqrt{P_{dn}}\)</span>, which in Model 2 means instant recombination. A real component,
+though, can oxidise on both faces, the two oxides can differ, and the H₂ pressure on
+each side is set independently. The two-sided wall is</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[\text{gas}_{up}\;|\;\text{face}_{up}\;|\;\text{metal}\;|\;\text{face}_{dn}\;|\;\text{gas}_{dn}\]</div>
+</div>
+<p>Each face has its own oxide or none, its thickness, its defects (pinholes, cracks,
+oxide grain boundaries), and its oxide’s surface kinetics. One exception: the metal’s
+own surface kinetics, used for a pinhole or a bare face, come from the metal and are
+the same on both faces in <code class="docutils literal notranslate"><span class="pre">two_sided_model_wrapper</span></code>. (<code class="docutils literal notranslate"><span class="pre">solve_two_sided_wall</span></code> itself
+takes a separate <code class="docutils literal notranslate"><span class="pre">metal_kinetics</span></code> per face.) Each gas is its H₂ partial pressure only.</p>
+<p><strong>What it cannot tell you.</strong> The model has no constriction (spreading) resistance around
+a defect, so it gives two limits rather than one answer whenever there are defects (see
+below). Gases other than H₂ are outside it, apart from diluting the H₂ (see
+<a class="reference internal" href="#other-gases-not-modelled-yet">Other gases</a>).</p>
+</section>
+<section id="at-a-glance">
+<h2>At a glance<a class="headerlink" href="#at-a-glance" title="Link to this heading">¶</a></h2>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Inputs</strong></p></td>
+<td><p>per face: oxide <span class="math notranslate nohighlight">\((D_{ox}, K_{ox}, L_{ox})\)</span> or none, defect fractions, <span class="math notranslate nohighlight">\(k_{diss}\)</span>, <span class="math notranslate nohighlight">\(K_{eq}\)</span> (Model 2); per side: <span class="math notranslate nohighlight">\(P_{H_2}\)</span>; the metal <span class="math notranslate nohighlight">\((D, K_s, L_m)\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Outputs</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">flux</span></code>, <code class="docutils literal notranslate"><span class="pre">X</span></code> (degree of rate control of each step), <code class="docutils literal notranslate"><span class="pre">regime</span></code>, <code class="docutils literal notranslate"><span class="pre">frac_defect_up</span></code>/<code class="docutils literal notranslate"><span class="pre">_dn</span></code>, <code class="docutils literal notranslate"><span class="pre">columns</span></code>; <code class="docutils literal notranslate"><span class="pre">solve_mixed</span></code> gives the other limit (<code class="docutils literal notranslate"><span class="pre">flux_mixed</span></code>, <code class="docutils literal notranslate"><span class="pre">spread_ratio</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Code</strong></p></td>
+<td><p><a class="reference internal" href="../api/two_sided.html"><span class="doc std std-doc"><code class="docutils literal notranslate"><span class="pre">two_sided</span></code></span></a>, wrapper <code class="docutils literal notranslate"><span class="pre">two_sided_model_wrapper</span></code> in <a class="reference internal" href="../api/sensitivity.html"><span class="doc std std-doc"><code class="docutils literal notranslate"><span class="pre">sensitivity</span></code></span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Solver</strong></p></td>
+<td><p>closed-form inverse per face + one bracketed <code class="docutils literal notranslate"><span class="pre">brentq</span></code> on J per column</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Notebooks</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">effect-of-downstream-oxide.ipynb</span></code>, <code class="docutils literal notranslate"><span class="pre">sensitivity_regime_two_sided.ipynb</span></code> in each study</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="one-1-d-stack">
+<h2>One 1-D stack<a class="headerlink" href="#one-1-d-stack" title="Link to this heading">¶</a></h2>
+<p>Let <span class="math notranslate nohighlight">\(s\)</span> be the <span class="math notranslate nohighlight">\(\sqrt{P}\)</span>-equivalent of the H concentration in the metal at a face,
+<span class="math notranslate nohighlight">\(C = K_s s\)</span>, the variable the Level 6 code already uses. A column of wall carries one
+flux <span class="math notranslate nohighlight">\(J\)</span> through three steps:</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[
+J = j_{up}(s_1),\qquad J = \beta\,(s_1 - s_2),\qquad J = -\,j_{dn}(s_2),
+\qquad \beta = \frac{D_mK_s}{L_m}
+\]</div>
+</div>
+<p><span class="math notranslate nohighlight">\(D_m\)</span> is the metal’s lattice diffusivity, as at every level. <span class="math notranslate nohighlight">\(j(s)\)</span> is the flux <strong>into</strong>
+the metal from that face’s own gas. One function therefore
+serves both faces, and the minus sign turns uptake into release. Reciprocity (swap the
+gases and the faces, and <span class="math notranslate nohighlight">\(J\)</span> changes sign) holds by construction and is tested.</p>
+<p>Every face function used here has a closed-form inverse <span class="math notranslate nohighlight">\(s(J)\)</span>, so the residual
+<span class="math notranslate nohighlight">\(\beta\,(s_1(J) - s_2(J)) - J\)</span> is a function of <span class="math notranslate nohighlight">\(J\)</span> alone. It decreases strictly, and it
+is bracketed by <span class="math notranslate nohighlight">\(J = 0\)</span> and the bare-metal flux <span class="math notranslate nohighlight">\(\beta(\sqrt{P_{up}} - \sqrt{P_{dn}})\)</span>.</p>
+<section id="face-functions">
+<h3>Face functions<a class="headerlink" href="#face-functions" title="Link to this heading">¶</a></h3>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>path</p></th>
+<th class="head"><p>Model 1</p></th>
+<th class="head"><p>Model 2</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>intact oxide</p></td>
+<td><p><span class="math notranslate nohighlight">\(j = A(P - s^2)\)</span>, <span class="math notranslate nohighlight">\(A = D_{ox}K_{ox}/L_{ox}\)</span></p></td>
+<td><p>surface in series with <span class="math notranslate nohighlight">\(j = \alpha(g(\theta) - s)\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>crack</p></td>
+<td><p><span class="math notranslate nohighlight">\(A \to A/\gamma\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(\alpha \to \alpha/\gamma\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>oxide grain boundary</p></td>
+<td><p><span class="math notranslate nohighlight">\(A \to \psi A\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(\alpha \to \psi\alpha\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>pinhole, or no oxide</p></td>
+<td><p><span class="math notranslate nohighlight">\(s = \sqrt{P}\)</span></p></td>
+<td><p>metal surface kinetics, <span class="math notranslate nohighlight">\(g(\theta) = s\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>In Model 2 the coverage is carried as <span class="math notranslate nohighlight">\(t = \theta/(1-\theta)\)</span>, which keeps full
+precision near <span class="math notranslate nohighlight">\(\theta \to 1\)</span>, where slow recombination puts the downstream face. With
+<span class="math notranslate nohighlight">\(a = k_{diss}P\)</span> and <span class="math notranslate nohighlight">\(c = k_{diss}/K_{eq}\)</span>:</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[
+J_{surf} = \frac{a - c\,t^2}{(1+t)^2},\qquad g = \frac{t}{\sqrt{K_{eq}}}
+\]</div>
+</div>
+<p>For a given <span class="math notranslate nohighlight">\(J\)</span>, <span class="math notranslate nohighlight">\(t\)</span> is the positive root of a quadratic, which gives the closed-form
+inverse. These are exactly the Level 6 expressions (<code class="docutils literal notranslate"><span class="pre">surface_flux</span></code>, <code class="docutils literal notranslate"><span class="pre">g_theta</span></code>).</p>
+<p><strong>Downstream recombination.</strong> The downstream face uses the same equations with
+<span class="math notranslate nohighlight">\(P = P_{dn}\)</span>. At <span class="math notranslate nohighlight">\(P_{dn} = 0\)</span> recombination is finite, so <span class="math notranslate nohighlight">\(s_2 &gt; 0\)</span>. This differs from
+L3L6, which fixes <span class="math notranslate nohighlight">\(s_2 = \sqrt{P_{dn}}\)</span>. Passing <code class="docutils literal notranslate"><span class="pre">kinetics=None</span></code> (or
+<code class="docutils literal notranslate"><span class="pre">downstream_recombination='instant'</span></code> to the wrapper) restores the L3L6 boundary, which
+is how the limit test reproduces L3L6.</p>
+</section>
+</section>
+<section id="two-faces-of-defects-two-limits">
+<h2>Two faces of defects: two limits<a class="headerlink" href="#two-faces-of-defects-two-limits" title="Link to this heading">¶</a></h2>
+<p>Defects on the two faces need not line up, so the wall is no longer a set of independent
+1-D paths. How much hydrogen moves <em>sideways</em> in the metal, from under an upstream
+pinhole to a downstream one, decides the flux, and a 1-D model cannot compute that.
+The model gives the two limits instead.</p>
+<p><strong>Columns: the primary result.</strong> There is no sideways diffusion.
+Each pairing of an upstream path <span class="math notranslate nohighlight">\(u\)</span> with a downstream path <span class="math notranslate nohighlight">\(d\)</span> is a column, solved as a
+1-D stack:</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[J = \sum_u\sum_d w_{ud}\,J_{stack}(u, d)\]</div>
+</div>
+<p>With the defects on the two faces placed independently, <span class="math notranslate nohighlight">\(w_{ud} = f_{u,up}f_{d,dn}\)</span>.
+The <code class="docutils literal notranslate"><span class="pre">overlap</span></code> option changes only the pinhole/pinhole area: <code class="docutils literal notranslate"><span class="pre">'never'</span></code> gives
+<span class="math notranslate nohighlight">\(\max(0, f_{up} + f_{dn} - 1)\)</span> and <code class="docutils literal notranslate"><span class="pre">'aligned'</span></code> gives <span class="math notranslate nohighlight">\(\min(f_{up}, f_{dn})\)</span>. The other
+cells are refilled so that each face keeps its own fractions. With no downstream oxide,
+this is exactly the Level 3 parallel-path model, and the test suite checks it against
+<code class="docutils literal notranslate"><span class="pre">calculate_parallel_path_flux</span></code> (Model 1) and <code class="docutils literal notranslate"><span class="pre">calculate_mixed_defect_flux_L6</span></code> (Model 2,
+L3L6).</p>
+<p><strong>Mixed: the other limit.</strong> Sideways diffusion is infinitely fast, so each face presents
+one <span class="math notranslate nohighlight">\(s\)</span> and its paths act in parallel:</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[J_{face}(s) = \sum_k f_k\,j_k(s)\]</div>
+</div>
+<p>In Model 1 any pinhole then fixes its face at <span class="math notranslate nohighlight">\(\sqrt{P_{gas}}\)</span> and the oxide on that face
+stops mattering. That is the correct <em>limit</em>, not a best estimate: a real pinhole has a
+spreading resistance (a disc of radius <span class="math notranslate nohighlight">\(r\)</span> feeding a half-space conducts <span class="math notranslate nohighlight">\(4rD\)</span>), which
+the limit sets to zero. In Model 2 the metal’s surface kinetics keep a pinhole’s face
+finite, except on the downstream face under <code class="docutils literal notranslate"><span class="pre">downstream_recombination='instant'</span></code>, where a
+downstream pinhole pins that face at <span class="math notranslate nohighlight">\(\sqrt{P_{dn}}\)</span> as in Model 1.</p>
+<p><strong>Limits, not bounds.</strong> For a network of linear conductances, adding a conductance can
+only raise the flux (Rayleigh’s monotonicity law), so <span class="math notranslate nohighlight">\(J_{columns} \le J_{mixed}\)</span> would
+follow. The steps here are not linear in <span class="math notranslate nohighlight">\(s\)</span>: the Henry oxide goes as <span class="math notranslate nohighlight">\(s^2\)</span>, and the
+surface steps are second order and saturate. The order is therefore not guaranteed, and
+it does fail:</p>
+<ul class="simple">
+<li><p><strong>Model 1.</strong> No wall has been found with <span class="math notranslate nohighlight">\(J_{mixed} &lt; J_{columns}\)</span>: none of 16,000
+random walls did, and the test suite checks 200 more on every run.</p></li>
+<li><p><strong>Model 2.</strong> Some walls do. In the same 16,000 random walls, 33 had
+<span class="math notranslate nohighlight">\(J_{mixed} &lt; J_{columns}\)</span>, the worst by 4 %. The test suite keeps that wall as a
+regression case. Its mixed solution satisfies all three balance equations to better
+than <span class="math notranslate nohighlight">\(10^{-10}\)</span>, so this is the model, not round-off. It happens in a shipped study
+too: in the 316L pinhole map of <code class="docutils literal notranslate"><span class="pre">effect-of-downstream-oxide.ipynb</span></code> (Section 5, 1 µm of
+oxide on each face), 78 of 289 cells have <code class="docutils literal notranslate"><span class="pre">spread_ratio</span></code> below 1, down to 0.990.</p></li>
+</ul>
+<p>Neither limit is guaranteed to bound the true flux either, since the model does not
+compute the true flux. The wrapper reports <code class="docutils literal notranslate"><span class="pre">spread_ratio</span></code> <span class="math notranslate nohighlight">\(= J_{mixed}/J_{columns}\)</span>.
+Where it is near 1, the defect geometry does not matter. Where it is far from 1 (either
+way, in Model 2), the answer depends on how big the defects are and how they are spaced,
+and the next step would be a spreading-resistance model with a pinhole radius.</p>
+</section>
+<section id="other-gases-not-modelled-yet">
+<h2>Other gases: not modelled yet<a class="headerlink" href="#other-gases-not-modelled-yet" title="Link to this heading">¶</a></h2>
+<p>The only gas input on each side is the H₂ partial pressure. Another gas therefore acts
+only by diluting the H₂. Adsorbed gases that block surface sites (CO, O₂, CO₂, N₂ …)
+are not included.</p>
+<p>A first version of this module did include them, as a competitive-Langmuir factor
+<span class="math notranslate nohighlight">\(B = 1 + \sum_X K_X P_X\)</span> on the vacant-site fraction, with invented <span class="math notranslate nohighlight">\(K_X\)</span>. It was taken
+out (2026-11-29) for two reasons:</p>
+<ul class="simple">
+<li><p>No study has adsorption data for these surfaces, so every result was placeholder-driven.</p></li>
+<li><p>The group’s microkinetic model (RMG mechanism, Cantera steady states, in the
+<code class="docutils literal notranslate"><span class="pre">Hydrogen-Surface-kinetics</span></code> repository) shows behaviour one constant per gas cannot
+fit. On Ni(111), 0.5 % CO blocks almost as much as 20 % CO.</p></li>
+</ul>
+<p>The planned coupling is to take the effective dissociation rate constant
+<span class="math notranslate nohighlight">\(k_{d,\mathrm{eff}}(T, \text{composition})\)</span> from the Cantera steady states and use it in
+place of <span class="math notranslate nohighlight">\(k_{diss}\)</span> for the surface it describes. In Model 1 there is no surface step, so
+other gases would still act only through <span class="math notranslate nohighlight">\(P_{H_2}\)</span>.</p>
+</section>
+<section id="degrees-of-rate-control">
+<h2>Degrees of rate control<a class="headerlink" href="#degrees-of-rate-control" title="Link to this heading">¶</a></h2>
+<p>Each step’s differential resistance on the common <span class="math notranslate nohighlight">\(s\)</span> scale is</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[
+r_{face} = -\frac{ds}{dJ},\qquad r_{metal} = \frac{1}{\beta}
+\]</div>
+</div>
+<p><span class="math notranslate nohighlight">\(r_{face}\)</span> splits into an oxide part (<span class="math notranslate nohighlight">\(1/\alpha\)</span>, or <span class="math notranslate nohighlight">\(1/(2As)\)</span> in Model 1) and a surface
+part, <span class="math notranslate nohighlight">\((1/\sqrt{K_{eq}})(1+t)^3/(2(a + ct))\)</span>, which is the Level 6 <code class="docutils literal notranslate"><span class="pre">surface_resistance</span></code>. The degree of rate control is <span class="math notranslate nohighlight">\(X_i = r_i/\sum r\)</span>. This equals
+<span class="math notranslate nohighlight">\(\partial\ln J/\partial\ln k_i\)</span>, because each step’s flux is proportional to its own rate
+constant, so the <span class="math notranslate nohighlight">\(X_i\)</span> sum to 1. On the columns wall it is the flux-weighted mean over the
+columns, <span class="math notranslate nohighlight">\(X_i = \sum_c (w_cJ_c/J)X_{i,c}\)</span>, which still sums to 1. The test suite checks
+it against finite differences.</p>
+<p>The regime is the argmax over the five steps <code class="docutils literal notranslate"><span class="pre">surface_up</span></code>, <code class="docutils literal notranslate"><span class="pre">oxide_up</span></code>, <code class="docutils literal notranslate"><span class="pre">metal</span></code>,
+<code class="docutils literal notranslate"><span class="pre">oxide_dn</span></code> and <code class="docutils literal notranslate"><span class="pre">surface_dn</span></code>. Defect bypass is not a regime: in the columns picture a
+bypassed face hands its share to the other steps. The bypass is reported separately as
+<code class="docutils literal notranslate"><span class="pre">frac_defect_up</span></code> and <code class="docutils literal notranslate"><span class="pre">frac_defect_dn</span></code>.</p>
+</section>
+<section id="what-the-shipped-studies-show-at-their-operating-points">
+<h2>What the shipped studies show (at their operating points)<a class="headerlink" href="#what-the-shipped-studies-show-at-their-operating-points" title="Link to this heading">¶</a></h2>
+<p>These come from <code class="docutils literal notranslate"><span class="pre">effect-of-downstream-oxide.ipynb</span></code> (Sections 3 and 7) at 873 K and 1 bar
+upstream, recomputed after the oxide solubility was split into separate Henry and
+Sieverts values and the surface kinetics were replaced (December 2026). They depend on
+placeholder data, so read them as what the model does, not as predictions. The
+Hastelloy N and Incoloy 802 results come from those studies as they stood at
+tag <code class="docutils literal notranslate"><span class="pre">studies-2026-final</span></code>, where they were archived.</p>
+<ul class="simple">
+<li><p><strong>Model 1.</strong> The one-sided wall (upstream oxide only) is limited by the upstream
+oxide for 316L (<span class="math notranslate nohighlight">\(X\)</span> = 0.65) and Incoloy 802 (0.72), and by the metal for Hastelloy N
+(0.72). Adding a second 1 µm oxide, with the same defects, on the downstream face cuts
+the flux to 0.31 (316L), 0.14 (Hastelloy N) and 0.35 (Incoloy 802) of the one-oxide
+value.</p></li>
+<li><p><strong>Model 1, where the oxide sits.</strong> Moving a defect-free oxide from the upstream face to
+the downstream face changes nothing at low pressure, where the oxide alone limits. It
+matters at high pressure, where the metal takes part of the drop: at 10 MPa the flux
+falls by 22 % (316L), 7 % (Hastelloy N) and 27 % (Incoloy 802). A Henry layer’s
+resistance falls as the pressure it sees rises, and the downstream face sees less.</p></li>
+<li><p><strong>Model 2, 316L (Guo).</strong> With finite recombination, the bare downstream 316L surface
+is the largest resistance in the one-sided wall (<code class="docutils literal notranslate"><span class="pre">surface_dn</span></code> 0.56, upstream oxide
+0.43). The flux is 1.6× below L3L6, which assumes instant recombination. Moving the
+1 µm oxide to the downstream face leaves the flux unchanged at 1 bar (0.999). Putting
+a 1 µm oxide on both faces cuts it to 0.68. A downstream oxide only 0.1 µm thick
+<em>raises</em> it, by 1.24×: with the configured kinetics, the oxide surface releases
+hydrogen faster than the bare 316L surface, and a layer that thin adds little
+diffusion resistance. For the same reason, at 10 MPa moving a defect-free oxide
+wholly to the downstream face raises the flux 4.2×, and splitting it between the two
+faces raises it 9.1× whatever the proportions: neither surface is then bare 316L, and
+the flux no longer depends on where the oxide sits. All of this hangs on the kinetics
+of the two surfaces, which is reason to measure them.</p></li>
+<li><p><strong>Model 2, Hastelloy N and Incoloy 802.</strong> Finite recombination changes the one-sided
+wall by only 2–5 % from the same wall with instant recombination. A second 1 µm oxide cuts the flux to 0.14 (Hastelloy N)
+and 0.17 (Incoloy 802). For Incoloy 802 the downstream surface then limits
+(<code class="docutils literal notranslate"><span class="pre">surface_dn</span></code> 0.52).</p></li>
+<li><p><strong>Defect geometry.</strong> With the study defects in both oxides the two limits are far
+apart in Model 1, where a pinhole short-circuits its face in the mixed limit
+(<code class="docutils literal notranslate"><span class="pre">spread_ratio</span></code> 78–495), and in Model 2 for Hastelloy N (101) and Incoloy 802 (10).
+With one face defect-free they come closer (about 1.4–3). There, how the defects are
+sized and spaced matters. 316L in Model 2 is the exception: the limits stay within
+7 % (1.06 with defects on both faces, 1.02–1.04 with one face defect-free).</p></li>
+</ul>
+<section id="what-the-two-sided-sensitivity-analysis-shows">
+<h3>What the two-sided sensitivity analysis shows<a class="headerlink" href="#what-the-two-sided-sensitivity-analysis-shows" title="Link to this heading">¶</a></h3>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>These results were computed before the oxide solubility was split and the surface
+kinetics were replaced (December 2026), and have not been re-run. The defaults now sit
+in different regimes (see above), so the numbers below are likely out of date. They will
+be replaced when the studies are redone.</p>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">sensitivity_regime_two_sided.ipynb</span></code> (Model 2, isothermal at 873 K, 32 sampled
+parameters, 3,150–3,500 rows per regime cluster) gave the same picture in all three
+studies, the two archived ones included:</p>
+<ul class="simple">
+<li><p>Inside the <code class="docutils literal notranslate"><span class="pre">oxide_dn</span></code> and <code class="docutils literal notranslate"><span class="pre">surface_dn</span></code> clusters, a downstream parameter was the top
+driver of log flux: <code class="docutils literal notranslate"><span class="pre">oxide_thickness_dn</span></code> at 3.2–4.4× the dummy-parameter noise floor,
+and <code class="docutils literal notranslate"><span class="pre">k_diss_ref_dn</span></code> at 5.5–6.7×. Once a downstream step limits the wall, that step’s
+own properties set the flux, as they would for an upstream step.</p></li>
+<li><p>In the untargeted <code class="docutils literal notranslate"><span class="pre">metal</span></code> preset, downstream parameters only just cleared the noise
+floor (at most 1.2×). Over the default ranges, the downstream face mattered only when a
+downstream step became the slow one.</p></li>
+</ul>
+</section>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="permeability.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">Permeability — two models, four tiers</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="level6-surface-kinetics.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">Level 6 — surface kinetics</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2026, Azeez Akinyemi
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">The two-sided wall</a><ul>
+<li><a class="reference internal" href="#purpose">Purpose</a></li>
+<li><a class="reference internal" href="#at-a-glance">At a glance</a></li>
+<li><a class="reference internal" href="#one-1-d-stack">One 1-D stack</a><ul>
+<li><a class="reference internal" href="#face-functions">Face functions</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#two-faces-of-defects-two-limits">Two faces of defects: two limits</a></li>
+<li><a class="reference internal" href="#other-gases-not-modelled-yet">Other gases: not modelled yet</a></li>
+<li><a class="reference internal" href="#degrees-of-rate-control">Degrees of rate control</a></li>
+<li><a class="reference internal" href="#what-the-shipped-studies-show-at-their-operating-points">What the shipped studies show (at their operating points)</a><ul>
+<li><a class="reference internal" href="#what-the-two-sided-sensitivity-analysis-shows">What the two-sided sensitivity analysis shows</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../_static/documentation_options.js?v=51b770b3"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    </body>
+</html>

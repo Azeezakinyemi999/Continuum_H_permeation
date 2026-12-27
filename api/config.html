@@ -3,10 +3,10 @@
   <head><meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
-<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="Validating the Trapping Block Against TDS" href="../TRAPPING_VALIDATION.html"><link rel="prev" title="figures — where a notebook’s figures go" href="figures.html">
+<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="Packaging decisions — hydrogen-model:1.0.0 offline container" href="../PACKAGING_1.0.0.html"><link rel="prev" title="report_figures — the report’s figure types" href="report_figures.html">
 
     <!-- Generated with Sphinx 7.4.7 and Furo 2025.12.19 -->
-        <title>config — study selection - Hierarchical Hydrogen Permeation Model 1.1.0</title>
+        <title>config — study selection - Hierarchical Hydrogen Permeation Model 2.0.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
@@ -161,7 +161,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">Hierarchical Hydrogen Permeation Model 1.1.0</div></a>
+      <a href="../index.html"><div class="brand">Hierarchical Hydrogen Permeation Model 2.0.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -182,7 +182,7 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
   
-  <span class="sidebar-brand-text">Hierarchical Hydrogen Permeation Model 1.1.0</span>
+  <span class="sidebar-brand-text">Hierarchical Hydrogen Permeation Model 2.0.0</span>
   
 </a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -197,26 +197,38 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">How-to</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../how-to/switch-study.html">How to switch material study</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../how-to/switch-study.html">How to choose a study, or add one</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../how-to/sensitivity-analysis.html">How to run a regime-stratified sensitivity analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../how-to/parameter-sweeps.html">How to read the parameter sweeps</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../CONTAINER.html">Hydrogen Permeation Model — Offline Analysis Environment</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Part II — Theory</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../theory/two-models.html">Two models, not six levels</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../theory/two-models.html">Two models of four levels each</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../theory/foundations.html">Foundations: chemical potential and the driving force</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../theory/equilibrium-models.html">Equilibrium models: Sieverts, Henry and Langmuir</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../STEADY_STATE.html">Steady State, Transients, and the Accumulation Model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../STEADY_STATE.html">Steady State, Transients, and Why Trapping Is Not in the Model</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../theory/equations.html">Equation catalogue</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../surface_subsurface/THEORY.html">0. What this note is for</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../surface_subsurface/THEORY.html#notation-and-counting">1. Notation and counting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../surface_subsurface/THEORY.html#the-four-surface-steps">2. The four surface steps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../surface_subsurface/THEORY.html#equilibrium-the-four-steps-separate-exactly">3. Equilibrium: the four steps separate exactly</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../surface_subsurface/THEORY.html#steady-state-with-permeation-when-the-separation-holds">4. Steady state with permeation: when the separation holds</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../surface_subsurface/THEORY.html#one-equation-for-all-three-descriptions">5. One equation for all three descriptions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../surface_subsurface/THEORY.html#what-the-continuum-model-does-today">6. What the continuum model does today</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../surface_subsurface/THEORY.html#adding-a-kinetic-absorption-step">7. Adding a kinetic absorption step</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../surface_subsurface/THEORY.html#conditions-for-the-transfer-to-be-valid">8. Conditions for the transfer to be valid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../surface_subsurface/THEORY.html#validating-the-assumptions">9. Validating the assumptions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../surface_subsurface/THEORY.html#a-separate-module-that-calls-the-existing-code">10. A separate module that calls the existing code</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../surface_subsurface/THEORY.html#appendix-a-checks-already-run">Appendix A. Checks already run</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Part III — The levels</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../theory/level1-metal.html">Level 1 — the perfect metal</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../theory/level2-oxide.html">Level 2 — the oxide layer</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../theory/level3-defective-oxide.html">Level 3 — the defective oxide</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../theory/level4-microstructure.html">Level 4 — metal microstructure</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../theory/level5-full-system.html">Level 5 — the full system</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../theory/level6-surface-kinetics.html">Level 6 — surface kinetics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../theory/two-sided-wall.html">The two-sided wall</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Cross-cutting</span></p>
 <ul>
@@ -238,6 +250,7 @@
 <p class="caption" role="heading"><span class="caption-text">Part V — Practical</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../practical.html">Practical</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../figures-and-style.html">Figures and style</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../appendices.html">Appendices</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Reference</span></p>
@@ -251,21 +264,20 @@
 <li class="toctree-l2"><a class="reference internal" href="oxide_permeation.html"><code class="docutils literal notranslate"><span class="pre">oxide_permeation</span></code> — Levels 2-3: molecular transport through the oxide</a></li>
 <li class="toctree-l2"><a class="reference internal" href="interface_solver.html"><code class="docutils literal notranslate"><span class="pre">interface_solver</span></code> — the oxide/metal interface pressure solve</a></li>
 <li class="toctree-l2"><a class="reference internal" href="parallel_oxide_defect_paths.html"><code class="docutils literal notranslate"><span class="pre">parallel_oxide_defect_paths</span></code> — Level 3: defective oxide, parallel paths</a></li>
-<li class="toctree-l2"><a class="reference internal" href="defective_metal.html"><code class="docutils literal notranslate"><span class="pre">defective_metal</span></code> — Level 4: grain boundaries and trapping</a></li>
 <li class="toctree-l2"><a class="reference internal" href="surface_kinetics.html"><code class="docutils literal notranslate"><span class="pre">surface_kinetics</span></code> — Level 6: dissociation kinetics and Langmuir coverage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="two_sided.html"><code class="docutils literal notranslate"><span class="pre">two_sided</span></code> — an oxide on each face, a gas on each side</a></li>
 <li class="toctree-l2"><a class="reference internal" href="classify_regime.html"><code class="docutils literal notranslate"><span class="pre">classify_regime</span></code> — hierarchical regime classification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="wall_labels.html"><code class="docutils literal notranslate"><span class="pre">wall_labels</span></code> — dominant path and limiting step</a></li>
 <li class="toctree-l2"><a class="reference internal" href="sensitivity.html"><code class="docutils literal notranslate"><span class="pre">sensitivity</span></code> — regime-stratified sensitivity analysis</a></li>
-<li class="toctree-l2"><a class="reference internal" href="figures.html"><code class="docutils literal notranslate"><span class="pre">figures</span></code> — where a notebook’s figures go</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plotting.html"><code class="docutils literal notranslate"><span class="pre">plotting</span></code> — the one plotting style</a></li>
+<li class="toctree-l2"><a class="reference internal" href="two_sided_figures.html"><code class="docutils literal notranslate"><span class="pre">two_sided_figures</span></code> — the figures of the two-sided wall</a></li>
+<li class="toctree-l2"><a class="reference internal" href="report_figures.html"><code class="docutils literal notranslate"><span class="pre">report_figures</span></code> — the report’s figure types</a></li>
 <li class="toctree-l2 current current-page"><a class="current reference internal" href="#"><code class="docutils literal notranslate"><span class="pre">config</span></code> — study selection</a></li>
 </ul>
 </li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Validation and release</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../TRAPPING_VALIDATION.html">Validating the Trapping Block Against TDS</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../TRAPPING_VALIDATION.html#appendix-a-symbols">Appendix A — Symbols</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../TRAPPING_VALIDATION.html#appendix-b-equation-reference">Appendix B — Equation reference</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../TRAPPING_VALIDATION.html#appendix-c-where-each-quantity-lives">Appendix C — Where each quantity lives</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../PACKAGING_1.0.0.html">Packaging decisions — <code class="docutils literal notranslate"><span class="pre">hydrogen-model:1.0.0</span></code> offline container</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../references.html">References</a></li>
 </ul>
@@ -345,7 +357,7 @@ operating conditions, sweep ranges and presets live there, not in the package.</
 <p>The study file is executed by path and its public names copied across by hand,
 because a star import’s module path is resolved at compile time and cannot be a
 variable. <code class="docutils literal notranslate"><span class="pre">_load_active_study</span></code> reproduces star-import semantics exactly, then
-validates the result against a 13-name <code class="docutils literal notranslate"><span class="pre">REQUIRED_EXPORTS</span></code> frozenset — raising
+validates the result against a 12-name <code class="docutils literal notranslate"><span class="pre">REQUIRED_EXPORTS</span></code> frozenset — raising
 <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> naming both the study and the gap, rather than letting a missing export
 surface as an <code class="docutils literal notranslate"><span class="pre">ImportError</span></code> from deep inside <code class="docutils literal notranslate"><span class="pre">calculations.sensitivity</span></code>. <code class="docutils literal notranslate"><span class="pre">load_study</span></code>
 applies the same check, so reading a second study cannot enforce a weaker contract.</p>
@@ -364,7 +376,7 @@ not automatically valid for another one.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p><code class="docutils literal notranslate"><span class="pre">model_config</span></code> populates its own namespace with <code class="docutils literal notranslate"><span class="pre">globals().update()</span></code> at import
-time, so <code class="docutils literal notranslate"><span class="pre">METALS</span></code>, <code class="docutils literal notranslate"><span class="pre">OXIDES</span></code>, <code class="docutils literal notranslate"><span class="pre">CONDITIONS</span></code>, <code class="docutils literal notranslate"><span class="pre">DEFAULT_PARAMS_LEVEL5L6</span></code> and the rest
+time, so <code class="docutils literal notranslate"><span class="pre">METALS</span></code>, <code class="docutils literal notranslate"><span class="pre">OXIDES</span></code>, <code class="docutils literal notranslate"><span class="pre">CONDITIONS</span></code>, <code class="docutils literal notranslate"><span class="pre">DEFAULT_PARAMS_LEVEL3L6</span></code> and the rest
 are <strong>not statically defined there</strong> and therefore do not appear below. For their
 values see <a class="reference internal" href="../PARAMETERS.html"><span class="doc">Complete Parameter Reference</span></a>, which is generated against the active study.</p>
 </div>
@@ -426,8 +438,8 @@ are not automatically valid for another one.</p>
 <dd><p>Load any study WITHOUT making it active, and return it as a module.</p>
 <p>The supported way to read a second study — for a side-by-side comparison, or to
 pass another material registry to a property getter:</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">other</span> <span class="o">=</span> <span class="n">load_study</span><span class="p">(</span><span class="s1">&#39;Fuerst_et_al_2024/study_config.py&#39;</span><span class="p">)</span>   
-<span class="gp">&gt;&gt;&gt; </span><span class="n">get_metal_properties_at_T</span><span class="p">(</span><span class="s1">&#39;Hastelloy_N_fuerst_2024&#39;</span><span class="p">,</span> <span class="mf">900.0</span><span class="p">,</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">other</span> <span class="o">=</span> <span class="n">load_study</span><span class="p">(</span><span class="s1">&#39;my_study/study_config.py&#39;</span><span class="p">)</span>            
+<span class="gp">&gt;&gt;&gt; </span><span class="n">get_metal_properties_at_T</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">other</span><span class="o">.</span><span class="n">METALS</span><span class="p">)[</span><span class="mi">0</span><span class="p">],</span> <span class="mf">900.0</span><span class="p">,</span>
 <span class="gp">... </span>                          <span class="n">metals</span><span class="o">=</span><span class="n">other</span><span class="o">.</span><span class="n">METALS</span><span class="p">)</span>            
 </pre></div>
 </div>
@@ -483,7 +495,7 @@ k_{recomb} &amp;= \frac{k_{diss}}{K_{eq}}\end{split}\]</div>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="calculations.config.model_config.build_simulation_config">
-<span class="sig-prename descclassname"><span class="pre">calculations.config.model_config.</span></span><span class="sig-name descname"><span class="pre">build_simulation_config</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">metal</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">ACTIVE_METAL</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">oxide</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">ACTIVE_OXIDE</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">T_operating</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">P_upstream</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">L_metal</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">L_oxide</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">microstructure_overrides</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">defect_overrides</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/calculations/config/model_config.html#build_simulation_config"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#calculations.config.model_config.build_simulation_config" title="Link to this definition">¶</a></dt>
+<span class="sig-prename descclassname"><span class="pre">calculations.config.model_config.</span></span><span class="sig-name descname"><span class="pre">build_simulation_config</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">metal</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">ACTIVE_METAL</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">oxide</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">ACTIVE_OXIDE</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">T_operating</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">P_upstream</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">L_metal</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">L_oxide</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">defect_overrides</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/calculations/config/model_config.html#build_simulation_config"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#calculations.config.model_config.build_simulation_config" title="Link to this definition">¶</a></dt>
 <dd><p>Assemble a solver-ready configuration dict for one metal/oxide pair.</p>
 <p>Pulls the chosen entries out of METALS and OXIDES and merges them with the
 operating conditions in CONDITIONS, so a caller hands the model a single dict
@@ -520,12 +532,8 @@ for both thicknesses; the materials carry a sample_thickness recording the
 specimen their data came from, which is not the wall and is never read here.
 Note these use <code class="docutils literal notranslate"><span class="pre">or</span></code>, so a falsy 0 also takes the default — pass a small
 positive number instead.</p></li>
-<li><p><strong>microstructure_overrides</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></a>, <em>optional</em>) – Shallow-merged onto MICROSTRUCTURE and OXIDE_DEFECTS respectively. The
-defect overrides are applied BEFORE <code class="docutils literal notranslate"><span class="pre">defect_config</span></code> is derived, so they
-do change which paths exist.</p></li>
-<li><p><strong>defect_overrides</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></a>, <em>optional</em>) – Shallow-merged onto MICROSTRUCTURE and OXIDE_DEFECTS respectively. The
-defect overrides are applied BEFORE <code class="docutils literal notranslate"><span class="pre">defect_config</span></code> is derived, so they
-do change which paths exist.</p></li>
+<li><p><strong>defect_overrides</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></a>, <em>optional</em>) – Shallow-merged onto OXIDE_DEFECTS. Applied BEFORE <code class="docutils literal notranslate"><span class="pre">defect_config</span></code> is
+derived, so they do change which paths exist.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -538,30 +546,9 @@ raw ‘oxide_defects’ block and the derived ‘defect_config’.</p>
 </dl>
 </dd></dl>
 
-<dl class="py function">
-<dt class="sig sig-object py" id="calculations.config.model_config.apply_style">
-<span class="sig-prename descclassname"><span class="pre">calculations.config.model_config.</span></span><span class="sig-name descname"><span class="pre">apply_style</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ax</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">style_key</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">label</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">log</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/calculations/config/model_config.html#apply_style"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#calculations.config.model_config.apply_style" title="Link to this definition">¶</a></dt>
-<dd><p>Plot a curve using a named style from CURVE_STYLES.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>ax</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">matplotlib</span> <span class="pre">Axes</span></code>)</p></li>
-<li><p><strong>x</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">array-like</span></code>)</p></li>
-<li><p><strong>y</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">array-like</span></code>)</p></li>
-<li><p><strong>style_key</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">str</span> <span class="pre">—</span> <span class="pre">key</span> <span class="pre">in</span> <span class="pre">CURVE_STYLES</span></code>)</p></li>
-<li><p><strong>label</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">str</span> <span class="pre">—</span> <span class="pre">legend</span> <span class="pre">label</span> <span class="pre">(optional)</span></code>)</p></li>
-<li><p><strong>log</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span> <span class="pre">—</span> <span class="pre">if</span> <span class="pre">True</span> <span class="pre">use</span> <span class="pre">loglog</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">else</span> <span class="pre">plot</span></code>)</p></li>
-</ul>
-</dd>
-<dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">matplotlib</span> <span class="pre">Line2D</span></code></p>
-</dd>
-</dl>
-</dd></dl>
-
 <dl class="py data">
 <dt class="sig sig-object py" id="calculations.config.model_config.ACTIVE_STUDY_PATH">
-<span class="sig-prename descclassname"><span class="pre">calculations.config.model_config.</span></span><span class="sig-name descname"><span class="pre">ACTIVE_STUDY_PATH</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">PosixPath('Guo_etal_2025/study_config.py')</span></em><a class="headerlink" href="#calculations.config.model_config.ACTIVE_STUDY_PATH" title="Link to this definition">¶</a></dt>
+<span class="sig-prename descclassname"><span class="pre">calculations.config.model_config.</span></span><span class="sig-name descname"><span class="pre">ACTIVE_STUDY_PATH</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">PosixPath('/private/tmp/src/Guo_etal_2025/study_config.py')</span></em><a class="headerlink" href="#calculations.config.model_config.ACTIVE_STUDY_PATH" title="Link to this definition">¶</a></dt>
 <dd><p>Absolute path of the study file that was loaded.</p>
 </dd></dl>
 
@@ -606,25 +593,14 @@ unchanged. A folder config reports the stem of its own file.</p>
 <td><p><code class="docutils literal notranslate"><span class="pre">Guo_etal_2025_316L</span></code></p></td>
 <td><p>316L / Cr₂O₃</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Fuerst_et_al_2024/</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">fuerst_etal_2024_model_config</span></code></p></td>
-<td><p>Hastelloy N / Cr₂O₃</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">incoloy802_cr2o3/</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">incoloy802_cr2o3</span></code></p></td>
-<td><p>Incoloy 802 (X40 NiCrAlTi 31/19) / Cr₂O₃</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Application/</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">Guo_etal_2025_316L</span></code></p></td>
-<td><p>316L / Cr₂O₃ — the delivery copy, and what the container gate tests</p></td>
-</tr>
 </tbody>
 </table>
 </div>
-<p>The files are structurally identical and define the same interface; they differ only
-in their values. <code class="docutils literal notranslate"><span class="pre">STUDY_NAME</span></code> is declared by the file rather than taken from the folder,
-so renaming a folder cannot silently relabel a result — and <code class="docutils literal notranslate"><span class="pre">Application/</span></code> reports the
-316L study it holds a copy of, which is why its reference set resolves.</p>
+<p>The Hastelloy N (<code class="docutils literal notranslate"><span class="pre">Fuerst_et_al_2024/</span></code>) and Incoloy 802 (<code class="docutils literal notranslate"><span class="pre">incoloy802_cr2o3/</span></code>) studies are at
+tag <code class="docutils literal notranslate"><span class="pre">studies-2026-final</span></code>. Every study file defines the same interface; studies differ only in their
+values. <code class="docutils literal notranslate"><span class="pre">STUDY_NAME</span></code> is declared by the file rather than taken from the folder,
+so renaming or copying a folder cannot silently relabel a result, or lose the container
+gate’s reference set for it.</p>
 <p>Because a study is a file outside the package, it is not importable by a dotted name and
 is not documented by autodoc here. For its structure and the meaning of every block, see
 <a class="reference internal" href="../PARAMETERS.html"><span class="doc">Complete Parameter Reference</span></a>; to read one without making it active, use <code class="docutils literal notranslate"><span class="pre">load_study</span></code> above.</p>
@@ -637,23 +613,23 @@ is not documented by autodoc here. For its structure and the meaning of every bl
       <footer>
         
         <div class="related-pages">
-          <a class="next-page" href="../TRAPPING_VALIDATION.html">
+          <a class="next-page" href="../PACKAGING_1.0.0.html">
               <div class="page-info">
                 <div class="context">
                   <span>Next</span>
                 </div>
-                <div class="title">Validating the Trapping Block Against TDS</div>
+                <div class="title">Packaging decisions — <code class="docutils literal notranslate"><span class="pre">hydrogen-model:1.0.0</span></code> offline container</div>
               </div>
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
             </a>
-          <a class="prev-page" href="figures.html">
+          <a class="prev-page" href="report_figures.html">
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
               <div class="page-info">
                 <div class="context">
                   <span>Previous</span>
                 </div>
                 
-                <div class="title"><code class="docutils literal notranslate"><span class="pre">figures</span></code> — where a notebook’s figures go</div>
+                <div class="title"><code class="docutils literal notranslate"><span class="pre">report_figures</span></code> — the report’s figure types</div>
                 
               </div>
             </a>
@@ -693,7 +669,6 @@ is not documented by autodoc here. For its structure and the meaning of every bl
 <li><a class="reference internal" href="#calculations.config.model_config.load_study"><code class="docutils literal notranslate"><span class="pre">load_study()</span></code></a></li>
 <li><a class="reference internal" href="#calculations.config.model_config.get_surface_kinetics_from_config"><code class="docutils literal notranslate"><span class="pre">get_surface_kinetics_from_config()</span></code></a></li>
 <li><a class="reference internal" href="#calculations.config.model_config.build_simulation_config"><code class="docutils literal notranslate"><span class="pre">build_simulation_config()</span></code></a></li>
-<li><a class="reference internal" href="#calculations.config.model_config.apply_style"><code class="docutils literal notranslate"><span class="pre">apply_style()</span></code></a></li>
 <li><a class="reference internal" href="#calculations.config.model_config.ACTIVE_STUDY_PATH"><code class="docutils literal notranslate"><span class="pre">ACTIVE_STUDY_PATH</span></code></a></li>
 <li><a class="reference internal" href="#calculations.config.model_config.ACTIVE_STUDY_NAME"><code class="docutils literal notranslate"><span class="pre">ACTIVE_STUDY_NAME</span></code></a></li>
 <li><a class="reference internal" href="#calculations.config.model_config.ACTIVE_STUDY"><code class="docutils literal notranslate"><span class="pre">ACTIVE_STUDY</span></code></a></li>
@@ -713,7 +688,7 @@ is not documented by autodoc here. For its structure and the meaning of every bl
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=fc837d61"></script>
+</div><script src="../_static/documentation_options.js?v=51b770b3"></script>
     <script src="../_static/doctools.js?v=9a2dae69"></script>
     <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

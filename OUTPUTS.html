@@ -6,7 +6,7 @@
 <link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="API Reference" href="api/index.html"><link rel="prev" title="Complete Parameter Reference" href="PARAMETERS.html">
 
     <!-- Generated with Sphinx 7.4.7 and Furo 2025.12.19 -->
-        <title>Complete Output Reference - Hierarchical Hydrogen Permeation Model 1.1.0</title>
+        <title>Complete Output Reference - Hierarchical Hydrogen Permeation Model 2.0.0</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="_static/styles/furo-extensions.css?v=8dab3a3b" />
@@ -161,7 +161,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="index.html"><div class="brand">Hierarchical Hydrogen Permeation Model 1.1.0</div></a>
+      <a href="index.html"><div class="brand">Hierarchical Hydrogen Permeation Model 2.0.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -182,7 +182,7 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="index.html">
   
-  <span class="sidebar-brand-text">Hierarchical Hydrogen Permeation Model 1.1.0</span>
+  <span class="sidebar-brand-text">Hierarchical Hydrogen Permeation Model 2.0.0</span>
   
 </a><form class="sidebar-search-container" method="get" action="search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -197,26 +197,38 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">How-to</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="how-to/switch-study.html">How to switch material study</a></li>
+<li class="toctree-l1"><a class="reference internal" href="how-to/switch-study.html">How to choose a study, or add one</a></li>
 <li class="toctree-l1"><a class="reference internal" href="how-to/sensitivity-analysis.html">How to run a regime-stratified sensitivity analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="how-to/parameter-sweeps.html">How to read the parameter sweeps</a></li>
 <li class="toctree-l1"><a class="reference internal" href="CONTAINER.html">Hydrogen Permeation Model — Offline Analysis Environment</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Part II — Theory</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="theory/two-models.html">Two models, not six levels</a></li>
+<li class="toctree-l1"><a class="reference internal" href="theory/two-models.html">Two models of four levels each</a></li>
 <li class="toctree-l1"><a class="reference internal" href="theory/foundations.html">Foundations: chemical potential and the driving force</a></li>
 <li class="toctree-l1"><a class="reference internal" href="theory/equilibrium-models.html">Equilibrium models: Sieverts, Henry and Langmuir</a></li>
-<li class="toctree-l1"><a class="reference internal" href="STEADY_STATE.html">Steady State, Transients, and the Accumulation Model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="STEADY_STATE.html">Steady State, Transients, and Why Trapping Is Not in the Model</a></li>
 <li class="toctree-l1"><a class="reference internal" href="theory/equations.html">Equation catalogue</a></li>
+<li class="toctree-l1"><a class="reference internal" href="surface_subsurface/THEORY.html">0. What this note is for</a></li>
+<li class="toctree-l1"><a class="reference internal" href="surface_subsurface/THEORY.html#notation-and-counting">1. Notation and counting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="surface_subsurface/THEORY.html#the-four-surface-steps">2. The four surface steps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="surface_subsurface/THEORY.html#equilibrium-the-four-steps-separate-exactly">3. Equilibrium: the four steps separate exactly</a></li>
+<li class="toctree-l1"><a class="reference internal" href="surface_subsurface/THEORY.html#steady-state-with-permeation-when-the-separation-holds">4. Steady state with permeation: when the separation holds</a></li>
+<li class="toctree-l1"><a class="reference internal" href="surface_subsurface/THEORY.html#one-equation-for-all-three-descriptions">5. One equation for all three descriptions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="surface_subsurface/THEORY.html#what-the-continuum-model-does-today">6. What the continuum model does today</a></li>
+<li class="toctree-l1"><a class="reference internal" href="surface_subsurface/THEORY.html#adding-a-kinetic-absorption-step">7. Adding a kinetic absorption step</a></li>
+<li class="toctree-l1"><a class="reference internal" href="surface_subsurface/THEORY.html#conditions-for-the-transfer-to-be-valid">8. Conditions for the transfer to be valid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="surface_subsurface/THEORY.html#validating-the-assumptions">9. Validating the assumptions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="surface_subsurface/THEORY.html#a-separate-module-that-calls-the-existing-code">10. A separate module that calls the existing code</a></li>
+<li class="toctree-l1"><a class="reference internal" href="surface_subsurface/THEORY.html#appendix-a-checks-already-run">Appendix A. Checks already run</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Part III — The levels</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="theory/level1-metal.html">Level 1 — the perfect metal</a></li>
 <li class="toctree-l1"><a class="reference internal" href="theory/level2-oxide.html">Level 2 — the oxide layer</a></li>
 <li class="toctree-l1"><a class="reference internal" href="theory/level3-defective-oxide.html">Level 3 — the defective oxide</a></li>
-<li class="toctree-l1"><a class="reference internal" href="theory/level4-microstructure.html">Level 4 — metal microstructure</a></li>
-<li class="toctree-l1"><a class="reference internal" href="theory/level5-full-system.html">Level 5 — the full system</a></li>
 <li class="toctree-l1"><a class="reference internal" href="theory/level6-surface-kinetics.html">Level 6 — surface kinetics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="theory/two-sided-wall.html">The two-sided wall</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Cross-cutting</span></p>
 <ul>
@@ -238,6 +250,7 @@
 <p class="caption" role="heading"><span class="caption-text">Part V — Practical</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="practical.html">Practical</a></li>
+<li class="toctree-l1"><a class="reference internal" href="figures-and-style.html">Figures and style</a></li>
 <li class="toctree-l1"><a class="reference internal" href="appendices.html">Appendices</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Reference</span></p>
@@ -251,21 +264,20 @@
 <li class="toctree-l2"><a class="reference internal" href="api/oxide_permeation.html"><code class="docutils literal notranslate"><span class="pre">oxide_permeation</span></code> — Levels 2-3: molecular transport through the oxide</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/interface_solver.html"><code class="docutils literal notranslate"><span class="pre">interface_solver</span></code> — the oxide/metal interface pressure solve</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/parallel_oxide_defect_paths.html"><code class="docutils literal notranslate"><span class="pre">parallel_oxide_defect_paths</span></code> — Level 3: defective oxide, parallel paths</a></li>
-<li class="toctree-l2"><a class="reference internal" href="api/defective_metal.html"><code class="docutils literal notranslate"><span class="pre">defective_metal</span></code> — Level 4: grain boundaries and trapping</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/surface_kinetics.html"><code class="docutils literal notranslate"><span class="pre">surface_kinetics</span></code> — Level 6: dissociation kinetics and Langmuir coverage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/two_sided.html"><code class="docutils literal notranslate"><span class="pre">two_sided</span></code> — an oxide on each face, a gas on each side</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/classify_regime.html"><code class="docutils literal notranslate"><span class="pre">classify_regime</span></code> — hierarchical regime classification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/wall_labels.html"><code class="docutils literal notranslate"><span class="pre">wall_labels</span></code> — dominant path and limiting step</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/sensitivity.html"><code class="docutils literal notranslate"><span class="pre">sensitivity</span></code> — regime-stratified sensitivity analysis</a></li>
-<li class="toctree-l2"><a class="reference internal" href="api/figures.html"><code class="docutils literal notranslate"><span class="pre">figures</span></code> — where a notebook’s figures go</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/plotting.html"><code class="docutils literal notranslate"><span class="pre">plotting</span></code> — the one plotting style</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/two_sided_figures.html"><code class="docutils literal notranslate"><span class="pre">two_sided_figures</span></code> — the figures of the two-sided wall</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/report_figures.html"><code class="docutils literal notranslate"><span class="pre">report_figures</span></code> — the report’s figure types</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/config.html"><code class="docutils literal notranslate"><span class="pre">config</span></code> — study selection</a></li>
 </ul>
 </li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Validation and release</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="TRAPPING_VALIDATION.html">Validating the Trapping Block Against TDS</a></li>
-<li class="toctree-l1"><a class="reference internal" href="TRAPPING_VALIDATION.html#appendix-a-symbols">Appendix A — Symbols</a></li>
-<li class="toctree-l1"><a class="reference internal" href="TRAPPING_VALIDATION.html#appendix-b-equation-reference">Appendix B — Equation reference</a></li>
-<li class="toctree-l1"><a class="reference internal" href="TRAPPING_VALIDATION.html#appendix-c-where-each-quantity-lives">Appendix C — Where each quantity lives</a></li>
 <li class="toctree-l1"><a class="reference internal" href="PACKAGING_1.0.0.html">Packaging decisions — <code class="docutils literal notranslate"><span class="pre">hydrogen-model:1.0.0</span></code> offline container</a></li>
 <li class="toctree-l1"><a class="reference internal" href="references.html">References</a></li>
 </ul>
@@ -313,10 +325,10 @@
 <hr class="docutils" />
 <section id="the-headline-outputs-what-a-full-run-gives-you">
 <h2>1. The headline outputs — what a full run gives you<a class="headerlink" href="#the-headline-outputs-what-a-full-run-gives-you" title="Link to this heading">¶</a></h2>
-<p>These are the two top-level entry points the sensitivity analysis calls. <strong>Verified by execution</strong>, not just parsed.</p>
-<section id="level5-model-wrapper-params-dict-20-keys">
-<h3><code class="docutils literal notranslate"><span class="pre">level5_model_wrapper(params_dict)</span></code> → 20 keys<a class="headerlink" href="#level5-model-wrapper-params-dict-20-keys" title="Link to this heading">¶</a></h3>
-<p><a class="reference external" href="https://github.com/Azeezakinyemi999/Continuum_H_permeation/blob/main/calculations/sensitivity.py"><code class="docutils literal notranslate"><span class="pre">sensitivity.py</span></code></a> — <code class="docutils literal notranslate"><span class="pre">level5_model_wrapper</span></code></p>
+<p>These are the top-level entry points the sensitivity analysis calls. <strong>Verified by execution</strong>, not just parsed.</p>
+<section id="level3-model-wrapper-params-dict-18-keys">
+<h3><code class="docutils literal notranslate"><span class="pre">level3_model_wrapper(params_dict)</span></code> → 18 keys<a class="headerlink" href="#level3-model-wrapper-params-dict-18-keys" title="Link to this heading">¶</a></h3>
+<p><a class="reference external" href="https://github.com/Azeezakinyemi999/Continuum_H_permeation/blob/main/calculations/sensitivity.py"><code class="docutils literal notranslate"><span class="pre">sensitivity.py</span></code></a> — <code class="docutils literal notranslate"><span class="pre">level3_model_wrapper</span></code>: Level 3, a defective oxide on a perfect metal (lattice diffusivity only).</p>
 <div class="table-wrapper colwidths-auto docutils container">
 <table class="docutils align-default">
 <thead>
@@ -328,77 +340,67 @@
 </thead>
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">flux</span></code></p></td>
-<td><p>3.197e-06</p></td>
+<td><p>1.243e-07</p></td>
 <td><p>mol m⁻² s⁻¹</p></td>
 <td><p><strong>total permeation flux</strong></p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">permeability</span></code></p></td>
-<td><p>4.0e-15</p></td>
+<td><p>3.935e-13</p></td>
 <td><p>mol m⁻¹ s⁻¹ Pa⁻⁰·⁵</p></td>
-<td><p>effective system permeability</p></td>
+<td><p>apparent permeability, <span class="math notranslate nohighlight">\(J L_{tot}/\Delta\sqrt{P}\)</span></p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">PRF</span></code></p></td>
-<td><p>1.0</p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">permeance</span></code></p></td>
+<td><p>3.931e-10</p></td>
+<td><p>mol m⁻² s⁻¹ Pa⁻⁰·⁵</p></td>
+<td><p><span class="math notranslate nohighlight">\(J/\Delta\sqrt{P}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">PRF</span></code></p></td>
+<td><p>34.81</p></td>
 <td><p>–</p></td>
 <td><p>permeation reduction factor</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">D_eff</span></code></p></td>
-<td><p>1.747e-10</p></td>
-<td><p>m²/s</p></td>
-<td><p>effective metal diffusivity after GB + trapping</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">D_modification</span></code></p></td>
-<td><p>0.7389</p></td>
-<td><p>–</p></td>
-<td><p><span class="math notranslate nohighlight">\(D_{eff}/D_{lattice}\)</span></p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">modification_factor</span></code></p></td>
-<td><p>0.7389</p></td>
-<td><p>–</p></td>
-<td><p>duplicate of <code class="docutils literal notranslate"><span class="pre">D_modification</span></code></p></td>
-</tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">P_interface</span></code></p></td>
-<td><p>9.996e+04</p></td>
+<td><p>30.23</p></td>
 <td><p>Pa</p></td>
 <td><p>pressure at the oxide/metal interface</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">flux_intact</span></code></p></td>
-<td><p>3.133e-06</p></td>
+<td><p>7.373e-08</p></td>
 <td><p>mol m⁻² s⁻¹</p></td>
 <td><p>flux through intact oxide</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">flux_defect</span></code></p></td>
-<td><p>6.395e-08</p></td>
+<td><p>5.059e-08</p></td>
 <td><p>mol m⁻² s⁻¹</p></td>
 <td><p>flux through defect paths</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">flux_bare_metal</span></code></p></td>
-<td><p>3.197e-06</p></td>
+<td><p>4.328e-06</p></td>
 <td><p>mol m⁻² s⁻¹</p></td>
 <td><p>reference flux, no oxide</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">defect_enhancement</span></code></p></td>
-<td><p>1.0</p></td>
+<td><p>1.652</p></td>
 <td><p>–</p></td>
 <td><p>defect path enhancement</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">frac_oxide</span></code></p></td>
-<td><p>3.758e-04</p></td>
+<td><p>0.5927</p></td>
 <td><p>–</p></td>
-<td><p>fraction of total resistance in oxide</p></td>
+<td><p>oxide’s degree of rate control (share of total)</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">frac_metal</span></code></p></td>
-<td><p>0.9796</p></td>
+<td><p>3.584e-04</p></td>
 <td><p>–</p></td>
 <td><p>fraction in metal</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">frac_defect</span></code></p></td>
-<td><p>0.02</p></td>
+<td><p>0.4069</p></td>
 <td><p>–</p></td>
 <td><p>fraction in defect paths</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">regime</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">'metal'</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">'oxide'</span></code></p></td>
 <td><p>–</p></td>
 <td><p><strong>argmax regime label</strong></p></td>
 </tr>
@@ -413,14 +415,14 @@
 <td><p>Sieverts constant at T</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">D_ox</span></code></p></td>
-<td><p>1.395e-17</p></td>
+<td><p>1.717e-17</p></td>
 <td><p>m²/s</p></td>
 <td><p>oxide diffusivity at T</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">K_ox</span></code></p></td>
-<td><p>286.9</p></td>
-<td><p>mol m⁻³ Pa⁻⁰·⁵</p></td>
-<td><p>oxide solubility at T</p></td>
+<td><p>0.04384</p></td>
+<td><p>mol m⁻³ Pa⁻¹</p></td>
+<td><p>oxide solubility at T: Henry (<code class="docutils literal notranslate"><span class="pre">K_ox_henry_ref</span></code>) in L3; Sieverts (<code class="docutils literal notranslate"><span class="pre">K_ox_ref</span></code>, mol m⁻³ Pa⁻⁰·⁵) in L3L6, where it is 13.86</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">temperature</span></code></p></td>
 <td><p>873</p></td>
@@ -432,10 +434,10 @@
 </div>
 <p>With <code class="docutils literal notranslate"><span class="pre">return_full_record=True</span></code>, adds 2 more: <code class="docutils literal notranslate"><span class="pre">regime_hierarchy</span></code>, <code class="docutils literal notranslate"><span class="pre">dominant_path</span></code>.</p>
 </section>
-<section id="level5l6-model-wrapper-params-dict-22-keys">
-<h3><code class="docutils literal notranslate"><span class="pre">level5L6_model_wrapper(params_dict)</span></code> → 22 keys<a class="headerlink" href="#level5l6-model-wrapper-params-dict-22-keys" title="Link to this heading">¶</a></h3>
-<p><a class="reference external" href="https://github.com/Azeezakinyemi999/Continuum_H_permeation/blob/main/calculations/sensitivity.py"><code class="docutils literal notranslate"><span class="pre">sensitivity.py</span></code></a> — <code class="docutils literal notranslate"><span class="pre">level5L6_model_wrapper</span></code></p>
-<p>Same as above except: <strong>no</strong> <code class="docutils literal notranslate"><span class="pre">flux_bare_metal</span></code>, <code class="docutils literal notranslate"><span class="pre">frac_defect</span></code>, <code class="docutils literal notranslate"><span class="pre">defect_enhancement</span></code>, <code class="docutils literal notranslate"><span class="pre">modification_factor</span></code>; <strong>adds</strong> these 6:</p>
+<section id="level3l6-model-wrapper-params-dict-23-keys">
+<h3><code class="docutils literal notranslate"><span class="pre">level3L6_model_wrapper(params_dict)</span></code> → 23 keys<a class="headerlink" href="#level3l6-model-wrapper-params-dict-23-keys" title="Link to this heading">¶</a></h3>
+<p><a class="reference external" href="https://github.com/Azeezakinyemi999/Continuum_H_permeation/blob/main/calculations/sensitivity.py"><code class="docutils literal notranslate"><span class="pre">sensitivity.py</span></code></a> — <code class="docutils literal notranslate"><span class="pre">level3L6_model_wrapper</span></code>: Level 3 with surface kinetics (Model 2).</p>
+<p>Same as above except: <strong>no</strong> <code class="docutils literal notranslate"><span class="pre">flux_bare_metal</span></code>, <code class="docutils literal notranslate"><span class="pre">frac_defect</span></code>, <code class="docutils literal notranslate"><span class="pre">defect_enhancement</span></code>; <strong>adds</strong> these 8. The shared keys take their own values (e.g. <code class="docutils literal notranslate"><span class="pre">flux</span></code> 8.645e-08, <code class="docutils literal notranslate"><span class="pre">frac_oxide</span></code> 0.8474, <code class="docutils literal notranslate"><span class="pre">frac_metal</span></code> 0.09159, <code class="docutils literal notranslate"><span class="pre">regime</span></code> <code class="docutils literal notranslate"><span class="pre">'oxide'</span></code>).</p>
 <div class="table-wrapper colwidths-auto docutils container">
 <table class="docutils align-default">
 <thead>
@@ -447,17 +449,27 @@
 </thead>
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">frac_surface</span></code></p></td>
-<td><p>2.924e-04</p></td>
+<td><p>6.096e-02</p></td>
 <td><p>–</p></td>
-<td><p>fraction of resistance in surface step</p></td>
+<td><p>surface step’s degree of rate control</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">theta</span></code></p></td>
-<td><p>0.6163</p></td>
+<td><p>0.6220</p></td>
 <td><p>–</p></td>
 <td><p><strong>Langmuir surface coverage</strong></p></td>
 </tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Phi_transport</span></code></p></td>
+<td><p>2.342e-13</p></td>
+<td><p>mol m⁻¹ s⁻¹ Pa⁻⁰·⁵</p></td>
+<td><p>tier-3 transport permeability</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">eta_surf</span></code></p></td>
+<td><p>0.9837</p></td>
+<td><p>–</p></td>
+<td><p>surface efficiency, <span class="math notranslate nohighlight">\(\Phi_{app}/\Phi_{transport}\)</span></p></td>
+</tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">k_diss</span></code></p></td>
-<td><p>2.37e-09</p></td>
+<td><p>1.573e-10</p></td>
 <td><p>mol m⁻² s⁻¹ Pa⁻¹</p></td>
 <td><p>oxide dissociation rate at T</p></td>
 </tr>
@@ -481,13 +493,71 @@
 </div>
 <p>With <code class="docutils literal notranslate"><span class="pre">return_full_record=True</span></code>, adds 2 more: <code class="docutils literal notranslate"><span class="pre">system_rate_limiting</span></code>, <code class="docutils literal notranslate"><span class="pre">dominant_path</span></code>.</p>
 <blockquote>
-<div><p>⚠️ Two things the verification run surfaced. <code class="docutils literal notranslate"><span class="pre">PRF</span></code> returns <strong>NaN</strong> from the L5L6 wrapper at default parameters (it is finite from L5). And <code class="docutils literal notranslate"><span class="pre">T_operating</span> <span class="pre">=</span> <span class="pre">873</span> <span class="pre">K</span></code> sits just below the GB-enhancement data range <code class="docutils literal notranslate"><span class="pre">[873.1,</span> <span class="pre">1273.2]</span> <span class="pre">K</span></code>, so every default L5/L5L6 call emits an extrapolation warning from <a class="reference external" href="https://github.com/Azeezakinyemi999/Continuum_H_permeation/blob/main/calculations/defective_metal.py"><code class="docutils literal notranslate"><span class="pre">gb_enhancement_factor</span></code></a>.</p>
+<div><p>⚠️ Two things the verification run surfaced. <code class="docutils literal notranslate"><span class="pre">PRF</span></code> is <strong>NaN</strong> from the L3L6 wrapper by construction: it computes no bare-metal flux with surface kinetics to divide by, so it returns <code class="docutils literal notranslate"><span class="pre">np.nan</span></code> (it is finite from L3). And <code class="docutils literal notranslate"><span class="pre">T_operating</span> <span class="pre">=</span> <span class="pre">873</span> <span class="pre">K</span></code> sits above both data windows, 316L <code class="docutils literal notranslate"><span class="pre">[468,</span> <span class="pre">823]</span> <span class="pre">K</span></code> and Cr₂O₃ <code class="docutils literal notranslate"><span class="pre">[473,</span> <span class="pre">773]</span> <span class="pre">K</span></code>. <code class="docutils literal notranslate"><span class="pre">get_metal_properties_at_T</span></code> and <code class="docutils literal notranslate"><span class="pre">get_oxide_properties_at_T</span></code> therefore print an extrapolation warning (from <code class="docutils literal notranslate"><span class="pre">_warn_if_extrapolating</span></code> in <a class="reference external" href="https://github.com/Azeezakinyemi999/Continuum_H_permeation/blob/main/calculations/oxide_permeation.py"><code class="docutils literal notranslate"><span class="pre">oxide_permeation.py</span></code></a>); the two wrappers evaluate their Arrhenius terms inline and print nothing.</p>
 </div></blockquote>
+</section>
+<section id="two-sided-model-wrapper-params-dict-model-1-2-18-keys">
+<h3><code class="docutils literal notranslate"><span class="pre">two_sided_model_wrapper(params_dict,</span> <span class="pre">model=1|2)</span></code> → 18 keys<a class="headerlink" href="#two-sided-model-wrapper-params-dict-model-1-2-18-keys" title="Link to this heading">¶</a></h3>
+<p><a class="reference external" href="https://github.com/Azeezakinyemi999/Continuum_H_permeation/blob/main/calculations/sensitivity.py"><code class="docutils literal notranslate"><span class="pre">sensitivity.py</span></code></a> — the two-sided wall (<code class="docutils literal notranslate"><span class="pre">calculations/two_sided.py</span></code>). Columns combination unless stated.</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Key</p></th>
+<th class="head"><p>Units</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">flux</span></code></p></td>
+<td><p>mol m⁻² s⁻¹</p></td>
+<td><p>columns flux: no sideways diffusion in the metal (the primary result)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">flux_mixed</span></code></p></td>
+<td><p>mol m⁻² s⁻¹</p></td>
+<td><p>mixed flux: infinitely fast sideways diffusion (the other limit)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">spread_ratio</span></code></p></td>
+<td><p>–</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">flux_mixed</span> <span class="pre">/</span> <span class="pre">flux</span></code>: how far apart the two limits are. Not a bound; it can fall below 1 in Model 2</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">permeability</span></code>, <code class="docutils literal notranslate"><span class="pre">permeance</span></code></p></td>
+<td><p>as L3</p></td>
+<td><p>apparent, over metal + both oxides</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">PRF</span></code>, <code class="docutils literal notranslate"><span class="pre">flux_bare_metal</span></code></p></td>
+<td><p>–, mol m⁻² s⁻¹</p></td>
+<td><p>same wall and gases with both oxides removed</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">frac_surface_up</span></code>, <code class="docutils literal notranslate"><span class="pre">frac_oxide_up</span></code>, <code class="docutils literal notranslate"><span class="pre">frac_metal</span></code>, <code class="docutils literal notranslate"><span class="pre">frac_oxide_dn</span></code>, <code class="docutils literal notranslate"><span class="pre">frac_surface_dn</span></code></p></td>
+<td><p>–</p></td>
+<td><p>degrees of rate control (sum to 1)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">frac_defect_up</span></code>, <code class="docutils literal notranslate"><span class="pre">frac_defect_dn</span></code></p></td>
+<td><p>–</p></td>
+<td><p>share of the flux through columns with a defect on that face</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">P_interface_up</span></code>, <code class="docutils literal notranslate"><span class="pre">P_interface_dn</span></code></p></td>
+<td><p>Pa</p></td>
+<td><p><span class="math notranslate nohighlight">\(s^2\)</span> at each metal face, intact/intact column</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">temperature</span></code></p></td>
+<td><p>K</p></td>
+<td><p>echo of input</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">regime</span></code></p></td>
+<td><p>–</p></td>
+<td><p>argmax of the five <code class="docutils literal notranslate"><span class="pre">frac_*</span></code> steps</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>With <code class="docutils literal notranslate"><span class="pre">return_full_record=True</span></code>, adds <code class="docutils literal notranslate"><span class="pre">dominant_column</span></code> (e.g. <code class="docutils literal notranslate"><span class="pre">intact/pinhole</span></code>).</p>
 </section>
 </section>
 <hr class="docutils" />
-<section id="permeation-calc-py-bulk-transport-levels-14">
-<h2>2. <code class="docutils literal notranslate"><span class="pre">permeation_calc.py</span></code> — bulk transport (Levels 1–4)<a class="headerlink" href="#permeation-calc-py-bulk-transport-levels-14" title="Link to this heading">¶</a></h2>
+<section id="permeation-calc-py-bulk-metal-transport-level-1">
+<h2>2. <code class="docutils literal notranslate"><span class="pre">permeation_calc.py</span></code> — bulk metal transport (Level 1)<a class="headerlink" href="#permeation-calc-py-bulk-metal-transport-level-1" title="Link to this heading">¶</a></h2>
+<p>The metal is a perfect lattice at every level: hydrogen dissolves as atoms (Sieverts) and diffuses with the lattice diffusivity. There is no trapping or metal grain-boundary output: trapping does not change the steady-state flux and was removed from the model (see <a class="reference internal" href="STEADY_STATE.html"><span class="std std-doc">STEADY_STATE.md</span></a>), and the metal carries no grain-boundary fast path.</p>
 <div class="table-wrapper colwidths-auto docutils container">
 <table class="docutils align-default">
 <thead>
@@ -505,55 +575,12 @@
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">calculate_simple_metal_flux()</span></code></p></td>
 <td><p><strong>7 keys:</strong> <code class="docutils literal notranslate"><span class="pre">flux</span></code>, <code class="docutils literal notranslate"><span class="pre">C_up</span></code>, <code class="docutils literal notranslate"><span class="pre">C_down</span></code>, <code class="docutils literal notranslate"><span class="pre">permeability</span></code>, <code class="docutils literal notranslate"><span class="pre">Diffusivity</span></code>, <code class="docutils literal notranslate"><span class="pre">solubility</span></code>, <code class="docutils literal notranslate"><span class="pre">units</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">calculate_defective_metal_flux()</span></code></p></td>
-<td><p><strong>14 keys:</strong> <code class="docutils literal notranslate"><span class="pre">flux</span></code>, <code class="docutils literal notranslate"><span class="pre">C_up</span></code>, <code class="docutils literal notranslate"><span class="pre">C_down</span></code>, <code class="docutils literal notranslate"><span class="pre">permeability</span></code>, <code class="docutils literal notranslate"><span class="pre">D_eff</span></code>, <code class="docutils literal notranslate"><span class="pre">D_lattice</span></code>, <code class="docutils literal notranslate"><span class="pre">modification_factor</span></code>, <code class="docutils literal notranslate"><span class="pre">regime_classification</span></code>, <code class="docutils literal notranslate"><span class="pre">regime</span></code>, <code class="docutils literal notranslate"><span class="pre">regime_base</span></code>, <code class="docutils literal notranslate"><span class="pre">regime_detail</span></code>, <code class="docutils literal notranslate"><span class="pre">microstructure_details</span></code>, <code class="docutils literal notranslate"><span class="pre">profiles</span></code>, <code class="docutils literal notranslate"><span class="pre">units</span></code></p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">calculate_defective_metal_flux_sieverts()</span></code></p></td>
-<td><p>scalar flux (expression)</p></td>
-</tr>
 </tbody>
 </table>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">profiles</span></code> is a nested dict holding the spatial arrays — <code class="docutils literal notranslate"><span class="pre">x_array</span></code>, <code class="docutils literal notranslate"><span class="pre">C_array</span></code>, <code class="docutils literal notranslate"><span class="pre">D_array</span></code>, <code class="docutils literal notranslate"><span class="pre">theta_array</span></code>, <code class="docutils literal notranslate"><span class="pre">gb_factor_array</span></code>.</p>
-</section>
-<section id="defective-metal-py-microstructure-level-4">
-<h2>3. <code class="docutils literal notranslate"><span class="pre">defective_metal.py</span></code> — microstructure (Level 4)<a class="headerlink" href="#defective-metal-py-microstructure-level-4" title="Link to this heading">¶</a></h2>
-<div class="table-wrapper colwidths-auto docutils container">
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Function</p></th>
-<th class="head"><p>Returns</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">trap_occupancy()</span></code></p></td>
-<td><p><strong>6 keys:</strong> <code class="docutils literal notranslate"><span class="pre">theta</span></code>, <code class="docutils literal notranslate"><span class="pre">K_equilibrium</span></code>, <code class="docutils literal notranslate"><span class="pre">approximation_used</span></code>, <code class="docutils literal notranslate"><span class="pre">theta_lattice</span></code>, <code class="docutils literal notranslate"><span class="pre">saturation_warning</span></code>, <code class="docutils literal notranslate"><span class="pre">trap_concentration</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">grain_boundary_density()</span></code></p></td>
-<td><p><strong>7 keys:</strong> <code class="docutils literal notranslate"><span class="pre">trap_density</span></code>, <code class="docutils literal notranslate"><span class="pre">volume_fraction</span></code>, <code class="docutils literal notranslate"><span class="pre">surface_per_volume</span></code>, <code class="docutils literal notranslate"><span class="pre">mean_intercept</span></code>, <code class="docutils literal notranslate"><span class="pre">shape_factor</span></code>, <code class="docutils literal notranslate"><span class="pre">dimensionality</span></code>, <code class="docutils literal notranslate"><span class="pre">warnings</span></code></p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">gb_enhancement_factor()</span></code></p></td>
-<td><p><strong>7 keys:</strong> <code class="docutils literal notranslate"><span class="pre">enhancement_factor</span></code>, <code class="docutils literal notranslate"><span class="pre">uncertainty</span></code>, <code class="docutils literal notranslate"><span class="pre">interpolation_method</span></code>, <code class="docutils literal notranslate"><span class="pre">temperature_K</span></code>, <code class="docutils literal notranslate"><span class="pre">temperature_C</span></code>, <code class="docutils literal notranslate"><span class="pre">gb_type_factor</span></code>, <code class="docutils literal notranslate"><span class="pre">data_range_K</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">vacancy_concentration()</span></code></p></td>
-<td><p><strong>10 keys:</strong> <code class="docutils literal notranslate"><span class="pre">concentration</span></code>, <code class="docutils literal notranslate"><span class="pre">site_fraction</span></code>, <code class="docutils literal notranslate"><span class="pre">formation_energy</span></code>, <code class="docutils literal notranslate"><span class="pre">lattice_sites</span></code>, <code class="docutils literal notranslate"><span class="pre">is_equilibrium</span></code>, <code class="docutils literal notranslate"><span class="pre">effective_temperature</span></code>, <code class="docutils literal notranslate"><span class="pre">minimum_concentration</span></code>, <code class="docutils literal notranslate"><span class="pre">material</span></code>, <code class="docutils literal notranslate"><span class="pre">melting_point</span></code>, <code class="docutils literal notranslate"><span class="pre">warnings</span></code></p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">calculate_effective_diffusivity_trapping()</span></code></p></td>
-<td><p><strong>10 keys:</strong> <code class="docutils literal notranslate"><span class="pre">D_eff</span></code>, <code class="docutils literal notranslate"><span class="pre">D_lattice</span></code>, <code class="docutils literal notranslate"><span class="pre">trapping_term</span></code>, <code class="docutils literal notranslate"><span class="pre">theta_total</span></code>, <code class="docutils literal notranslate"><span class="pre">trap_contributions</span></code>, <code class="docutils literal notranslate"><span class="pre">reduction_factor</span></code>, <code class="docutils literal notranslate"><span class="pre">dominant_trap</span></code>, <code class="docutils literal notranslate"><span class="pre">mobile_fraction</span></code>, <code class="docutils literal notranslate"><span class="pre">saturation_warnings</span></code>, <code class="docutils literal notranslate"><span class="pre">temperature</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">calculate_gb_enhanced_diffusivity()</span></code></p></td>
-<td><p><strong>14 keys:</strong> <code class="docutils literal notranslate"><span class="pre">D_eff</span></code>, <code class="docutils literal notranslate"><span class="pre">D_bulk</span></code>, <code class="docutils literal notranslate"><span class="pre">D_gb</span></code>, <code class="docutils literal notranslate"><span class="pre">f_gb</span></code>, <code class="docutils literal notranslate"><span class="pre">f_bulk</span></code>, <code class="docutils literal notranslate"><span class="pre">enhancement_ratio</span></code>, <code class="docutils literal notranslate"><span class="pre">gb_enhancement_factor</span></code>, <code class="docutils literal notranslate"><span class="pre">regime</span></code>, <code class="docutils literal notranslate"><span class="pre">model_used</span></code>, <code class="docutils literal notranslate"><span class="pre">percolation_warning</span></code>, <code class="docutils literal notranslate"><span class="pre">grain_size</span></code>, <code class="docutils literal notranslate"><span class="pre">gb_thickness</span></code>, <code class="docutils literal notranslate"><span class="pre">gb_type</span></code>, <code class="docutils literal notranslate"><span class="pre">temperature</span></code></p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">combined_microstructure_model()</span></code></p></td>
-<td><p><strong>16 keys:</strong> <code class="docutils literal notranslate"><span class="pre">D_eff</span></code>, <code class="docutils literal notranslate"><span class="pre">D_lattice</span></code>, <code class="docutils literal notranslate"><span class="pre">D_gb_enhanced</span></code>, <code class="docutils literal notranslate"><span class="pre">gb_enhancement</span></code>, <code class="docutils literal notranslate"><span class="pre">trapping</span></code>, <code class="docutils literal notranslate"><span class="pre">overall_factor</span></code>, <code class="docutils literal notranslate"><span class="pre">dominant_effect</span></code>, <code class="docutils literal notranslate"><span class="pre">regime</span></code>, <code class="docutils literal notranslate"><span class="pre">mode</span></code>, <code class="docutils literal notranslate"><span class="pre">calculation_sequence</span></code>, <code class="docutils literal notranslate"><span class="pre">parameters</span></code>, <code class="docutils literal notranslate"><span class="pre">warnings</span></code>, <code class="docutils literal notranslate"><span class="pre">theta_total</span></code>, <code class="docutils literal notranslate"><span class="pre">trap_details</span></code>, <code class="docutils literal notranslate"><span class="pre">gb_enhancement_factor</span></code>, <code class="docutils literal notranslate"><span class="pre">trapping_reduction_factor</span></code></p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<p><code class="docutils literal notranslate"><span class="pre">trap_contributions</span></code> is a <strong>list of per-trap dicts</strong>, each with 7 keys: <code class="docutils literal notranslate"><span class="pre">name</span></code>, <code class="docutils literal notranslate"><span class="pre">theta</span></code>, <code class="docutils literal notranslate"><span class="pre">binding_energy</span></code>, <code class="docutils literal notranslate"><span class="pre">density</span></code>, <code class="docutils literal notranslate"><span class="pre">trapped_concentration</span></code>, <code class="docutils literal notranslate"><span class="pre">K_equilibrium</span></code>, <code class="docutils literal notranslate"><span class="pre">trapping_contribution</span></code>.</p>
 </section>
 <section id="oxide-permeation-py-oxide-transport-levels-23">
-<h2>4. <code class="docutils literal notranslate"><span class="pre">oxide_permeation.py</span></code> — oxide transport (Levels 2–3)<a class="headerlink" href="#oxide-permeation-py-oxide-transport-levels-23" title="Link to this heading">¶</a></h2>
+<h2>3. <code class="docutils literal notranslate"><span class="pre">oxide_permeation.py</span></code> — oxide transport (Levels 2–3)<a class="headerlink" href="#oxide-permeation-py-oxide-transport-levels-23" title="Link to this heading">¶</a></h2>
 <div class="table-wrapper colwidths-auto docutils container">
 <table class="docutils align-default">
 <thead>
@@ -591,7 +618,7 @@
 </div>
 </section>
 <section id="interface-solver-py-oxide-metal-coupling">
-<h2>5. <code class="docutils literal notranslate"><span class="pre">interface_solver.py</span></code> — oxide/metal coupling<a class="headerlink" href="#interface-solver-py-oxide-metal-coupling" title="Link to this heading">¶</a></h2>
+<h2>4. <code class="docutils literal notranslate"><span class="pre">interface_solver.py</span></code> — oxide/metal coupling<a class="headerlink" href="#interface-solver-py-oxide-metal-coupling" title="Link to this heading">¶</a></h2>
 <div class="table-wrapper colwidths-auto docutils container">
 <table class="docutils align-default">
 <thead>
@@ -609,13 +636,7 @@
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">calculate_concentration_profile()</span></code></p></td>
 <td><p><strong>8 keys:</strong> <code class="docutils literal notranslate"><span class="pre">x_oxide</span></code>, <code class="docutils literal notranslate"><span class="pre">C_oxide</span></code>, <code class="docutils literal notranslate"><span class="pre">x_metal</span></code>, <code class="docutils literal notranslate"><span class="pre">C_metal</span></code>, <code class="docutils literal notranslate"><span class="pre">x_all</span></code>, <code class="docutils literal notranslate"><span class="pre">C_all</span></code>, <code class="docutils literal notranslate"><span class="pre">P_interface</span></code>, <code class="docutils literal notranslate"><span class="pre">C_discontinuity</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">solve_interface_pressure_defective_metal()</span></code></p></td>
-<td><p><strong>14 keys:</strong> the 7 above <strong>+</strong> <code class="docutils literal notranslate"><span class="pre">D_eff</span></code>, <code class="docutils literal notranslate"><span class="pre">D_lattice</span></code>, <code class="docutils literal notranslate"><span class="pre">modification_factor</span></code>, <code class="docutils literal notranslate"><span class="pre">level4_iterations</span></code>, <code class="docutils literal notranslate"><span class="pre">level4_converged</span></code>, <code class="docutils literal notranslate"><span class="pre">microstructure_details</span></code>, <code class="docutils literal notranslate"><span class="pre">temperature</span></code></p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">calculate_oxide_metal_system()</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">solution</span></code> dict</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">calculate_oxide_defective_metal_system()</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">calculate_oxide_metal_system()</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">solution</span></code> dict</p></td>
 </tr>
 </tbody>
@@ -623,7 +644,7 @@
 </div>
 </section>
 <section id="parallel-oxide-defect-paths-py-defect-paths-level-3">
-<h2>6. <code class="docutils literal notranslate"><span class="pre">parallel_oxide_defect_paths.py</span></code> — defect paths (Level 3)<a class="headerlink" href="#parallel-oxide-defect-paths-py-defect-paths-level-3" title="Link to this heading">¶</a></h2>
+<h2>5. <code class="docutils literal notranslate"><span class="pre">parallel_oxide_defect_paths.py</span></code> — defect paths (Level 3)<a class="headerlink" href="#parallel-oxide-defect-paths-py-defect-paths-level-3" title="Link to this heading">¶</a></h2>
 <div class="table-wrapper colwidths-auto docutils container">
 <table class="docutils align-default">
 <thead>
@@ -636,23 +657,17 @@
 <td><p>scalar: <code class="docutils literal notranslate"><span class="pre">flux_defect</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">calculate_parallel_path_flux()</span></code></p></td>
-<td><p><strong>18 keys:</strong> <code class="docutils literal notranslate"><span class="pre">flux_total</span></code>, <code class="docutils literal notranslate"><span class="pre">flux_intact_contribution</span></code>, <code class="docutils literal notranslate"><span class="pre">flux_defect_contribution</span></code>, <code class="docutils literal notranslate"><span class="pre">flux_intact_per_area</span></code>, <code class="docutils literal notranslate"><span class="pre">flux_defect_per_area</span></code>, <code class="docutils literal notranslate"><span class="pre">dominant_path</span></code>, <code class="docutils literal notranslate"><span class="pre">defect_enhancement_factor</span></code>, <code class="docutils literal notranslate"><span class="pre">area_fraction_defect</span></code>, <code class="docutils literal notranslate"><span class="pre">D_eff_metal</span></code>, <code class="docutils literal notranslate"><span class="pre">modification_factor</span></code>, <code class="docutils literal notranslate"><span class="pre">level4_converged</span></code>, <code class="docutils literal notranslate"><span class="pre">P_interface_intact</span></code>, <code class="docutils literal notranslate"><span class="pre">regime_intact</span></code>, <code class="docutils literal notranslate"><span class="pre">regime_classification</span></code>, <code class="docutils literal notranslate"><span class="pre">regime</span></code>, <code class="docutils literal notranslate"><span class="pre">regime_base</span></code>, <code class="docutils literal notranslate"><span class="pre">regime_detail</span></code>, <code class="docutils literal notranslate"><span class="pre">microstructure_details</span></code></p></td>
+<td><p><strong>14 keys:</strong> <code class="docutils literal notranslate"><span class="pre">flux_total</span></code>, <code class="docutils literal notranslate"><span class="pre">flux_intact_contribution</span></code>, <code class="docutils literal notranslate"><span class="pre">flux_defect_contribution</span></code>, <code class="docutils literal notranslate"><span class="pre">flux_intact_per_area</span></code>, <code class="docutils literal notranslate"><span class="pre">flux_defect_per_area</span></code>, <code class="docutils literal notranslate"><span class="pre">dominant_path</span></code>, <code class="docutils literal notranslate"><span class="pre">defect_enhancement_factor</span></code>, <code class="docutils literal notranslate"><span class="pre">area_fraction_defect</span></code>, <code class="docutils literal notranslate"><span class="pre">P_interface_intact</span></code>, <code class="docutils literal notranslate"><span class="pre">regime_intact</span></code>, <code class="docutils literal notranslate"><span class="pre">regime_classification</span></code>, <code class="docutils literal notranslate"><span class="pre">regime</span></code>, <code class="docutils literal notranslate"><span class="pre">regime_base</span></code>, <code class="docutils literal notranslate"><span class="pre">regime_detail</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">calculate_parallel_path_flux_defective_metal()</span></code></p></td>
-<td><p>same <strong>18 keys</strong></p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">calculate_PRF()</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">calculate_PRF()</span></code></p></td>
 <td><p><strong>8 keys:</strong> <code class="docutils literal notranslate"><span class="pre">PRF</span></code>, <code class="docutils literal notranslate"><span class="pre">PRF_perfect</span></code>, <code class="docutils literal notranslate"><span class="pre">efficiency</span></code>, <code class="docutils literal notranslate"><span class="pre">regime</span></code>, <code class="docutils literal notranslate"><span class="pre">test_pressure</span></code>, <code class="docutils literal notranslate"><span class="pre">flux_bare_metal</span></code>, <code class="docutils literal notranslate"><span class="pre">flux_with_oxide</span></code>, <code class="docutils literal notranslate"><span class="pre">flux_reduction_factor</span></code></p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">calculate_PRF_defective_metal()</span></code></p></td>
-<td><p><strong>13 keys:</strong> the 8 above <strong>+</strong> <code class="docutils literal notranslate"><span class="pre">D_eff_bare_metal</span></code>, <code class="docutils literal notranslate"><span class="pre">modification_factor_bare</span></code>, <code class="docutils literal notranslate"><span class="pre">D_eff_with_oxide</span></code>, <code class="docutils literal notranslate"><span class="pre">modification_factor_oxide</span></code>, <code class="docutils literal notranslate"><span class="pre">microstructure_details</span></code></p></td>
 </tr>
 </tbody>
 </table>
 </div>
 </section>
 <section id="surface-kinetics-py-surface-steps-level-6">
-<h2>7. <code class="docutils literal notranslate"><span class="pre">surface_kinetics.py</span></code> — surface steps (Level 6)<a class="headerlink" href="#surface-kinetics-py-surface-steps-level-6" title="Link to this heading">¶</a></h2>
+<h2>6. <code class="docutils literal notranslate"><span class="pre">surface_kinetics.py</span></code> — surface steps (Level 6)<a class="headerlink" href="#surface-kinetics-py-surface-steps-level-6" title="Link to this heading">¶</a></h2>
 <div class="table-wrapper colwidths-auto docutils container">
 <table class="docutils align-default">
 <thead>
@@ -667,7 +682,7 @@
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">compute_permeances()</span></code></p></td>
 <td><p>tuple: <code class="docutils literal notranslate"><span class="pre">alpha</span></code>, <code class="docutils literal notranslate"><span class="pre">beta</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">g_theta()</span></code>, <code class="docutils literal notranslate"><span class="pre">sqrt_P_int_from_theta()</span></code>, <code class="docutils literal notranslate"><span class="pre">smooth_surface_resistance()</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">g_theta()</span></code>, <code class="docutils literal notranslate"><span class="pre">sqrt_P_int_from_theta()</span></code>, <code class="docutils literal notranslate"><span class="pre">surface_resistance()</span></code></p></td>
 <td><p>scalars</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">surface_flux()</span></code>, <code class="docutils literal notranslate"><span class="pre">oxide_flux()</span></code>, <code class="docutils literal notranslate"><span class="pre">metal_flux()</span></code></p></td>
@@ -685,30 +700,21 @@
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">solve_steady_state_flux_direct()</span></code></p></td>
 <td><p>same <strong>10 keys</strong></p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">calculate_defective_metal_flux_L6()</span></code></p></td>
-<td><p><strong>22 keys:</strong> <code class="docutils literal notranslate"><span class="pre">flux</span></code>, <code class="docutils literal notranslate"><span class="pre">J_surface</span></code>, <code class="docutils literal notranslate"><span class="pre">J_oxide</span></code>, <code class="docutils literal notranslate"><span class="pre">J_metal</span></code>, <code class="docutils literal notranslate"><span class="pre">theta_surface</span></code>, <code class="docutils literal notranslate"><span class="pre">P_int</span></code>, <code class="docutils literal notranslate"><span class="pre">C_up</span></code>, <code class="docutils literal notranslate"><span class="pre">C_down</span></code>, <code class="docutils literal notranslate"><span class="pre">alpha</span></code>, <code class="docutils literal notranslate"><span class="pre">beta_lattice</span></code>, <code class="docutils literal notranslate"><span class="pre">beta_eff</span></code>, <code class="docutils literal notranslate"><span class="pre">D_eff</span></code>, <code class="docutils literal notranslate"><span class="pre">D_lattice</span></code>, <code class="docutils literal notranslate"><span class="pre">modification_factor</span></code>, <code class="docutils literal notranslate"><span class="pre">microstructure_details</span></code>, <code class="docutils literal notranslate"><span class="pre">flux_balance</span></code>, <code class="docutils literal notranslate"><span class="pre">profiles</span></code>, <code class="docutils literal notranslate"><span class="pre">rate_limiting</span></code>, <code class="docutils literal notranslate"><span class="pre">resistances</span></code>, <code class="docutils literal notranslate"><span class="pre">convergence</span></code>, <code class="docutils literal notranslate"><span class="pre">error</span></code>, <code class="docutils literal notranslate"><span class="pre">convergence_history</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">calculate_path_flux_L6()</span></code></p></td>
+<td><p><strong>10 keys:</strong> <code class="docutils literal notranslate"><span class="pre">flux</span></code>, <code class="docutils literal notranslate"><span class="pre">theta</span></code>, <code class="docutils literal notranslate"><span class="pre">P_int</span></code>, <code class="docutils literal notranslate"><span class="pre">path_type</span></code>, <code class="docutils literal notranslate"><span class="pre">alpha</span></code>, <code class="docutils literal notranslate"><span class="pre">beta</span></code>, <code class="docutils literal notranslate"><span class="pre">kinetics_used</span></code>, <code class="docutils literal notranslate"><span class="pre">flux_balance</span></code>, <code class="docutils literal notranslate"><span class="pre">resistances</span></code>, <code class="docutils literal notranslate"><span class="pre">rate_limiting</span></code> (on a failed coverage solve, 7 keys instead: <code class="docutils literal notranslate"><span class="pre">flux</span></code>, <code class="docutils literal notranslate"><span class="pre">theta</span></code>, <code class="docutils literal notranslate"><span class="pre">P_int</span></code> as NaN, <code class="docutils literal notranslate"><span class="pre">path_type</span></code>, <code class="docutils literal notranslate"><span class="pre">alpha</span></code>, <code class="docutils literal notranslate"><span class="pre">beta</span></code>, <code class="docutils literal notranslate"><span class="pre">error</span></code>)</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">calculate_path_flux_L6()</span></code></p></td>
-<td><p><strong>11 keys:</strong> <code class="docutils literal notranslate"><span class="pre">flux</span></code>, <code class="docutils literal notranslate"><span class="pre">theta</span></code>, <code class="docutils literal notranslate"><span class="pre">P_int</span></code>, <code class="docutils literal notranslate"><span class="pre">path_type</span></code>, <code class="docutils literal notranslate"><span class="pre">alpha</span></code>, <code class="docutils literal notranslate"><span class="pre">beta</span></code>, <code class="docutils literal notranslate"><span class="pre">kinetics_used</span></code>, <code class="docutils literal notranslate"><span class="pre">flux_balance</span></code>, <code class="docutils literal notranslate"><span class="pre">resistances</span></code>, <code class="docutils literal notranslate"><span class="pre">rate_limiting</span></code>, <code class="docutils literal notranslate"><span class="pre">error</span></code></p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">calculate_parallel_path_flux_L6()</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">calculate_parallel_path_flux_L6()</span></code></p></td>
 <td><p><strong>16 keys:</strong> <code class="docutils literal notranslate"><span class="pre">J_total</span></code>, <code class="docutils literal notranslate"><span class="pre">enhancement_factor</span></code>, <code class="docutils literal notranslate"><span class="pre">dominant_path</span></code>, <code class="docutils literal notranslate"><span class="pre">fraction_intact</span></code>, <code class="docutils literal notranslate"><span class="pre">fraction_defect</span></code>, <code class="docutils literal notranslate"><span class="pre">flux_from_intact</span></code>, <code class="docutils literal notranslate"><span class="pre">flux_from_defect</span></code>, <code class="docutils literal notranslate"><span class="pre">fraction_from_defect</span></code>, <code class="docutils literal notranslate"><span class="pre">intact_path</span></code>, <code class="docutils literal notranslate"><span class="pre">defect_path</span></code>, <code class="docutils literal notranslate"><span class="pre">alpha_intact</span></code>, <code class="docutils literal notranslate"><span class="pre">alpha_defect</span></code>, <code class="docutils literal notranslate"><span class="pre">alpha_ratio</span></code>, <code class="docutils literal notranslate"><span class="pre">defect_type</span></code>, <code class="docutils literal notranslate"><span class="pre">thickness_factor</span></code>, <code class="docutils literal notranslate"><span class="pre">diffusivity_factor</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">calculate_mixed_defect_flux_L6()</span></code></p></td>
-<td><p><strong>14 keys:</strong> <code class="docutils literal notranslate"><span class="pre">J_total</span></code>, <code class="docutils literal notranslate"><span class="pre">enhancement_factor</span></code>, <code class="docutils literal notranslate"><span class="pre">dominant_path</span></code>, <code class="docutils literal notranslate"><span class="pre">dominant_fraction</span></code>, <code class="docutils literal notranslate"><span class="pre">flux_breakdown</span></code>, <code class="docutils literal notranslate"><span class="pre">fraction_intact</span></code>, <code class="docutils literal notranslate"><span class="pre">total_defect_fraction</span></code>, <code class="docutils literal notranslate"><span class="pre">intact_path</span></code>, <code class="docutils literal notranslate"><span class="pre">defect_paths</span></code>, <code class="docutils literal notranslate"><span class="pre">system_rate_limiting</span></code>, <code class="docutils literal notranslate"><span class="pre">dominant_resistances</span></code>, <code class="docutils literal notranslate"><span class="pre">alpha_intact</span></code>, <code class="docutils literal notranslate"><span class="pre">defect_config</span></code>, <code class="docutils literal notranslate"><span class="pre">error</span></code></p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">calculate_path_flux_L346_v2()</span></code></p></td>
-<td><p><strong>19 keys:</strong> <code class="docutils literal notranslate"><span class="pre">flux</span></code>, <code class="docutils literal notranslate"><span class="pre">theta</span></code>, <code class="docutils literal notranslate"><span class="pre">P_int</span></code>, <code class="docutils literal notranslate"><span class="pre">path_type</span></code>, <code class="docutils literal notranslate"><span class="pre">kinetics_used</span></code>, <code class="docutils literal notranslate"><span class="pre">alpha</span></code>, <code class="docutils literal notranslate"><span class="pre">beta_lattice</span></code>, <code class="docutils literal notranslate"><span class="pre">beta_eff</span></code>, <code class="docutils literal notranslate"><span class="pre">D_eff</span></code>, <code class="docutils literal notranslate"><span class="pre">D_lattice</span></code>, <code class="docutils literal notranslate"><span class="pre">modification_factor</span></code>, <code class="docutils literal notranslate"><span class="pre">microstructure</span></code>, <code class="docutils literal notranslate"><span class="pre">flux_balance</span></code>, <code class="docutils literal notranslate"><span class="pre">resistances</span></code>, <code class="docutils literal notranslate"><span class="pre">rate_limiting</span></code>, <code class="docutils literal notranslate"><span class="pre">convergence</span></code>, <code class="docutils literal notranslate"><span class="pre">profiles</span></code>, <code class="docutils literal notranslate"><span class="pre">error</span></code>, <code class="docutils literal notranslate"><span class="pre">iteration</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">calculate_full_model_flux_L346_v2()</span></code></p></td>
-<td><p><strong>18 keys:</strong> <code class="docutils literal notranslate"><span class="pre">J_total</span></code>, <code class="docutils literal notranslate"><span class="pre">enhancement_vs_intact</span></code>, <code class="docutils literal notranslate"><span class="pre">dominant_path</span></code>, <code class="docutils literal notranslate"><span class="pre">dominant_fraction</span></code>, <code class="docutils literal notranslate"><span class="pre">flux_breakdown</span></code>, <code class="docutils literal notranslate"><span class="pre">fraction_intact</span></code>, <code class="docutils literal notranslate"><span class="pre">total_defect_fraction</span></code>, <code class="docutils literal notranslate"><span class="pre">intact_path</span></code>, <code class="docutils literal notranslate"><span class="pre">defect_paths</span></code>, <code class="docutils literal notranslate"><span class="pre">D_eff_avg</span></code>, <code class="docutils literal notranslate"><span class="pre">D_lattice</span></code>, <code class="docutils literal notranslate"><span class="pre">overall_modification_factor</span></code>, <code class="docutils literal notranslate"><span class="pre">system_rate_limiting</span></code>, <code class="docutils literal notranslate"><span class="pre">system_resistances</span></code>, <code class="docutils literal notranslate"><span class="pre">alpha_intact</span></code>, <code class="docutils literal notranslate"><span class="pre">defect_config</span></code>, <code class="docutils literal notranslate"><span class="pre">microstructure_params</span></code>, <code class="docutils literal notranslate"><span class="pre">flux_weighted_resistances</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">calculate_mixed_defect_flux_L6()</span></code></p></td>
+<td><p><strong>15 keys:</strong> <code class="docutils literal notranslate"><span class="pre">J_total</span></code>, <code class="docutils literal notranslate"><span class="pre">enhancement_factor</span></code>, <code class="docutils literal notranslate"><span class="pre">dominant_path</span></code>, <code class="docutils literal notranslate"><span class="pre">dominant_fraction</span></code>, <code class="docutils literal notranslate"><span class="pre">flux_breakdown</span></code>, <code class="docutils literal notranslate"><span class="pre">fraction_intact</span></code>, <code class="docutils literal notranslate"><span class="pre">total_defect_fraction</span></code>, <code class="docutils literal notranslate"><span class="pre">intact_path</span></code>, <code class="docutils literal notranslate"><span class="pre">defect_paths</span></code>, <code class="docutils literal notranslate"><span class="pre">system_rate_limiting</span></code>, <code class="docutils literal notranslate"><span class="pre">dominant_resistances</span></code>, <code class="docutils literal notranslate"><span class="pre">alpha_intact</span></code>, <code class="docutils literal notranslate"><span class="pre">defect_config</span></code>, <code class="docutils literal notranslate"><span class="pre">flux_weighted_resistances</span></code>, <code class="docutils literal notranslate"><span class="pre">failed_paths</span></code>. The one L3+L6 solver. <code class="docutils literal notranslate"><span class="pre">system_rate_limiting</span></code> is the dominant path’s limiting step, or <code class="docutils literal notranslate"><span class="pre">'mixed'</span></code> when no path carries 70 % of the flux; <code class="docutils literal notranslate"><span class="pre">failed_paths</span></code> lists defect paths whose coverage solve failed and were left out. If the intact path fails it returns only <code class="docutils literal notranslate"><span class="pre">J_total</span></code> (NaN) and <code class="docutils literal notranslate"><span class="pre">error</span></code></p></td>
 </tr>
 </tbody>
 </table>
 </div>
 </section>
 <section id="classify-regime-py-regime-labels">
-<h2>8. <code class="docutils literal notranslate"><span class="pre">classify_regime.py</span></code> — regime labels<a class="headerlink" href="#classify-regime-py-regime-labels" title="Link to this heading">¶</a></h2>
+<h2>7. <code class="docutils literal notranslate"><span class="pre">classify_regime.py</span></code> — regime labels<a class="headerlink" href="#classify-regime-py-regime-labels" title="Link to this heading">¶</a></h2>
 <div class="table-wrapper colwidths-auto docutils container">
 <table class="docutils align-default">
 <thead>
@@ -723,25 +729,14 @@
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">classify_regime_level3()</span></code></p></td>
 <td><p>the 6 above <strong>+</strong> <code class="docutils literal notranslate"><span class="pre">flux_ratio_defect_to_intact</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">classify_regime_level4_metal()</span></code></p></td>
-<td><p><strong>4 keys:</strong> <code class="docutils literal notranslate"><span class="pre">metal_regime_detail</span></code>, <code class="docutils literal notranslate"><span class="pre">modification_factor</span></code>, <code class="docutils literal notranslate"><span class="pre">trapping_significant</span></code>, <code class="docutils literal notranslate"><span class="pre">trapping_reduction_percent</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">classify_regime_level14()</span></code></p></td>
-<td><p><strong>9 keys</strong> — the 6 base <strong>+</strong> <code class="docutils literal notranslate"><span class="pre">modification_factor</span></code>, <code class="docutils literal notranslate"><span class="pre">trapping_significant</span></code>, <code class="docutils literal notranslate"><span class="pre">trapping_reduction_percent</span></code></p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">classify_regime_level24()</span></code></p></td>
-<td><p>same <strong>9 keys</strong></p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">classify_regime_level34()</span></code></p></td>
-<td><p><strong>10 keys</strong> — the 9 above <strong>+</strong> <code class="docutils literal notranslate"><span class="pre">flux_ratio_defect_to_intact</span></code></p></td>
-</tr>
 </tbody>
 </table>
 </div>
-<p><strong>Regime label vocabulary.</strong> <code class="docutils literal notranslate"><span class="pre">base_regime</span></code>: <code class="docutils literal notranslate"><span class="pre">surface_limited</span></code>, <code class="docutils literal notranslate"><span class="pre">oxide_limited</span></code>, <code class="docutils literal notranslate"><span class="pre">metal_limited</span></code>. <code class="docutils literal notranslate"><span class="pre">regime_detail</span></code>: <code class="docutils literal notranslate"><span class="pre">defect_limited</span></code>, <code class="docutils literal notranslate"><span class="pre">regime_intact_oxide</span></code>, <code class="docutils literal notranslate"><span class="pre">traps_defect_limited</span></code>, <code class="docutils literal notranslate"><span class="pre">lattice_limited</span></code>. <code class="docutils literal notranslate"><span class="pre">regime</span></code> (argmax, used by the SA): <code class="docutils literal notranslate"><span class="pre">surface</span></code>, <code class="docutils literal notranslate"><span class="pre">oxide</span></code>, <code class="docutils literal notranslate"><span class="pre">metal</span></code>, <code class="docutils literal notranslate"><span class="pre">defect</span></code>.</p>
+<p>A metal-limited wall is labelled <code class="docutils literal notranslate"><span class="pre">metal_limited</span></code>, with no second tier.</p>
+<p><strong>Regime label vocabulary.</strong> <code class="docutils literal notranslate"><span class="pre">base_regime</span></code>: <code class="docutils literal notranslate"><span class="pre">surface_limited</span></code>, <code class="docutils literal notranslate"><span class="pre">oxide_limited</span></code>, <code class="docutils literal notranslate"><span class="pre">metal_limited</span></code>. <code class="docutils literal notranslate"><span class="pre">regime_detail</span></code> (oxide-limited walls only): <code class="docutils literal notranslate"><span class="pre">defect_limited</span></code>, <code class="docutils literal notranslate"><span class="pre">regime_intact_oxide</span></code>. <code class="docutils literal notranslate"><span class="pre">regime</span></code> (argmax, used by the SA): <code class="docutils literal notranslate"><span class="pre">surface</span></code>, <code class="docutils literal notranslate"><span class="pre">oxide</span></code>, <code class="docutils literal notranslate"><span class="pre">metal</span></code>, <code class="docutils literal notranslate"><span class="pre">defect</span></code>.</p>
 </section>
 <section id="sensitivity-py-sa-outputs">
-<h2>9. <code class="docutils literal notranslate"><span class="pre">sensitivity.py</span></code> — SA outputs<a class="headerlink" href="#sensitivity-py-sa-outputs" title="Link to this heading">¶</a></h2>
+<h2>8. <code class="docutils literal notranslate"><span class="pre">sensitivity.py</span></code> — SA outputs<a class="headerlink" href="#sensitivity-py-sa-outputs" title="Link to this heading">¶</a></h2>
 <section id="givendata-sensitivity-by-regime-nested-results-regime-metric">
 <h3><code class="docutils literal notranslate"><span class="pre">givendata_sensitivity_by_regime()</span></code> → nested <code class="docutils literal notranslate"><span class="pre">results[regime][metric]</span></code><a class="headerlink" href="#givendata-sensitivity-by-regime-nested-results-regime-metric" title="Link to this heading">¶</a></h3>
 <p>Each entry: <code class="docutils literal notranslate"><span class="pre">n</span></code> (cluster size), <code class="docutils literal notranslate"><span class="pre">log</span></code> (whether log₁₀ was applied), <code class="docutils literal notranslate"><span class="pre">pawn</span></code>, <code class="docutils literal notranslate"><span class="pre">delta</span></code>, <code class="docutils literal notranslate"><span class="pre">floor</span></code>, and <code class="docutils literal notranslate"><span class="pre">skipped</span></code> if the cluster was too small.</p>
@@ -750,7 +745,7 @@
 <h3><code class="docutils literal notranslate"><span class="pre">summarize_givendata()</span></code> → tidy DataFrame, 9 columns<a class="headerlink" href="#summarize-givendata-tidy-dataframe-9-columns" title="Link to this heading">¶</a></h3>
 <p><code class="docutils literal notranslate"><span class="pre">regime</span></code>, <code class="docutils literal notranslate"><span class="pre">metric</span></code>, <code class="docutils literal notranslate"><span class="pre">parameter</span></code>, <code class="docutils literal notranslate"><span class="pre">pawn_median</span></code>, <code class="docutils literal notranslate"><span class="pre">delta</span></code>, <code class="docutils literal notranslate"><span class="pre">S1_givendata</span></code>, <code class="docutils literal notranslate"><span class="pre">n</span></code>, <code class="docutils literal notranslate"><span class="pre">floor</span></code>, <code class="docutils literal notranslate"><span class="pre">delta_over_floor</span></code></p>
 <p><code class="docutils literal notranslate"><span class="pre">delta_over_floor</span></code> ≤ 1 means <strong>not resolved above the dummy-parameter noise floor</strong> — the go/no-go column for reading any ranking.</p>
-<p>Metrics available: <strong>L5</strong> <code class="docutils literal notranslate"><span class="pre">['flux',</span> <span class="pre">'permeability',</span> <span class="pre">'PRF']</span></code>, <strong>L5L6</strong> <code class="docutils literal notranslate"><span class="pre">['flux',</span> <span class="pre">'permeability',</span> <span class="pre">'theta']</span></code>.</p>
+<p>Metrics available: <strong>L3</strong> <code class="docutils literal notranslate"><span class="pre">['flux',</span> <span class="pre">'permeability',</span> <span class="pre">'PRF']</span></code> (<code class="docutils literal notranslate"><span class="pre">REGIME_SA_METRICS_L3</span></code>), <strong>L3L6</strong> <code class="docutils literal notranslate"><span class="pre">['flux',</span> <span class="pre">'permeability',</span> <span class="pre">'theta']</span></code> (<code class="docutils literal notranslate"><span class="pre">REGIME_SA_METRICS</span></code>), <strong>two-sided</strong> <code class="docutils literal notranslate"><span class="pre">['flux',</span> <span class="pre">'PRF',</span> <span class="pre">'spread_ratio']</span></code> (<code class="docutils literal notranslate"><span class="pre">REGIME_SA_METRICS_TWO_SIDED</span></code>).</p>
 </section>
 <section id="other-returns">
 <h3>Other returns<a class="headerlink" href="#other-returns" title="Link to this heading">¶</a></h3>
@@ -786,7 +781,7 @@
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">top_drivers()</span></code></p></td>
 <td><p>ranked parameter list</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">plot_*()</span></code> (6 functions)</p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">plot_*()</span></code> (4 functions)</p></td>
 <td><p>matplotlib <code class="docutils literal notranslate"><span class="pre">fig</span></code></p></td>
 </tr>
 </tbody>
@@ -796,7 +791,7 @@
 </section>
 <hr class="docutils" />
 <section id="quick-index-where-to-get-a-given-quantity">
-<h2>10. Quick index — where to get a given quantity<a class="headerlink" href="#quick-index-where-to-get-a-given-quantity" title="Link to this heading">¶</a></h2>
+<h2>9. Quick index — where to get a given quantity<a class="headerlink" href="#quick-index-where-to-get-a-given-quantity" title="Link to this heading">¶</a></h2>
 <div class="table-wrapper colwidths-auto docutils container">
 <table class="docutils align-default">
 <thead>
@@ -820,28 +815,25 @@
 <tr class="row-even"><td><p>Resistance split</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">frac_surface</span></code>, <code class="docutils literal notranslate"><span class="pre">frac_oxide</span></code>, <code class="docutils literal notranslate"><span class="pre">frac_metal</span></code>, <code class="docutils literal notranslate"><span class="pre">frac_defect</span></code>, <code class="docutils literal notranslate"><span class="pre">resistances</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>Effective diffusivity</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">D_eff</span></code>, <code class="docutils literal notranslate"><span class="pre">D_modification</span></code>, <code class="docutils literal notranslate"><span class="pre">reduction_factor</span></code>, <code class="docutils literal notranslate"><span class="pre">mobile_fraction</span></code></p></td>
+<tr class="row-odd"><td><p>Diffusivity and solubility at T</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">D_metal</span></code>, <code class="docutils literal notranslate"><span class="pre">K_s_metal</span></code>, <code class="docutils literal notranslate"><span class="pre">D_ox</span></code>, <code class="docutils literal notranslate"><span class="pre">K_ox</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Trapping detail</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">trapping_term</span></code>, <code class="docutils literal notranslate"><span class="pre">theta_total</span></code>, <code class="docutils literal notranslate"><span class="pre">trap_contributions</span></code>, <code class="docutils literal notranslate"><span class="pre">dominant_trap</span></code></p></td>
+<tr class="row-even"><td><p>Surface coverage</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">theta</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>Surface coverage</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">theta</span></code>, <code class="docutils literal notranslate"><span class="pre">theta_surface</span></code></p></td>
+<tr class="row-odd"><td><p>Spatial profiles</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">x_all</span></code>, <code class="docutils literal notranslate"><span class="pre">C_all</span></code>, <code class="docutils literal notranslate"><span class="pre">x_metal</span></code>, <code class="docutils literal notranslate"><span class="pre">C_metal</span></code> (<code class="docutils literal notranslate"><span class="pre">calculate_concentration_profile</span></code>)</p></td>
 </tr>
-<tr class="row-even"><td><p>Spatial profiles</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">profiles</span></code>, <code class="docutils literal notranslate"><span class="pre">x_all</span></code>, <code class="docutils literal notranslate"><span class="pre">C_all</span></code>, <code class="docutils literal notranslate"><span class="pre">C_array</span></code>, <code class="docutils literal notranslate"><span class="pre">D_array</span></code>, <code class="docutils literal notranslate"><span class="pre">theta_array</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p>Interface pressure</p></td>
+<tr class="row-even"><td><p>Interface pressure</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">P_interface</span></code>, <code class="docutils literal notranslate"><span class="pre">P_int</span></code>, <code class="docutils literal notranslate"><span class="pre">C_discontinuity</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Intact vs defect split</p></td>
+<tr class="row-odd"><td><p>Intact vs defect split</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">flux_intact</span></code>, <code class="docutils literal notranslate"><span class="pre">flux_defect</span></code>, <code class="docutils literal notranslate"><span class="pre">dominant_path</span></code>, <code class="docutils literal notranslate"><span class="pre">flux_breakdown</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p>Numerical health</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">converged</span></code>, <code class="docutils literal notranslate"><span class="pre">convergence</span></code>, <code class="docutils literal notranslate"><span class="pre">flux_error</span></code>, <code class="docutils literal notranslate"><span class="pre">flux_balance</span></code>, <code class="docutils literal notranslate"><span class="pre">error</span></code>, <code class="docutils literal notranslate"><span class="pre">warnings</span></code></p></td>
+<tr class="row-even"><td><p>Numerical health</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">converged</span></code>, <code class="docutils literal notranslate"><span class="pre">flux_error</span></code>, <code class="docutils literal notranslate"><span class="pre">flux_balance</span></code>, <code class="docutils literal notranslate"><span class="pre">error</span></code>, <code class="docutils literal notranslate"><span class="pre">failed_paths</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p>Sensitivity ranking</p></td>
+<tr class="row-odd"><td><p>Sensitivity ranking</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">delta</span></code>, <code class="docutils literal notranslate"><span class="pre">pawn_median</span></code>, <code class="docutils literal notranslate"><span class="pre">delta_over_floor</span></code></p></td>
 </tr>
 </tbody>
@@ -907,24 +899,24 @@
             <ul>
 <li><a class="reference internal" href="#">Complete Output Reference</a><ul>
 <li><a class="reference internal" href="#the-headline-outputs-what-a-full-run-gives-you">1. The headline outputs — what a full run gives you</a><ul>
-<li><a class="reference internal" href="#level5-model-wrapper-params-dict-20-keys"><code class="docutils literal notranslate"><span class="pre">level5_model_wrapper(params_dict)</span></code> → 20 keys</a></li>
-<li><a class="reference internal" href="#level5l6-model-wrapper-params-dict-22-keys"><code class="docutils literal notranslate"><span class="pre">level5L6_model_wrapper(params_dict)</span></code> → 22 keys</a></li>
+<li><a class="reference internal" href="#level3-model-wrapper-params-dict-18-keys"><code class="docutils literal notranslate"><span class="pre">level3_model_wrapper(params_dict)</span></code> → 18 keys</a></li>
+<li><a class="reference internal" href="#level3l6-model-wrapper-params-dict-23-keys"><code class="docutils literal notranslate"><span class="pre">level3L6_model_wrapper(params_dict)</span></code> → 23 keys</a></li>
+<li><a class="reference internal" href="#two-sided-model-wrapper-params-dict-model-1-2-18-keys"><code class="docutils literal notranslate"><span class="pre">two_sided_model_wrapper(params_dict,</span> <span class="pre">model=1|2)</span></code> → 18 keys</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#permeation-calc-py-bulk-transport-levels-14">2. <code class="docutils literal notranslate"><span class="pre">permeation_calc.py</span></code> — bulk transport (Levels 1–4)</a></li>
-<li><a class="reference internal" href="#defective-metal-py-microstructure-level-4">3. <code class="docutils literal notranslate"><span class="pre">defective_metal.py</span></code> — microstructure (Level 4)</a></li>
-<li><a class="reference internal" href="#oxide-permeation-py-oxide-transport-levels-23">4. <code class="docutils literal notranslate"><span class="pre">oxide_permeation.py</span></code> — oxide transport (Levels 2–3)</a></li>
-<li><a class="reference internal" href="#interface-solver-py-oxide-metal-coupling">5. <code class="docutils literal notranslate"><span class="pre">interface_solver.py</span></code> — oxide/metal coupling</a></li>
-<li><a class="reference internal" href="#parallel-oxide-defect-paths-py-defect-paths-level-3">6. <code class="docutils literal notranslate"><span class="pre">parallel_oxide_defect_paths.py</span></code> — defect paths (Level 3)</a></li>
-<li><a class="reference internal" href="#surface-kinetics-py-surface-steps-level-6">7. <code class="docutils literal notranslate"><span class="pre">surface_kinetics.py</span></code> — surface steps (Level 6)</a></li>
-<li><a class="reference internal" href="#classify-regime-py-regime-labels">8. <code class="docutils literal notranslate"><span class="pre">classify_regime.py</span></code> — regime labels</a></li>
-<li><a class="reference internal" href="#sensitivity-py-sa-outputs">9. <code class="docutils literal notranslate"><span class="pre">sensitivity.py</span></code> — SA outputs</a><ul>
+<li><a class="reference internal" href="#permeation-calc-py-bulk-metal-transport-level-1">2. <code class="docutils literal notranslate"><span class="pre">permeation_calc.py</span></code> — bulk metal transport (Level 1)</a></li>
+<li><a class="reference internal" href="#oxide-permeation-py-oxide-transport-levels-23">3. <code class="docutils literal notranslate"><span class="pre">oxide_permeation.py</span></code> — oxide transport (Levels 2–3)</a></li>
+<li><a class="reference internal" href="#interface-solver-py-oxide-metal-coupling">4. <code class="docutils literal notranslate"><span class="pre">interface_solver.py</span></code> — oxide/metal coupling</a></li>
+<li><a class="reference internal" href="#parallel-oxide-defect-paths-py-defect-paths-level-3">5. <code class="docutils literal notranslate"><span class="pre">parallel_oxide_defect_paths.py</span></code> — defect paths (Level 3)</a></li>
+<li><a class="reference internal" href="#surface-kinetics-py-surface-steps-level-6">6. <code class="docutils literal notranslate"><span class="pre">surface_kinetics.py</span></code> — surface steps (Level 6)</a></li>
+<li><a class="reference internal" href="#classify-regime-py-regime-labels">7. <code class="docutils literal notranslate"><span class="pre">classify_regime.py</span></code> — regime labels</a></li>
+<li><a class="reference internal" href="#sensitivity-py-sa-outputs">8. <code class="docutils literal notranslate"><span class="pre">sensitivity.py</span></code> — SA outputs</a><ul>
 <li><a class="reference internal" href="#givendata-sensitivity-by-regime-nested-results-regime-metric"><code class="docutils literal notranslate"><span class="pre">givendata_sensitivity_by_regime()</span></code> → nested <code class="docutils literal notranslate"><span class="pre">results[regime][metric]</span></code></a></li>
 <li><a class="reference internal" href="#summarize-givendata-tidy-dataframe-9-columns"><code class="docutils literal notranslate"><span class="pre">summarize_givendata()</span></code> → tidy DataFrame, 9 columns</a></li>
 <li><a class="reference internal" href="#other-returns">Other returns</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#quick-index-where-to-get-a-given-quantity">10. Quick index — where to get a given quantity</a></li>
+<li><a class="reference internal" href="#quick-index-where-to-get-a-given-quantity">9. Quick index — where to get a given quantity</a></li>
 </ul>
 </li>
 </ul>
@@ -936,7 +928,7 @@
       
     </aside>
   </div>
-</div><script src="_static/documentation_options.js?v=fc837d61"></script>
+</div><script src="_static/documentation_options.js?v=51b770b3"></script>
     <script src="_static/doctools.js?v=9a2dae69"></script>
     <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="_static/scripts/furo.js?v=46bd48cc"></script>

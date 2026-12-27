@@ -70,7 +70,10 @@ linear in the pressure *difference*.
 $$C = K_{ox}P \qquad\Longrightarrow\qquad
 J_{ox} = \frac{D_{ox}K_{ox}}{L_{ox}}\left(P_{\text{up}} - P_{\text{int}}\right)$$
 
-This is `molecular_diffusion_flux`, used by Levels 2a, 2b and 3.
+This is `molecular_diffusion_flux`, used by Levels 2a, 2b and 3. Its $K_{ox}$ comes from
+`K_ox_henry_ref` (mol m⁻³ Pa⁻¹). For Cr₂O₃ that is an equivalent constant, matched to the
+Sieverts fit at a calibration pressure, because no molecular solubility of H₂ in Cr₂O₃ has
+been measured; see {doc}`../caveats`.
 
 Once Level 6 is switched on, the gas-facing surface dissociates H₂ explicitly, so
 what enters the oxide is **atomic hydrogen**. Transport then takes the Sieverts
@@ -80,7 +83,8 @@ $$C = K_{ox}\sqrt{P} \qquad\Longrightarrow\qquad
 J_{ox} = \alpha\left(\sqrt{P_{\text{eff}}} - \sqrt{P_{\text{int}}}\right),
 \qquad \alpha \equiv \frac{D_{ox}K_{ox}}{L_{ox}}$$
 
-This is `oxide_flux`, used by every Level 6 combination, with
+This is `oxide_flux`, used by every Level 6 combination, with $K_{ox}$ from `K_ox_ref`
+(mol m⁻³ Pa⁻⁰·⁵) and
 $\sqrt{P_{\text{eff}}} = g(\theta)$ from {doc}`foundations`.
 
 The species assumption is a deliberate consequence of what the level models. It
@@ -110,7 +114,7 @@ therefore carries a separate pair of metal-surface constants,
 Whether to model that surface kinetically at all is a configuration choice:
 
 ```python
-OXIDE_DEFECTS['use_sieverts_pinhole']   # False in all three studies
+OXIDE_DEFECTS['use_sieverts_pinhole']   # False in the 316L study
 ```
 
 - `False` — the pinhole's metal surface gets finite-rate kinetics from
@@ -119,9 +123,9 @@ OXIDE_DEFECTS['use_sieverts_pinhole']   # False in all three studies
   Sieverts limit and `k_diss_metal` is not needed.
 
 ```{note}
-**Neither model wrapper reads this flag.** `level5_model_wrapper` and
-`level5L6_model_wrapper` do not take it from the parameter dictionary, and it is
-absent from `DEFAULT_PARAMS_LEVEL5L6` for that reason. The only consumer is
+**Neither model wrapper reads this flag.** `level3_model_wrapper` and
+`level3L6_model_wrapper` do not take it from the parameter dictionary, and it is
+absent from `DEFAULT_PARAMS_LEVEL3L6` for that reason. The only consumer is
 `Surface_proposal.ipynb`, which reads it from
 `build_simulation_config()['oxide_defects']`.
 

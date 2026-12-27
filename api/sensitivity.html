@@ -3,10 +3,10 @@
   <head><meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
-<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="figures — where a notebook’s figures go" href="figures.html"><link rel="prev" title="classify_regime — hierarchical regime classification" href="classify_regime.html">
+<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="plotting — the one plotting style" href="plotting.html"><link rel="prev" title="wall_labels — dominant path and limiting step" href="wall_labels.html">
 
     <!-- Generated with Sphinx 7.4.7 and Furo 2025.12.19 -->
-        <title>sensitivity — regime-stratified sensitivity analysis - Hierarchical Hydrogen Permeation Model 1.1.0</title>
+        <title>sensitivity — regime-stratified sensitivity analysis - Hierarchical Hydrogen Permeation Model 2.0.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
@@ -161,7 +161,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">Hierarchical Hydrogen Permeation Model 1.1.0</div></a>
+      <a href="../index.html"><div class="brand">Hierarchical Hydrogen Permeation Model 2.0.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -182,7 +182,7 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
   
-  <span class="sidebar-brand-text">Hierarchical Hydrogen Permeation Model 1.1.0</span>
+  <span class="sidebar-brand-text">Hierarchical Hydrogen Permeation Model 2.0.0</span>
   
 </a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -197,26 +197,38 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">How-to</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../how-to/switch-study.html">How to switch material study</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../how-to/switch-study.html">How to choose a study, or add one</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../how-to/sensitivity-analysis.html">How to run a regime-stratified sensitivity analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../how-to/parameter-sweeps.html">How to read the parameter sweeps</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../CONTAINER.html">Hydrogen Permeation Model — Offline Analysis Environment</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Part II — Theory</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../theory/two-models.html">Two models, not six levels</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../theory/two-models.html">Two models of four levels each</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../theory/foundations.html">Foundations: chemical potential and the driving force</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../theory/equilibrium-models.html">Equilibrium models: Sieverts, Henry and Langmuir</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../STEADY_STATE.html">Steady State, Transients, and the Accumulation Model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../STEADY_STATE.html">Steady State, Transients, and Why Trapping Is Not in the Model</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../theory/equations.html">Equation catalogue</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../surface_subsurface/THEORY.html">0. What this note is for</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../surface_subsurface/THEORY.html#notation-and-counting">1. Notation and counting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../surface_subsurface/THEORY.html#the-four-surface-steps">2. The four surface steps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../surface_subsurface/THEORY.html#equilibrium-the-four-steps-separate-exactly">3. Equilibrium: the four steps separate exactly</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../surface_subsurface/THEORY.html#steady-state-with-permeation-when-the-separation-holds">4. Steady state with permeation: when the separation holds</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../surface_subsurface/THEORY.html#one-equation-for-all-three-descriptions">5. One equation for all three descriptions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../surface_subsurface/THEORY.html#what-the-continuum-model-does-today">6. What the continuum model does today</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../surface_subsurface/THEORY.html#adding-a-kinetic-absorption-step">7. Adding a kinetic absorption step</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../surface_subsurface/THEORY.html#conditions-for-the-transfer-to-be-valid">8. Conditions for the transfer to be valid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../surface_subsurface/THEORY.html#validating-the-assumptions">9. Validating the assumptions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../surface_subsurface/THEORY.html#a-separate-module-that-calls-the-existing-code">10. A separate module that calls the existing code</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../surface_subsurface/THEORY.html#appendix-a-checks-already-run">Appendix A. Checks already run</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Part III — The levels</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../theory/level1-metal.html">Level 1 — the perfect metal</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../theory/level2-oxide.html">Level 2 — the oxide layer</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../theory/level3-defective-oxide.html">Level 3 — the defective oxide</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../theory/level4-microstructure.html">Level 4 — metal microstructure</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../theory/level5-full-system.html">Level 5 — the full system</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../theory/level6-surface-kinetics.html">Level 6 — surface kinetics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../theory/two-sided-wall.html">The two-sided wall</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Cross-cutting</span></p>
 <ul>
@@ -238,6 +250,7 @@
 <p class="caption" role="heading"><span class="caption-text">Part V — Practical</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../practical.html">Practical</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../figures-and-style.html">Figures and style</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../appendices.html">Appendices</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Reference</span></p>
@@ -251,21 +264,20 @@
 <li class="toctree-l2"><a class="reference internal" href="oxide_permeation.html"><code class="docutils literal notranslate"><span class="pre">oxide_permeation</span></code> — Levels 2-3: molecular transport through the oxide</a></li>
 <li class="toctree-l2"><a class="reference internal" href="interface_solver.html"><code class="docutils literal notranslate"><span class="pre">interface_solver</span></code> — the oxide/metal interface pressure solve</a></li>
 <li class="toctree-l2"><a class="reference internal" href="parallel_oxide_defect_paths.html"><code class="docutils literal notranslate"><span class="pre">parallel_oxide_defect_paths</span></code> — Level 3: defective oxide, parallel paths</a></li>
-<li class="toctree-l2"><a class="reference internal" href="defective_metal.html"><code class="docutils literal notranslate"><span class="pre">defective_metal</span></code> — Level 4: grain boundaries and trapping</a></li>
 <li class="toctree-l2"><a class="reference internal" href="surface_kinetics.html"><code class="docutils literal notranslate"><span class="pre">surface_kinetics</span></code> — Level 6: dissociation kinetics and Langmuir coverage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="two_sided.html"><code class="docutils literal notranslate"><span class="pre">two_sided</span></code> — an oxide on each face, a gas on each side</a></li>
 <li class="toctree-l2"><a class="reference internal" href="classify_regime.html"><code class="docutils literal notranslate"><span class="pre">classify_regime</span></code> — hierarchical regime classification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="wall_labels.html"><code class="docutils literal notranslate"><span class="pre">wall_labels</span></code> — dominant path and limiting step</a></li>
 <li class="toctree-l2 current current-page"><a class="current reference internal" href="#"><code class="docutils literal notranslate"><span class="pre">sensitivity</span></code> — regime-stratified sensitivity analysis</a></li>
-<li class="toctree-l2"><a class="reference internal" href="figures.html"><code class="docutils literal notranslate"><span class="pre">figures</span></code> — where a notebook’s figures go</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plotting.html"><code class="docutils literal notranslate"><span class="pre">plotting</span></code> — the one plotting style</a></li>
+<li class="toctree-l2"><a class="reference internal" href="two_sided_figures.html"><code class="docutils literal notranslate"><span class="pre">two_sided_figures</span></code> — the figures of the two-sided wall</a></li>
+<li class="toctree-l2"><a class="reference internal" href="report_figures.html"><code class="docutils literal notranslate"><span class="pre">report_figures</span></code> — the report’s figure types</a></li>
 <li class="toctree-l2"><a class="reference internal" href="config.html"><code class="docutils literal notranslate"><span class="pre">config</span></code> — study selection</a></li>
 </ul>
 </li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Validation and release</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../TRAPPING_VALIDATION.html">Validating the Trapping Block Against TDS</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../TRAPPING_VALIDATION.html#appendix-a-symbols">Appendix A — Symbols</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../TRAPPING_VALIDATION.html#appendix-b-equation-reference">Appendix B — Equation reference</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../TRAPPING_VALIDATION.html#appendix-c-where-each-quantity-lives">Appendix C — Where each quantity lives</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../PACKAGING_1.0.0.html">Packaging decisions — <code class="docutils literal notranslate"><span class="pre">hydrogen-model:1.0.0</span></code> offline container</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../references.html">References</a></li>
 </ul>
@@ -315,12 +327,13 @@
 <p>Used to take a parameter OUT of the sampled set so it can be pinned via
 run_global_lhs_scan(fixed_params=…) instead. The motivating case is
 <code class="docutils literal notranslate"><span class="pre">temperature</span></code>: it enters D, K_s, D_ox and K_ox exponentially over 573-1273 K
-and so monopolises the variance of log10(flux) — a dummy-parameter test on the
-varying-T clusters put every other parameter at or below the noise floor
-(delta ~0.09), while temperature scored ~0.5. Pinning it lets the remaining
-parameters compete; in a T-banded probe <code class="docutils literal notranslate"><span class="pre">H_sol_ox</span></code> then reached 5x the floor in
-the oxide regime and <code class="docutils literal notranslate"><span class="pre">f_crack</span></code> surfaced in the defect regime.</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">presets_without</span><span class="p">(</span><span class="n">REGIME_PRESETS_L5</span><span class="p">,</span> <span class="s1">&#39;temperature&#39;</span><span class="p">)</span>
+and so monopolises the variance of log10(flux). On an earlier version of the
+model, a dummy-parameter test on the varying-T clusters put every other parameter
+at or below the noise floor (delta ~0.09), while temperature scored ~0.5; pinning
+it let the remaining parameters compete (in a T-banded probe <code class="docutils literal notranslate"><span class="pre">H_sol_ox</span></code> reached
+5x the floor in the oxide regime and <code class="docutils literal notranslate"><span class="pre">f_crack</span></code> surfaced in the defect regime).
+Those numbers were not re-measured on the Level 3 wrappers.</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">presets_without</span><span class="p">(</span><span class="n">REGIME_PRESETS_L3</span><span class="p">,</span> <span class="s1">&#39;temperature&#39;</span><span class="p">)</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -338,7 +351,7 @@ describe materials, not the scenario, and are not expected to sit in any window.
 <span class="sig-prename descclassname"><span class="pre">calculations.sensitivity.</span></span><span class="sig-name descname"><span class="pre">preset_range_divergence</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">presets</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">conditions</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/calculations/sensitivity.html#preset_range_divergence"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#calculations.sensitivity.preset_range_divergence" title="Link to this definition">¶</a></dt>
 <dd><p>Preset overrides that sample outside the range of conditions being studied.</p>
 <p>Reported, never failed. A regime preset leaves the window deliberately — the
-‘metal’ preset of the L5L6 set sweeps metal_thickness down to 5e-5 m precisely so
+‘metal’ preset of the L3L6 set sweeps metal_thickness down to 5e-5 m precisely so
 the metal stops limiting, which is how it targets its regime at all. What is not
 acceptable is for that to be invisible: CONDITIONS states the conditions under
 study, and a scan that ranges outside them is making a wider claim than the study
@@ -363,7 +376,7 @@ does.</p>
 <dt class="sig sig-object py" id="calculations.sensitivity.check_against_config">
 <span class="sig-prename descclassname"><span class="pre">calculations.sensitivity.</span></span><span class="sig-name descname"><span class="pre">check_against_config</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">raise_on_fail</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">verbose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/calculations/sensitivity.html#check_against_config"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#calculations.sensitivity.check_against_config" title="Link to this definition">¶</a></dt>
 <dd><p>Validate the SENSITIVITY ANALYSIS PARAMETERS section of model_config.py.</p>
-<p>The defaults there are derived from METALS / OXIDES / MICROSTRUCTURE /
+<p>The defaults there are derived from METALS / OXIDES /
 OXIDE_DEFECTS / CONDITIONS, so value drift against the material data is
 impossible by construction. What this checks is everything derivation does NOT
 guarantee:</p>
@@ -376,22 +389,64 @@ lists, which is one reason geometry reads from CONDITIONS)</p></li>
 the range means the two disagree about what is plausible; a default sitting
 exactly ON a bound is only half-sampled, which is how K_eq_metal_ref once
 slipped through</p></li>
-<li><p>L5 and L5L6 still agree on every value they share — the inherited defaults
+<li><p>L3 and L3L6 still agree on every value they share — the inherited defaults
 and ranges, and the preset overrides both levels have in common</p></li>
 </ol>
 <p>Returns a list of problem strings (empty when clean).</p>
 </dd></dl>
 
 <dl class="py function">
-<dt class="sig sig-object py" id="calculations.sensitivity.level5_model_wrapper">
-<span class="sig-prename descclassname"><span class="pre">calculations.sensitivity.</span></span><span class="sig-name descname"><span class="pre">level5_model_wrapper</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">params_dict</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">return_full_record</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/calculations/sensitivity.html#level5_model_wrapper"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#calculations.sensitivity.level5_model_wrapper" title="Link to this definition">¶</a></dt>
-<dd><p>Wrapper for LEVEL 5 complete hierarchical model (L3 + L4).</p>
-<p>Combines defective oxide (L3) and defective metal microstructure (L4).
+<dt class="sig sig-object py" id="calculations.sensitivity.series_rate_control_L3">
+<span class="sig-prename descclassname"><span class="pre">calculations.sensitivity.</span></span><span class="sig-name descname"><span class="pre">series_rate_control_L3</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">P_up</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">P_int</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">P_down</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/calculations/sensitivity.html#series_rate_control_L3"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#calculations.sensitivity.series_rate_control_L3" title="Link to this definition">¶</a></dt>
+<dd><p>Oxide’s degree of rate control on the Level 3 intact (oxide + metal) path.</p>
+<p>The Level 3 oxide is Henry’s-law, linear in pressure, and the metal is
+Sieverts, linear in <span class="math notranslate nohighlight">\(\sqrt{P}\)</span>:</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[J = a\,(P_{up} - P_{int}) = b\,(\sqrt{P_{int}} - \sqrt{P_{down}}),
+\qquad a = D_{ox}K_{ox}/L_{ox},\; b = D_m K_s/L_m\]</div>
+</div>
+<p>The fraction of the <em>pressure</em> dropped across the oxide,
+<span class="math notranslate nohighlight">\((P_{up}-P_{int})/P_{up}\)</span>, is not the oxide’s share of the resistance.
+It compares a linear drop with a square-root one and so leans towards the
+oxide: at <span class="math notranslate nohighlight">\(P_{int} = 0.4\,P_{up}\)</span> it would call the wall 60%
+oxide-limited, although raising the metal’s permeance raises the flux more
+than raising the oxide’s.</p>
+<p>The quantity that answers “which layer limits the flux” is the degree of rate
+control (Campbell), <span class="math notranslate nohighlight">\(X_i = \partial\ln J/\partial\ln k_i\)</span>. Scaling both
+permeances by λ scales J by λ at fixed <span class="math notranslate nohighlight">\(P_{int}\)</span>, so
+<span class="math notranslate nohighlight">\(X_{ox} + X_m = 1\)</span> exactly, and</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[X_{ox} = \frac{r_{ox}}{r_{ox} + r_m},\qquad
+r_{ox} = \frac{1}{a},\quad r_m = \frac{2\sqrt{P_{int}}}{b}\]</div>
+</div>
+<p>where <span class="math notranslate nohighlight">\(r_m\)</span> is the metal’s differential resistance in pressure,
+<span class="math notranslate nohighlight">\(dP_{int}/dJ\)</span> — the <span class="math notranslate nohighlight">\(2L\sqrt{P}/(DK_s)\)</span> form, evaluated at the
+solved interface pressure, where it is exact rather than a small-ΔP
+approximation. Eliminating a and b with the flux balance:</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[X_{ox} = \frac{P_{up} - P_{int}}
+              {(P_{up} - P_{int}) + 2\sqrt{P_{int}}(\sqrt{P_{int}}-\sqrt{P_{down}})}\]</div>
+</div>
+<p>which needs only the solved pressures. With <span class="math notranslate nohighlight">\(P_{down} = 0\)</span> this is
+<span class="math notranslate nohighlight">\((P_{up}-P_{int})/(P_{up}+P_{int})\)</span>, so the layers hand over at
+<span class="math notranslate nohighlight">\(P_{int} = P_{up}/3\)</span>, not at <span class="math notranslate nohighlight">\(P_{up}/2\)</span>.</p>
+<p>Returns NaN if the pressures are not finite; 0.5 if both drops are zero.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="calculations.sensitivity.level3_model_wrapper">
+<span class="sig-prename descclassname"><span class="pre">calculations.sensitivity.</span></span><span class="sig-name descname"><span class="pre">level3_model_wrapper</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">params_dict</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">return_full_record</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/calculations/sensitivity.html#level3_model_wrapper"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#calculations.sensitivity.level3_model_wrapper" title="Link to this definition">¶</a></dt>
+<dd><p>Wrapper for LEVEL 3: a defective oxide on a perfect metal, no surface kinetics (Model 1).</p>
+<p>The oxide’s intact area and its defects (pinholes, cracks, oxide grain boundaries)
+are parallel paths; the metal has its lattice diffusivity.
 Uses reference-point Arrhenius: X(T) = X_ref * exp(-E/R * (1/T - 1/T_ref)).</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>params_dict</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></a>) – Any subset of parameters from DEFAULT_PARAMS_LEVEL5.
+<li><p><strong>params_dict</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></a>) – Any subset of parameters from DEFAULT_PARAMS_LEVEL3.
 Missing parameters are filled from defaults.</p></li>
 <li><p><strong>return_full_record</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a>) – When True, also attach the string diagnostics ‘regime_hierarchy’ and
 ‘dominant_path’. Used by the regime-stratified scan (run_global_lhs_scan).</p></li>
@@ -401,9 +456,9 @@ Missing parameters are filled from defaults.</p></li>
 <dd class="field-even"><p><ul class="simple">
 <li><p>‘flux’: Total permeation flux [mol/m²/s]</p></li>
 <li><p>’permeability’: Apparent permeability J·L_tot/Δ√P [mol/m/s/Pa^0.5]
-(tier 4 — only meaningful with its (T, P_up, P_down))</p></li>
-<li><p>’PRF’: Permeation Reduction Factor [-]</p></li>
-<li><p>’D_eff’, ‘D_modification’, ‘P_interface’</p></li>
+(tier 4 — only meaningful with its (T, P_upstream, P_downstream))</p></li>
+<li><p>’PRF’: Permeation Reduction Factor [-]: bare-metal flux / coated flux</p></li>
+<li><p>’P_interface’</p></li>
 <li><p>’flux_intact’, ‘flux_defect’, ‘flux_bare_metal’</p></li>
 <li><p>’frac_oxide’, ‘frac_metal’, ‘frac_defect’: regime fractions (sum ~1)</p></li>
 <li><p>’regime’: argmax label — ‘oxide’ | ‘metal’ | ‘defect’ | ‘undefined’</p></li>
@@ -416,20 +471,21 @@ Missing parameters are filled from defaults.</p></li>
 </dl>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>‘regime’ holds the argmax label used to build the regime clusters. The older
-hierarchical L3/L4 string (e.g. ‘metal_limited/traps_defect_limited’) moved to
-‘regime_hierarchy’ so that partition_by_regime() can key on ‘regime’ unchanged.</p>
+<p>‘regime’ holds the argmax label used to build the regime clusters. The
+hierarchical Level 3 string from the solver (e.g. ‘oxide_limited/defect_limited’)
+is in ‘regime_hierarchy’, so partition_by_regime() can key on ‘regime’ unchanged.
+Trapping is not modelled: it does not change steady-state flux.</p>
 </div>
 </dd></dl>
 
 <dl class="py function">
-<dt class="sig sig-object py" id="calculations.sensitivity.assign_regime_L5">
-<span class="sig-prename descclassname"><span class="pre">calculations.sensitivity.</span></span><span class="sig-name descname"><span class="pre">assign_regime_L5</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">frac_oxide</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">frac_metal</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">frac_defect</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rule</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'argmax'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">threshold</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.5</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/calculations/sensitivity.html#assign_regime_L5"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#calculations.sensitivity.assign_regime_L5" title="Link to this definition">¶</a></dt>
-<dd><p>Regime label for the LEVEL 5 model (no surface kinetics).</p>
+<dt class="sig sig-object py" id="calculations.sensitivity.assign_regime_L3">
+<span class="sig-prename descclassname"><span class="pre">calculations.sensitivity.</span></span><span class="sig-name descname"><span class="pre">assign_regime_L3</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">frac_oxide</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">frac_metal</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">frac_defect</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rule</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'argmax'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">threshold</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.5</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/calculations/sensitivity.html#assign_regime_L3"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#calculations.sensitivity.assign_regime_L3" title="Link to this definition">¶</a></dt>
+<dd><p>Regime label for the Level 3 model (no surface kinetics).</p>
 <p>Without a surface step there are only two series resistances, so the third
 competitor is the <em>parallel</em> one: flux that bypasses the intact oxide through
 pinholes/cracks/grain-boundary paths. The three fractions come from
-level5_model_wrapper and sum to 1 by construction.</p>
+level3_model_wrapper and sum to 1 by construction.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -451,7 +507,7 @@ or ‘undefined’ if any fraction is NaN/None.</p>
 <div class="admonition seealso">
 <p class="admonition-title">See also</p>
 <dl class="simple">
-<dt><a class="reference internal" href="#calculations.sensitivity.assign_regime" title="calculations.sensitivity.assign_regime"><code class="xref py py-obj docutils literal notranslate"><span class="pre">assign_regime</span></code></a></dt><dd><p>the L5L6 counterpart (surface / oxide / metal).</p>
+<dt><a class="reference internal" href="#calculations.sensitivity.assign_regime" title="calculations.sensitivity.assign_regime"><code class="xref py py-obj docutils literal notranslate"><span class="pre">assign_regime</span></code></a></dt><dd><p>the L3L6 counterpart (surface / oxide / metal).</p>
 </dd>
 </dl>
 </div>
@@ -468,13 +524,13 @@ consistent across the codebase.</p>
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>frac_surface</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>) – Flux-weighted resistance fractions (from
-calculate_full_model_flux_L346_v2 -&gt; ‘flux_weighted_resistances’).
+calculate_mixed_defect_flux_L6 -&gt; ‘flux_weighted_resistances’).
 They should sum to ~1 on a valid solve.</p></li>
 <li><p><strong>frac_oxide</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>) – Flux-weighted resistance fractions (from
-calculate_full_model_flux_L346_v2 -&gt; ‘flux_weighted_resistances’).
+calculate_mixed_defect_flux_L6 -&gt; ‘flux_weighted_resistances’).
 They should sum to ~1 on a valid solve.</p></li>
 <li><p><strong>frac_metal</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>) – Flux-weighted resistance fractions (from
-calculate_full_model_flux_L346_v2 -&gt; ‘flux_weighted_resistances’).
+calculate_mixed_defect_flux_L6 -&gt; ‘flux_weighted_resistances’).
 They should sum to ~1 on a valid solve.</p></li>
 <li><p><strong>rule</strong> (<code class="docutils literal notranslate"><span class="pre">{'argmax',</span> <span class="pre">'threshold'}</span></code>) – <dl>
 <dt>‘argmax’<span class="classifier">regime = whichever fraction is largest (default; always a</span></dt><dd><p>single label, no ‘mixed’ bucket).</p>
@@ -497,23 +553,23 @@ or ‘undefined’ if any fraction is NaN/None (e.g. a failed solve).</p>
 </dd></dl>
 
 <dl class="py function">
-<dt class="sig sig-object py" id="calculations.sensitivity.level5L6_model_wrapper">
-<span class="sig-prename descclassname"><span class="pre">calculations.sensitivity.</span></span><span class="sig-name descname"><span class="pre">level5L6_model_wrapper</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">params_dict</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">return_full_record</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/calculations/sensitivity.html#level5L6_model_wrapper"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#calculations.sensitivity.level5L6_model_wrapper" title="Link to this definition">¶</a></dt>
-<dd><p>Wrapper for LEVEL 5+L6 model: defective oxide + defective metal + surface kinetics.</p>
-<p>Extends Level 5 by adding Langmuir-Hinshelwood surface kinetics at both the
+<dt class="sig sig-object py" id="calculations.sensitivity.level3L6_model_wrapper">
+<span class="sig-prename descclassname"><span class="pre">calculations.sensitivity.</span></span><span class="sig-name descname"><span class="pre">level3L6_model_wrapper</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">params_dict</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">return_full_record</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/calculations/sensitivity.html#level3L6_model_wrapper"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#calculations.sensitivity.level3L6_model_wrapper" title="Link to this definition">¶</a></dt>
+<dd><p>Wrapper for LEVEL 3+L6: defective oxide + perfect metal + surface kinetics (Model 2).</p>
+<p>Extends Level 3 by adding Langmuir-Hinshelwood surface kinetics at both the
 gas-oxide interface (k_diss, K_eq) and the metal surface at pinholes
-(k_diss_metal, K_eq_metal). Calls calculate_full_model_flux_L346_v2.</p>
+(k_diss_metal, K_eq_metal). Calls calculate_mixed_defect_flux_L6.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>params_dict</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></a>) – Any subset of parameters from DEFAULT_PARAMS_LEVEL5L6.</p></li>
+<li><p><strong>params_dict</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></a>) – Any subset of parameters from DEFAULT_PARAMS_LEVEL3L6.</p></li>
 <li><p><strong>return_full_record</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a>) – When True, also attach the string diagnostics ‘system_rate_limiting’ and
 ‘dominant_path’ to the returned dict. Used by the regime-stratified global
 scan (run_global_lhs_scan). Default False returns the scalar metrics only.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><p>All Level 5 outputs plus:</p>
+<dd class="field-even"><p><p>The Level 3 outputs (<code class="docutils literal notranslate"><span class="pre">PRF</span></code> is NaN here) plus:</p>
 <ul class="simple">
 <li><p>’frac_surface’: Flux-weighted surface resistance fraction</p></li>
 <li><p>’frac_oxide’:   Flux-weighted oxide resistance fraction</p></li>
@@ -535,8 +591,152 @@ scan (run_global_lhs_scan). Default False returns the scalar metrics only.</p></
 </dd></dl>
 
 <dl class="py function">
+<dt class="sig sig-object py" id="calculations.sensitivity.two_sided_model_wrapper">
+<span class="sig-prename descclassname"><span class="pre">calculations.sensitivity.</span></span><span class="sig-name descname"><span class="pre">two_sided_model_wrapper</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">params_dict</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">return_full_record</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">model</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">overlap</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'independent'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mixed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/calculations/sensitivity.html#two_sided_model_wrapper"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#calculations.sensitivity.two_sided_model_wrapper" title="Link to this definition">¶</a></dt>
+<dd><p>Wrapper for the TWO-SIDED wall: an oxide (or none) on each face, a gas on each side.</p>
+<p>Defects are combined as independent columns, with no sideways diffusion in the
+metal (<a class="reference internal" href="two_sided.html#calculations.two_sided.solve_columns" title="calculations.two_sided.solve_columns"><code class="xref py py-func docutils literal notranslate"><span class="pre">calculations.two_sided.solve_columns()</span></code></a>, the primary result). With
+<code class="docutils literal notranslate"><span class="pre">mixed=True</span></code> the other limit, infinitely fast sideways diffusion
+(<a class="reference internal" href="two_sided.html#calculations.two_sided.solve_mixed" title="calculations.two_sided.solve_mixed"><code class="xref py py-func docutils literal notranslate"><span class="pre">calculations.two_sided.solve_mixed()</span></code></a>), is solved too. The two are limits,
+not guaranteed bounds (see <a class="reference internal" href="two_sided.html#module-calculations.two_sided" title="calculations.two_sided"><code class="xref py py-mod docutils literal notranslate"><span class="pre">calculations.two_sided</span></code></a>).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>params_dict</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></a>) – Any subset of DEFAULT_PARAMS_TWO_SIDED. The upstream face uses the Level 3L6
+names, the downstream oxide the same names with suffix <code class="docutils literal notranslate"><span class="pre">_dn</span></code>. A key that is
+not a two-sided parameter raises ValueError instead of being silently ignored.</p></li>
+<li><p><strong>return_full_record</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a>) – Also attach the label <code class="docutils literal notranslate"><span class="pre">dominant_column</span></code>.</p></li>
+<li><p><strong>model</strong> (<code class="docutils literal notranslate"><span class="pre">{1,</span> <span class="pre">2}</span></code>) – 1 = Henry oxide, no surface step (L3); 2 = surface kinetics (L3L6).</p></li>
+<li><p><strong>overlap</strong> (<code class="docutils literal notranslate"><span class="pre">{'independent',</span> <span class="pre">'never',</span> <span class="pre">'aligned'}</span></code>) – How the pinholes of the two faces line up (see <code class="docutils literal notranslate"><span class="pre">column_weights</span></code>).</p></li>
+<li><p><strong>mixed</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a>) – Also solve the mixed limit (infinitely fast sideways diffusion): outputs
+<code class="docutils literal notranslate"><span class="pre">flux_mixed</span></code> and <code class="docutils literal notranslate"><span class="pre">spread_ratio</span></code> = flux_mixed / flux.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">flux</span></code>, <code class="docutils literal notranslate"><span class="pre">flux_mixed</span></code>, <code class="docutils literal notranslate"><span class="pre">spread_ratio</span></code>, <code class="docutils literal notranslate"><span class="pre">permeability</span></code> (apparent, over the
+whole wall thickness), <code class="docutils literal notranslate"><span class="pre">permeance</span></code>, <code class="docutils literal notranslate"><span class="pre">PRF</span></code> (flux of the same wall with both
+oxides removed / flux), <code class="docutils literal notranslate"><span class="pre">flux_bare_metal</span></code>, <code class="docutils literal notranslate"><span class="pre">frac_&lt;step&gt;</span></code> for the five series
+steps (degrees of rate control, sum to 1), <code class="docutils literal notranslate"><span class="pre">frac_defect_up</span></code> /
+<code class="docutils literal notranslate"><span class="pre">frac_defect_dn</span></code> (share of the flux through columns with a defect on that
+face), <code class="docutils literal notranslate"><span class="pre">P_interface_up</span></code> / <code class="docutils literal notranslate"><span class="pre">P_interface_dn</span></code> (metal-face pressure equivalents
+of the intact/intact column), <code class="docutils literal notranslate"><span class="pre">regime</span></code> (argmax step).</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="calculations.sensitivity.two_sided_L3_wrapper">
+<span class="sig-prename descclassname"><span class="pre">calculations.sensitivity.</span></span><span class="sig-name descname"><span class="pre">two_sided_L3_wrapper</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">params_dict</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">return_full_record</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/calculations/sensitivity.html#two_sided_L3_wrapper"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#calculations.sensitivity.two_sided_L3_wrapper" title="Link to this definition">¶</a></dt>
+<dd><p><a class="reference internal" href="#calculations.sensitivity.two_sided_model_wrapper" title="calculations.sensitivity.two_sided_model_wrapper"><code class="xref py py-func docutils literal notranslate"><span class="pre">two_sided_model_wrapper()</span></code></a> with <code class="docutils literal notranslate"><span class="pre">model=1</span></code> (picklable, for parallel scans).</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="calculations.sensitivity.two_sided_L3L6_wrapper">
+<span class="sig-prename descclassname"><span class="pre">calculations.sensitivity.</span></span><span class="sig-name descname"><span class="pre">two_sided_L3L6_wrapper</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">params_dict</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">return_full_record</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/calculations/sensitivity.html#two_sided_L3L6_wrapper"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#calculations.sensitivity.two_sided_L3L6_wrapper" title="Link to this definition">¶</a></dt>
+<dd><p><a class="reference internal" href="#calculations.sensitivity.two_sided_model_wrapper" title="calculations.sensitivity.two_sided_model_wrapper"><code class="xref py py-func docutils literal notranslate"><span class="pre">two_sided_model_wrapper()</span></code></a> with <code class="docutils literal notranslate"><span class="pre">model=2</span></code> (picklable, for parallel scans).</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="calculations.sensitivity.LINEAR_SAMPLED_PARAMS">
+<span class="sig-prename descclassname"><span class="pre">calculations.sensitivity.</span></span><span class="sig-name descname"><span class="pre">LINEAR_SAMPLED_PARAMS</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">frozenset({'E_D',</span> <span class="pre">'E_D_ox',</span> <span class="pre">'E_D_ox_dn',</span> <span class="pre">'E_diss',</span> <span class="pre">'E_diss_dn',</span> <span class="pre">'E_diss_metal',</span> <span class="pre">'H_eq',</span> <span class="pre">'H_eq_dn',</span> <span class="pre">'H_eq_metal',</span> <span class="pre">'H_s',</span> <span class="pre">'H_sol_ox',</span> <span class="pre">'H_sol_ox_dn',</span> <span class="pre">'H_sol_ox_henry',</span> <span class="pre">'H_sol_ox_henry_dn',</span> <span class="pre">'temperature'})</span></em><a class="headerlink" href="#calculations.sensitivity.LINEAR_SAMPLED_PARAMS" title="Link to this definition">¶</a></dt>
+<dd><p>Inputs drawn uniformly in LINEAR space. These are the ones that already enter
+the model as an exponent – activation energies and heats of solution inside
+exp(-E/RT), and temperature itself – so equal steps in them are already equal
+multiplicative steps in the rate constants they control.</p>
+<p>Every other input is a positive scale quantity (a pre-exponential, a
+thickness, a pressure, an area fraction, a ratio, a grain size) whose range
+spans one to fourteen decades, and is drawn LOG-uniformly. A uniform draw over
+[1e-5, 0.1] puts 99.9% of the samples above 1e-4, so the bottom three decades
+of the range the config states would never be explored; a log-uniform draw
+gives each decade equal weight, which is what a range written as
+“1e-5 to 0.1” means.</p>
+<p>New inputs default to log-uniform, and a range that starts at or below zero is
+refused rather than silently linearised – add the name here if it really
+belongs on a linear scale.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="calculations.sensitivity.sampling_scales">
+<span class="sig-prename descclassname"><span class="pre">calculations.sensitivity.</span></span><span class="sig-name descname"><span class="pre">sampling_scales</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">param_ranges</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">linear_params</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">LINEAR_SAMPLED_PARAMS</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/calculations/sensitivity.html#sampling_scales"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#calculations.sensitivity.sampling_scales" title="Link to this definition">¶</a></dt>
+<dd><p><code class="docutils literal notranslate"><span class="pre">{name:</span> <span class="pre">'log'</span> <span class="pre">|</span> <span class="pre">'linear'}</span></code> for every parameter in <code class="docutils literal notranslate"><span class="pre">param_ranges</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If a parameter that would be sampled log-uniformly has a lower bound
+    at or below zero.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="calculations.sensitivity.lhs_sample">
+<span class="sig-prename descclassname"><span class="pre">calculations.sensitivity.</span></span><span class="sig-name descname"><span class="pre">lhs_sample</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">param_ranges</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">N</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">42</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">linear_params</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">LINEAR_SAMPLED_PARAMS</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/calculations/sensitivity.html#lhs_sample"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#calculations.sensitivity.lhs_sample" title="Link to this definition">¶</a></dt>
+<dd><p>Latin hypercube over <code class="docutils literal notranslate"><span class="pre">param_ranges</span></code>, log-uniform where appropriate.</p>
+<p>The hypercube is laid out in the space each input is sampled in –
+log10 for scale quantities, linear for energies and temperature (see
+LINEAR_SAMPLED_PARAMS) – and mapped back, so every returned value is in
+physical units and lies within its stated range.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p><ul class="simple">
+<li><p><strong>X</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">ndarray</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">shape</span> <span class="pre">(N</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">D)</span></code>) – Physical parameter values, columns in <code class="docutils literal notranslate"><span class="pre">param_ranges</span></code> order.</p></li>
+<li><p><strong>scales</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></a>) – <code class="docutils literal notranslate"><span class="pre">{name:</span> <span class="pre">'log'</span> <span class="pre">|</span> <span class="pre">'linear'}</span></code>, as from <a class="reference internal" href="#calculations.sensitivity.sampling_scales" title="calculations.sensitivity.sampling_scales"><code class="xref py py-func docutils literal notranslate"><span class="pre">sampling_scales()</span></code></a>.</p></li>
+</ul>
+</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="calculations.sensitivity.SCAN_VERSION">
+<span class="sig-prename descclassname"><span class="pre">calculations.sensitivity.</span></span><span class="sig-name descname"><span class="pre">SCAN_VERSION</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">3</span></em><a class="headerlink" href="#calculations.sensitivity.SCAN_VERSION" title="Link to this definition">¶</a></dt>
+<dd><p>Bumped whenever a change makes saved scans incomparable with new ones, and
+written into the stamp file beside them, so a notebook cache can refuse a scan
+drawn under an older design instead of silently reusing it. Version 2
+(2026-11-26): log-uniform sampling, rate-control regime fractions, fixed
+interface solve. Version 3 (2026-12-26): the metal’s grain boundaries were removed,
+so the scans run the L3 and L3L6 wrappers on a perfect metal and sample two fewer
+inputs (the grain size and boundary width). Unversioned scans are treated as version 1.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="calculations.sensitivity.scan_version">
+<span class="sig-prename descclassname"><span class="pre">calculations.sensitivity.</span></span><span class="sig-name descname"><span class="pre">scan_version</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">directory</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/calculations/sensitivity.html#scan_version"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#calculations.sensitivity.scan_version" title="Link to this definition">¶</a></dt>
+<dd><p>SCAN_VERSION recorded beside the scans in <code class="docutils literal notranslate"><span class="pre">directory</span></code> (1 if none).</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="calculations.sensitivity.PARALLEL_MIN_DRAWS">
+<span class="sig-prename descclassname"><span class="pre">calculations.sensitivity.</span></span><span class="sig-name descname"><span class="pre">PARALLEL_MIN_DRAWS</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">2000</span></em><a class="headerlink" href="#calculations.sensitivity.PARALLEL_MIN_DRAWS" title="Link to this definition">¶</a></dt>
+<dd><p>starting workers costs ~1-2 s each.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Below this many draws a scan runs serially</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="calculations.sensitivity.BLAS_THREAD_VARS">
+<span class="sig-prename descclassname"><span class="pre">calculations.sensitivity.</span></span><span class="sig-name descname"><span class="pre">BLAS_THREAD_VARS</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('OPENBLAS_NUM_THREADS',</span> <span class="pre">'OMP_NUM_THREADS',</span> <span class="pre">'MKL_NUM_THREADS',</span> <span class="pre">'VECLIB_MAXIMUM_THREADS',</span> <span class="pre">'NUMEXPR_NUM_THREADS')</span></em><a class="headerlink" href="#calculations.sensitivity.BLAS_THREAD_VARS" title="Link to this definition">¶</a></dt>
+<dd><p>Thread-count variables of the BLAS/OpenMP libraries numpy and scipy may link. Each worker gets
+one thread: n_jobs workers already fill the CPUs, and a worker whose OpenBLAS also starts a
+thread per core oversubscribes them. Measured on a 6-core/12-thread Mac (Guo’s Model 1
+SA clusters, delta + PAWN, 12 workers, December 2026): 338 s with OpenBLAS left alone, 33 s with one thread each, and the
+unpinned pool was slower than one serial worker.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="calculations.sensitivity.default_n_jobs">
+<span class="sig-prename descclassname"><span class="pre">calculations.sensitivity.</span></span><span class="sig-name descname"><span class="pre">default_n_jobs</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/calculations/sensitivity.html#default_n_jobs"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#calculations.sensitivity.default_n_jobs" title="Link to this definition">¶</a></dt>
+<dd><p>Worker count: $PERMEATION_N_JOBS if set, else every CPU.</p>
+</dd></dl>
+
+<dl class="py function">
 <dt class="sig sig-object py" id="calculations.sensitivity.run_global_lhs_scan">
-<span class="sig-prename descclassname"><span class="pre">calculations.sensitivity.</span></span><span class="sig-name descname"><span class="pre">run_global_lhs_scan</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">param_ranges</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">N</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">42</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wrapper</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_fields</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">label_fields</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fixed_params</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">save_path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">verbose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/calculations/sensitivity.html#run_global_lhs_scan"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#calculations.sensitivity.run_global_lhs_scan" title="Link to this definition">¶</a></dt>
+<span class="sig-prename descclassname"><span class="pre">calculations.sensitivity.</span></span><span class="sig-name descname"><span class="pre">run_global_lhs_scan</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">param_ranges</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">N</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">42</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wrapper</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_fields</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">label_fields</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fixed_params</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">save_path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">verbose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_jobs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/calculations/sensitivity.html#run_global_lhs_scan"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#calculations.sensitivity.run_global_lhs_scan" title="Link to this definition">¶</a></dt>
 <dd><p>Space-filling LHS over all parameters, evaluated once with the full record.</p>
 <p>This single pass feeds BOTH the descriptive partitioning and Route B
 (given-data SA on the true regime clusters) — zero further model evaluations
@@ -544,27 +744,38 @@ are needed for Route B.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>param_ranges</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></a>) – {name: [lo, hi]}; e.g. SUGGESTED_RANGES_LEVEL5L6.</p></li>
+<li><p><strong>param_ranges</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></a>) – {name: [lo, hi]}; e.g. SUGGESTED_RANGES_LEVEL3L6.</p></li>
 <li><p><strong>N</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a>) – LHS sample size. Choose so the rarest regime cluster has &gt;= a few hundred
 points (set by the rarest regime’s frequency).</p></li>
 <li><p><strong>seed</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a>) – Reproducibility seed for latin.sample.</p></li>
-<li><p><strong>wrapper</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">callable</span></code>) – Model wrapper (default level5L6_model_wrapper); called with
+<li><p><strong>wrapper</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">callable</span></code>) – Model wrapper (default level3L6_model_wrapper); called with
 return_full_record=True.</p></li>
 <li><p><strong>save_path</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a> or <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>) – If given, persist the tidy DataFrame (CSV, or parquet by extension).</p></li>
+<li><p><strong>n_jobs</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a> or <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>) – Worker processes for the model evaluations; None means default_n_jobs().
+Scans smaller than PARALLEL_MIN_DRAWS run serially. The result does not
+depend on n_jobs.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p><dl class="simple">
 <dt>df<span class="classifier">tidy DataFrame — one row per LHS draw; columns = sampled parameter</span></dt><dd><p>values (the SA inputs X) + SCAN_OUTPUT_FIELDS + SCAN_LABEL_FIELDS.</p>
 </dd>
+<dt>problem<span class="classifier">SALib problem dict (names/bounds) for reuse downstream, plus</span></dt><dd><p>’scales’ = {name: ‘log’ | ‘linear’}.</p>
+</dd>
 </dl>
-<p>problem : SALib problem dict (names/bounds) for reuse downstream.</p>
 </p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><code class="xref py py-class docutils literal notranslate"><span class="pre">(df</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">problem)</span></code></p>
 </dd>
 </dl>
+<div class="admonition-notes admonition">
+<p class="admonition-title">Notes</p>
+<p>Scale parameters are drawn log-uniformly and energies/temperature uniformly
+(see LINEAR_SAMPLED_PARAMS and lhs_sample). PAWN and delta both condition
+on ranks of X, so the given-data indices need no matching transform; the
+choice of scale matters only for WHERE the samples fall.</p>
+</div>
 </dd></dl>
 
 <dl class="py function">
@@ -576,15 +787,37 @@ reported separately. Warns when a cluster is too small for stable given-data
 indices (δ/PAWN).</p>
 </dd></dl>
 
+<dl class="py data">
+<dt class="sig sig-object py" id="calculations.sensitivity.PARAM_LABELS">
+<span class="sig-prename descclassname"><span class="pre">calculations.sensitivity.</span></span><span class="sig-name descname"><span class="pre">PARAM_LABELS</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{'D_ox_ref':</span> <span class="pre">'Oxide</span> <span class="pre">$D_\\mathrm{ref}$',</span> <span class="pre">'D_ref':</span> <span class="pre">'Metal</span> <span class="pre">$D_\\mathrm{ref}$',</span> <span class="pre">'E_D':</span> <span class="pre">'Metal</span> <span class="pre">$E_D$',</span> <span class="pre">'E_D_ox':</span> <span class="pre">'Oxide</span> <span class="pre">$E_D$',</span> <span class="pre">'E_diss':</span> <span class="pre">'Oxide</span> <span class="pre">$E_\\mathrm{diss}$',</span> <span class="pre">'E_diss_metal':</span> <span class="pre">'Metal</span> <span class="pre">$E_\\mathrm{diss}$',</span> <span class="pre">'H_eq':</span> <span class="pre">'Oxide</span> <span class="pre">$\\Delta</span> <span class="pre">H_\\mathrm{eq}$',</span> <span class="pre">'H_eq_metal':</span> <span class="pre">'Metal</span> <span class="pre">$\\Delta</span> <span class="pre">H_\\mathrm{eq}$',</span> <span class="pre">'H_s':</span> <span class="pre">'Metal</span> <span class="pre">$\\Delta</span> <span class="pre">H_s$',</span> <span class="pre">'H_sol_ox':</span> <span class="pre">'Oxide</span> <span class="pre">$\\Delta</span> <span class="pre">H_\\mathrm{sol}$',</span> <span class="pre">'H_sol_ox_henry':</span> <span class="pre">'Oxide</span> <span class="pre">$\\Delta</span> <span class="pre">H_\\mathrm{sol,H}$',</span> <span class="pre">'K_eq_metal_ref':</span> <span class="pre">'Metal</span> <span class="pre">$K_\\mathrm{eq,ref}$',</span> <span class="pre">'K_eq_ref':</span> <span class="pre">'Oxide</span> <span class="pre">$K_\\mathrm{eq,ref}$',</span> <span class="pre">'K_ox_henry_ref':</span> <span class="pre">'Oxide</span> <span class="pre">$K_\\mathrm{H,ref}$',</span> <span class="pre">'K_ox_ref':</span> <span class="pre">'Oxide</span> <span class="pre">$K_\\mathrm{ref}$',</span> <span class="pre">'K_s_ref':</span> <span class="pre">'Metal</span> <span class="pre">$K_{s,\\mathrm{ref}}$',</span> <span class="pre">'P_upstream':</span> <span class="pre">'Upstream</span> <span class="pre">pressure',</span> <span class="pre">'crack_thickness_factor':</span> <span class="pre">'Crack</span> <span class="pre">width</span> <span class="pre">factor',</span> <span class="pre">'f_crack':</span> <span class="pre">'Crack</span> <span class="pre">fraction',</span> <span class="pre">'f_gb_defect':</span> <span class="pre">'Oxide</span> <span class="pre">GB</span> <span class="pre">fraction',</span> <span class="pre">'f_pinhole':</span> <span class="pre">'Pinhole</span> <span class="pre">fraction',</span> <span class="pre">'gb_diffusivity_factor':</span> <span class="pre">'GB</span> <span class="pre">diffusivity</span> <span class="pre">factor',</span> <span class="pre">'k_diss_metal_ref':</span> <span class="pre">'Metal</span> <span class="pre">$k_\\mathrm{diss,ref}$',</span> <span class="pre">'k_diss_ref':</span> <span class="pre">'Oxide</span> <span class="pre">$k_\\mathrm{diss,ref}$',</span> <span class="pre">'metal_thickness':</span> <span class="pre">'Metal</span> <span class="pre">thickness',</span> <span class="pre">'oxide_thickness':</span> <span class="pre">'Oxide</span> <span class="pre">thickness',</span> <span class="pre">'temperature':</span> <span class="pre">'Temperature'}</span></em><a class="headerlink" href="#calculations.sensitivity.PARAM_LABELS" title="Link to this definition">¶</a></dt>
+<dd><p>Parameter -&gt; its name on a figure. Reference values carry a “ref” subscript (the user’s rule).</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="calculations.sensitivity.PARAM_UNITS">
+<span class="sig-prename descclassname"><span class="pre">calculations.sensitivity.</span></span><span class="sig-name descname"><span class="pre">PARAM_UNITS</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{'D_ox_ref':</span> <span class="pre">'m$^2$</span> <span class="pre">s$^{-1}$',</span> <span class="pre">'D_ref':</span> <span class="pre">'m$^2$</span> <span class="pre">s$^{-1}$',</span> <span class="pre">'E_D':</span> <span class="pre">'J</span> <span class="pre">mol$^{-1}$',</span> <span class="pre">'E_D_ox':</span> <span class="pre">'J</span> <span class="pre">mol$^{-1}$',</span> <span class="pre">'E_diss':</span> <span class="pre">'J</span> <span class="pre">mol$^{-1}$',</span> <span class="pre">'E_diss_metal':</span> <span class="pre">'J</span> <span class="pre">mol$^{-1}$',</span> <span class="pre">'H_eq':</span> <span class="pre">'J</span> <span class="pre">mol$^{-1}$',</span> <span class="pre">'H_eq_metal':</span> <span class="pre">'J</span> <span class="pre">mol$^{-1}$',</span> <span class="pre">'H_s':</span> <span class="pre">'J</span> <span class="pre">mol$^{-1}$',</span> <span class="pre">'H_sol_ox':</span> <span class="pre">'J</span> <span class="pre">mol$^{-1}$',</span> <span class="pre">'H_sol_ox_henry':</span> <span class="pre">'J</span> <span class="pre">mol$^{-1}$',</span> <span class="pre">'P_upstream':</span> <span class="pre">'Pa',</span> <span class="pre">'metal_thickness':</span> <span class="pre">'m',</span> <span class="pre">'oxide_thickness':</span> <span class="pre">'m',</span> <span class="pre">'temperature':</span> <span class="pre">'K'}</span></em><a class="headerlink" href="#calculations.sensitivity.PARAM_UNITS" title="Link to this definition">¶</a></dt>
+<dd><p>Units only where the model’s definition makes them certain; the others are in study_config.py’s units.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="calculations.sensitivity.param_label">
+<span class="sig-prename descclassname"><span class="pre">calculations.sensitivity.</span></span><span class="sig-name descname"><span class="pre">param_label</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">p</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">unit</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/calculations/sensitivity.html#param_label"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#calculations.sensitivity.param_label" title="Link to this definition">¶</a></dt>
+<dd><p>A parameter’s name on a figure, with its unit in parentheses when asked and known.</p>
+</dd></dl>
+
 <dl class="py function">
 <dt class="sig sig-object py" id="calculations.sensitivity.plot_regime_exploration">
-<span class="sig-prename descclassname"><span class="pre">calculations.sensitivity.</span></span><span class="sig-name descname"><span class="pre">plot_regime_exploration</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">partition</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_metrics</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">('flux',</span> <span class="pre">'permeability',</span> <span class="pre">'theta')</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scan_df</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cross_col</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">show</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/calculations/sensitivity.html#plot_regime_exploration"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#calculations.sensitivity.plot_regime_exploration" title="Link to this definition">¶</a></dt>
-<dd><p>Per-regime descriptive view: cluster sizes + output distributions by regime,
-and (if scan_df given) a cross-tab of the argmax regime against the solver’s
-own categorical verdict.</p>
+<span class="sig-prename descclassname"><span class="pre">calculations.sensitivity.</span></span><span class="sig-name descname"><span class="pre">plot_regime_exploration</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">partition</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_metrics</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">('flux',</span> <span class="pre">'permeability',</span> <span class="pre">'theta')</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scan_df</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cross_col</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">show</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">temperature</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/calculations/sensitivity.html#plot_regime_exploration"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#calculations.sensitivity.plot_regime_exploration" title="Link to this definition">¶</a></dt>
+<dd><p>Per-regime descriptive view: one box plot per output metric, a box per regime cluster
+(the sample counts go in the captions, not in a figure of their own), and (if scan_df
+given) a printed cross-tab of the argmax regime against the solver’s own categorical
+verdict.</p>
+<p>Returns a list of calculations.plotting.output.Panel, one per metric, named after the metric.
+temperature : the pinned scan temperature for the captions; read from the clusters’
+‘temperature’ column when not given.</p>
 <dl class="simple">
 <dt>cross_col<span class="classifier">str, optional</span></dt><dd><p>Column holding that verdict. Defaults to whichever of
-‘system_rate_limiting’ (L5L6) / ‘regime_hierarchy’ (L5) is present.</p>
+‘system_rate_limiting’ (L3L6) / ‘regime_hierarchy’ (L3) is present.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -603,8 +836,11 @@ estimator noise rather than of sensitivity.</p>
 per regime against the thousands the real scan needs – roughly 15% – and it is
 correct for whatever study, material, temperature and preset are active.</p>
 <dl class="simple">
-<dt>safety<span class="classifier">the probe yield is a binomial estimate. At the hardest preset observed</span></dt><dd><p>(surface, p ~ 0.23) a 250-draw probe has se ~ 0.027, about 12% relative, so
-without a margin the cluster lands short about half the time.</p>
+<dt>safety<span class="classifier">the probe yield is a binomial estimate. At the hardest presets measured</span></dt><dd><p>for Guo’s study on 2026-12-26 (the L3 metal preset at 773 K, p ~ 0.125, and the
+two-sided metal preset at 873 K, p ~ 0.076, both yields over the full sized scan;
+the 250-draw probes themselves read 0.14 and 0.056) a 250-draw probe has
+se ~ 0.021 and ~ 0.017, 17% and 22% relative, so without a margin the cluster
+lands short about half the time.</p>
 </dd>
 <dt>n_max<span class="classifier">refuse to size a run larger than this, and say why. A preset that</span></dt><dd><p>targets an unreachable regime otherwise asks for a silently impossible scan.</p>
 </dd>
@@ -622,9 +858,9 @@ the in-regime rows (argmax label). Feeds Route B (given-data).</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>presets</strong> (<code class="docutils literal notranslate"><span class="pre">{regime:</span> <span class="pre">{param:</span> <span class="pre">[lo,</span> <span class="pre">hi]}}</span></code>, <em>optional</em>) – Targeted ranges per regime. Defaults to REGIME_PRESETS (L5L6); pass
-REGIME_PRESETS_L5 together with regimes=REGIME_LABELS_L5 and
-wrapper=level5_model_wrapper to run the no-surface model instead.</p></li>
+<li><p><strong>presets</strong> (<code class="docutils literal notranslate"><span class="pre">{regime:</span> <span class="pre">{param:</span> <span class="pre">[lo,</span> <span class="pre">hi]}}</span></code>, <em>optional</em>) – Targeted ranges per regime. Defaults to REGIME_PRESETS (L3L6); pass
+REGIME_PRESETS_L3 together with regimes=REGIME_LABELS_L3 and
+wrapper=level3_model_wrapper to run the no-surface model instead.</p></li>
 <li><p><strong>**scan_kw</strong> – Forwarded to run_global_lhs_scan — e.g. output_fields / label_fields,
 which differ between the two model levels.</p></li>
 </ul>
@@ -652,18 +888,39 @@ instead of re-running the (expensive) scans.</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="calculations.sensitivity.givendata_sensitivity_by_regime">
-<span class="sig-prename descclassname"><span class="pre">calculations.sensitivity.</span></span><span class="sig-name descname"><span class="pre">givendata_sensitivity_by_regime</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">clusters</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">param_names</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_metrics</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">REGIME_SA_METRICS</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">methods</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">('pawn',</span> <span class="pre">'delta')</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pawn_S</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">delta_resamples</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">100</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">42</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">log_metrics</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">LOG_METRICS_DEFAULT</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_dummy</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">3</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">verbose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/calculations/sensitivity.html#givendata_sensitivity_by_regime"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#calculations.sensitivity.givendata_sensitivity_by_regime" title="Link to this definition">¶</a></dt>
+<span class="sig-prename descclassname"><span class="pre">calculations.sensitivity.</span></span><span class="sig-name descname"><span class="pre">givendata_sensitivity_by_regime</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">clusters</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">param_names</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_metrics</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">REGIME_SA_METRICS</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">methods</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">('pawn',</span> <span class="pre">'delta')</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pawn_S</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">delta_resamples</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">100</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">42</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">log_metrics</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">LOG_METRICS_DEFAULT</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_dummy</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">20</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">verbose</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_jobs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">logit_metrics</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">LOGIT_METRICS_DEFAULT</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/calculations/sensitivity.html#givendata_sensitivity_by_regime"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#calculations.sensitivity.givendata_sensitivity_by_regime" title="Link to this definition">¶</a></dt>
 <dd><p>Route B (primary): for each (regime, metric), run PAWN and Borgonovo-delta on the
 TRUE in-regime cluster — valid on arbitrary scattered points, zero new model evals.</p>
 <dl class="simple">
 <dt>n_dummy<span class="classifier">int</span></dt><dd><p>Number of DUMMY inputs (uniform random columns the model never saw) appended
-to X purely to measure the estimator’s noise floor. delta is biased positive
-for an irrelevant input, and that bias does NOT shrink with n — measured flat
-at ~0.09 from n=400 to n=1500 — so without this an entire table of noise reads
-as a ranking. Each entry gains ‘floor’ = max dummy delta; treat any parameter
-not clearly above it as unresolved. Set 0 to disable.</p>
+to X purely to measure each estimator’s noise floor. delta is biased positive
+for an irrelevant input, and that bias barely shrinks with n (~0.08 at
+n=1500, ~0.07 at n=6000), so without this an entire table of noise reads as
+a ranking. PAWN’s floor does shrink, roughly as 1/sqrt(n). Each entry gains
+‘floor’ (max dummy delta) and ‘floor_pawn’ (max dummy PAWN median); treat a
+parameter not clearly above both as unresolved. The floor is a maximum over
+the dummies, so it rises with n_dummy: compare floors only between runs
+that used the same n_dummy. Default 20. Set 0 to disable.</p>
+</dd>
+<dt>log_metrics, logit_metrics<span class="classifier">sequences of metric names</span></dt><dd><p>Analysed as log10(Y) and log10(Y / (1 - Y)) respectively; any other metric
+is analysed as it is. A metric spanning decades must be transformed: δ
+integrates a KDE of Y on a 100-point grid, and a density spike narrower
+than one grid step makes the integral, and δ, far exceed 1. An entry
+whose δ still leaves [0, 1] gets NaN indices and a warning.</p>
 </dd>
 </dl>
+<div class="admonition-notes admonition">
+<p class="admonition-title">Notes</p>
+<p>These indices are REGIONAL. Each cluster is the set of draws, from one
+regime’s preset ranges, that the model put in that regime, so an index
+answers “within this regime, under this preset, how much does the output
+depend on this input?” It is conditional on the preset ranges (a pinned or
+narrowed input has little room to matter) and on a selection made on the
+model’s output, which also makes the inputs within a cluster statistically
+dependent, whereas the LHS drew them independently. Pass the full preset
+scans (<code class="docutils literal notranslate"><span class="pre">scans</span></code> from run_targeted_regime_scans) to the same function to get
+the preset-wide indices without that selection, for comparison.</p>
+</div>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
 <dd class="field-odd"><p>Nested as <code class="docutils literal notranslate"><span class="pre">{regime:</span> <span class="pre">{metric:</span> <span class="pre">{'n':</span> <span class="pre">int,</span> <span class="pre">'floor':</span> <span class="pre">float,</span> <span class="pre">'pawn':</span> <span class="pre">Si_pawn,</span>
@@ -684,8 +941,14 @@ if the cluster is too small or degenerate.</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="calculations.sensitivity.plot_givendata_results">
-<span class="sig-prename descclassname"><span class="pre">calculations.sensitivity.</span></span><span class="sig-name descname"><span class="pre">plot_givendata_results</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">results</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">regime</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_metric</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">param_names</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">top_n</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">15</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">show</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/calculations/sensitivity.html#plot_givendata_results"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#calculations.sensitivity.plot_givendata_results" title="Link to this definition">¶</a></dt>
-<dd><p>Bar plots of PAWN median and Borgonovo-delta (with conf) for one regime+metric.</p>
+<span class="sig-prename descclassname"><span class="pre">calculations.sensitivity.</span></span><span class="sig-name descname"><span class="pre">plot_givendata_results</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">results</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">regime</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_metric</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">param_names</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">top_n</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">15</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">show</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">temperature</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/calculations/sensitivity.html#plot_givendata_results"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#calculations.sensitivity.plot_givendata_results" title="Link to this definition">¶</a></dt>
+<dd><p>Bars of Borgonovo delta (with its 95 % confidence interval) and of the PAWN median for one
+regime and metric, the top_n parameters by delta, each value written at its bar’s end.</p>
+<p>Returns a list of calculations.plotting.output.Panel: ‘delta’ and ‘pawn’ (whichever were computed);
+an empty list for a skipped regime. temperature: the scan temperature, for the captions.</p>
+<p>An undefined index (NaN: not computed, or a delta outside [0, 1], which
+givendata_sensitivity_by_regime blanks) is not a zero: it is left out of the ranking and the
+bars, and the caption says how many were. A panel with no defined value is not drawn.</p>
 </dd></dl>
 
 <dl class="py function">
@@ -706,18 +969,19 @@ values, so the same parameters appear either way; only the row ordering
 
 <dl class="py function">
 <dt class="sig sig-object py" id="calculations.sensitivity.plot_regime_comparison_heatmap">
-<span class="sig-prename descclassname"><span class="pre">calculations.sensitivity.</span></span><span class="sig-name descname"><span class="pre">plot_regime_comparison_heatmap</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">givendata_results</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_metric</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">param_names</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">index</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'delta'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">top_union</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">12</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">normalize</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'column'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">show_raw</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">show</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/calculations/sensitivity.html#plot_regime_comparison_heatmap"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#calculations.sensitivity.plot_regime_comparison_heatmap" title="Link to this definition">¶</a></dt>
-<dd><p>Heatmap of a Route-B index across regimes (rows=params, cols=regimes).</p>
+<span class="sig-prename descclassname"><span class="pre">calculations.sensitivity.</span></span><span class="sig-name descname"><span class="pre">plot_regime_comparison_heatmap</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">givendata_results</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">output_metric</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">param_names</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">index</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'delta'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">top_union</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">12</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">normalize</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'column'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">show_raw</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">show</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">temperature</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/calculations/sensitivity.html#plot_regime_comparison_heatmap"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#calculations.sensitivity.plot_regime_comparison_heatmap" title="Link to this definition">¶</a></dt>
+<dd><p>Heatmap of a Route-B index across regimes (rows = parameters, columns = regimes), shaded white
+to blue.</p>
 <dl class="simple">
-<dt>normalize<span class="classifier">‘column’ (default) colours each cell by its column-normalized</span></dt><dd><p>value, so every regime spans a full 0-&gt;1 scale and within-regime contrast
-is visible. Without this, the dominant parameter (usually <code class="docutils literal notranslate"><span class="pre">temperature</span></code>)
-saturates the single global colour scale and everything else reads white.
-Pass None for the raw, un-normalized heatmap.</p>
+<dt>normalize<span class="classifier">‘column’ (default) shades each cell, and writes it as the large number, by its</span></dt><dd><p>column-normalized value, so every regime spans a full 0-&gt;1 scale and within-regime contrast
+is visible. Without this, the dominant parameter (usually <code class="docutils literal notranslate"><span class="pre">temperature</span></code>) saturates the
+single global scale and everything else reads white. Pass None for the raw values.</p>
 </dd>
-<dt>show_raw<span class="classifier">when normalizing, also print the raw value in a small box in each</span></dt><dd><p>cell’s upper-right corner, so absolute magnitude is not lost. The large
-centred number is the normalized value.</p>
+<dt>show_raw<span class="classifier">when normalizing, also write the raw value small in each cell’s upper-right corner,</span></dt><dd><p>so absolute magnitude is not lost.</p>
 </dd>
 </dl>
+<p>Returns a list with one calculations.plotting.output.Panel, named after the metric; an empty list
+when there is nothing to draw. temperature: the scan temperature, for the caption.</p>
 </dd></dl>
 
 <dl class="py function">
@@ -728,7 +992,7 @@ centred number is the normalized value.</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="calculations.sensitivity.parallel_coordinates_samples">
-<span class="sig-prename descclassname"><span class="pre">calculations.sensitivity.</span></span><span class="sig-name descname"><span class="pre">parallel_coordinates_samples</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">df</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dimensions</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">color_by</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'regime'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">log_dims</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">title</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">save_html</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">width</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">height</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">520</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">labelangle</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">30</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/calculations/sensitivity.html#parallel_coordinates_samples"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#calculations.sensitivity.parallel_coordinates_samples" title="Link to this definition">¶</a></dt>
+<span class="sig-prename descclassname"><span class="pre">calculations.sensitivity.</span></span><span class="sig-name descname"><span class="pre">parallel_coordinates_samples</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">df</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dimensions</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">color_by</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'regime'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">log_dims</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">title</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">save_html</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">width</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">height</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">680</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">labelangle</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">30</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/calculations/sensitivity.html#parallel_coordinates_samples"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#calculations.sensitivity.parallel_coordinates_samples" title="Link to this definition">¶</a></dt>
 <dd><p>Per-sample parallel-coordinates plot (covers views A/B/D).</p>
 <dl class="simple">
 <dt>dimensions<span class="classifier">list of column names → one axis each (heavy-tailed ones listed in</span></dt><dd><p><code class="docutils literal notranslate"><span class="pre">log_dims</span></code> are shown as log10).</p>
@@ -738,7 +1002,8 @@ centred number is the normalized value.</p>
 </dl>
 <p>save_html  : optional path to write a standalone interactive HTML.</p>
 <dl class="simple">
-<dt>width<span class="classifier">figure width in px; default scales with the number of axes so the</span></dt><dd><p>axis titles don’t overlap. height/labelangle tune layout.</p>
+<dt>width<span class="classifier">figure width in px; default scales with the number of axes so the</span></dt><dd><p>axis titles don’t overlap. height/labelangle tune layout. Fonts and colours
+are the house style’s (calculations.plotting.style.plotly_template).</p>
 </dd>
 </dl>
 </dd></dl>
@@ -756,11 +1021,12 @@ go.Parcoords has no per-line legend/hover. Line colour = mean importance.
 
 <dl class="py function">
 <dt class="sig sig-object py" id="calculations.sensitivity.plot_regime_geometry">
-<span class="sig-prename descclassname"><span class="pre">calculations.sensitivity.</span></span><span class="sig-name descname"><span class="pre">plot_regime_geometry</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">clusters</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">axes</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">log_x</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">log_y</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">figsize</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">(9,</span> <span class="pre">6.5)</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">save_path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">title</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/calculations/sensitivity.html#plot_regime_geometry"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#calculations.sensitivity.plot_regime_geometry" title="Link to this definition">¶</a></dt>
+<span class="sig-prename descclassname"><span class="pre">calculations.sensitivity.</span></span><span class="sig-name descname"><span class="pre">plot_regime_geometry</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">clusters</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">axes</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">log_x</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">log_y</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">drivers_of</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">temperature</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">show</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/calculations/sensitivity.html#plot_regime_geometry"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#calculations.sensitivity.plot_regime_geometry" title="Link to this definition">¶</a></dt>
 <dd><p>Project the Phase 1 regime clusters onto two parameters.</p>
-<p>Each regime’s points are scattered in its own colour and outlined with the
-10-90 percentile band of the two plotted parameters, so cluster overlap (and
-the curvature of the true regime boundary) is visible.</p>
+<p>Every regime’s points are scattered in its colour (rasterized: there are thousands) and
+outlined by a dashed box spanning the 10th to 90th percentile of the two plotted
+parameters, so cluster overlap (and the curvature of the true regime boundary) shows. The
+label next to each cluster (or a key below the plot) names each regime with its sample count.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -768,16 +1034,17 @@ the curvature of the true regime boundary) is visible.</p>
 <li><p><strong>axes</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">(str</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">str)</span></code>) – Two parameter names to project on.</p></li>
 <li><p><strong>log_x</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a>) – Log-scale the corresponding axis.</p></li>
 <li><p><strong>log_y</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">bool</span></code></a>) – Log-scale the corresponding axis.</p></li>
-<li><p><strong>figsize</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">usual</span> <span class="pre">matplotlib</span> <span class="pre">knobs.</span></code>)</p></li>
-<li><p><strong>save_path</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">usual</span> <span class="pre">matplotlib</span> <span class="pre">knobs.</span></code>)</p></li>
-<li><p><strong>title</strong> (<code class="xref py py-class docutils literal notranslate"><span class="pre">usual</span> <span class="pre">matplotlib</span> <span class="pre">knobs.</span></code>)</p></li>
+<li><p><strong>drivers_of</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>, <em>optional</em>) – The regime whose top-two delta drivers <code class="docutils literal notranslate"><span class="pre">axes</span></code> are, for the caption.</p></li>
+<li><p><strong>temperature</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>, <em>optional</em>) – The scan temperature, for the caption; read from the clusters when pinned.</p></li>
+<li><p><strong>calculations.plotting.output.Panel</strong> (<em>Returns a list with one</em>)</p></li>
+<li><p><strong>'clusters'.</strong> (<em>named</em>)</p></li>
 </ul>
 </dd>
 </dl>
 <div class="admonition-examples admonition">
 <p class="admonition-title">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">plot_regime_geometry</span><span class="p">(</span><span class="n">clusters</span><span class="p">,</span> <span class="n">axes</span><span class="o">=</span><span class="p">(</span><span class="s1">&#39;k_diss_ref&#39;</span><span class="p">,</span> <span class="s1">&#39;P_upstream&#39;</span><span class="p">),</span> <span class="n">log_x</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">plot_regime_geometry</span><span class="p">(</span><span class="n">clusters</span><span class="p">,</span> <span class="n">axes</span><span class="o">=</span><span class="n">regime_topk</span><span class="p">(</span><span class="s1">&#39;metal&#39;</span><span class="p">)[:</span><span class="mi">2</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">plot_regime_geometry</span><span class="p">(</span><span class="n">clusters</span><span class="p">,</span> <span class="n">axes</span><span class="o">=</span><span class="n">regime_topk</span><span class="p">(</span><span class="s1">&#39;metal&#39;</span><span class="p">)[:</span><span class="mi">2</span><span class="p">],</span> <span class="n">drivers_of</span><span class="o">=</span><span class="s1">&#39;metal&#39;</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -790,23 +1057,23 @@ the curvature of the true regime boundary) is visible.</p>
       <footer>
         
         <div class="related-pages">
-          <a class="next-page" href="figures.html">
+          <a class="next-page" href="plotting.html">
               <div class="page-info">
                 <div class="context">
                   <span>Next</span>
                 </div>
-                <div class="title"><code class="docutils literal notranslate"><span class="pre">figures</span></code> — where a notebook’s figures go</div>
+                <div class="title"><code class="docutils literal notranslate"><span class="pre">plotting</span></code> — the one plotting style</div>
               </div>
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
             </a>
-          <a class="prev-page" href="classify_regime.html">
+          <a class="prev-page" href="wall_labels.html">
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
               <div class="page-info">
                 <div class="context">
                   <span>Previous</span>
                 </div>
                 
-                <div class="title"><code class="docutils literal notranslate"><span class="pre">classify_regime</span></code> — hierarchical regime classification</div>
+                <div class="title"><code class="docutils literal notranslate"><span class="pre">wall_labels</span></code> — dominant path and limiting step</div>
                 
               </div>
             </a>
@@ -845,12 +1112,27 @@ the curvature of the true regime boundary) is visible.</p>
 <li><a class="reference internal" href="#calculations.sensitivity.OPERATING_RANGE_OF"><code class="docutils literal notranslate"><span class="pre">OPERATING_RANGE_OF</span></code></a></li>
 <li><a class="reference internal" href="#calculations.sensitivity.preset_range_divergence"><code class="docutils literal notranslate"><span class="pre">preset_range_divergence()</span></code></a></li>
 <li><a class="reference internal" href="#calculations.sensitivity.check_against_config"><code class="docutils literal notranslate"><span class="pre">check_against_config()</span></code></a></li>
-<li><a class="reference internal" href="#calculations.sensitivity.level5_model_wrapper"><code class="docutils literal notranslate"><span class="pre">level5_model_wrapper()</span></code></a></li>
-<li><a class="reference internal" href="#calculations.sensitivity.assign_regime_L5"><code class="docutils literal notranslate"><span class="pre">assign_regime_L5()</span></code></a></li>
+<li><a class="reference internal" href="#calculations.sensitivity.series_rate_control_L3"><code class="docutils literal notranslate"><span class="pre">series_rate_control_L3()</span></code></a></li>
+<li><a class="reference internal" href="#calculations.sensitivity.level3_model_wrapper"><code class="docutils literal notranslate"><span class="pre">level3_model_wrapper()</span></code></a></li>
+<li><a class="reference internal" href="#calculations.sensitivity.assign_regime_L3"><code class="docutils literal notranslate"><span class="pre">assign_regime_L3()</span></code></a></li>
 <li><a class="reference internal" href="#calculations.sensitivity.assign_regime"><code class="docutils literal notranslate"><span class="pre">assign_regime()</span></code></a></li>
-<li><a class="reference internal" href="#calculations.sensitivity.level5L6_model_wrapper"><code class="docutils literal notranslate"><span class="pre">level5L6_model_wrapper()</span></code></a></li>
+<li><a class="reference internal" href="#calculations.sensitivity.level3L6_model_wrapper"><code class="docutils literal notranslate"><span class="pre">level3L6_model_wrapper()</span></code></a></li>
+<li><a class="reference internal" href="#calculations.sensitivity.two_sided_model_wrapper"><code class="docutils literal notranslate"><span class="pre">two_sided_model_wrapper()</span></code></a></li>
+<li><a class="reference internal" href="#calculations.sensitivity.two_sided_L3_wrapper"><code class="docutils literal notranslate"><span class="pre">two_sided_L3_wrapper()</span></code></a></li>
+<li><a class="reference internal" href="#calculations.sensitivity.two_sided_L3L6_wrapper"><code class="docutils literal notranslate"><span class="pre">two_sided_L3L6_wrapper()</span></code></a></li>
+<li><a class="reference internal" href="#calculations.sensitivity.LINEAR_SAMPLED_PARAMS"><code class="docutils literal notranslate"><span class="pre">LINEAR_SAMPLED_PARAMS</span></code></a></li>
+<li><a class="reference internal" href="#calculations.sensitivity.sampling_scales"><code class="docutils literal notranslate"><span class="pre">sampling_scales()</span></code></a></li>
+<li><a class="reference internal" href="#calculations.sensitivity.lhs_sample"><code class="docutils literal notranslate"><span class="pre">lhs_sample()</span></code></a></li>
+<li><a class="reference internal" href="#calculations.sensitivity.SCAN_VERSION"><code class="docutils literal notranslate"><span class="pre">SCAN_VERSION</span></code></a></li>
+<li><a class="reference internal" href="#calculations.sensitivity.scan_version"><code class="docutils literal notranslate"><span class="pre">scan_version()</span></code></a></li>
+<li><a class="reference internal" href="#calculations.sensitivity.PARALLEL_MIN_DRAWS"><code class="docutils literal notranslate"><span class="pre">PARALLEL_MIN_DRAWS</span></code></a></li>
+<li><a class="reference internal" href="#calculations.sensitivity.BLAS_THREAD_VARS"><code class="docutils literal notranslate"><span class="pre">BLAS_THREAD_VARS</span></code></a></li>
+<li><a class="reference internal" href="#calculations.sensitivity.default_n_jobs"><code class="docutils literal notranslate"><span class="pre">default_n_jobs()</span></code></a></li>
 <li><a class="reference internal" href="#calculations.sensitivity.run_global_lhs_scan"><code class="docutils literal notranslate"><span class="pre">run_global_lhs_scan()</span></code></a></li>
 <li><a class="reference internal" href="#calculations.sensitivity.partition_by_regime"><code class="docutils literal notranslate"><span class="pre">partition_by_regime()</span></code></a></li>
+<li><a class="reference internal" href="#calculations.sensitivity.PARAM_LABELS"><code class="docutils literal notranslate"><span class="pre">PARAM_LABELS</span></code></a></li>
+<li><a class="reference internal" href="#calculations.sensitivity.PARAM_UNITS"><code class="docutils literal notranslate"><span class="pre">PARAM_UNITS</span></code></a></li>
+<li><a class="reference internal" href="#calculations.sensitivity.param_label"><code class="docutils literal notranslate"><span class="pre">param_label()</span></code></a></li>
 <li><a class="reference internal" href="#calculations.sensitivity.plot_regime_exploration"><code class="docutils literal notranslate"><span class="pre">plot_regime_exploration()</span></code></a></li>
 <li><a class="reference internal" href="#calculations.sensitivity.size_draws_for_target"><code class="docutils literal notranslate"><span class="pre">size_draws_for_target()</span></code></a></li>
 <li><a class="reference internal" href="#calculations.sensitivity.run_targeted_regime_scans"><code class="docutils literal notranslate"><span class="pre">run_targeted_regime_scans()</span></code></a></li>
@@ -875,9 +1157,11 @@ the curvature of the true regime boundary) is visible.</p>
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=fc837d61"></script>
+</div><script src="../_static/documentation_options.js?v=51b770b3"></script>
     <script src="../_static/doctools.js?v=9a2dae69"></script>
     <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     </body>
 </html>

@@ -5,7 +5,7 @@
     <meta name="color-scheme" content="light dark"><link rel="index" title="Index" href="../../genindex.html"><link rel="search" title="Search" href="../../search.html">
 
     <!-- Generated with Sphinx 7.4.7 and Furo 2025.12.19 -->
-        <title>calculations.permeation_calc - Hierarchical Hydrogen Permeation Model 1.1.0</title>
+        <title>calculations.permeation_calc - Hierarchical Hydrogen Permeation Model 2.0.0</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/furo-extensions.css?v=8dab3a3b" />
@@ -160,7 +160,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../index.html"><div class="brand">Hierarchical Hydrogen Permeation Model 1.1.0</div></a>
+      <a href="../../index.html"><div class="brand">Hierarchical Hydrogen Permeation Model 2.0.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -181,7 +181,7 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="../../index.html">
   
-  <span class="sidebar-brand-text">Hierarchical Hydrogen Permeation Model 1.1.0</span>
+  <span class="sidebar-brand-text">Hierarchical Hydrogen Permeation Model 2.0.0</span>
   
 </a><form class="sidebar-search-container" method="get" action="../../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -196,26 +196,38 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">How-to</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../../how-to/switch-study.html">How to switch material study</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../how-to/switch-study.html">How to choose a study, or add one</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../how-to/sensitivity-analysis.html">How to run a regime-stratified sensitivity analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../how-to/parameter-sweeps.html">How to read the parameter sweeps</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../CONTAINER.html">Hydrogen Permeation Model — Offline Analysis Environment</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Part II — Theory</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../../theory/two-models.html">Two models, not six levels</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../theory/two-models.html">Two models of four levels each</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../theory/foundations.html">Foundations: chemical potential and the driving force</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../theory/equilibrium-models.html">Equilibrium models: Sieverts, Henry and Langmuir</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../STEADY_STATE.html">Steady State, Transients, and the Accumulation Model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../STEADY_STATE.html">Steady State, Transients, and Why Trapping Is Not in the Model</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../theory/equations.html">Equation catalogue</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../surface_subsurface/THEORY.html">0. What this note is for</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../surface_subsurface/THEORY.html#notation-and-counting">1. Notation and counting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../surface_subsurface/THEORY.html#the-four-surface-steps">2. The four surface steps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../surface_subsurface/THEORY.html#equilibrium-the-four-steps-separate-exactly">3. Equilibrium: the four steps separate exactly</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../surface_subsurface/THEORY.html#steady-state-with-permeation-when-the-separation-holds">4. Steady state with permeation: when the separation holds</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../surface_subsurface/THEORY.html#one-equation-for-all-three-descriptions">5. One equation for all three descriptions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../surface_subsurface/THEORY.html#what-the-continuum-model-does-today">6. What the continuum model does today</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../surface_subsurface/THEORY.html#adding-a-kinetic-absorption-step">7. Adding a kinetic absorption step</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../surface_subsurface/THEORY.html#conditions-for-the-transfer-to-be-valid">8. Conditions for the transfer to be valid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../surface_subsurface/THEORY.html#validating-the-assumptions">9. Validating the assumptions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../surface_subsurface/THEORY.html#a-separate-module-that-calls-the-existing-code">10. A separate module that calls the existing code</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../surface_subsurface/THEORY.html#appendix-a-checks-already-run">Appendix A. Checks already run</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Part III — The levels</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../theory/level1-metal.html">Level 1 — the perfect metal</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../theory/level2-oxide.html">Level 2 — the oxide layer</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../theory/level3-defective-oxide.html">Level 3 — the defective oxide</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../theory/level4-microstructure.html">Level 4 — metal microstructure</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../theory/level5-full-system.html">Level 5 — the full system</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../theory/level6-surface-kinetics.html">Level 6 — surface kinetics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../theory/two-sided-wall.html">The two-sided wall</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Cross-cutting</span></p>
 <ul>
@@ -237,6 +249,7 @@
 <p class="caption" role="heading"><span class="caption-text">Part V — Practical</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../practical.html">Practical</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../figures-and-style.html">Figures and style</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../appendices.html">Appendices</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Reference</span></p>
@@ -250,21 +263,20 @@
 <li class="toctree-l2"><a class="reference internal" href="../../api/oxide_permeation.html"><code class="docutils literal notranslate"><span class="pre">oxide_permeation</span></code> — Levels 2-3: molecular transport through the oxide</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../api/interface_solver.html"><code class="docutils literal notranslate"><span class="pre">interface_solver</span></code> — the oxide/metal interface pressure solve</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../api/parallel_oxide_defect_paths.html"><code class="docutils literal notranslate"><span class="pre">parallel_oxide_defect_paths</span></code> — Level 3: defective oxide, parallel paths</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../api/defective_metal.html"><code class="docutils literal notranslate"><span class="pre">defective_metal</span></code> — Level 4: grain boundaries and trapping</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../api/surface_kinetics.html"><code class="docutils literal notranslate"><span class="pre">surface_kinetics</span></code> — Level 6: dissociation kinetics and Langmuir coverage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/two_sided.html"><code class="docutils literal notranslate"><span class="pre">two_sided</span></code> — an oxide on each face, a gas on each side</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../api/classify_regime.html"><code class="docutils literal notranslate"><span class="pre">classify_regime</span></code> — hierarchical regime classification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/wall_labels.html"><code class="docutils literal notranslate"><span class="pre">wall_labels</span></code> — dominant path and limiting step</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../api/sensitivity.html"><code class="docutils literal notranslate"><span class="pre">sensitivity</span></code> — regime-stratified sensitivity analysis</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../api/figures.html"><code class="docutils literal notranslate"><span class="pre">figures</span></code> — where a notebook’s figures go</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/plotting.html"><code class="docutils literal notranslate"><span class="pre">plotting</span></code> — the one plotting style</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/two_sided_figures.html"><code class="docutils literal notranslate"><span class="pre">two_sided_figures</span></code> — the figures of the two-sided wall</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/report_figures.html"><code class="docutils literal notranslate"><span class="pre">report_figures</span></code> — the report’s figure types</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../api/config.html"><code class="docutils literal notranslate"><span class="pre">config</span></code> — study selection</a></li>
 </ul>
 </li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Validation and release</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../../TRAPPING_VALIDATION.html">Validating the Trapping Block Against TDS</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../TRAPPING_VALIDATION.html#appendix-a-symbols">Appendix A — Symbols</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../TRAPPING_VALIDATION.html#appendix-b-equation-reference">Appendix B — Equation reference</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../TRAPPING_VALIDATION.html#appendix-c-where-each-quantity-lives">Appendix C — Where each quantity lives</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../PACKAGING_1.0.0.html">Packaging decisions — <code class="docutils literal notranslate"><span class="pre">hydrogen-model:1.0.0</span></code> offline container</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../references.html">References</a></li>
 </ul>
@@ -301,7 +313,6 @@
         <article role="main" id="furo-main-content">
           <h1>Source code for calculations.permeation_calc</h1><div class="highlight"><pre>
 <span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">calculations.classify_regime</span><span class="w"> </span><span class="kn">import</span> <span class="n">classify_regime_level14</span>
 
 <div class="viewcode-block" id="sieverts_concentration">
 <a class="viewcode-back" href="../../api/permeation_calc.html#calculations.permeation_calc.sieverts_concentration">[docs]</a>
@@ -458,403 +469,6 @@
         <span class="p">}</span>
     <span class="p">}</span></div>
 
-
-
-<span class="c1"># =============================================================================</span>
-<span class="c1"># LEVEL 4: Defective Metal Flux Calculations</span>
-<span class="c1"># =============================================================================</span>
-
-<div class="viewcode-block" id="calculate_defective_metal_flux">
-<a class="viewcode-back" href="../../api/permeation_calc.html#calculations.permeation_calc.calculate_defective_metal_flux">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">calculate_defective_metal_flux</span><span class="p">(</span><span class="n">D_lattice</span><span class="p">,</span> <span class="n">K_s</span><span class="p">,</span> <span class="n">metal_thickness</span><span class="p">,</span> <span class="n">P_up</span><span class="p">,</span> <span class="n">P_down</span><span class="p">,</span>
-                                    <span class="n">temperature</span><span class="p">,</span> <span class="n">microstructure_params</span><span class="p">,</span>
-                                    <span class="n">lattice_density</span><span class="p">,</span>
-                                    <span class="n">method</span><span class="o">=</span><span class="s1">&#39;average&#39;</span><span class="p">,</span> <span class="n">n_profile_points</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s1">&#39;both&#39;</span><span class="p">):</span>
-<span class="w">    </span><span class="sa">r</span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">    Calculate hydrogen permeation flux through metal with microstructure effects.</span>
-<span class="sd">    </span>
-<span class="sd">    This is the Level 4 equivalent of calculate_simple_metal_flux().</span>
-<span class="sd">    Incorporates:</span>
-<span class="sd">    - Grain boundary fast diffusion paths (enhancement)</span>
-<span class="sd">    - Hydrogen trapping at defects (reduction)</span>
-<span class="sd">    - Position-dependent concentration effects</span>
-<span class="sd">    </span>
-<span class="sd">    Parameters</span>
-<span class="sd">    ----------</span>
-<span class="sd">    D_lattice : float</span>
-<span class="sd">        Intrinsic lattice diffusion coefficient [m²/s]</span>
-<span class="sd">    K_s : float</span>
-<span class="sd">        Solubility constant [mol/m³/Pa^0.5] (unchanged by microstructure)</span>
-<span class="sd">    metal_thickness : float</span>
-<span class="sd">        Metal metal_thickness [m]</span>
-<span class="sd">    P_up : float</span>
-<span class="sd">        Upstream hydrogen pressure [Pa]</span>
-<span class="sd">    P_down : float</span>
-<span class="sd">        Downstream hydrogen pressure [Pa]</span>
-<span class="sd">    temperature : float</span>
-<span class="sd">        Operating temperature [K] (all properties should be evaluated at this T)</span>
-<span class="sd">    microstructure_params : dict</span>
-<span class="sd">        Microstructure specification:</span>
-<span class="sd">        - &#39;grain_size&#39;: Average grain diameter [m]</span>
-<span class="sd">        - &#39;grain_shape&#39;: &#39;equiaxed&#39;, &#39;columnar&#39;, or &#39;planar&#39;</span>
-<span class="sd">        - &#39;gb_type&#39;: &#39;HAGB&#39;, &#39;LAGB&#39;, &#39;twin&#39;, or &#39;special&#39;</span>
-<span class="sd">        - &#39;trap_list&#39;: List of trap dicts with &#39;name&#39;, &#39;density&#39;, &#39;binding_energy&#39;</span>
-<span class="sd">        Optional:</span>
-<span class="sd">        - &#39;gb_thickness&#39;: GB width [m] (default 0.5e-9)</span>
-<span class="sd">        - &#39;model&#39;: &#39;parallel&#39; or &#39;hart&#39; (default &#39;parallel&#39;)</span>
-<span class="sd">        - &#39;enable_gb_as_trap&#39;: bool (default True)</span>
-<span class="sd">    lattice_density : float, optional</span>
-<span class="sd">        Lattice site density [m⁻³] (default 1.06e29 for FCC)</span>
-<span class="sd">    method : str, optional</span>
-<span class="sd">        D_eff averaging method:</span>
-<span class="sd">        - &#39;average&#39;: Arithmetic mean (default)</span>
-<span class="sd">        - &#39;harmonic&#39;: Harmonic mean (series resistance)</span>
-<span class="sd">        - &#39;inlet&#39;: Use high-concentration side only</span>
-<span class="sd">        - &#39;outlet&#39;: Use low-concentration side only</span>
-<span class="sd">    n_profile_points : int, optional</span>
-<span class="sd">        Points for numerical integration (default 10)</span>
-<span class="sd">    </span>
-<span class="sd">    Returns</span>
-<span class="sd">    -------</span>
-<span class="sd">    dict</span>
-<span class="sd">        Dictionary containing:</span>
-<span class="sd">        - &#39;flux&#39;: Permeation flux [mol/m²/s]</span>
-<span class="sd">        - &#39;C_up&#39;: Upstream concentration [mol/m³]</span>
-<span class="sd">        - &#39;C_down&#39;: Downstream concentration [mol/m³]</span>
-<span class="sd">        - &#39;D_eff&#39;: Effective diffusivity [m²/s]</span>
-<span class="sd">        - &#39;D_lattice&#39;: Input lattice diffusivity [m²/s]</span>
-<span class="sd">        - &#39;modification_factor&#39;: D_eff/D_lattice [-]</span>
-<span class="sd">        - &#39;permeability&#39;: Effective permeability [mol/m/s/Pa^0.5]</span>
-<span class="sd">        - &#39;microstructure_details&#39;: Dict with GB and trapping info</span>
-<span class="sd">        - &#39;units&#39;: Dictionary of units for each output</span>
-<span class="sd">    </span>
-<span class="sd">    Notes</span>
-<span class="sd">    -----</span>
-<span class="sd">    This function can be used as a drop-in replacement for </span>
-<span class="sd">    calculate_simple_metal_flux() when microstructure effects are important.</span>
-<span class="sd">    </span>
-<span class="sd">    The key physics difference is that D_eff depends on local hydrogen </span>
-<span class="sd">    concentration, which varies through the metal_thickness. The &#39;method&#39; parameter </span>
-<span class="sd">    controls how this position-dependence is averaged for flux calculation.</span>
-<span class="sd">    </span>
-<span class="sd">    Theory</span>
-<span class="sd">    ------</span>
-<span class="sd">    For defective metal, the effective diffusivity combines:</span>
-<span class="sd">    </span>
-<span class="sd">    1. Grain-boundary enhancement, as parallel fast paths:</span>
-
-<span class="sd">       .. math::</span>
-
-<span class="sd">           D_{gb\text{-}enh} = (1-f_{gb})D_{bulk} + f_{gb}D_{gb},</span>
-<span class="sd">           \qquad D_{gb} = \alpha(T)\,D_{bulk}</span>
-<span class="sd">    </span>
-<span class="sd">    2. Trapping reduction: D_eff = D_gb_enhanced/(1 + Σθᵢ)</span>
-<span class="sd">       where θᵢ is trap occupancy (concentration-dependent)</span>
-<span class="sd">    </span>
-<span class="sd">    The net effect can enhance OR reduce diffusivity depending on:</span>
-<span class="sd">    - Grain size (smaller → more GB → more enhancement)</span>
-<span class="sd">    - Trap density (higher → more trapping → more reduction)</span>
-<span class="sd">    - Temperature (affects both GB enhancement and trap occupancy)</span>
-<span class="sd">    - Concentration (affects trap occupancy via Oriani equilibrium)</span>
-<span class="sd">    </span>
-<span class="sd">    Examples</span>
-<span class="sd">    --------</span>
-<span class="sd">    &gt;&gt;&gt; microstructure = {</span>
-<span class="sd">    ...     &#39;grain_size&#39;: 50e-6,  # 50 μm</span>
-<span class="sd">    ...     &#39;grain_shape&#39;: &#39;equiaxed&#39;,</span>
-<span class="sd">    ...     &#39;gb_type&#39;: &#39;HAGB&#39;,</span>
-<span class="sd">    ...     &#39;trap_list&#39;: [</span>
-<span class="sd">    ...         {&#39;name&#39;: &#39;dislocations&#39;, &#39;density&#39;: 1e15, &#39;binding_energy&#39;: 27e3},</span>
-<span class="sd">    ...         {&#39;name&#39;: &#39;vacancies&#39;, &#39;density&#39;: 1e21, &#39;binding_energy&#39;: 41e3}</span>
-<span class="sd">    ...     ]</span>
-<span class="sd">    ... }</span>
-<span class="sd">    &gt;&gt;&gt; result = calculate_defective_metal_flux(</span>
-<span class="sd">    ...     D_lattice=1e-10, K_s=0.5, metal_thickness=1e-3,</span>
-<span class="sd">    ...     P_up=1e5, P_down=0,</span>
-<span class="sd">    ...     temperature=1073, microstructure_params=microstructure</span>
-<span class="sd">    ... )</span>
-<span class="sd">    &gt;&gt;&gt; print(f&quot;Flux: {result[&#39;flux&#39;]:.2e} mol/m²/s&quot;)</span>
-<span class="sd">    &gt;&gt;&gt; print(f&quot;D modification: {result[&#39;modification_factor&#39;]:.2f}×&quot;)</span>
-<span class="sd">    </span>
-<span class="sd">    See Also</span>
-<span class="sd">    --------</span>
-<span class="sd">    calculate_simple_metal_flux : Level 1 clean metal calculation</span>
-<span class="sd">    defective_metal.combined_microstructure_model : Underlying D_eff calculation</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="c1"># Import Level 4 functions from defective_metal module</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">calculations.defective_metal</span><span class="w"> </span><span class="kn">import</span> <span class="n">combined_microstructure_model</span>
-    
-    <span class="c1"># =========================================================================</span>
-    <span class="c1"># Input Validation</span>
-    <span class="c1"># =========================================================================</span>
-    
-    <span class="k">if</span> <span class="n">P_up</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">P_down</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">&quot;Pressures must be non-negative&quot;</span><span class="p">)</span>
-    <span class="k">if</span> <span class="n">metal_thickness</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Thickness must be positive: </span><span class="si">{</span><span class="n">metal_thickness</span><span class="si">}</span><span class="s2"> m&quot;</span><span class="p">)</span>
-    <span class="k">if</span> <span class="n">D_lattice</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Diffusion coefficient must be positive: </span><span class="si">{</span><span class="n">D_lattice</span><span class="si">}</span><span class="s2"> m²/s&quot;</span><span class="p">)</span>
-    <span class="k">if</span> <span class="n">temperature</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Temperature must be positive: </span><span class="si">{</span><span class="n">temperature</span><span class="si">}</span><span class="s2"> K&quot;</span><span class="p">)</span>
-    <span class="k">if</span> <span class="n">K_s</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Solubility constant must be positive: </span><span class="si">{</span><span class="n">K_s</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-    <span class="c1"># Validate method</span>
-    <span class="n">valid_methods</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;average&#39;</span><span class="p">,</span> <span class="s1">&#39;harmonic&#39;</span><span class="p">,</span> <span class="s1">&#39;inlet&#39;</span><span class="p">,</span> <span class="s1">&#39;outlet&#39;</span><span class="p">]</span>
-    <span class="k">if</span> <span class="n">method</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">valid_methods</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;method must be one of </span><span class="si">{</span><span class="n">valid_methods</span><span class="si">}</span><span class="s2">, got &#39;</span><span class="si">{</span><span class="n">method</span><span class="si">}</span><span class="s2">&#39;&quot;</span><span class="p">)</span>
-    <span class="c1"># Validate mode</span>
-    <span class="n">valid_modes</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;both&#39;</span><span class="p">,</span> <span class="s1">&#39;gb_only&#39;</span><span class="p">,</span> <span class="s1">&#39;trapping_only&#39;</span><span class="p">,</span> <span class="s1">&#39;none&#39;</span><span class="p">]</span>
-    <span class="k">if</span> <span class="n">mode</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">valid_modes</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;mode must be one of </span><span class="si">{</span><span class="n">valid_modes</span><span class="si">}</span><span class="s2">, got &#39;</span><span class="si">{</span><span class="n">mode</span><span class="si">}</span><span class="s2">&#39;&quot;</span><span class="p">)</span>
-    
-    <span class="c1"># Required microstructure keys</span>
-    <span class="n">required_keys</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;grain_size&#39;</span><span class="p">,</span> <span class="s1">&#39;grain_shape&#39;</span><span class="p">,</span> <span class="s1">&#39;gb_type&#39;</span><span class="p">,</span> <span class="s1">&#39;trap_list&#39;</span><span class="p">]</span>
-    <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">required_keys</span><span class="p">:</span>
-        <span class="k">if</span> <span class="n">key</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">microstructure_params</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;microstructure_params missing required key: &#39;</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">&#39;&quot;</span><span class="p">)</span>
-    
-    <span class="c1"># Warning for reverse flow</span>
-    <span class="k">if</span> <span class="n">P_down</span> <span class="o">&gt;</span> <span class="n">P_up</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Warning: Downstream pressure (</span><span class="si">{</span><span class="n">P_down</span><span class="si">}</span><span class="s2"> Pa) &gt; Upstream pressure (</span><span class="si">{</span><span class="n">P_up</span><span class="si">}</span><span class="s2"> Pa)&quot;</span><span class="p">)</span>
-        <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Flux will be negative (backward flow)&quot;</span><span class="p">)</span>
-    
-    <span class="c1"># =========================================================================</span>
-    <span class="c1"># Calculate Surface Concentrations (Sieverts&#39; Law - unchanged)</span>
-    <span class="c1"># =========================================================================</span>
-    
-    <span class="n">C_up</span> <span class="o">=</span> <span class="n">sieverts_concentration</span><span class="p">(</span><span class="n">K_s</span><span class="p">,</span> <span class="n">P_up</span><span class="p">)</span>
-    <span class="n">C_down</span> <span class="o">=</span> <span class="n">sieverts_concentration</span><span class="p">(</span><span class="n">K_s</span><span class="p">,</span> <span class="n">P_down</span><span class="p">)</span>
-    
-    <span class="c1"># =========================================================================</span>
-    <span class="c1"># Calculate Position-Dependent Effective Diffusivity</span>
-    <span class="c1"># =========================================================================</span>
-    
-    <span class="c1"># Create position array through metal metal_thickness</span>
-    <span class="n">x_array</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">metal_thickness</span><span class="p">,</span> <span class="n">n_profile_points</span><span class="p">)</span>
-    
-    <span class="c1"># For Sieverts&#39; law, sqrt(P) is linear in steady state</span>
-    <span class="c1"># C(x) = K_s × sqrt(P(x)) where sqrt(P) varies linearly</span>
-    <span class="n">min_pressure</span> <span class="o">=</span> <span class="mf">1e-20</span>  <span class="c1"># Avoid numerical issues at zero pressure</span>
-    <span class="n">sqrt_P_up</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="n">P_up</span><span class="p">,</span> <span class="n">min_pressure</span><span class="p">))</span>
-    <span class="n">sqrt_P_down</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="n">P_down</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>
-    
-    <span class="c1"># Linear profile in sqrt(P) space</span>
-    <span class="n">sqrt_P_array</span> <span class="o">=</span> <span class="n">sqrt_P_up</span> <span class="o">-</span> <span class="p">(</span><span class="n">sqrt_P_up</span> <span class="o">-</span> <span class="n">sqrt_P_down</span><span class="p">)</span> <span class="o">*</span> <span class="n">x_array</span> <span class="o">/</span> <span class="n">metal_thickness</span>
-    <span class="n">C_array</span> <span class="o">=</span> <span class="n">K_s</span> <span class="o">*</span> <span class="n">sqrt_P_array</span>
-    
-    <span class="c1"># Calculate D_eff at each position</span>
-    <span class="n">D_array</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n_profile_points</span><span class="p">)</span>
-    <span class="n">theta_array</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n_profile_points</span><span class="p">)</span>
-    <span class="n">gb_factor_array</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">n_profile_points</span><span class="p">)</span>
-    
-    <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">C_local</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">C_array</span><span class="p">):</span>
-        <span class="c1"># Ensure minimum concentration for numerical stability</span>
-        <span class="n">C_local</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">C_local</span><span class="p">,</span> <span class="mf">1e-20</span><span class="p">)</span>
-        
-        <span class="c1"># Calculate combined microstructure effects at this concentration</span>
-        <span class="n">result_i</span> <span class="o">=</span> <span class="n">combined_microstructure_model</span><span class="p">(</span>
-            <span class="n">D_lattice</span><span class="o">=</span><span class="n">D_lattice</span><span class="p">,</span>
-            <span class="n">temperature</span><span class="o">=</span><span class="n">temperature</span><span class="p">,</span>
-            <span class="n">microstructure_params</span><span class="o">=</span><span class="n">microstructure_params</span><span class="p">,</span>
-            <span class="n">lattice_concentration</span><span class="o">=</span><span class="n">C_local</span><span class="p">,</span>
-            <span class="n">lattice_density</span><span class="o">=</span><span class="n">lattice_density</span><span class="p">,</span>
-            <span class="n">mode</span><span class="o">=</span><span class="n">mode</span>
-        <span class="p">)</span>
-        
-        <span class="n">D_array</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">result_i</span><span class="p">[</span><span class="s1">&#39;D_eff&#39;</span><span class="p">]</span>
-        <span class="c1"># Handle None cases for trapping/gb_enhancement</span>
-        <span class="c1"># theta_array[i] = result_i[&#39;trapping&#39;][&#39;theta_total&#39;] if result_i[&#39;trapping&#39;] else 0.0</span>
-        <span class="c1"># gb_factor_array[i] = result_i[&#39;gb_enhancement&#39;][&#39;factor&#39;] if result_i[&#39;gb_enhancement&#39;] else 1.0</span>
-            <span class="c1"># Handle different return structures based on mode</span>
-        <span class="c1"># The keys depend on what combined_microstructure_model returns</span>
-        <span class="k">if</span> <span class="s1">&#39;trapping&#39;</span> <span class="ow">in</span> <span class="n">result_i</span> <span class="ow">and</span> <span class="n">result_i</span><span class="p">[</span><span class="s1">&#39;trapping&#39;</span><span class="p">]</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">theta_array</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">result_i</span><span class="p">[</span><span class="s1">&#39;trapping&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;theta_total&#39;</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>
-        <span class="k">elif</span> <span class="s1">&#39;theta_total&#39;</span> <span class="ow">in</span> <span class="n">result_i</span><span class="p">:</span>
-            <span class="n">theta_array</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">result_i</span><span class="p">[</span><span class="s1">&#39;theta_total&#39;</span><span class="p">]</span>
-        <span class="k">else</span><span class="p">:</span>
-            <span class="n">theta_array</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="mf">0.0</span>
-            
-        <span class="k">if</span> <span class="s1">&#39;gb_enhancement&#39;</span> <span class="ow">in</span> <span class="n">result_i</span> <span class="ow">and</span> <span class="n">result_i</span><span class="p">[</span><span class="s1">&#39;gb_enhancement&#39;</span><span class="p">]</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">gb_factor_array</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">result_i</span><span class="p">[</span><span class="s1">&#39;gb_enhancement&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;factor&#39;</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span>
-        <span class="k">elif</span> <span class="s1">&#39;gb_enhancement_factor&#39;</span> <span class="ow">in</span> <span class="n">result_i</span><span class="p">:</span>
-            <span class="n">gb_factor_array</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">result_i</span><span class="p">[</span><span class="s1">&#39;gb_enhancement_factor&#39;</span><span class="p">]</span>
-        <span class="k">else</span><span class="p">:</span>
-            <span class="n">gb_factor_array</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="mf">1.0</span>
-    <span class="c1"># =========================================================================</span>
-    <span class="c1"># Calculate Average Effective Diffusivity</span>
-    <span class="c1"># =========================================================================</span>
-    
-    <span class="k">if</span> <span class="n">method</span> <span class="o">==</span> <span class="s1">&#39;average&#39;</span><span class="p">:</span>
-        <span class="c1"># Simple arithmetic mean</span>
-        <span class="n">D_eff</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">D_array</span><span class="p">)</span>
-        
-    <span class="k">elif</span> <span class="n">method</span> <span class="o">==</span> <span class="s1">&#39;harmonic&#39;</span><span class="p">:</span>
-        <span class="c1"># Harmonic mean - appropriate for resistances in series</span>
-        <span class="c1"># 1/D_harm = (1/n) × Σ(1/Dᵢ)</span>
-        <span class="n">D_eff</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">D_array</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="mf">1.0</span> <span class="o">/</span> <span class="n">D_array</span><span class="p">)</span>
-        
-    <span class="k">elif</span> <span class="n">method</span> <span class="o">==</span> <span class="s1">&#39;inlet&#39;</span><span class="p">:</span>
-        <span class="c1"># Use inlet (high concentration) value only</span>
-        <span class="c1"># Conservative for trapping-dominated cases</span>
-        <span class="n">D_eff</span> <span class="o">=</span> <span class="n">D_array</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
-        
-    <span class="k">elif</span> <span class="n">method</span> <span class="o">==</span> <span class="s1">&#39;outlet&#39;</span><span class="p">:</span>
-        <span class="c1"># Use outlet (low concentration) value only</span>
-        <span class="c1"># Conservative for GB-dominated cases</span>
-        <span class="n">D_eff</span> <span class="o">=</span> <span class="n">D_array</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
-    
-    <span class="c1"># =========================================================================</span>
-    <span class="c1"># Calculate Flux Using Effective Diffusivity</span>
-    <span class="c1"># =========================================================================</span>
-    
-    <span class="n">flux</span> <span class="o">=</span> <span class="n">fick_flux</span><span class="p">(</span><span class="n">D_eff</span><span class="p">,</span> <span class="n">C_up</span><span class="p">,</span> <span class="n">C_down</span><span class="p">,</span> <span class="n">metal_thickness</span><span class="p">)</span>
-    
-    <span class="c1"># Effective permeability with modified diffusivity</span>
-    <span class="n">permeability</span> <span class="o">=</span> <span class="n">D_eff</span> <span class="o">*</span> <span class="n">K_s</span>
-    
-    <span class="c1"># =========================================================================</span>
-    <span class="c1"># Calculate Diagnostic Information</span>
-    <span class="c1"># =========================================================================</span>
-    
-    <span class="n">modification_factor</span> <span class="o">=</span> <span class="n">D_eff</span> <span class="o">/</span> <span class="n">D_lattice</span>
-    <span class="n">D_variation</span> <span class="o">=</span> <span class="p">(</span><span class="n">D_array</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="o">-</span> <span class="n">D_array</span><span class="o">.</span><span class="n">min</span><span class="p">())</span> <span class="o">/</span> <span class="n">D_eff</span> <span class="k">if</span> <span class="n">D_eff</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="mi">0</span>
-    
-    <span class="c1"># Determine dominant effect</span>
-    <span class="n">avg_gb_factor</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">gb_factor_array</span><span class="p">)</span>
-    <span class="n">avg_theta</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">theta_array</span><span class="p">)</span>
-    <span class="n">trap_reduction</span> <span class="o">=</span> <span class="mf">1.0</span> <span class="o">/</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">+</span> <span class="n">avg_theta</span><span class="p">)</span> <span class="k">if</span> <span class="n">avg_theta</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="mf">1.0</span>
-    
-    <span class="k">if</span> <span class="n">avg_gb_factor</span> <span class="o">&gt;</span> <span class="mf">1.5</span> <span class="ow">and</span> <span class="n">trap_reduction</span> <span class="o">&gt;</span> <span class="mf">0.5</span><span class="p">:</span>
-        <span class="n">dominant_effect</span> <span class="o">=</span> <span class="s1">&#39;gb_enhancement&#39;</span>
-    <span class="k">elif</span> <span class="n">avg_gb_factor</span> <span class="o">&lt;</span> <span class="mf">1.5</span> <span class="ow">and</span> <span class="n">trap_reduction</span> <span class="o">&lt;</span> <span class="mf">0.5</span><span class="p">:</span>
-        <span class="n">dominant_effect</span> <span class="o">=</span> <span class="s1">&#39;trapping&#39;</span>
-    <span class="k">else</span><span class="p">:</span>
-        <span class="n">dominant_effect</span> <span class="o">=</span> <span class="s1">&#39;balanced&#39;</span>
-
-    <span class="c1"># Regime classification for Level 1,4 (bare metal / defective metal)</span>
-    <span class="n">regime_classification</span> <span class="o">=</span> <span class="n">classify_regime_level14</span><span class="p">(</span><span class="n">modification_factor</span><span class="p">)</span>
-    <span class="n">regime</span> <span class="o">=</span> <span class="n">regime_classification</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;regime_hierarchy&#39;</span><span class="p">)</span>
-    <span class="n">regime_base</span> <span class="o">=</span> <span class="n">regime_classification</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;base_regime&#39;</span><span class="p">)</span>
-    <span class="n">regime_detail</span> <span class="o">=</span> <span class="n">regime_classification</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;regime_detail&#39;</span><span class="p">)</span>
-    
-    <span class="c1"># =========================================================================</span>
-    <span class="c1"># Return Results</span>
-    <span class="c1"># =========================================================================</span>
-    
-    <span class="k">return</span> <span class="p">{</span>
-        <span class="c1"># Primary outputs (compatible with calculate_simple_metal_flux)</span>
-        <span class="s1">&#39;flux&#39;</span><span class="p">:</span> <span class="n">flux</span><span class="p">,</span>
-        <span class="s1">&#39;C_up&#39;</span><span class="p">:</span> <span class="n">C_up</span><span class="p">,</span>
-        <span class="s1">&#39;C_down&#39;</span><span class="p">:</span> <span class="n">C_down</span><span class="p">,</span>
-        <span class="s1">&#39;permeability&#39;</span><span class="p">:</span> <span class="n">permeability</span><span class="p">,</span>
-
-        
-        <span class="c1"># Level 4 specific outputs</span>
-        <span class="s1">&#39;D_eff&#39;</span><span class="p">:</span> <span class="n">D_eff</span><span class="p">,</span>
-        <span class="s1">&#39;D_lattice&#39;</span><span class="p">:</span> <span class="n">D_lattice</span><span class="p">,</span>
-        <span class="s1">&#39;modification_factor&#39;</span><span class="p">:</span> <span class="n">modification_factor</span><span class="p">,</span>
-        <span class="c1"># Regime classification (Level 1,4)</span>
-        <span class="s1">&#39;regime_classification&#39;</span><span class="p">:</span> <span class="n">regime_classification</span><span class="p">,</span>
-        <span class="s1">&#39;regime&#39;</span><span class="p">:</span> <span class="n">regime</span><span class="p">,</span>
-        <span class="s1">&#39;regime_base&#39;</span><span class="p">:</span> <span class="n">regime_base</span><span class="p">,</span>
-        <span class="s1">&#39;regime_detail&#39;</span><span class="p">:</span> <span class="n">regime_detail</span><span class="p">,</span>
-        
-        <span class="c1"># Microstructure details</span>
-        <span class="s1">&#39;microstructure_details&#39;</span><span class="p">:</span> <span class="p">{</span>
-            <span class="s1">&#39;average_theta&#39;</span><span class="p">:</span> <span class="n">avg_theta</span><span class="p">,</span>
-            <span class="s1">&#39;average_gb_enhancement&#39;</span><span class="p">:</span> <span class="n">avg_gb_factor</span><span class="p">,</span>
-            <span class="s1">&#39;trap_reduction_factor&#39;</span><span class="p">:</span> <span class="n">trap_reduction</span><span class="p">,</span>
-            <span class="s1">&#39;D_variation&#39;</span><span class="p">:</span> <span class="n">D_variation</span><span class="p">,</span>
-            <span class="s1">&#39;dominant_effect&#39;</span><span class="p">:</span> <span class="n">dominant_effect</span><span class="p">,</span>
-            <span class="s1">&#39;method_used&#39;</span><span class="p">:</span> <span class="n">method</span><span class="p">,</span>
-            <span class="s1">&#39;n_profile_points&#39;</span><span class="p">:</span> <span class="n">n_profile_points</span>
-        <span class="p">},</span>
-        
-        <span class="c1"># Profile data (for detailed analysis)</span>
-        <span class="s1">&#39;profiles&#39;</span><span class="p">:</span> <span class="p">{</span>
-            <span class="s1">&#39;x&#39;</span><span class="p">:</span> <span class="n">x_array</span><span class="p">,</span>
-            <span class="s1">&#39;D&#39;</span><span class="p">:</span> <span class="n">D_array</span><span class="p">,</span>
-            <span class="s1">&#39;C&#39;</span><span class="p">:</span> <span class="n">C_array</span><span class="p">,</span>
-            <span class="s1">&#39;theta&#39;</span><span class="p">:</span> <span class="n">theta_array</span>
-        <span class="p">},</span>
-        
-        <span class="c1"># Units</span>
-        <span class="s1">&#39;units&#39;</span><span class="p">:</span> <span class="p">{</span>
-            <span class="s1">&#39;flux&#39;</span><span class="p">:</span> <span class="s1">&#39;mol/m²/s&#39;</span><span class="p">,</span>
-            <span class="s1">&#39;concentration&#39;</span><span class="p">:</span> <span class="s1">&#39;mol/m³&#39;</span><span class="p">,</span>
-            <span class="s1">&#39;permeability&#39;</span><span class="p">:</span> <span class="s1">&#39;mol/m/s/Pa^0.5&#39;</span><span class="p">,</span>
-            <span class="s1">&#39;diffusivity&#39;</span><span class="p">:</span> <span class="s1">&#39;m²/s&#39;</span>
-        <span class="p">}</span>
-    <span class="p">}</span></div>
-
-
-
-<div class="viewcode-block" id="calculate_defective_metal_flux_sieverts">
-<a class="viewcode-back" href="../../api/permeation_calc.html#calculations.permeation_calc.calculate_defective_metal_flux_sieverts">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">calculate_defective_metal_flux_sieverts</span><span class="p">(</span><span class="n">D_lattice</span><span class="p">,</span> <span class="n">K_s</span><span class="p">,</span> <span class="n">metal_thickness</span><span class="p">,</span> <span class="n">P_interface</span><span class="p">,</span> <span class="n">P_downstream</span><span class="p">,</span>
-                                            <span class="n">temperature</span><span class="p">,</span> <span class="n">microstructure_params</span><span class="p">,</span>
-                                            <span class="n">lattice_density</span><span class="p">,</span>
-                                            <span class="n">method</span><span class="o">=</span><span class="s1">&#39;average&#39;</span><span class="p">,</span> <span class="n">n_profile_points</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s1">&#39;both&#39;</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">    Calculate flux through defective metal using Sieverts&#39; law boundary conditions.</span>
-<span class="sd">    </span>
-<span class="sd">    This is the Level 4 equivalent of calculate_metal_flux_sieverts() from</span>
-<span class="sd">    interface_solver.py. Designed for use in iterative interface pressure solving.</span>
-<span class="sd">    </span>
-<span class="sd">    Parameters</span>
-<span class="sd">    ----------</span>
-<span class="sd">    D_lattice : float</span>
-<span class="sd">        Intrinsic lattice diffusion coefficient [m²/s]</span>
-<span class="sd">    K_s : float</span>
-<span class="sd">        Sieverts&#39; constant [mol/m³/Pa^0.5]</span>
-<span class="sd">    metal_thickness : float</span>
-<span class="sd">        Metal metal_thickness [m]</span>
-<span class="sd">    P_interface : float</span>
-<span class="sd">        Pressure at oxide/metal interface [Pa]</span>
-<span class="sd">    P_downstream : float</span>
-<span class="sd">        Downstream pressure [Pa]</span>
-<span class="sd">    temperature : float</span>
-<span class="sd">        Operating temperature [K] (all properties should be evaluated at this T)</span>
-<span class="sd">    microstructure_params : dict</span>
-<span class="sd">        Microstructure specification (see calculate_defective_metal_flux)</span>
-<span class="sd">    lattice_density : float, optional</span>
-<span class="sd">        Lattice site density [m⁻³]</span>
-<span class="sd">    method : str, optional</span>
-<span class="sd">        D_eff averaging method</span>
-<span class="sd">    n_profile_points : int, optional</span>
-<span class="sd">        Points for integration</span>
-<span class="sd">    </span>
-<span class="sd">    Returns</span>
-<span class="sd">    -------</span>
-<span class="sd">    float</span>
-<span class="sd">        Flux through defective metal [mol/m²/s]</span>
-<span class="sd">    </span>
-<span class="sd">    Notes</span>
-<span class="sd">    -----</span>
-<span class="sd">    This function returns just the flux value (float) for compatibility with</span>
-<span class="sd">    the brentq solver in interface_solver.py. For full details, use</span>
-<span class="sd">    calculate_defective_metal_flux().</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">result</span> <span class="o">=</span> <span class="n">calculate_defective_metal_flux</span><span class="p">(</span>
-        <span class="n">D_lattice</span><span class="o">=</span><span class="n">D_lattice</span><span class="p">,</span>
-        <span class="n">K_s</span><span class="o">=</span><span class="n">K_s</span><span class="p">,</span>
-        <span class="n">metal_thickness</span><span class="o">=</span><span class="n">metal_thickness</span><span class="p">,</span>
-        <span class="n">P_up</span><span class="o">=</span><span class="n">P_interface</span><span class="p">,</span>
-        <span class="n">P_down</span><span class="o">=</span><span class="n">P_downstream</span><span class="p">,</span>
-        <span class="n">temperature</span><span class="o">=</span><span class="n">temperature</span><span class="p">,</span>
-        <span class="n">microstructure_params</span><span class="o">=</span><span class="n">microstructure_params</span><span class="p">,</span>
-        <span class="n">lattice_density</span><span class="o">=</span><span class="n">lattice_density</span><span class="p">,</span>
-        <span class="n">method</span><span class="o">=</span><span class="n">method</span><span class="p">,</span>
-        <span class="n">n_profile_points</span><span class="o">=</span><span class="n">n_profile_points</span><span class="p">,</span>
-        <span class="n">mode</span><span class="o">=</span><span class="n">mode</span>
-    <span class="p">)</span>
-    
-    <span class="k">return</span> <span class="n">result</span><span class="p">[</span><span class="s1">&#39;flux&#39;</span><span class="p">]</span></div>
-
-
-
-
-
 </pre></div>
         </article>
       </div>
@@ -887,7 +501,7 @@
       
     </aside>
   </div>
-</div><script src="../../_static/documentation_options.js?v=fc837d61"></script>
+</div><script src="../../_static/documentation_options.js?v=51b770b3"></script>
     <script src="../../_static/doctools.js?v=9a2dae69"></script>
     <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../_static/scripts/furo.js?v=46bd48cc"></script>

@@ -3,10 +3,10 @@
   <head><meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
-<link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="References" href="references.html"><link rel="prev" title="Validating the Trapping Block Against TDS" href="TRAPPING_VALIDATION.html">
+<link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="References" href="references.html"><link rel="prev" title="config — study selection" href="api/config.html">
 
     <!-- Generated with Sphinx 7.4.7 and Furo 2025.12.19 -->
-        <title>Packaging decisions — hydrogen-model:1.0.0 offline container - Hierarchical Hydrogen Permeation Model 1.1.0</title>
+        <title>Packaging decisions — hydrogen-model:1.0.0 offline container - Hierarchical Hydrogen Permeation Model 2.0.0</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="_static/styles/furo-extensions.css?v=8dab3a3b" />
@@ -161,7 +161,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="index.html"><div class="brand">Hierarchical Hydrogen Permeation Model 1.1.0</div></a>
+      <a href="index.html"><div class="brand">Hierarchical Hydrogen Permeation Model 2.0.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -182,7 +182,7 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="index.html">
   
-  <span class="sidebar-brand-text">Hierarchical Hydrogen Permeation Model 1.1.0</span>
+  <span class="sidebar-brand-text">Hierarchical Hydrogen Permeation Model 2.0.0</span>
   
 </a><form class="sidebar-search-container" method="get" action="search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -197,26 +197,38 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">How-to</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="how-to/switch-study.html">How to switch material study</a></li>
+<li class="toctree-l1"><a class="reference internal" href="how-to/switch-study.html">How to choose a study, or add one</a></li>
 <li class="toctree-l1"><a class="reference internal" href="how-to/sensitivity-analysis.html">How to run a regime-stratified sensitivity analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="how-to/parameter-sweeps.html">How to read the parameter sweeps</a></li>
 <li class="toctree-l1"><a class="reference internal" href="CONTAINER.html">Hydrogen Permeation Model — Offline Analysis Environment</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Part II — Theory</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="theory/two-models.html">Two models, not six levels</a></li>
+<li class="toctree-l1"><a class="reference internal" href="theory/two-models.html">Two models of four levels each</a></li>
 <li class="toctree-l1"><a class="reference internal" href="theory/foundations.html">Foundations: chemical potential and the driving force</a></li>
 <li class="toctree-l1"><a class="reference internal" href="theory/equilibrium-models.html">Equilibrium models: Sieverts, Henry and Langmuir</a></li>
-<li class="toctree-l1"><a class="reference internal" href="STEADY_STATE.html">Steady State, Transients, and the Accumulation Model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="STEADY_STATE.html">Steady State, Transients, and Why Trapping Is Not in the Model</a></li>
 <li class="toctree-l1"><a class="reference internal" href="theory/equations.html">Equation catalogue</a></li>
+<li class="toctree-l1"><a class="reference internal" href="surface_subsurface/THEORY.html">0. What this note is for</a></li>
+<li class="toctree-l1"><a class="reference internal" href="surface_subsurface/THEORY.html#notation-and-counting">1. Notation and counting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="surface_subsurface/THEORY.html#the-four-surface-steps">2. The four surface steps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="surface_subsurface/THEORY.html#equilibrium-the-four-steps-separate-exactly">3. Equilibrium: the four steps separate exactly</a></li>
+<li class="toctree-l1"><a class="reference internal" href="surface_subsurface/THEORY.html#steady-state-with-permeation-when-the-separation-holds">4. Steady state with permeation: when the separation holds</a></li>
+<li class="toctree-l1"><a class="reference internal" href="surface_subsurface/THEORY.html#one-equation-for-all-three-descriptions">5. One equation for all three descriptions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="surface_subsurface/THEORY.html#what-the-continuum-model-does-today">6. What the continuum model does today</a></li>
+<li class="toctree-l1"><a class="reference internal" href="surface_subsurface/THEORY.html#adding-a-kinetic-absorption-step">7. Adding a kinetic absorption step</a></li>
+<li class="toctree-l1"><a class="reference internal" href="surface_subsurface/THEORY.html#conditions-for-the-transfer-to-be-valid">8. Conditions for the transfer to be valid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="surface_subsurface/THEORY.html#validating-the-assumptions">9. Validating the assumptions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="surface_subsurface/THEORY.html#a-separate-module-that-calls-the-existing-code">10. A separate module that calls the existing code</a></li>
+<li class="toctree-l1"><a class="reference internal" href="surface_subsurface/THEORY.html#appendix-a-checks-already-run">Appendix A. Checks already run</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Part III — The levels</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="theory/level1-metal.html">Level 1 — the perfect metal</a></li>
 <li class="toctree-l1"><a class="reference internal" href="theory/level2-oxide.html">Level 2 — the oxide layer</a></li>
 <li class="toctree-l1"><a class="reference internal" href="theory/level3-defective-oxide.html">Level 3 — the defective oxide</a></li>
-<li class="toctree-l1"><a class="reference internal" href="theory/level4-microstructure.html">Level 4 — metal microstructure</a></li>
-<li class="toctree-l1"><a class="reference internal" href="theory/level5-full-system.html">Level 5 — the full system</a></li>
 <li class="toctree-l1"><a class="reference internal" href="theory/level6-surface-kinetics.html">Level 6 — surface kinetics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="theory/two-sided-wall.html">The two-sided wall</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Cross-cutting</span></p>
 <ul>
@@ -238,6 +250,7 @@
 <p class="caption" role="heading"><span class="caption-text">Part V — Practical</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="practical.html">Practical</a></li>
+<li class="toctree-l1"><a class="reference internal" href="figures-and-style.html">Figures and style</a></li>
 <li class="toctree-l1"><a class="reference internal" href="appendices.html">Appendices</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Reference</span></p>
@@ -251,21 +264,20 @@
 <li class="toctree-l2"><a class="reference internal" href="api/oxide_permeation.html"><code class="docutils literal notranslate"><span class="pre">oxide_permeation</span></code> — Levels 2-3: molecular transport through the oxide</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/interface_solver.html"><code class="docutils literal notranslate"><span class="pre">interface_solver</span></code> — the oxide/metal interface pressure solve</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/parallel_oxide_defect_paths.html"><code class="docutils literal notranslate"><span class="pre">parallel_oxide_defect_paths</span></code> — Level 3: defective oxide, parallel paths</a></li>
-<li class="toctree-l2"><a class="reference internal" href="api/defective_metal.html"><code class="docutils literal notranslate"><span class="pre">defective_metal</span></code> — Level 4: grain boundaries and trapping</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/surface_kinetics.html"><code class="docutils literal notranslate"><span class="pre">surface_kinetics</span></code> — Level 6: dissociation kinetics and Langmuir coverage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/two_sided.html"><code class="docutils literal notranslate"><span class="pre">two_sided</span></code> — an oxide on each face, a gas on each side</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/classify_regime.html"><code class="docutils literal notranslate"><span class="pre">classify_regime</span></code> — hierarchical regime classification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/wall_labels.html"><code class="docutils literal notranslate"><span class="pre">wall_labels</span></code> — dominant path and limiting step</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/sensitivity.html"><code class="docutils literal notranslate"><span class="pre">sensitivity</span></code> — regime-stratified sensitivity analysis</a></li>
-<li class="toctree-l2"><a class="reference internal" href="api/figures.html"><code class="docutils literal notranslate"><span class="pre">figures</span></code> — where a notebook’s figures go</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/plotting.html"><code class="docutils literal notranslate"><span class="pre">plotting</span></code> — the one plotting style</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/two_sided_figures.html"><code class="docutils literal notranslate"><span class="pre">two_sided_figures</span></code> — the figures of the two-sided wall</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/report_figures.html"><code class="docutils literal notranslate"><span class="pre">report_figures</span></code> — the report’s figure types</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/config.html"><code class="docutils literal notranslate"><span class="pre">config</span></code> — study selection</a></li>
 </ul>
 </li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Validation and release</span></p>
 <ul class="current">
-<li class="toctree-l1"><a class="reference internal" href="TRAPPING_VALIDATION.html">Validating the Trapping Block Against TDS</a></li>
-<li class="toctree-l1"><a class="reference internal" href="TRAPPING_VALIDATION.html#appendix-a-symbols">Appendix A — Symbols</a></li>
-<li class="toctree-l1"><a class="reference internal" href="TRAPPING_VALIDATION.html#appendix-b-equation-reference">Appendix B — Equation reference</a></li>
-<li class="toctree-l1"><a class="reference internal" href="TRAPPING_VALIDATION.html#appendix-c-where-each-quantity-lives">Appendix C — Where each quantity lives</a></li>
 <li class="toctree-l1 current current-page"><a class="current reference internal" href="#">Packaging decisions — <code class="docutils literal notranslate"><span class="pre">hydrogen-model:1.0.0</span></code> offline container</a></li>
 <li class="toctree-l1"><a class="reference internal" href="references.html">References</a></li>
 </ul>
@@ -1062,6 +1074,36 @@ and the three <code class="docutils literal notranslate"><span class="pre">study
 The <code class="docutils literal notranslate"><span class="pre">Dockerfile</span></code>, <code class="docutils literal notranslate"><span class="pre">requirements.lock.txt</span></code>, <code class="docutils literal notranslate"><span class="pre">requirements.in</span></code>, both scripts,
 <code class="docutils literal notranslate"><span class="pre">installed-packages.txt</span></code> and all 18 notebooks are byte-identical.</p>
 </section>
+<section id="what-ships-that-did-not-before">
+<h3>What ships that did not before<a class="headerlink" href="#what-ships-that-did-not-before" title="Link to this heading">¶</a></h3>
+<p>Four studies rather than three, each a self-contained folder holding its own
+<code class="docutils literal notranslate"><span class="pre">study_config.py</span></code> — there is no <code class="docutils literal notranslate"><span class="pre">ACTIVE_STUDY</span></code> switch and no
+<code class="docutils literal notranslate"><span class="pre">calculations/config/studies/</span></code> any more. <code class="docutils literal notranslate"><span class="pre">calculations/</span></code> gains <code class="docutils literal notranslate"><span class="pre">permeability.py</span></code>
+and <code class="docutils literal notranslate"><span class="pre">figures.py</span></code>.</p>
+<p><strong>1.1.0 results do not reproduce under 1.2.0</strong>, and that is intended rather than a
+regression. <code class="docutils literal notranslate"><span class="pre">CONDITIONS</span></code> is now the authority for the wall, so the oxide is its
+1 µm <code class="docutils literal notranslate"><span class="pre">L_oxide</span></code> and not the 48 nm coupon thickness recorded on the material, which
+drops Level 5L6 flux threefold and flips that level from metal- to oxide-limited;
+and <code class="docutils literal notranslate"><span class="pre">permeability</span></code> is an apparent permeability derived from each level’s own
+solved flux rather than a harmonic mean of bulk constants, a factor of 775 at the
+default point.</p>
+</section>
+<section id="two-things-found-while-packaging">
+<h3>Two things found while packaging<a class="headerlink" href="#two-things-found-while-packaging" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">image/*.sha256</span></code> must hold a package-root-relative path.</strong> Generated from
+inside <code class="docutils literal notranslate"><span class="pre">image/</span></code> it records a bare filename, and the README’s own first
+instruction — <code class="docutils literal notranslate"><span class="pre">shasum</span> <span class="pre">-a</span> <span class="pre">256</span> <span class="pre">-c</span> <span class="pre">image/hydrogen-model-1.2.0.sha256</span></code>, run from the
+package root — then fails to find the file. Caught before shipping; 1.1.0 has the
+correct form and was the reference.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">sa_results/</span></code> ships empty again.</strong> The “What ships” section above says the scan
+CSVs must travel because <code class="docutils literal notranslate"><span class="pre">regime_parallel_coords*</span></code> cannot regenerate them, and
+1.1.0 already shipped only <code class="docutils literal notranslate"><span class="pre">.gitkeep</span></code>. The only scans on disk were
+<code class="docutils literal notranslate"><span class="pre">Application/sa_results_L5</span></code>, computed before the geometry re-baseline, so
+shipping them would have shipped wrong numbers. Empty is the lesser evil, and the
+README’s “Run order matters” says to run the scans first.</p></li>
+</ul>
+</section>
 </section>
 <section id="release-record-2026-10-08">
 <h2>1.3.0 release record — 2026-10-08<a class="headerlink" href="#release-record-2026-10-08" title="Link to this heading">¶</a></h2>
@@ -1139,34 +1181,315 @@ change moves <code class="docutils literal notranslate"><span class="pre">micro_
 are not identical to results computed here, and 1.2.0 remains the artifact its own
 results were produced in.</p>
 </section>
-<section id="what-ships-that-did-not-before">
-<h3>What ships that did not before<a class="headerlink" href="#what-ships-that-did-not-before" title="Link to this heading">¶</a></h3>
-<p>Four studies rather than three, each a self-contained folder holding its own
-<code class="docutils literal notranslate"><span class="pre">study_config.py</span></code> — there is no <code class="docutils literal notranslate"><span class="pre">ACTIVE_STUDY</span></code> switch and no
-<code class="docutils literal notranslate"><span class="pre">calculations/config/studies/</span></code> any more. <code class="docutils literal notranslate"><span class="pre">calculations/</span></code> gains <code class="docutils literal notranslate"><span class="pre">permeability.py</span></code>
-and <code class="docutils literal notranslate"><span class="pre">figures.py</span></code>.</p>
-<p><strong>1.1.0 results do not reproduce under 1.2.0</strong>, and that is intended rather than a
-regression. <code class="docutils literal notranslate"><span class="pre">CONDITIONS</span></code> is now the authority for the wall, so the oxide is its
-1 µm <code class="docutils literal notranslate"><span class="pre">L_oxide</span></code> and not the 48 nm coupon thickness recorded on the material, which
-drops Level 5L6 flux threefold and flips that level from metal- to oxide-limited;
-and <code class="docutils literal notranslate"><span class="pre">permeability</span></code> is an apparent permeability derived from each level’s own
-solved flux rather than a harmonic mean of bulk constants, a factor of 775 at the
-default point.</p>
 </section>
-<section id="two-things-found-while-packaging">
-<h3>Two things found while packaging<a class="headerlink" href="#two-things-found-while-packaging" title="Link to this heading">¶</a></h3>
+<section id="release-record-2026-12-01">
+<h2>1.4.0 release record — 2026-12-01<a class="headerlink" href="#release-record-2026-12-01" title="Link to this heading">¶</a></h2>
+<p>The container was built from <code class="docutils literal notranslate"><span class="pre">99da1ef</span></code>, the tip of <code class="docutils literal notranslate"><span class="pre">plots/research-style</span></code>, before that
+branch was merged. The branch was then merged into <code class="docutils literal notranslate"><span class="pre">main</span></code> as PR #15. The merge commit
+<code class="docutils literal notranslate"><span class="pre">2265068</span></code> carries the tag <code class="docutils literal notranslate"><span class="pre">v1.4.0</span></code> and the GitHub release, so the release is part of
+<code class="docutils literal notranslate"><span class="pre">main</span></code>’s history and later pull requests build on it.</p>
+<p><strong>Why the tag is on the merge and not on <code class="docutils literal notranslate"><span class="pre">99da1ef</span></code>.</strong> The repository’s webhook sends every
+published GitHub release to Zenodo, and the deposit is GitHub’s source zip. Since <code class="docutils literal notranslate"><span class="pre">b03944f</span></code>,
+<code class="docutils literal notranslate"><span class="pre">.gitattributes</span></code> export-ignore limits that zip to <code class="docutils literal notranslate"><span class="pre">calculations/</span></code> and <code class="docutils literal notranslate"><span class="pre">LICENSE</span></code>. <code class="docutils literal notranslate"><span class="pre">99da1ef</span></code> does
+not contain that rule, so a release on it would have deposited the whole repository.</p>
+<p>Under <code class="docutils literal notranslate"><span class="pre">calculations/</span></code>, the merge differs from <code class="docutils literal notranslate"><span class="pre">99da1ef</span></code> by one docstring line: <code class="docutils literal notranslate"><span class="pre">trap_occupancy</span></code>
+documents the key <code class="docutils literal notranslate"><span class="pre">'theta'</span></code>, not <code class="docutils literal notranslate"><span class="pre">'theta_T'</span></code>. Every line of code that runs is therefore the
+same in the tag and in the container. Outside <code class="docutils literal notranslate"><span class="pre">calculations/</span></code>, the merge adds <code class="docutils literal notranslate"><span class="pre">main</span></code>’s
+reference docs rebuild (#12), the 1.3.0 record above and the export-ignore rules.</p>
+<p><strong>The 1.3.0 record above names <code class="docutils literal notranslate"><span class="pre">0d3a12e</span></code>.</strong> That commit is no longer on any branch, because
+history was rewritten after 1.3.0. Its rewritten twin is <code class="docutils literal notranslate"><span class="pre">0dc4df3</span></code>: the same merge of PR #7,
+with the same date and message. The two differ in 54 files, mostly in <code class="docutils literal notranslate"><span class="pre">MHI_STUDY</span></code> becoming
+<code class="docutils literal notranslate"><span class="pre">PERMEATION_STUDY</span></code>, which is why the 1.3.0 image’s gate script still reads <code class="docutils literal notranslate"><span class="pre">MHI_STUDY</span></code>.</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>container source</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">99da1ef</span></code> (<code class="docutils literal notranslate"><span class="pre">plots/research-style</span></code>, 2026-11-26), exported with <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">archive</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>tag and release</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">v1.4.0</span></code> on <code class="docutils literal notranslate"><span class="pre">2265068</span></code>, the merge into <code class="docutils literal notranslate"><span class="pre">main</span></code>; released on GitHub 2026-12-01; Zenodo’s webhook accepted it (202 on <code class="docutils literal notranslate"><span class="pre">created</span></code> and <code class="docutils literal notranslate"><span class="pre">released</span></code>, then 409 “already received” on <code class="docutils literal notranslate"><span class="pre">published</span></code>). The deposit holds <code class="docutils literal notranslate"><span class="pre">calculations/</span></code> and <code class="docutils literal notranslate"><span class="pre">LICENSE</span></code> only, 27 entries, which was checked with <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">archive</span></code> before publishing</p></td>
+</tr>
+<tr class="row-even"><td><p>image id</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">sha256:da313ce66a3bda65b892c1758e2d82fd3cda22298e2a91a9481e7d948917c55c</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>arch / user</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">amd64/linux</span></code>, <code class="docutils literal notranslate"><span class="pre">User=1000:0</span></code> (unchanged)</p></td>
+</tr>
+<tr class="row-even"><td><p>archive</p></td>
+<td><p>240M tar (20 members, 9 layers), sha256 <code class="docutils literal notranslate"><span class="pre">66178270f3b1774a…</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>package manifest</p></td>
+<td><p><strong>70</strong> files, all verified with <code class="docutils literal notranslate"><span class="pre">shasum</span> <span class="pre">-a</span> <span class="pre">256</span> <span class="pre">-c</span> <span class="pre">SHA256SUMS.txt</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>environment</p></td>
+<td><p>lock identical to 1.3.0’s; <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">freeze</span></code> byte-identical; <code class="docutils literal notranslate"><span class="pre">installed-packages.txt</span></code> hash <code class="docutils literal notranslate"><span class="pre">4e3a3d955b80…</span></code>, unchanged since 1.2.0</p></td>
+</tr>
+<tr class="row-odd"><td><p>gates from the package</p></td>
+<td><p>both PASSED offline (<code class="docutils literal notranslate"><span class="pre">VERIFICATION</span> <span class="pre">PASSED</span></code>); gate 2 also passed with <code class="docutils literal notranslate"><span class="pre">PERMEATION_STUDY</span></code> set to Fuerst and to Incoloy</p></td>
+</tr>
+<tr class="row-even"><td><p>pinned values</p></td>
+<td><p>the gate script differs from 1.3.0’s only in the variable name, so all 39 values (13 per study x 3 studies) are 1.3.0’s, and all reproduce</p></td>
+</tr>
+<tr class="row-odd"><td><p>test suite</p></td>
+<td><p>598 passed on the clean export of <code class="docutils literal notranslate"><span class="pre">99da1ef</span></code>, including the slow notebook-execution test (mace_env, py3.9). On the merge <code class="docutils literal notranslate"><span class="pre">2265068</span></code>: 598 tests, 8 of them failing, all in <code class="docutils literal notranslate"><span class="pre">tests/test_report.py</span></code>. <code class="docutils literal notranslate"><span class="pre">main</span></code> failed the same 8 before the merge (see “Found while packaging”)</p></td>
+</tr>
+<tr class="row-even"><td><p>round-trip</p></td>
+<td><p><strong>not run as <code class="docutils literal notranslate"><span class="pre">docker</span> <span class="pre">rmi</span></code> + <code class="docutils literal notranslate"><span class="pre">docker</span> <span class="pre">load</span></code></strong>. Instead, the tar’s <code class="docutils literal notranslate"><span class="pre">index.json</span></code> was checked to name digest <code class="docutils literal notranslate"><span class="pre">da313ce6…</span></code>, the built image. No image was removed.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="notebooks-executed-inside-the-image">
+<h3>Notebooks executed inside the image<a class="headerlink" href="#notebooks-executed-inside-the-image" title="Link to this heading">¶</a></h3>
+<p>Run offline, as the host uid, on an 8-core i9-9980HK: the <code class="docutils literal notranslate"><span class="pre">Guo_etal_2025</span></code> notebooks and the
+comparison.</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>notebook</p></th>
+<th class="head"><p>result</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Proposal</span></code></p></td>
+<td><p>passed, 145 s, 72 files in <code class="docutils literal notranslate"><span class="pre">Proposal-results/</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Surface_proposal</span></code></p></td>
+<td><p>passed, 84 s</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">effect-of-pinholes</span></code></p></td>
+<td><p>passed, 232 s, including its own <code class="docutils literal notranslate"><span class="pre">J</span> <span class="pre">=</span> <span class="pre">(1-f)</span> <span class="pre">J_i</span> <span class="pre">+</span> <span class="pre">f</span> <span class="pre">J_p</span></code> assertion</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">effect-of-pressure</span></code></p></td>
+<td><p>passed, 254 s</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">effect-of-temperature</span></code></p></td>
+<td><p>passed, 303 s</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">effect-of-thickness</span></code></p></td>
+<td><p>passed, 14,893 s wall clock. The host was asleep for 14,104 s of that (<code class="docutils literal notranslate"><span class="pre">Low</span> <span class="pre">Power</span> <span class="pre">Sleep</span></code> at 3% battery, 00:06:18 to 04:01:22 in <code class="docutils literal notranslate"><span class="pre">pmset</span> <span class="pre">-g</span> <span class="pre">log</span></code>), so about 13 minutes of compute. Timed separately, the L5 three-pressure sweep takes 35 s and its figures 27 s.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Comparisons/study-comparison</span></code></p></td>
+<td><p>passed, 564 s, all three studies</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The sensitivity and parallel-coordinates notebooks were not executed. “Notebook execution —
+measured 2026-08-24” explains why they are not a smoke-level gate.</p>
+</section>
+<section id="two-edits-made-in-the-package-not-in-the-source">
+<h3>Two edits made in the package, not in the source<a class="headerlink" href="#two-edits-made-in-the-package-not-in-the-source" title="Link to this heading">¶</a></h3>
 <ul class="simple">
-<li><p><strong><code class="docutils literal notranslate"><span class="pre">image/*.sha256</span></code> must hold a package-root-relative path.</strong> Generated from
-inside <code class="docutils literal notranslate"><span class="pre">image/</span></code> it records a bare filename, and the README’s own first
-instruction — <code class="docutils literal notranslate"><span class="pre">shasum</span> <span class="pre">-a</span> <span class="pre">256</span> <span class="pre">-c</span> <span class="pre">image/hydrogen-model-1.2.0.sha256</span></code>, run from the
-package root — then fails to find the file. Caught before shipping; 1.1.0 has the
-correct form and was the reference.</p></li>
-<li><p><strong><code class="docutils literal notranslate"><span class="pre">sa_results/</span></code> ships empty again.</strong> The “What ships” section above says the scan
-CSVs must travel because <code class="docutils literal notranslate"><span class="pre">regime_parallel_coords*</span></code> cannot regenerate them, and
-1.1.0 already shipped only <code class="docutils literal notranslate"><span class="pre">.gitkeep</span></code>. The only scans on disk were
-<code class="docutils literal notranslate"><span class="pre">Application/sa_results_L5</span></code>, computed before the geometry re-baseline, so
-shipping them would have shipped wrong numbers. Empty is the lesser evil, and the
-README’s “Run order matters” says to run the scans first.</p></li>
+<li><p><strong>Kernelspec.</strong> 15 of the 31 notebooks were saved under the local kernel <code class="docutils literal notranslate"><span class="pre">mace_env</span></code>, which
+does not exist in the image. <code class="docutils literal notranslate"><span class="pre">nbconvert</span> <span class="pre">--execute</span></code> then fails at once with
+<code class="docutils literal notranslate"><span class="pre">NoSuchKernel:</span> <span class="pre">No</span> <span class="pre">such</span> <span class="pre">kernel</span> <span class="pre">named</span> <span class="pre">mace_env</span></code>, and JupyterLab asks the user to pick a
+kernel. 1.3.0 shipped 11 such notebooks. In the package, their <code class="docutils literal notranslate"><span class="pre">kernelspec</span></code> names
+<code class="docutils literal notranslate"><span class="pre">python3</span></code>, and those two lines per notebook are the only difference from the commit. The
+source still names <code class="docutils literal notranslate"><span class="pre">mace_env</span></code> in those notebooks, so the next release needs the same fix
+unless it is made there.</p></li>
+<li><p><strong>Scripts.</strong> In the package, <code class="docutils literal notranslate"><span class="pre">scripts/start.sh</span></code> and <code class="docutils literal notranslate"><span class="pre">scripts/verify.sh</span></code> default to
+<code class="docutils literal notranslate"><span class="pre">hydrogen-model:1.4.0</span></code>. The source copies in <code class="docutils literal notranslate"><span class="pre">container/scripts/</span></code> still default to <code class="docutils literal notranslate"><span class="pre">1.2.0</span></code>.</p></li>
+</ul>
+</section>
+<section id="found-while-packaging">
+<h3>Found while packaging<a class="headerlink" href="#found-while-packaging" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>The study report’s documentation pointers broke on <code class="docutils literal notranslate"><span class="pre">main</span></code>.</strong> Seven pointers in
+<code class="docutils literal notranslate"><span class="pre">calculations/report_text.py</span></code> name <code class="docutils literal notranslate"><span class="pre">docs/</span></code> headings that the reference docs rebuild (#12)
+renamed. Examples are <code class="docutils literal notranslate"><span class="pre">docs/index.md</span></code> “Where to start” and <code class="docutils literal notranslate"><span class="pre">docs/theory/level1-metal.md</span></code>
+“Temperature dependence”. The report lists them as unresolved, and 8 tests in
+<code class="docutils literal notranslate"><span class="pre">tests/test_report.py</span></code> fail. <code class="docutils literal notranslate"><span class="pre">main</span></code> already failed the same 8 before the merge: the report (#13)
+points at the headings as they were before the rebuild, and the repository has no CI to
+catch it.
+No number is affected. The container cannot show the problem either way, because <code class="docutils literal notranslate"><span class="pre">docs/</span></code>
+does not ship.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">archive</span></code> fails on the strip-outputs filter.</strong> <code class="docutils literal notranslate"><span class="pre">.gitattributes</span></code> sends the effect-of
+notebooks and the comparison through <code class="docutils literal notranslate"><span class="pre">filter=strip-outputs</span></code>, which is <code class="docutils literal notranslate"><span class="pre">required</span></code> and has
+no smudge, so <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">archive</span></code> dies with <code class="docutils literal notranslate"><span class="pre">smudge</span> <span class="pre">filter</span> <span class="pre">strip-outputs</span> <span class="pre">failed</span></code>. Export with
+<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">-c</span> <span class="pre">filter.strip-outputs.smudge=cat</span> <span class="pre">archive</span> <span class="pre">&lt;commit&gt;</span></code> instead; the result matches the
+committed blobs byte for byte.</p></li>
+<li><p><strong>The study variable is renamed for users.</strong> 1.2.0 and 1.3.0 documented <code class="docutils literal notranslate"><span class="pre">$MHI_STUDY</span></code>, but
+the source and this image use <code class="docutils literal notranslate"><span class="pre">$PERMEATION_STUDY</span></code>. A script still setting <code class="docutils literal notranslate"><span class="pre">MHI_STUDY</span></code> gets
+no warning: the variable is ignored, and the study comes from the working directory. The
+README’s “Changes since 1.3.0” calls this out first.</p></li>
+<li><p><strong>The study report cannot typeset in the image</strong>, which has no TeX. It writes the <code class="docutils literal notranslate"><span class="pre">.tex</span></code>,
+reports <code class="docutils literal notranslate"><span class="pre">LaTeX</span> <span class="pre">(latexmk)</span> <span class="pre">not</span> <span class="pre">found</span></code> along with the command to run, and exits 0. It reports
+all its <code class="docutils literal notranslate"><span class="pre">docs/</span></code> pointers as missing, since <code class="docutils literal notranslate"><span class="pre">docs/</span></code> does not ship. Decided: ship it as it is
+and say so in the README, rather than add TeX Live to the image.</p></li>
+<li><p><strong>The 1.3.0 README listed <code class="docutils literal notranslate"><span class="pre">Application/</span></code> in its workspace tree.</strong> That folder had been
+withdrawn in the 1.2.0 respin and did not ship. Corrected in 1.4.0’s README.</p></li>
+</ul>
+</section>
+</section>
+<section id="since-1-4-0">
+<h2>Since 1.4.0<a class="headerlink" href="#since-1-4-0" title="Link to this heading">¶</a></h2>
+<p>Not a release, a warning for anyone comparing a 1.3.0 or 1.4.0 result against a current
+checkout: <strong>the numbers moved, because hydrogen trapping was removed from the model</strong>
+(<code class="docutils literal notranslate"><span class="pre">6c637f1</span></code>). Every release up to and including 1.4.0 computed the metal flux as
+<span class="math notranslate nohighlight">\(D_{eff}\,\Delta C_L/L\)</span> with an Oriani trap-reduced <span class="math notranslate nohighlight">\(D_{eff}\)</span>, which counts trapping
+twice; at steady state the flux is <span class="math notranslate nohighlight">\(D\,\Delta C_L/L\)</span> whatever the traps do. See
+<code class="docutils literal notranslate"><span class="pre">STEADY_STATE.md</span></code>.</p>
+<p>At the 316L default point the Level 5 flux rises from 3.183e-6 to 4.305e-6
+mol m⁻² s⁻¹ and Level 5L6 from 9.089e-7 to 9.860e-7; the regimes are unchanged.
+The container’s API also differs again: the trap inputs, <code class="docutils literal notranslate"><span class="pre">lattice_density</span></code>,
+<code class="docutils literal notranslate"><span class="pre">D_eff_method</span></code> and the <code class="docutils literal notranslate"><span class="pre">mode</span></code> argument exist in 1.3.0 and 1.4.0 and not on <code class="docutils literal notranslate"><span class="pre">main</span></code>, and so
+do the trapping switches (<code class="docutils literal notranslate"><span class="pre">include_trapping</span></code> and <code class="docutils literal notranslate"><span class="pre">include_gb_trapping</span></code> in 1.3.0,
+<code class="docutils literal notranslate"><span class="pre">enable_trapping</span></code> and <code class="docutils literal notranslate"><span class="pre">enable_gb_as_trap</span></code> in 1.4.0). The gate’s <code class="docutils literal notranslate"><span class="pre">micro_*</span></code> and
+<code class="docutils literal notranslate"><span class="pre">classify_regime_level14</span></code> checks above refer to functions that are gone. The records above
+stay as they were: they are true of the images they describe.</p>
+<p>Two of 1.4.0’s “Found while packaging” problems are fixed on <code class="docutils literal notranslate"><span class="pre">main</span></code>. The study report’s
+documentation pointers resolve again, and the tracked <code class="docutils literal notranslate"><span class="pre">.gitconfig</span></code> gives the strip-outputs
+filter <code class="docutils literal notranslate"><span class="pre">smudge</span> <span class="pre">=</span> <span class="pre">cat</span></code>, so <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">archive</span></code> works without the <code class="docutils literal notranslate"><span class="pre">-c</span></code> override in any clone that
+enables it.</p>
+</section>
+<section id="release-record-2026-12-27">
+<h2>2.0.0 release record — 2026-12-27<a class="headerlink" href="#release-record-2026-12-27" title="Link to this heading">¶</a></h2>
+<p>2.0.0 is cut from the owner’s repository, <code class="docutils literal notranslate"><span class="pre">Azeezakinyemi999/Continuum_H_permeation</span></code>, and
+not from <code class="docutils literal notranslate"><span class="pre">comocheng/Continuum_H_permeation</span></code>. Only the owner’s <code class="docutils literal notranslate"><span class="pre">main</span></code> has the removal of
+Levels 4 and 5 (#17) and the plotting package (#18). comocheng’s <code class="docutils literal notranslate"><span class="pre">main</span></code> (<code class="docutils literal notranslate"><span class="pre">5fcb955</span></code>) is
+already an ancestor of the owner’s <code class="docutils literal notranslate"><span class="pre">main</span></code> (<code class="docutils literal notranslate"><span class="pre">fc91aa7</span></code>), so merging it brought in nothing.</p>
+<p>The container and the package were built from <code class="docutils literal notranslate"><span class="pre">92f883e</span></code>, the first commit of the branch
+<code class="docutils literal notranslate"><span class="pre">release/2.0.0</span></code> on top of <code class="docutils literal notranslate"><span class="pre">fc91aa7</span></code>. That commit sets the version strings and the
+container README. The branch’s second commit adds this record, plus the README’s run
+times and base-image note. Neither file enters the image or the package’s <code class="docutils literal notranslate"><span class="pre">workspace/</span></code>.</p>
+<p>The branch goes into <code class="docutils literal notranslate"><span class="pre">main</span></code> as a merge commit, and the tag <code class="docutils literal notranslate"><span class="pre">v2.0.0</span></code> goes on that merge.
+The reason is the one given under 1.4.0: Zenodo deposits the GitHub release, and the
+merge carries the export-ignore rules. The tag goes to the owner’s repository only:
+pushed to comocheng, it would carry <code class="docutils literal notranslate"><span class="pre">reports/</span></code> and the removal of Levels 4 and 5 there.</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>container source</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">92f883e</span></code> (<code class="docutils literal notranslate"><span class="pre">release/2.0.0</span></code>, 2026-12-27). Exported with <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">checkout-index</span></code> and checked against the commit’s blobs: 212 files, none differ (see “Found while packaging” for why not <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">archive</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p>image id</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">sha256:e9f5e30942dedcfa0ce676f3632dd79c1e57fe0c53289498c98b4493ef9d78a1</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>arch / user</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">amd64/linux</span></code>, <code class="docutils literal notranslate"><span class="pre">User=1000:0</span></code> (unchanged)</p></td>
+</tr>
+<tr class="row-odd"><td><p>base image</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">python:3.12-slim</span></code> as it stood at the build: Python 3.12.16 on Debian 13.8. 1.4.0 has Python 3.12.14 on Debian 13.6</p></td>
+</tr>
+<tr class="row-even"><td><p>build</p></td>
+<td><p>Docker took every layer from its build cache, which the Phase 7 check build had filled (<code class="docutils literal notranslate"><span class="pre">hydrogen-model:phase7-check</span></code>, 2026-12-27 01:37 UTC) from the same Dockerfile, lock and gate scripts. The two images have identical layers</p></td>
+</tr>
+<tr class="row-odd"><td><p>archive</p></td>
+<td><p>240M tar (21 members, 10 layers), sha256 <code class="docutils literal notranslate"><span class="pre">2f25fe1c6510eca8…</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>package manifest</p></td>
+<td><p><strong>53</strong> files, all verified with <code class="docutils literal notranslate"><span class="pre">shasum</span> <span class="pre">-a</span> <span class="pre">256</span> <span class="pre">-c</span> <span class="pre">SHA256SUMS.txt</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>environment</p></td>
+<td><p>Lock and <code class="docutils literal notranslate"><span class="pre">requirements.in</span></code> identical to 1.4.0’s. <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">freeze</span></code> is byte-identical to 1.4.0’s <code class="docutils literal notranslate"><span class="pre">installed-packages.txt</span></code> (hash <code class="docutils literal notranslate"><span class="pre">4e3a3d955b80…</span></code>, unchanged since 1.2.0)</p></td>
+</tr>
+<tr class="row-even"><td><p>gates from the package</p></td>
+<td><p>Both PASSED offline (<code class="docutils literal notranslate"><span class="pre">VERIFICATION</span> <span class="pre">PASSED</span></code>). Gate 2 pins 10 values for Guo: 8 model values and the metal and oxide names. Its SA-artefact block is skipped, as designed, because no scan CSVs ship</p></td>
+</tr>
+<tr class="row-odd"><td><p>test suite</p></td>
+<td><p>1117 passed, 3 skipped, 1 xfailed on the clean export of <code class="docutils literal notranslate"><span class="pre">92f883e</span></code> (mace_env, py3.9), in 7 min 38 s. The skips are the staged-notebook test, which needs a git checkout, and two study-resolution tests, which need a <code class="docutils literal notranslate"><span class="pre">-results</span></code> folder</p></td>
+</tr>
+<tr class="row-even"><td><p>Zenodo deposit</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">archive</span></code> of <code class="docutils literal notranslate"><span class="pre">92f883e</span></code> holds <code class="docutils literal notranslate"><span class="pre">calculations/</span></code> (29 files) and <code class="docutils literal notranslate"><span class="pre">LICENSE</span></code>, 34 entries. Checked before the release</p></td>
+</tr>
+<tr class="row-odd"><td><p>round-trip</p></td>
+<td><p><strong>Not run as <code class="docutils literal notranslate"><span class="pre">docker</span> <span class="pre">rmi</span></code> + <code class="docutils literal notranslate"><span class="pre">docker</span> <span class="pre">load</span></code>.</strong> The tar’s <code class="docutils literal notranslate"><span class="pre">index.json</span></code> names digest <code class="docutils literal notranslate"><span class="pre">e9f5e309…</span></code>, the built image. No image was removed</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="id1">
+<h3>Notebooks executed inside the image<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h3>
+<p>Run offline, as the host uid, on an 8-core i9-9980HK, on a copy of the package’s
+<code class="docutils literal notranslate"><span class="pre">workspace/</span></code>. Every notebook ran without a cell error. The only warnings in their outputs
+are the model’s own notes that a temperature lies outside a data set’s validated range,
+plus one matplotlib note per notebook that the generic <code class="docutils literal notranslate"><span class="pre">cursive</span></code> family is missing. Of
+the 216 PDFs, 214 embed only TeX Gyre Heros. The other two are <code class="docutils literal notranslate"><span class="pre">Proposal</span></code>’s
+flux-vs-thickness panels, whose key reads “J ∝ 1/L” (or 1/δ). TeX Gyre Heros has no ∝, so
+matplotlib’s math text takes that one glyph from Computer Modern’s symbol font, <code class="docutils literal notranslate"><span class="pre">Cmsy10</span></code>.</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>notebook</p></th>
+<th class="head"><p>result</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Surface_proposal</span></code></p></td>
+<td><p>passed, 60 s, 52 files in <code class="docutils literal notranslate"><span class="pre">Surface_proposal-results/</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Proposal</span></code></p></td>
+<td><p>passed, 61 s, 52 files (1.4.0, with Levels 4 and 5: 145 s, 72 files)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">effect-of-pinholes</span></code></p></td>
+<td><p>passed, 68 s, including its own <code class="docutils literal notranslate"><span class="pre">J</span> <span class="pre">=</span> <span class="pre">(1-f)</span> <span class="pre">J_i</span> <span class="pre">+</span> <span class="pre">f</span> <span class="pre">J_p</span></code> assertion</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">effect-of-pressure</span></code></p></td>
+<td><p>passed, 162 s</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">effect-of-temperature</span></code></p></td>
+<td><p>passed, 195 s</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">effect-of-downstream-oxide</span></code></p></td>
+<td><p>passed, 79 s (new in 2.0.0)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">effect-of-thickness</span></code></p></td>
+<td><p>passed, 595 s</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Together they wrote 216 panels, each as a PDF, a 600 dpi PNG and a caption. The study
+report then ran from <code class="docutils literal notranslate"><span class="pre">workspace/</span></code>. It wrote <code class="docutils literal notranslate"><span class="pre">Guo_etal_2025/report/Guo_etal_2025_report.tex</span></code>,
+reported <code class="docutils literal notranslate"><span class="pre">LaTeX</span> <span class="pre">(latexmk)</span> <span class="pre">not</span> <span class="pre">found</span></code> with the command to run, listed its <code class="docutils literal notranslate"><span class="pre">docs/</span></code> pointers
+as missing, and exited 0, as the README says.</p>
+<p>The five sensitivity and parallel-coordinates notebooks were not executed. “Notebook
+execution — measured 2026-08-24” explains why they are not a smoke-level gate.</p>
+</section>
+<section id="id2">
+<h3>Two edits made in the package, not in the source<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Kernelspec.</strong> Six of the twelve notebooks were saved under the local kernel <code class="docutils literal notranslate"><span class="pre">mace_env</span></code>:
+<code class="docutils literal notranslate"><span class="pre">Surface_proposal</span></code>, <code class="docutils literal notranslate"><span class="pre">effect-of-pressure</span></code>, <code class="docutils literal notranslate"><span class="pre">effect-of-temperature</span></code>, <code class="docutils literal notranslate"><span class="pre">effect-of-thickness</span></code>,
+<code class="docutils literal notranslate"><span class="pre">sensitivity_regime_L3L6</span></code> and <code class="docutils literal notranslate"><span class="pre">regime_parallel_coords_L3L6</span></code>. In the package their
+<code class="docutils literal notranslate"><span class="pre">kernelspec</span></code> names <code class="docutils literal notranslate"><span class="pre">python3</span></code>, and those two lines per notebook are the only difference
+from the commit. The source still names <code class="docutils literal notranslate"><span class="pre">mace_env</span></code>, so the next release needs the same
+fix.</p></li>
+<li><p><strong>README.</strong> The package’s README adds one paragraph, under “Version”, naming the source
+commit and the kernelspec edit.</p></li>
+</ul>
+<p>The scripts’ default image tag is no longer a package edit: <code class="docutils literal notranslate"><span class="pre">container/scripts/</span></code> now
+defaults to <code class="docutils literal notranslate"><span class="pre">hydrogen-model:2.0.0</span></code> in the source.</p>
+</section>
+<section id="id3">
+<h3>Found while packaging<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">archive</span></code> no longer makes a build export.</strong> Since <code class="docutils literal notranslate"><span class="pre">b03944f</span></code>, export-ignore limits
+<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">archive</span></code> to <code class="docutils literal notranslate"><span class="pre">calculations/</span></code> and <code class="docutils literal notranslate"><span class="pre">LICENSE</span></code>. That is what the Zenodo deposit should
+hold, but it is not enough to build from. The export was made with
+<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">checkout-index</span> <span class="pre">-a</span> <span class="pre">--prefix=&lt;dir&gt;/</span></code> instead, which writes every tracked file through
+the same filters as a checkout.</p></li>
+<li><p><strong>The base image moved under the same tag.</strong> The lock pins the Python packages, and
+gate 1 checks Python 3.12.x, but neither pins <code class="docutils literal notranslate"><span class="pre">python:3.12-slim</span></code> itself. Rebuilding
+1.4.0’s <code class="docutils literal notranslate"><span class="pre">Dockerfile</span></code> today gives Python 3.12.16, not 1.4.0’s 3.12.14. This is why every
+release keeps its image tar.</p></li>
+<li><p><strong>The version strings had been stale since 1.1.0.</strong> <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code> said 1.1.0 through
+1.2.0–1.4.0, so the documentation site’s title said 1.1.0. The source scripts defaulted to
+<code class="docutils literal notranslate"><span class="pre">hydrogen-model:1.2.0</span></code>. Both now say 2.0.0.</p></li>
+<li><p><strong>The source README lacked two releases of history.</strong> “Changes since 1.2.0” and “since
+1.3.0” existed only in the shipped 1.3.0 and 1.4.0 READMEs. They are now in
+<code class="docutils literal notranslate"><span class="pre">container/README.md</span></code>, taken from the 1.4.0 package.</p></li>
 </ul>
 </section>
 </section>
@@ -1186,14 +1509,14 @@ README’s “Run order matters” says to run the scans first.</p></li>
               </div>
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
             </a>
-          <a class="prev-page" href="TRAPPING_VALIDATION.html">
+          <a class="prev-page" href="api/config.html">
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
               <div class="page-info">
                 <div class="context">
                   <span>Previous</span>
                 </div>
                 
-                <div class="title">Validating the Trapping Block Against TDS</div>
+                <div class="title"><code class="docutils literal notranslate"><span class="pre">config</span></code> — study selection</div>
                 
               </div>
             </a>
@@ -1257,6 +1580,8 @@ README’s “Run order matters” says to run the scans first.</p></li>
 <li><a class="reference internal" href="#release-record-2026-09-26">1.2.0 release record — 2026-09-26</a><ul>
 <li><a class="reference internal" href="#the-environment-did-not-change-the-model-did">The environment did not change; the model did</a></li>
 <li><a class="reference internal" href="#respun-in-place-2026-09-28">1.2.0 respun in place — 2026-09-28</a></li>
+<li><a class="reference internal" href="#what-ships-that-did-not-before">What ships that did not before</a></li>
+<li><a class="reference internal" href="#two-things-found-while-packaging">Two things found while packaging</a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#release-record-2026-10-08">1.3.0 release record — 2026-10-08</a><ul>
@@ -1264,8 +1589,19 @@ README’s “Run order matters” says to run the scans first.</p></li>
 <li><a class="reference internal" href="#one-file-is-not-from-the-cut-point">One file is not from the cut point</a></li>
 <li><a class="reference internal" href="#what-this-release-deliberately-omits">What this release deliberately omits</a></li>
 <li><a class="reference internal" href="#is-untouched">1.2.0 is untouched</a></li>
-<li><a class="reference internal" href="#what-ships-that-did-not-before">What ships that did not before</a></li>
-<li><a class="reference internal" href="#two-things-found-while-packaging">Two things found while packaging</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#release-record-2026-12-01">1.4.0 release record — 2026-12-01</a><ul>
+<li><a class="reference internal" href="#notebooks-executed-inside-the-image">Notebooks executed inside the image</a></li>
+<li><a class="reference internal" href="#two-edits-made-in-the-package-not-in-the-source">Two edits made in the package, not in the source</a></li>
+<li><a class="reference internal" href="#found-while-packaging">Found while packaging</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#since-1-4-0">Since 1.4.0</a></li>
+<li><a class="reference internal" href="#release-record-2026-12-27">2.0.0 release record — 2026-12-27</a><ul>
+<li><a class="reference internal" href="#id1">Notebooks executed inside the image</a></li>
+<li><a class="reference internal" href="#id2">Two edits made in the package, not in the source</a></li>
+<li><a class="reference internal" href="#id3">Found while packaging</a></li>
 </ul>
 </li>
 </ul>
@@ -1279,9 +1615,11 @@ README’s “Run order matters” says to run the scans first.</p></li>
       
     </aside>
   </div>
-</div><script src="_static/documentation_options.js?v=fc837d61"></script>
+</div><script src="_static/documentation_options.js?v=51b770b3"></script>
     <script src="_static/doctools.js?v=9a2dae69"></script>
     <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="_static/scripts/furo.js?v=46bd48cc"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     </body>
 </html>

@@ -1,0 +1,1465 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="Level 1 — the perfect metal" href="../theory/level1-metal.html"><link rel="prev" title="Equation catalogue" href="../theory/equations.html">
+
+    <!-- Generated with Sphinx 7.4.7 and Furo 2025.12.19 -->
+        <title>0. What this note is for - Hierarchical Hydrogen Permeation Model 2.0.0</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../index.html"><div class="brand">Hierarchical Hydrogen Permeation Model 2.0.0</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon no-toc" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
+  
+  <span class="sidebar-brand-text">Hierarchical Hydrogen Permeation Model 2.0.0</span>
+  
+</a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Overview</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../overview.html">Part I — Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../getting-started.html">Getting started</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">How-to</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../how-to/switch-study.html">How to choose a study, or add one</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../how-to/sensitivity-analysis.html">How to run a regime-stratified sensitivity analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../how-to/parameter-sweeps.html">How to read the parameter sweeps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../CONTAINER.html">Hydrogen Permeation Model — Offline Analysis Environment</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Part II — Theory</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../theory/two-models.html">Two models of four levels each</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../theory/foundations.html">Foundations: chemical potential and the driving force</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../theory/equilibrium-models.html">Equilibrium models: Sieverts, Henry and Langmuir</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../STEADY_STATE.html">Steady State, Transients, and Why Trapping Is Not in the Model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../theory/equations.html">Equation catalogue</a></li>
+<li class="toctree-l1 current current-page"><a class="current reference internal" href="#">0. What this note is for</a></li>
+<li class="toctree-l1"><a class="reference internal" href="#notation-and-counting">1. Notation and counting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="#the-four-surface-steps">2. The four surface steps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="#equilibrium-the-four-steps-separate-exactly">3. Equilibrium: the four steps separate exactly</a></li>
+<li class="toctree-l1"><a class="reference internal" href="#steady-state-with-permeation-when-the-separation-holds">4. Steady state with permeation: when the separation holds</a></li>
+<li class="toctree-l1"><a class="reference internal" href="#one-equation-for-all-three-descriptions">5. One equation for all three descriptions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="#what-the-continuum-model-does-today">6. What the continuum model does today</a></li>
+<li class="toctree-l1"><a class="reference internal" href="#adding-a-kinetic-absorption-step">7. Adding a kinetic absorption step</a></li>
+<li class="toctree-l1"><a class="reference internal" href="#conditions-for-the-transfer-to-be-valid">8. Conditions for the transfer to be valid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="#validating-the-assumptions">9. Validating the assumptions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="#a-separate-module-that-calls-the-existing-code">10. A separate module that calls the existing code</a></li>
+<li class="toctree-l1"><a class="reference internal" href="#appendix-a-checks-already-run">Appendix A. Checks already run</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Part III — The levels</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../theory/level1-metal.html">Level 1 — the perfect metal</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../theory/level2-oxide.html">Level 2 — the oxide layer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../theory/level3-defective-oxide.html">Level 3 — the defective oxide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../theory/level6-surface-kinetics.html">Level 6 — surface kinetics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../theory/two-sided-wall.html">The two-sided wall</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Cross-cutting</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../theory/permeability.html">Permeability — two models, four tiers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../theory/parameter-map.html">Parameter map</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../caveats.html">Warnings and caveats</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Part IV — Sensitivity</span></p>
+<ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../sensitivity/index.html">Part IV — The sensitivity workflow</a><input aria-label="Toggle navigation of Part IV — The sensitivity workflow" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../sensitivity/01-validate.html">Stage 1 — Validate the configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../sensitivity/02-scan.html">Stage 2 — The global scan</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../sensitivity/03-partition.html">Stage 3 — Partition by regime</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../sensitivity/04-target.html">Stage 4 — Aim the sampling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../sensitivity/05-indices.html">Stage 5 — Indices, and reading them</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Part V — Practical</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../practical.html">Practical</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../figures-and-style.html">Figures and style</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../appendices.html">Appendices</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../config-file.html">The study configuration file</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../PARAMETERS.html">Complete Parameter Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../OUTPUTS.html">Complete Output Reference</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../api/index.html">API Reference</a><input aria-label="Toggle navigation of API Reference" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../api/utils.html"><code class="docutils literal notranslate"><span class="pre">utils</span></code> — shared Arrhenius helpers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/permeation_calc.html"><code class="docutils literal notranslate"><span class="pre">permeation_calc</span></code> — Levels 1-2: Sieverts solubility and bulk diffusion</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/oxide_permeation.html"><code class="docutils literal notranslate"><span class="pre">oxide_permeation</span></code> — Levels 2-3: molecular transport through the oxide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/interface_solver.html"><code class="docutils literal notranslate"><span class="pre">interface_solver</span></code> — the oxide/metal interface pressure solve</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/parallel_oxide_defect_paths.html"><code class="docutils literal notranslate"><span class="pre">parallel_oxide_defect_paths</span></code> — Level 3: defective oxide, parallel paths</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/surface_kinetics.html"><code class="docutils literal notranslate"><span class="pre">surface_kinetics</span></code> — Level 6: dissociation kinetics and Langmuir coverage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/two_sided.html"><code class="docutils literal notranslate"><span class="pre">two_sided</span></code> — an oxide on each face, a gas on each side</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/classify_regime.html"><code class="docutils literal notranslate"><span class="pre">classify_regime</span></code> — hierarchical regime classification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/wall_labels.html"><code class="docutils literal notranslate"><span class="pre">wall_labels</span></code> — dominant path and limiting step</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/sensitivity.html"><code class="docutils literal notranslate"><span class="pre">sensitivity</span></code> — regime-stratified sensitivity analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/plotting.html"><code class="docutils literal notranslate"><span class="pre">plotting</span></code> — the one plotting style</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/two_sided_figures.html"><code class="docutils literal notranslate"><span class="pre">two_sided_figures</span></code> — the figures of the two-sided wall</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/report_figures.html"><code class="docutils literal notranslate"><span class="pre">report_figures</span></code> — the report’s figure types</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/config.html"><code class="docutils literal notranslate"><span class="pre">config</span></code> — study selection</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Validation and release</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../PACKAGING_1.0.0.html">Packaging decisions — <code class="docutils literal notranslate"><span class="pre">hydrogen-model:1.0.0</span></code> offline container</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../references.html">References</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="../_sources/surface_subsurface/THEORY.md.txt" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div>
+<div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon no-toc" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section class="tex2jax_ignore mathjax_ignore" id="what-this-note-is-for">
+<h1>0. What this note is for<a class="headerlink" href="#what-this-note-is-for" title="Link to this heading">¶</a></h1>
+<p>This note sets out the theory before anything is built. It does not change the
+existing code bases. It answers four questions:</p>
+<ol class="arabic simple">
+<li><p>Can the surface kinetics (RMG and Cantera, with no bulk) be computed separately
+from the subsurface and the bulk (MLMD or literature), and combined later in the
+continuum model?</p></li>
+<li><p>What exactly does the continuum model (<code class="docutils literal notranslate"><span class="pre">MHI_permeation</span></code>) assume about the
+surface, the subsurface and recombination?</p></li>
+<li><p>What would a kinetic surface-to-subsurface step (absorption) add, and how could it
+be built as a separate module that calls the existing code?</p></li>
+<li><p>How can each assumption of each level, in both continuum models, be tested?</p></li>
+</ol>
+<p><strong>Short answers.</strong></p>
+<ol class="arabic simple">
+<li><p><strong>Yes.</strong> The equilibria separate exactly. The steady state separates whenever
+every step exchanges hydrogen much faster than the permeation flux. The rate
+constants can always be computed separately; only the final steady-state solve
+couples them.</p></li>
+<li><p>In the continuum model, <span class="math notranslate nohighlight">\(\theta\)</span> is the coverage of the <strong>gas-facing surface</strong>.
+Recombination is the <strong>surface</strong> step <span class="math notranslate nohighlight">\(2\mathrm{H^*} \to \mathrm{H_2}\)</span>. The
+subsurface has no coverage: it is a concentration, fixed by local equilibrium
+with the surface. This is the “coverage-modified Sieverts” law.</p></li>
+<li><p>A kinetic absorption step gives back today’s model when absorption is fast. It
+adds an absorption-limited regime and fits the code’s existing one-unknown solve.</p></li>
+<li><p>Each assumption gets a limit check, a relaxation test and an experimental
+signature that could disprove it (section 9). Trapping is not among them: it does
+not change the steady-state flux, and no level includes it (section 9.2).</p></li>
+</ol>
+<figure class="align-default" id="id1">
+<a class="reference internal image-reference" href="../_images/schematic-wall-and-models.svg"><img alt="A cross-section of upstream gas, a pinholed oxide, the metal wall and the downstream gas, with brackets marking the parts the microkinetic, atomistic and continuum models describe." src="../_images/schematic-wall-and-models.svg" style="width: 100%;" /></a>
+<figcaption>
+<p><span class="caption-text"><strong>Schematic 2.</strong> The wall and the part each model describes. The microkinetic model
+(RMG and Cantera) covers the gas and the surface; the atomistic model (MACE) the
+surface, the oxide and the metal; the continuum model, this package, the whole wall at
+operating conditions. The metal is a perfect lattice, as at every level of the
+continuum model.</span><a class="headerlink" href="#id1" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id2">
+<a class="reference internal image-reference" href="../_images/schematic-model-data-flow.svg"><img alt="The atomistic and microkinetic models each passing a list of parameters down to the continuum model, which returns the hydrogen permeation." src="../_images/schematic-model-data-flow.svg" style="width: 100%;" /></a>
+<figcaption>
+<p><span class="caption-text"><strong>Schematic 3.</strong> What each model passes to the continuum model. The atomistic model
+supplies the diffusivity, the solubility and the surface rates; the microkinetic model
+supplies the coverages and the effective rates on a surface shared with other gases.
+Combining them is the subject of this note.</span><a class="headerlink" href="#id2" title="Link to this image">¶</a></p>
+</figcaption>
+</figure>
+</section>
+<section class="tex2jax_ignore mathjax_ignore" id="notation-and-counting">
+<h1>1. Notation and counting<a class="headerlink" href="#notation-and-counting" title="Link to this heading">¶</a></h1>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Symbol</p></th>
+<th class="head"><p>Meaning</p></th>
+<th class="head"><p>Units</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(P\)</span>, <span class="math notranslate nohighlight">\(P^\circ\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(\mathrm{H_2}\)</span> pressure; standard pressure (<span class="math notranslate nohighlight">\(10^5\)</span> Pa)</p></td>
+<td><p>Pa</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(\Gamma\)</span></p></td>
+<td><p>surface site density</p></td>
+<td><p>mol m<span class="math notranslate nohighlight">\(^{-2}\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\theta_H\)</span>, <span class="math notranslate nohighlight">\(\theta_v\)</span>, <span class="math notranslate nohighlight">\(\theta_X\)</span></p></td>
+<td><p>fraction of surface sites holding H, empty, holding another species</p></td>
+<td><p>–</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(c_s\)</span>, <span class="math notranslate nohighlight">\(c\)</span></p></td>
+<td><p>H concentration just below the surface; in the bulk</p></td>
+<td><p>mol H m<span class="math notranslate nohighlight">\(^{-3}\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(N_L\)</span>, <span class="math notranslate nohighlight">\(d\)</span></p></td>
+<td><p>subsurface interstitial sites; subsurface layer spacing</p></td>
+<td><p>mol m<span class="math notranslate nohighlight">\(^{-3}\)</span>; m</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(k_d\)</span></p></td>
+<td><p>dissociative adsorption coefficient</p></td>
+<td><p>mol <span class="math notranslate nohighlight">\(\mathrm{H_2}\)</span> m<span class="math notranslate nohighlight">\(^{-2}\)</span> s<span class="math notranslate nohighlight">\(^{-1}\)</span> Pa<span class="math notranslate nohighlight">\(^{-1}\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(k_r^s\)</span></p></td>
+<td><p>surface recombination coefficient</p></td>
+<td><p>m<span class="math notranslate nohighlight">\(^2\)</span> mol<span class="math notranslate nohighlight">\(^{-1}\)</span> s<span class="math notranslate nohighlight">\(^{-1}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(K\)</span>; <span class="math notranslate nohighlight">\(K_{eq} = K/P^\circ\)</span></p></td>
+<td><p>surface equilibrium constant (Cantera form; continuum form)</p></td>
+<td><p>–; Pa<span class="math notranslate nohighlight">\(^{-1}\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(k_a\)</span></p></td>
+<td><p>absorption coefficient, surface to subsurface</p></td>
+<td><p>mol H m<span class="math notranslate nohighlight">\(^{-2}\)</span> s<span class="math notranslate nohighlight">\(^{-1}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(k_b\)</span></p></td>
+<td><p>resurfacing coefficient, subsurface to surface</p></td>
+<td><p>m s<span class="math notranslate nohighlight">\(^{-1}\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(c^* = k_a/k_b\)</span></p></td>
+<td><p>surface-subsurface partition</p></td>
+<td><p>mol H m<span class="math notranslate nohighlight">\(^{-3}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(K_s\)</span></p></td>
+<td><p>Sieverts constant</p></td>
+<td><p>mol H m<span class="math notranslate nohighlight">\(^{-3}\)</span> Pa<span class="math notranslate nohighlight">\(^{-1/2}\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(D\)</span>, <span class="math notranslate nohighlight">\(L\)</span></p></td>
+<td><p>diffusivity; wall thickness</p></td>
+<td><p>m<span class="math notranslate nohighlight">\(^2\)</span> s<span class="math notranslate nohighlight">\(^{-1}\)</span>; m</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Counting rule.</strong> Rates on the gas side are counted in mol <span class="math notranslate nohighlight">\(\mathrm{H_2}\)</span>. Anything
+inside the solid is counted in mol H. One <span class="math notranslate nohighlight">\(\mathrm{H_2}\)</span> delivers two H.</p>
+<ul class="simple">
+<li><p>The surface package reports fluxes in mol <span class="math notranslate nohighlight">\(\mathrm{H_2}\)</span>.</p></li>
+<li><p>MLMD reports the permeability in mol H.</p></li>
+<li><p>The continuum model does not declare a convention; its equation catalogue calls
+the surface flux “the net rate of atoms”.</p></li>
+<li><p>Table 5 (<code class="docutils literal notranslate"><span class="pre">Hydrogen-Surface-kinetics/docs/literature/</span></code>) counts the dissolved
+concentration in mol <span class="math notranslate nohighlight">\(\mathrm{H_2}\)</span>; its <span class="math notranslate nohighlight">\(k_r\)</span> is in mol <span class="math notranslate nohighlight">\(\mathrm{H_2}^{-1}\)</span> m<span class="math notranslate nohighlight">\(^4\)</span> s<span class="math notranslate nohighlight">\(^{-1}\)</span>.</p></li>
+</ul>
+</section>
+<section class="tex2jax_ignore mathjax_ignore" id="the-four-surface-steps">
+<h1>2. The four surface steps<a class="headerlink" href="#the-four-surface-steps" title="Link to this heading">¶</a></h1>
+<p>The surface exchanges hydrogen with the gas (two steps) and with the metal beneath
+it (two steps). Diffusion then carries it through the wall.</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+&amp;(1)\ \ \mathrm{H_2(g)} + 2\,* \to 2\,\mathrm{H^*} &amp;\qquad r_1 &amp;= k_d\,P\,\theta_v^2 &amp;&amp;[\mathrm{mol\,H_2\,m^{-2}\,s^{-1}}]\\
+&amp;(2)\ \ 2\,\mathrm{H^*} \to \mathrm{H_2(g)} + 2\,* &amp; r_2 &amp;= k_r^s\,(\Gamma\,\theta_H)^2 &amp;&amp;[\mathrm{mol\,H_2\,m^{-2}\,s^{-1}}]\\
+&amp;(3)\ \ \mathrm{H^*} + V_{sub} \to \mathrm{H_{sub}} + * &amp; r_3 &amp;= k_a\,\theta_H &amp;&amp;[\mathrm{mol\,H\,m^{-2}\,s^{-1}}]\\
+&amp;(4)\ \ \mathrm{H_{sub}} + * \to \mathrm{H^*} + V_{sub} &amp; r_4 &amp;= k_b\,c_s\,\theta_v &amp;&amp;[\mathrm{mol\,H\,m^{-2}\,s^{-1}}]\\
+&amp;(5)\ \ \text{diffusion into the wall} &amp; J_D &amp;= \tfrac{D}{L}\,(c_s - c_L) &amp;&amp;[\mathrm{mol\,H\,m^{-2}\,s^{-1}}]
+\end{aligned}
+\end{split}\]</div>
+</div>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(\theta_v = 1 - \theta_H - \sum_X \theta_X\)</span> counts every occupied site, impurities included.</p></li>
+<li><p>Steps 3 and 4 assume a dilute subsurface: the factor <span class="math notranslate nohighlight">\((1 - c_s/N_L)\)</span> is dropped.</p></li>
+<li><p><span class="math notranslate nohighlight">\(\theta_v\)</span> appears in step 4 because an H atom coming up needs an empty surface site.</p></li>
+</ul>
+<p>The absorption coefficients come from the MLMD Hop A rates <span class="math notranslate nohighlight">\(\nu_{fwd}\)</span> and <span class="math notranslate nohighlight">\(\nu_{rev}\)</span> (s<span class="math notranslate nohighlight">\(^{-1}\)</span>):</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[
+k_a = \Gamma\,\nu_{fwd}, \qquad k_b = d\,\nu_{rev}.
+\]</div>
+</div>
+<p>Here <span class="math notranslate nohighlight">\(\Gamma\theta_H\)</span> is the H per area on the surface, and <span class="math notranslate nohighlight">\(c_s d\)</span> is the H per area
+in the first subsurface layer.</p>
+<p><strong>Balances.</strong> Hydrogen accumulates on the surface or in the subsurface only if
+the steps around it are unbalanced:</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[
+\Gamma\,\frac{d\theta_H}{dt} = 2(r_1 - r_2) - (r_3 - r_4),
+\qquad
+d\,\frac{dc_s}{dt} \approx (r_3 - r_4) - J_D .
+\]</div>
+</div>
+<p>At steady state one flux passes through every step:</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[
+\boxed{\;2(r_1 - r_2) \;=\; r_3 - r_4 \;=\; J_D \;\equiv\; J\;}
+\]</div>
+</div>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Step</p></th>
+<th class="head"><p>RMG-Cantera</p></th>
+<th class="head"><p>MLMD</p></th>
+<th class="head"><p>Continuum, Model 1 (Levels 1-3)</p></th>
+<th class="head"><p>Continuum, Model 2 (Level 6 family)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>(1)(2) dissociation, recombination</p></td>
+<td><p><strong>computed</strong></p></td>
+<td><p>dissociation barrier (Part 1)</p></td>
+<td><p>equilibrium</p></td>
+<td><p><strong>kinetic</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p>(3)(4) absorption, resurfacing</p></td>
+<td><p>absent</p></td>
+<td><p><strong>Hop A</strong> (Part 2)</p></td>
+<td><p>equilibrium</p></td>
+<td><p>equilibrium</p></td>
+</tr>
+<tr class="row-even"><td><p>(5) diffusion</p></td>
+<td><p>absent</p></td>
+<td><p><strong><span class="math notranslate nohighlight">\(D\)</span></strong> (Part 3)</p></td>
+<td><p>Fick and Sieverts</p></td>
+<td><p>Fick and Sieverts</p></td>
+</tr>
+<tr class="row-odd"><td><p>exit surface</p></td>
+<td><p>absent</p></td>
+<td><p>–</p></td>
+<td><p>equilibrium</p></td>
+<td><p>equilibrium</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section class="tex2jax_ignore mathjax_ignore" id="equilibrium-the-four-steps-separate-exactly">
+<h1>3. Equilibrium: the four steps separate exactly<a class="headerlink" href="#equilibrium-the-four-steps-separate-exactly" title="Link to this heading">¶</a></h1>
+<p>At equilibrium <span class="math notranslate nohighlight">\(J = 0\)</span>. The steps are in series, so zero net flux means zero net
+rate in <strong>every</strong> step. Each pair balances on its own:</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[
+r_1 = r_2 \;\Rightarrow\; \frac{\theta_H}{\theta_v} = \sqrt{\frac{K\,P}{P^\circ}},
+\qquad \frac{K}{P^\circ} = \frac{k_d}{k_r^s\,\Gamma^2}
+\qquad\text{(this is what Cantera computes)}
+\]</div>
+</div>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[
+r_3 = r_4 \;\Rightarrow\; c_s = c^*\,\frac{\theta_H}{\theta_v},
+\qquad c^* = \frac{k_a}{k_b} = \frac{\Gamma}{d}\,\frac{\nu_{fwd}}{\nu_{rev}}
+\qquad\text{(this is what MLMD Hop A gives)}
+\]</div>
+</div>
+<p>Together they give Sieverts’ law:</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[
+c_s = c^*\sqrt{K/P^\circ}\;\sqrt{P} = K_s\sqrt{P},
+\qquad
+\boxed{\;K_s = c^*\sqrt{K/P^\circ}\;}
+\]</div>
+</div>
+<p>So <strong>Cantera’s surface-only equilibrium is exactly the surface state of the full
+four-step equilibrium.</strong> Leaving the subsurface out of Cantera loses nothing at
+equilibrium.</p>
+<p>The same relation in enthalpies, per mol H:</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[
+\boxed{\;\Delta H_s = \tfrac{1}{2}\,\Delta H_{ads} + \Delta H_{ss}\;}
+\]</div>
+</div>
+<p>where <span class="math notranslate nohighlight">\(\Delta H_{ads}\)</span> is the adsorption enthalpy per mol <span class="math notranslate nohighlight">\(\mathrm{H_2}\)</span> (negative), and
+<span class="math notranslate nohighlight">\(\Delta H_{ss}\)</span> is the surface-to-subsurface enthalpy (the Hop A reaction enthalpy,
+positive on Ni).</p>
+<p><strong>Consequence.</strong> <span class="math notranslate nohighlight">\(K_s\)</span>, <span class="math notranslate nohighlight">\(K\)</span> and <span class="math notranslate nohighlight">\(c^*\)</span> are not independent: any two fix the third.
+If <span class="math notranslate nohighlight">\(K\)</span> comes from Cantera and <span class="math notranslate nohighlight">\(K_s\)</span> from the bulk, then <span class="math notranslate nohighlight">\(c^* = K_s/\sqrt{K/P^\circ}\)</span>
+follows, and it must agree with MLMD’s Hop A. This is the consistency check for
+mixing sources.</p>
+</section>
+<section class="tex2jax_ignore mathjax_ignore" id="steady-state-with-permeation-when-the-separation-holds">
+<h1>4. Steady state with permeation: when the separation holds<a class="headerlink" href="#steady-state-with-permeation-when-the-separation-holds" title="Link to this heading">¶</a></h1>
+<p>With <span class="math notranslate nohighlight">\(J \neq 0\)</span> the pairs no longer balance individually. Each step carries <span class="math notranslate nohighlight">\(J\)</span> by
+moving a little away from equilibrium. Close to equilibrium, a step behaves like a
+resistor whose conductance is its <strong>exchange rate</strong>, the one-way rate at equilibrium:</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[
+R_{0,surf} = r_1 = r_2\big|_{eq},
+\qquad
+R_{0,sub} = r_3 = r_4\big|_{eq} = k_a\,\theta_{H,eq},
+\qquad
+J_{D,max} = \frac{D\,K_s\sqrt{P}}{L}.
+\]</div>
+</div>
+<p>For a step with net rate <span class="math notranslate nohighlight">\(J\)</span>, the chemical-potential drop is about
+<span class="math notranslate nohighlight">\(\Delta\mu/RT \approx J/R_0\)</span>. Two dimensionless numbers decide everything:</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[
+W_s = \frac{J_{D,max}}{2\,R_{0,surf}}, \qquad W_a = \frac{J_{D,max}}{R_{0,sub}}.
+\]</div>
+</div>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Condition</p></th>
+<th class="head"><p>Meaning</p></th>
+<th class="head"><p>What to do</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(W_s \ll 1\)</span> and <span class="math notranslate nohighlight">\(W_a \ll 1\)</span></p></td>
+<td><p>both surface pairs stay at equilibrium</p></td>
+<td><p>compute every step separately; Sieverts applies at the surface</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(W_s \sim 1\)</span></p></td>
+<td><p>dissociation and recombination limit</p></td>
+<td><p>solve the surface pair together with the flux (Level 6 does this)</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(W_a \sim 1\)</span></p></td>
+<td><p>absorption limits</p></td>
+<td><p>solve the subsurface pair together with the flux (no model does this yet; section 7)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Impurities lower <span class="math notranslate nohighlight">\(R_{0,surf}\)</span> through <span class="math notranslate nohighlight">\(\theta_v\)</span>. Oxide surfaces can lower both
+exchange rates. Those are the cases where the ratios approach 1.</p>
+</section>
+<section class="tex2jax_ignore mathjax_ignore" id="one-equation-for-all-three-descriptions">
+<h1>5. One equation for all three descriptions<a class="headerlink" href="#one-equation-for-all-three-descriptions" title="Link to this heading">¶</a></h1>
+<p>Assume absorption is fast, so that <span class="math notranslate nohighlight">\(c_s = c^*\theta_H/\theta_v\)</span>. Let impurities
+adsorb in their own equilibrium with the gas, <span class="math notranslate nohighlight">\(\theta_X = b\,\theta_v\)</span> with
+<span class="math notranslate nohighlight">\(b = \sum_X K_X p_X\)</span>. Because all site fractions add up to one,</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[
+\theta_v = \frac{1}{1 + b + c_s/c^*},
+\qquad
+\theta_H = \frac{c_s/c^*}{1 + b + c_s/c^*}.
+\]</div>
+</div>
+<p>Putting these into <span class="math notranslate nohighlight">\(r_1 - r_2\)</span> gives the <strong>master equation</strong> (in mol <span class="math notranslate nohighlight">\(\mathrm{H_2}\)</span>):</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[
+\boxed{\;J_{\mathrm{H_2}} = \frac{k_d\,P - k_r^b\,c_s^2}{\left(1 + b + c_s/c^*\right)^2},
+\qquad k_r^b = \frac{k_r^s\,\Gamma^2}{c^{*2}}\;}
+\qquad [k_r^b] = \mathrm{m^4\,mol^{-1}\,s^{-1}}
+\]</div>
+</div>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Limit</p></th>
+<th class="head"><p>Equation</p></th>
+<th class="head"><p>Used by</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>clean surface, low coverage: <span class="math notranslate nohighlight">\(b = 0\)</span>, <span class="math notranslate nohighlight">\(c_s \ll c^*\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(J = k_d P - k_r^b c_s^2\)</span></p></td>
+<td><p>Table 5 and the permeation literature</p></td>
+</tr>
+<tr class="row-odd"><td><p>written with coverages instead of <span class="math notranslate nohighlight">\(c_s\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(J = k_d P\theta_v^2 - k_r^s\Gamma^2\theta_H^2\)</span></p></td>
+<td><p>RMG-Cantera</p></td>
+</tr>
+<tr class="row-even"><td><p>clean surface, any coverage: <span class="math notranslate nohighlight">\(b = 0\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(J = (k_d P - k_r^b c_s^2)/(1 + c_s/c^*)^2\)</span></p></td>
+<td><p>the continuum’s Level 6</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The denominator describes the surface filling up. An experiment fitted with
+<span class="math notranslate nohighlight">\(J = k_d P - k_r c^2\)</span> has assumed it equals 1.</p>
+<p><strong>Bulk equilibrium.</strong> Setting <span class="math notranslate nohighlight">\(J = 0\)</span> removes the denominator:</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[
+c_s = \sqrt{k_d/k_r^b}\,\sqrt{P}
+\;\Rightarrow\;
+K_s = \sqrt{k_d/k_r^b}
+\;\Leftrightarrow\;
+k_r^b = k_d/K_s^2 .
+\]</div>
+</div>
+<p>Impurities (<span class="math notranslate nohighlight">\(b\)</span>) and crowding (<span class="math notranslate nohighlight">\(c_s/c^*\)</span>) change how fast equilibrium is reached,
+never where it lies.</p>
+<p><strong>Reading Table 5.</strong></p>
+<ol class="arabic simple">
+<li><p><strong>The hidden solubility.</strong> Each row contains a Sieverts constant:
+<span class="math notranslate nohighlight">\(K_s = \sqrt{k_d/k_r}\)</span> and <span class="math notranslate nohighlight">\(\Delta H_s = (E_d - E_r)/2\)</span>.</p></li>
+<li><p><strong><span class="math notranslate nohighlight">\(k_d\)</span></strong> is the same coefficient as Cantera’s clean-surface <span class="math notranslate nohighlight">\(k_d\)</span>. The
+“oxidized” and “activated” rows are effective values, <span class="math notranslate nohighlight">\(k_d/(1+b)^2\)</span>.</p></li>
+<li><p><strong><span class="math notranslate nohighlight">\(k_r\)</span></strong> is not comparable with <span class="math notranslate nohighlight">\(k_r^s\)</span>. Converting needs <span class="math notranslate nohighlight">\(c^*\)</span>:
+<span class="math notranslate nohighlight">\(k_r^s = k_r^b c^{*2}/\Gamma^2\)</span>. With <span class="math notranslate nohighlight">\(c^* = K_s/\sqrt{K/P^\circ}\)</span>, this reduces to
+<span class="math notranslate nohighlight">\(k_r^s = k_d P^\circ/(K\Gamma^2)\)</span>, which is only surface detailed balance.
+<strong>Permeation experiments therefore determine <span class="math notranslate nohighlight">\(k_d\)</span> and <span class="math notranslate nohighlight">\(K_s\)</span>, but not <span class="math notranslate nohighlight">\(K\)</span> or <span class="math notranslate nohighlight">\(c^*\)</span>
+separately</strong>, unless the surface saturates and the denominator becomes visible.</p></li>
+<li><p><strong>Units.</strong> Table 5 counts <span class="math notranslate nohighlight">\(c\)</span> in mol <span class="math notranslate nohighlight">\(\mathrm{H_2}\)</span> m<span class="math notranslate nohighlight">\(^{-3}\)</span>. With <span class="math notranslate nohighlight">\(c\)</span> in mol H,
+<span class="math notranslate nohighlight">\(k_r^b = k_r^{\mathrm{Table\,5}}/4\)</span> and <span class="math notranslate nohighlight">\(K_s(\mathrm{H}) = 2\,K_s(\mathrm{H_2})\)</span>.</p></li>
+</ol>
+</section>
+<section class="tex2jax_ignore mathjax_ignore" id="what-the-continuum-model-does-today">
+<h1>6. What the continuum model does today<a class="headerlink" href="#what-the-continuum-model-does-today" title="Link to this heading">¶</a></h1>
+<section id="two-models">
+<h2>6.1 Two models<a class="headerlink" href="#two-models" title="Link to this heading">¶</a></h2>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p>Model 1 (Levels 1-3)</p></th>
+<th class="head"><p>Model 2 (Level 6 family)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(\mathrm{H_2}\)</span> dissociates</p></td>
+<td><p>at the buried oxide/metal interface, instantly</p></td>
+<td><p>at the gas-facing surface, at a finite rate</p></td>
+</tr>
+<tr class="row-odd"><td><p>the oxide carries</p></td>
+<td><p><span class="math notranslate nohighlight">\(\mathrm{H_2}\)</span> molecules (Henry, <span class="math notranslate nohighlight">\(C = K_{ox}P\)</span>)</p></td>
+<td><p>H atoms (Sieverts, <span class="math notranslate nohighlight">\(C = K_{ox}\sqrt{P}\)</span>)</p></td>
+</tr>
+<tr class="row-even"><td><p>steps (1)(2)</p></td>
+<td><p>equilibrium</p></td>
+<td><p>kinetic</p></td>
+</tr>
+<tr class="row-odd"><td><p>steps (3)(4)</p></td>
+<td><p>equilibrium</p></td>
+<td><p>equilibrium</p></td>
+</tr>
+<tr class="row-even"><td><p>surface data that can enter the flux</p></td>
+<td><p>none</p></td>
+<td><p><span class="math notranslate nohighlight">\(k_{diss}\)</span>, <span class="math notranslate nohighlight">\(K_{eq}\)</span> for the oxide; <span class="math notranslate nohighlight">\(k_{diss,metal}\)</span>, <span class="math notranslate nohighlight">\(K_{eq,metal}\)</span> for bare metal and pinholes</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Model 1 is the master equation with <span class="math notranslate nohighlight">\(k_d \to \infty\)</span>: the flux is pure Sieverts, and
+neither <span class="math notranslate nohighlight">\(K\)</span>, <span class="math notranslate nohighlight">\(b\)</span> nor <span class="math notranslate nohighlight">\(c^*\)</span> appears. Surface data can only test whether Model 1’s
+equilibrium assumption holds (<span class="math notranslate nohighlight">\(W_s \ll 1\)</span>), at <span class="math notranslate nohighlight">\(P_{up}\)</span> on bare metal or at <span class="math notranslate nohighlight">\(P_{int}\)</span>
+under an oxide.</p>
+</section>
+<section id="the-coverage-is-the-surface-coverage">
+<h2>6.2 The coverage is the surface coverage<a class="headerlink" href="#the-coverage-is-the-surface-coverage" title="Link to this heading">¶</a></h2>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[
+\mu_{H,ads} = \mu^\circ_{H,ads} + RT\ln\frac{\theta}{1-\theta},
+\qquad
+J_{surf} = k_{diss}\left[P(1-\theta)^2 - \frac{\theta^2}{K_{eq}}\right]
+\]</div>
+</div>
+<p><span class="math notranslate nohighlight">\(\theta\)</span> is the fraction of adsorption sites on the gas-facing surface that hold H.
+Only H adsorbs, and there is one type of site. The subsurface has no coverage; it is
+the concentration</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[
+C = \frac{K}{\sqrt{K_{eq}}}\,\frac{\theta}{1-\theta} = K\,g(\theta),
+\qquad K = K_s\ \text{(metal) or}\ K_{ox}\ \text{(oxide)},
+\]</div>
+</div>
+<p>computed inside <code class="docutils literal notranslate"><span class="pre">g_theta</span></code> (<code class="docutils literal notranslate"><span class="pre">calculations/surface_kinetics.py</span></code>). This is section 3’s
+<span class="math notranslate nohighlight">\(c_s = c^*\theta_H/\theta_v\)</span> with <span class="math notranslate nohighlight">\(c^* = K/\sqrt{K_{eq}}\)</span>: steps 3 and 4 are taken to be
+at equilibrium.</p>
+</section>
+<section id="recombination-is-surface-recombination">
+<h2>6.3 Recombination is surface recombination<a class="headerlink" href="#recombination-is-surface-recombination" title="Link to this heading">¶</a></h2>
+<p><span class="math notranslate nohighlight">\(k_{recomb}\theta^2\)</span> with <span class="math notranslate nohighlight">\(k_{recomb} = k_{diss}/K_{eq}\)</span> is <span class="math notranslate nohighlight">\(2\mathrm{H^*} \to \mathrm{H_2(g)}\)</span>.
+It needs two neighbouring filled sites. No subsurface term appears. Because <span class="math notranslate nohighlight">\(C\)</span> is tied to
+<span class="math notranslate nohighlight">\(\theta\)</span>, the same term can be written in the bulk form,</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[
+k_{recomb}\,\theta^2 = \frac{k_{diss}}{K^2}\,C^2\,(1-\theta)^2
+\;\longrightarrow\; k_r^b\,C^2 \quad (\theta \ll 1),
+\]</div>
+</div>
+<p>which is why it matches Table 5 at low coverage.</p>
+</section>
+<section id="the-hidden-partition-and-the-316l-constants">
+<h2>6.4 The hidden partition, and the 316L constants<a class="headerlink" href="#the-hidden-partition-and-the-316l-constants" title="Link to this heading">¶</a></h2>
+<p><span class="math notranslate nohighlight">\(c^* = K/\sqrt{K_{eq}}\)</span> is never an input; it follows from two constants taken from
+separate sources. In the 316L study:</p>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(K_{eq,metal,ref} = 1.52\times10^{-3}\)</span> Pa<span class="math notranslate nohighlight">\(^{-1}\)</span>, which is numerically <span class="math notranslate nohighlight">\(K_{s,ref}^2 = 0.039^2\)</span>;</p></li>
+<li><p><span class="math notranslate nohighlight">\(H_{eq,metal} = 19{,}297 \approx 2H_s = 2\times9{,}648\)</span> J mol<span class="math notranslate nohighlight">\(^{-1}\)</span>.</p></li>
+</ul>
+<p>So <span class="math notranslate nohighlight">\(c^* = 1.000\)</span> mol m<span class="math notranslate nohighlight">\(^{-3}\)</span> at every temperature, and <span class="math notranslate nohighlight">\(\Delta H_{ss} = H_s - \tfrac12 H_{eq} \approx 0\)</span>.
+The metal’s <span class="math notranslate nohighlight">\(k_{recomb} = 1.729\times10^{-8}\)</span> equals the bulk-form <span class="math notranslate nohighlight">\(k_d/K_s^2 = 1.728\times10^{-8}\)</span>,
+and <span class="math notranslate nohighlight">\(E_{recomb} = 35.7\)</span> kJ mol<span class="math notranslate nohighlight">\(^{-1} = E_d - 2H_s\)</span>.</p>
+<p>The 316L metal “coverage” is therefore the subsurface concentration in disguise:
+<span class="math notranslate nohighlight">\(\theta/(1-\theta) = C/(1\ \mathrm{mol\,m^{-3}})\)</span>. The Hastelloy N and Incoloy 802 studies
+(archived at tag <code class="docutils literal notranslate"><span class="pre">studies-2026-final</span></code>) labelled these constants PLACEHOLDER.</p>
+</section>
+<section id="putting-cantera-results-into-model-2-bare-metal">
+<h2>6.5 Putting Cantera results into Model 2 (bare metal)<a class="headerlink" href="#putting-cantera-results-into-model-2-bare-metal" title="Link to this heading">¶</a></h2>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Continuum parameter</p></th>
+<th class="head"><p>From Cantera</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">k_diss_metal</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(k_d\)</span> (times 2 if the continuum counts atoms)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">K_eq_metal</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(K/P^\circ\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">E_diss_metal</span></code></p></td>
+<td><p>intrinsic <span class="math notranslate nohighlight">\(E_a\)</span> of <span class="math notranslate nohighlight">\(k_d\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">H_eq_metal</span></code></p></td>
+<td><p><span class="math notranslate nohighlight">\(\Delta H^\circ\)</span> (<strong>negative</strong>, exothermic)</p></td>
+</tr>
+<tr class="row-even"><td><p>impurity case</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">k_diss_metal</span></code> <span class="math notranslate nohighlight">\(\times f\)</span> <strong>and</strong> <code class="docutils literal notranslate"><span class="pre">K_eq_metal</span></code> <span class="math notranslate nohighlight">\(\times f\)</span>, where <span class="math notranslate nohighlight">\(f = 1/(1+b)^2 = \theta_v^2/(1-\theta_H)^2\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<ul class="simple">
+<li><p><span class="math notranslate nohighlight">\(1 + b = (1-\theta_H)/\theta_v\)</span> comes from the Cantera steady state of that case. If the
+mechanism has two-site species, take <span class="math notranslate nohighlight">\(\theta_v\)</span> from the rate, <span class="math notranslate nohighlight">\(\sqrt{k_{d,eff}/k_d}\)</span>.</p></li>
+<li><p>With this mapping the continuum’s rate law equals Cantera’s term by term, and
+<span class="math notranslate nohighlight">\(g(\theta)\)</span> becomes <span class="math notranslate nohighlight">\(\theta_H/(\theta_v\sqrt{K_{eq}})\)</span>.</p></li>
+<li><p><strong>Do not use the observed <span class="math notranslate nohighlight">\(\Delta E_a\)</span> and <span class="math notranslate nohighlight">\(A/A_{ref}\)</span>.</strong> They describe <span class="math notranslate nohighlight">\(k_d\theta_v^2\)</span>,
+which already contains the site blocking, so the continuum’s <span class="math notranslate nohighlight">\((1-\theta)^2\)</span> would
+count it twice. Changing <code class="docutils literal notranslate"><span class="pre">k_diss</span></code> alone also changes <span class="math notranslate nohighlight">\(k_{recomb}\)</span>, which impurities
+do not affect.</p></li>
+</ul>
+</section>
+<section id="other-points-in-the-current-code">
+<h2>6.6 Other points in the current code<a class="headerlink" href="#other-points-in-the-current-code" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p><strong>The exit surface is ideal.</strong> <span class="math notranslate nohighlight">\(J = \beta(g(\theta) - \sqrt{P_{down}})\)</span>: recombination on the
+downstream side is taken to be instant.</p></li>
+<li><p><strong>The resistance split is differential.</strong> <code class="docutils literal notranslate"><span class="pre">surface_resistance</span></code> returns the surface’s
+resistance on the <span class="math notranslate nohighlight">\(\sqrt{P}\)</span> scale, <span class="math notranslate nohighlight">\(-dg/dJ_{surf}\)</span>, in the units of <span class="math notranslate nohighlight">\(1/\alpha\)</span> and
+<span class="math notranslate nohighlight">\(1/\beta\)</span> (Pa<span class="math notranslate nohighlight">\(^{1/2}\)</span> m<span class="math notranslate nohighlight">\(^2\)</span> s mol<span class="math notranslate nohighlight">\(^{-1}\)</span>), so each fraction is a degree of rate
+control. In the docs’ L1L6 example the code reports 46% surface and 54% metal, and
+labels the wall <code class="docutils literal notranslate"><span class="pre">metal</span></code>. That is not the share of the flux the surface removes:
+adding the surface lowers the flux 9.16<span class="math notranslate nohighlight">\(\times\)</span>, because the surface step is not
+linear and its differential resistance is not its chord resistance.</p></li>
+<li><p><strong>The Cr<span class="math notranslate nohighlight">\(_2\)</span>O<span class="math notranslate nohighlight">\(_3\)</span> gas-facing surface needs its own constants.</strong> The Ni, Fe and Cu
+mechanisms cannot supply them.</p></li>
+</ul>
+</section>
+</section>
+<section class="tex2jax_ignore mathjax_ignore" id="adding-a-kinetic-absorption-step">
+<h1>7. Adding a kinetic absorption step<a class="headerlink" href="#adding-a-kinetic-absorption-step" title="Link to this heading">¶</a></h1>
+<section id="bare-metal">
+<h2>7.1 Bare metal<a class="headerlink" href="#bare-metal" title="Link to this heading">¶</a></h2>
+<p>The unknowns are <span class="math notranslate nohighlight">\(\theta\)</span> and <span class="math notranslate nohighlight">\(c_s\)</span>. Counting in mol H, so <span class="math notranslate nohighlight">\(k_{diss} = 2k_d\)</span>:</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\begin{aligned}
+J_{surf} &amp;= k_{diss}\left[P_{up}(1-\theta)^2 - \theta^2/K_{eq}\right]\\
+J_{abs}  &amp;= k_a\,\theta - k_b\,c_s\,(1-\theta), \qquad k_a/k_b = c^* = K_s/\sqrt{K_{eq}}\ \ \text{(detailed balance)}\\
+J_D      &amp;= \tfrac{D}{L}\,(c_s - c_{down})
+\end{aligned}
+\end{split}\]</div>
+</div>
+<p>Setting <span class="math notranslate nohighlight">\(J_{abs} = J_D\)</span> gives <span class="math notranslate nohighlight">\(c_s\)</span> in closed form, just as <span class="math notranslate nohighlight">\(g(\theta)\)</span> is today:</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[
+c_s(\theta) = \frac{k_a\,\theta + (D/L)\,c_{down}}{k_b\,(1-\theta) + D/L},
+\qquad
+\text{then solve}\quad J_{surf}(\theta) = \tfrac{D}{L}\left(c_s(\theta) - c_{down}\right),\ \ \theta\in(0,1).
+\]</div>
+</div>
+<p><strong>Fast limit.</strong> For <span class="math notranslate nohighlight">\(k_a, k_b \to \infty\)</span> at fixed <span class="math notranslate nohighlight">\(c^*\)</span>, <span class="math notranslate nohighlight">\(c_s \to c^*\theta/(1-\theta) = K_s\,g(\theta)\)</span>,
+which is today’s code exactly.</p>
+</section>
+<section id="oxide-surface-model-2">
+<h2>7.2 Oxide surface (Model 2)<a class="headerlink" href="#oxide-surface-model-2" title="Link to this heading">¶</a></h2>
+<p>Write <span class="math notranslate nohighlight">\(u = c_{s,ox}/K_{ox}\)</span>, and <span class="math notranslate nohighlight">\(\gamma = \alpha\beta/(\alpha+\beta)\)</span> for the oxide and metal in
+series, with <span class="math notranslate nohighlight">\(\alpha = D_{ox}K_{ox}/L_{ox}\)</span> and <span class="math notranslate nohighlight">\(\beta = D_mK_s/L_m\)</span>:</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[
+k_a/k_b = K_{ox}/\sqrt{K_{eq}},
+\qquad
+u(\theta) = \frac{k_a\,\theta + \gamma\sqrt{P_{down}}}{k_b\,K_{ox}(1-\theta) + \gamma},
+\qquad
+J_{surf}(\theta) = \gamma\left(u(\theta) - \sqrt{P_{down}}\right).
+\]</div>
+</div>
+<p>The fast limit gives <span class="math notranslate nohighlight">\(u \to g(\theta)\)</span>, today’s L2bL6.</p>
+</section>
+<section id="impurities-in-the-extension">
+<h2>7.3 Impurities in the extension<a class="headerlink" href="#impurities-in-the-extension" title="Link to this heading">¶</a></h2>
+<p>Step 4 needs a truly empty site: <span class="math notranslate nohighlight">\(\theta_v = (1-\theta)/(1+b)\)</span>. So, in addition to section
+6.5, <span class="math notranslate nohighlight">\(k_b \to k_b/(1+b)\)</span>, with <span class="math notranslate nohighlight">\(k_a\)</span> unchanged. Detailed balance is preserved:
+<span class="math notranslate nohighlight">\(k_a(1+b)/k_b = c^*(1+b) = K/\sqrt{K_{eq}/(1+b)^2}\)</span>.</p>
+</section>
+<section id="resistances-in-consistent-units">
+<h2>7.4 Resistances in consistent units<a class="headerlink" href="#resistances-in-consistent-units" title="Link to this heading">¶</a></h2>
+<p>Every resistance is a drop in <span class="math notranslate nohighlight">\(\sqrt{P}\)</span>-equivalent divided by <span class="math notranslate nohighlight">\(J\)</span>, so they add:</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[
+R_{surf} = \frac{\sqrt{P_{up}} - g(\theta)}{J},\quad
+R_{abs} = \frac{g(\theta) - c_s/K_s}{J},\quad
+R_{metal} = \frac{c_s/K_s - \sqrt{P_{down}}}{J},\quad
+\sum R = \frac{\sqrt{P_{up}} - \sqrt{P_{down}}}{J}.
+\]</div>
+</div>
+<p>For the oxide: <span class="math notranslate nohighlight">\(R_{abs} = (g - u)/J\)</span>, <span class="math notranslate nohighlight">\(R_{ox} = (u - \sqrt{P_{int}})/J\)</span>, and
+<span class="math notranslate nohighlight">\(R_{metal} = (\sqrt{P_{int}} - \sqrt{P_{down}})/J\)</span>.</p>
+</section>
+<section id="how-to-recognise-the-limiting-step">
+<h2>7.5 How to recognise the limiting step<a class="headerlink" href="#how-to-recognise-the-limiting-step" title="Link to this heading">¶</a></h2>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Limiting step</p></th>
+<th class="head"><p>Pressure exponent <span class="math notranslate nohighlight">\(n\)</span></p></th>
+<th class="head"><p>Flux vs thickness <span class="math notranslate nohighlight">\(L\)</span></p></th>
+<th class="head"><p>Coverage <span class="math notranslate nohighlight">\(\theta\)</span></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>diffusion</p></td>
+<td><p>0.5</p></td>
+<td><p><span class="math notranslate nohighlight">\(\propto 1/L\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(\approx \theta_{eq}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>dissociation</p></td>
+<td><p>1</p></td>
+<td><p>independent</p></td>
+<td><p><span class="math notranslate nohighlight">\(\ll \theta_{eq}\)</span> (starved)</p></td>
+</tr>
+<tr class="row-even"><td><p>absorption</p></td>
+<td><p>0.5, falling at high coverage</p></td>
+<td><p>independent</p></td>
+<td><p><span class="math notranslate nohighlight">\(\approx \theta_{eq}\)</span> (fills up)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Absorption-limited permeation has the same pressure exponent as diffusion-limited
+permeation.</strong> Only the thickness dependence separates them, so an exponent of 0.5 on its
+own does not prove the coverage-modified Sieverts law.</p>
+<p><strong>Error of the coverage-modified Sieverts law.</strong> In the checks run so far, the flux error
+is about <span class="math notranslate nohighlight">\(\tfrac12\,J/(k_a\theta)\)</span>: about 5% when <span class="math notranslate nohighlight">\(J/(k_a\theta) = 0.08\)</span>, and negligible
+below 0.01.</p>
+</section>
+<section id="inputs-and-decisions">
+<h2>7.6 Inputs and decisions<a class="headerlink" href="#inputs-and-decisions" title="Link to this heading">¶</a></h2>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Input</p></th>
+<th class="head"><p>Bare metal</p></th>
+<th class="head"><p>Oxide</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(k_d\)</span>, <span class="math notranslate nohighlight">\(K\)</span></p></td>
+<td><p>Cantera (<code class="docutils literal notranslate"><span class="pre">arrhenius_intrinsic.csv</span></code>)</p></td>
+<td><p>MLMD Parts 1-2 on Cr<span class="math notranslate nohighlight">\(_2\)</span>O<span class="math notranslate nohighlight">\(_3\)</span>, or the “oxidized” rows of Table 5</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(k_a = \Gamma\nu_{fwd}\)</span>, <span class="math notranslate nohighlight">\(k_b = d\,\nu_{rev}\)</span></p></td>
+<td><p>MLMD <code class="docutils literal notranslate"><span class="pre">part2_tst_rates.csv</span></code> (Hop A, 400-1200 K)</p></td>
+<td><p>MLMD Hop A on Cr<span class="math notranslate nohighlight">\(_2\)</span>O<span class="math notranslate nohighlight">\(_3\)</span> (not run yet)</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(D\)</span>, <span class="math notranslate nohighlight">\(K_s\)</span> or <span class="math notranslate nohighlight">\(K_{ox}\)</span></p></td>
+<td><p>MLMD Part 3, or the literature</p></td>
+<td><p>MLMD Part 3 (<code class="docutils literal notranslate"><span class="pre">Cr_oxide_supercell</span></code> has run)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Decisions to make.</strong></p>
+<ol class="arabic simple">
+<li><p><strong>Where <span class="math notranslate nohighlight">\(K_s\)</span> comes from.</strong> Either <span class="math notranslate nohighlight">\(K_s = (k_a/k_b)\sqrt{K/P^\circ}\)</span>, fully atomistic, or
+<span class="math notranslate nohighlight">\(K_s\)</span> from the literature with <span class="math notranslate nohighlight">\(k_b = k_a\sqrt{K/P^\circ}/K_s\)</span>. For a paper, show both.</p></li>
+<li><p><strong>How to combine Hop A sites.</strong> Use the fastest site, a Boltzmann-weighted average,
+or report the range.</p></li>
+<li><p><strong>Counting.</strong> Choose atoms or molecules once, and convert every input at the boundary.</p></li>
+</ol>
+</section>
+</section>
+<section class="tex2jax_ignore mathjax_ignore" id="conditions-for-the-transfer-to-be-valid">
+<h1>8. Conditions for the transfer to be valid<a class="headerlink" href="#conditions-for-the-transfer-to-be-valid" title="Link to this heading">¶</a></h1>
+<ol class="arabic simple">
+<li><p><strong>Steady state</strong>, or a surface that is fast compared with changes in the bulk.</p></li>
+<li><p><strong>Absorption at local equilibrium</strong> (<span class="math notranslate nohighlight">\(W_a \ll 1\)</span>), for the coverage-modified Sieverts law.
+Otherwise use section 7.</p></li>
+<li><p><strong>A dilute subsurface and bulk</strong> (<span class="math notranslate nohighlight">\(c \ll N_L\)</span>), so that <span class="math notranslate nohighlight">\(c^*\)</span> is a constant and Sieverts applies.</p></li>
+<li><p><strong>The same ideal Langmuir surface in both models:</strong> one type of site, no H-H
+interaction, and dissociation needing two empty sites.</p></li>
+<li><p><strong>Low coverage</strong>, for Table 5’s linear form: <span class="math notranslate nohighlight">\(c_s \ll c^*\)</span> and <span class="math notranslate nohighlight">\(b \ll 1\)</span>. Otherwise keep the denominator.</p></li>
+<li><p><strong>Impurities in equilibrium with the gas</strong>, independent of the hydrogen flux, so that <span class="math notranslate nohighlight">\(b\)</span> is a constant.</p></li>
+<li><p><strong>The same surface state.</strong> Cantera’s <span class="math notranslate nohighlight">\(k_d\)</span> is for the RMG facet, a clean single crystal;
+Table 5 was measured on real alloys.</p></li>
+<li><p><strong>The same conventions:</strong> H or <span class="math notranslate nohighlight">\(\mathrm{H_2}\)</span> counting, <span class="math notranslate nohighlight">\(P^\circ = 1\)</span> bar, and Cantera’s
+<span class="math notranslate nohighlight">\(\Gamma\)</span> wherever <span class="math notranslate nohighlight">\(k_r^s\)</span> appears.</p></li>
+<li><p><strong>A closed thermodynamic cycle:</strong> <span class="math notranslate nohighlight">\(\Delta H_s - \tfrac12\Delta H_{ads} \approx \Delta H_{ss}\)</span> (Hop A).</p></li>
+</ol>
+</section>
+<section class="tex2jax_ignore mathjax_ignore" id="validating-the-assumptions">
+<h1>9. Validating the assumptions<a class="headerlink" href="#validating-the-assumptions" title="Link to this heading">¶</a></h1>
+<p>The continuum model combines the surface, the oxide and the metal through a set of
+assumptions. None of them can be proven in general. For each one, three kinds of
+evidence can be shown:</p>
+<ol class="arabic simple">
+<li><p><strong>Limit checks.</strong> A level reduces to the level below it when its new physics is
+switched off. These already exist, in the “Verified limit checks” section of each
+level page in <code class="docutils literal notranslate"><span class="pre">docs/theory/</span></code>.</p></li>
+<li><p><strong>Relaxation tests.</strong> The same wall is solved again with the assumption removed,
+and <span class="math notranslate nohighlight">\(|\Delta J/J|\)</span> is reported across the operating window. The assumption is
+justified wherever the error stays below a stated tolerance, for example 5%.</p></li>
+<li><p><strong>Experimental signatures.</strong> Each assumption predicts a trend that can be measured.
+A measured trend that contradicts it disproves the assumption.</p></li>
+</ol>
+<section id="assumption-register">
+<h2>9.1 Assumption register<a class="headerlink" href="#assumption-register" title="Link to this heading">¶</a></h2>
+<p><strong>Shared by all levels.</strong></p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Assumption</p></th>
+<th class="head"><p>Relaxation test</p></th>
+<th class="head"><p>Holds when</p></th>
+<th class="head"><p>Disproved by</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>steady state</p></td>
+<td><p>time lag <span class="math notranslate nohighlight">\(t_{lag} = L^2/(6D_{eff})\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(t_{lag} \ll\)</span> exposure time</p></td>
+<td><p>the flux still rising when it is measured</p></td>
+</tr>
+<tr class="row-odd"><td><p>dilute hydrogen, Sieverts’ law</p></td>
+<td><p>–</p></td>
+<td><p><span class="math notranslate nohighlight">\(C_L/N_L \ll 1\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(n \neq 0.5\)</span> on a diffusion-limited wall</p></td>
+</tr>
+<tr class="row-even"><td><p>absorption at local equilibrium</p></td>
+<td><p>four-step solver (section 7)</p></td>
+<td><p><span class="math notranslate nohighlight">\(W_a \ll 1\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(n = 0.5\)</span>, but <span class="math notranslate nohighlight">\(J\)</span> independent of <span class="math notranslate nohighlight">\(L\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>ideal exit surface</p></td>
+<td><p>the surface pair added on the exit side</p></td>
+<td><p>exit exchange rate <span class="math notranslate nohighlight">\(\gg J\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(J\)</span> changes with the state of the exit face</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Model 1 (Levels 1-3).</strong></p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Level</p></th>
+<th class="head"><p>Assumption</p></th>
+<th class="head"><p>Relaxation test</p></th>
+<th class="head"><p>Disproved by</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>L1</p></td>
+<td><p>dissociation and recombination at equilibrium</p></td>
+<td><p>L1 against L1L6</p></td>
+<td><p><span class="math notranslate nohighlight">\(n \to 1\)</span>, or <span class="math notranslate nohighlight">\(J\)</span> independent of <span class="math notranslate nohighlight">\(L\)</span>, on thin walls</p></td>
+</tr>
+<tr class="row-odd"><td><p>L1</p></td>
+<td><p>the metal is a perfect lattice: no trapping in the steady flux (section 9.2)</p></td>
+<td><p>1D diffusion with traps, run to steady state</p></td>
+<td><p>a steady flux that depends on trap density</p></td>
+</tr>
+<tr class="row-even"><td><p>L2a, L2b</p></td>
+<td><p>the oxide carries <span class="math notranslate nohighlight">\(\mathrm{H_2}\)</span> molecules (Henry)</p></td>
+<td><p>the Model 2 oxide</p></td>
+<td><p><span class="math notranslate nohighlight">\(n \approx 0.5\)</span> on an oxide-limited wall</p></td>
+</tr>
+<tr class="row-odd"><td><p>L2b</p></td>
+<td><p>oxide/metal interface at Sieverts equilibrium</p></td>
+<td><p>an interface kinetic step, with its rate swept</p></td>
+<td><p><span class="math notranslate nohighlight">\(J\)</span> independent of oxide thickness although the oxide limits</p></td>
+</tr>
+<tr class="row-even"><td><p>L3</p></td>
+<td><p>defect paths in parallel and independent: each sits over its own patch of metal, with no spreading under a pinhole</p></td>
+<td><p>a 2D unit cell: one pinhole above a metal slab</p></td>
+<td><p>coating effectiveness vs coverage disagrees with the area fractions</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Model 2 (the Level 6 family).</strong></p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Assumption</p></th>
+<th class="head"><p>Relaxation test</p></th>
+<th class="head"><p>Disproved by</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>ideal Langmuir surface: one site type, <span class="math notranslate nohighlight">\((1-\theta)^2\)</span>, only H adsorbs</p></td>
+<td><p>the Cantera microkinetics, mapped with <span class="math notranslate nohighlight">\(f\)</span> (section 6.5)</p></td>
+<td><p>the pressure dependence of <span class="math notranslate nohighlight">\(J\)</span> disagrees with the Cantera coverages</p></td>
+</tr>
+<tr class="row-odd"><td><p>coverage-modified Sieverts law</p></td>
+<td><p>four-step solver (section 7)</p></td>
+<td><p>a high-coverage, low-flux, thickness-independent regime</p></td>
+</tr>
+<tr class="row-even"><td><p>the oxide carries H atoms (Sieverts)</p></td>
+<td><p>the Model 1 oxide</p></td>
+<td><p><span class="math notranslate nohighlight">\(n \approx 1\)</span> with <span class="math notranslate nohighlight">\(J \propto 1/L_{ox}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>the pinhole metal surface is kinetic</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">use_sieverts_pinhole</span></code> on and off</p></td>
+<td><p>–</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">use_sieverts_pinhole</span></code> flag is read only by <code class="docutils literal notranslate"><span class="pre">Surface_proposal.ipynb</span></code>, not by the
+model wrappers, so the last test needs the flag passed through first.</p>
+</section>
+<section id="the-metal-trapping-and-the-steady-state-flux">
+<h2>9.2 The metal: trapping and the steady-state flux<a class="headerlink" href="#the-metal-trapping-and-the-steady-state-flux" title="Link to this heading">¶</a></h2>
+<p>At steady state, traps in local equilibrium with the lattice do not change the flux.
+With <span class="math notranslate nohighlight">\(\partial C/\partial t = 0\)</span>, the diffusion-trapping equation reduces to</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[
+D_L\,\frac{\partial^2 C_L}{\partial x^2} = 0
+\quad\Rightarrow\quad
+J = \frac{D_L\left(C_{L,up} - C_{L,down}\right)}{L},
+\]</div>
+</div>
+<p>which contains no trap parameter. Traps change how long the wall takes to reach this
+state (the time lag), not the state itself.</p>
+<p>Earlier versions multiplied the metal flux by an Oriani trap-reduced diffusivity,</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[
+D_{eff} = \frac{D_L}{1 + \sum_i N_{T,i}K_i/N_L},
+\]</div>
+</div>
+<p>paired with the lattice <span class="math notranslate nohighlight">\(K_s\)</span>. That counts trapping twice when <span class="math notranslate nohighlight">\(D\)</span> and <span class="math notranslate nohighlight">\(K_s\)</span> come from
+a time-lag permeation experiment, whose product is already the trap-free permeability.
+Trapping has since been removed, and every level now uses the lattice <span class="math notranslate nohighlight">\(D\)</span> and <span class="math notranslate nohighlight">\(K_s\)</span> of
+the metal; <code class="docutils literal notranslate"><span class="pre">tests/test_removed_code.py</span></code> fails if trapping code reappears. The argument
+is in <a class="reference internal" href="../STEADY_STATE.html"><span class="doc">Steady State, Transients, and Why Trapping Is Not in the Model</span></a> and in <a class="reference internal" href="../theory/level1-metal.html"><span class="doc">Level 1 — the perfect metal</span></a>, “Why there is no
+trapping”.</p>
+<p><strong>Tests</strong> that the steady flux is trap-free, as the model now assumes:</p>
+<ul class="simple">
+<li><p><strong>Numerical:</strong> run 1D diffusion with Oriani traps to steady state, with and without
+traps. The steady flux should be identical; only the time lag should differ.</p></li>
+<li><p><strong>Experimental:</strong> annealed and cold-worked samples of the same alloy should give the
+same steady flux but different time lags.</p></li>
+<li><p><strong>First check:</strong> what the source of each study reports for <code class="docutils literal notranslate"><span class="pre">D_ref</span></code> and <code class="docutils literal notranslate"><span class="pre">K_s_ref</span></code>: a
+lattice or an apparent diffusivity, and a lattice or a total solubility.</p></li>
+</ul>
+</section>
+<section id="decisive-experiments">
+<h2>9.3 Decisive experiments<a class="headerlink" href="#decisive-experiments" title="Link to this heading">¶</a></h2>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Measurement</p></th>
+<th class="head"><p>What it decides</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(J\)</span> vs <span class="math notranslate nohighlight">\(P\)</span>, bare metal</p></td>
+<td><p>L1 vs L1L6: <span class="math notranslate nohighlight">\(n = 0.5\)</span> (diffusion) or towards 1 (surface)</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(J\)</span> vs <span class="math notranslate nohighlight">\(P\)</span> <strong>and</strong> <span class="math notranslate nohighlight">\(J\)</span> vs oxide thickness, oxidized metal</p></td>
+<td><p>Model 1 vs Model 2. On its own, <span class="math notranslate nohighlight">\(n = 1\)</span> fits both a molecular oxide (Model 1, <span class="math notranslate nohighlight">\(J \propto 1/L_{ox}\)</span>) and a slow surface (Model 2, <span class="math notranslate nohighlight">\(J\)</span> independent of <span class="math notranslate nohighlight">\(L_{ox}\)</span>); the thickness dependence separates them</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(J\)</span> vs metal thickness</p></td>
+<td><p>diffusion-limited (<span class="math notranslate nohighlight">\(J \propto 1/L\)</span>) vs surface- or absorption-limited (<span class="math notranslate nohighlight">\(J\)</span> independent of <span class="math notranslate nohighlight">\(L\)</span>)</p></td>
+</tr>
+<tr class="row-odd"><td><p>apparent activation energy</p></td>
+<td><p><span class="math notranslate nohighlight">\(E_D + \Delta H_s\)</span> (bulk) vs <span class="math notranslate nohighlight">\(E_{diss}\)</span> (surface)</p></td>
+</tr>
+<tr class="row-even"><td><p>impurity on and off</p></td>
+<td><p>whether the surface takes part at all</p></td>
+</tr>
+<tr class="row-odd"><td><p>steady <span class="math notranslate nohighlight">\(J\)</span> and time lag, different microstructures</p></td>
+<td><p>that traps change the time lag but not the steady flux (section 9.2)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Use data that was not used for fitting.</strong> The study constants were calibrated on the
+sources behind the <code class="docutils literal notranslate"><span class="pre">Guo_etal_2025</span></code> folder (and the Hastelloy N and Incoloy 802 studies
+at tag <code class="docutils literal notranslate"><span class="pre">studies-2026-final</span></code>), so reproducing those fluxes is circular. A different pressure range, wall thickness or
+oxide state, or another dataset, is needed.</p>
+</section>
+<section id="the-numerical-experiments-as-a-notebook">
+<h2>9.4 The numerical experiments as a notebook<a class="headerlink" href="#the-numerical-experiments-as-a-notebook" title="Link to this heading">¶</a></h2>
+<p>Each relaxation test is one block of <code class="docutils literal notranslate"><span class="pre">assumption_tests.ipynb</span></code>. It solves the wall with
+and without the assumption over a grid of <span class="math notranslate nohighlight">\(T\)</span>, <span class="math notranslate nohighlight">\(P\)</span>, <span class="math notranslate nohighlight">\(L\)</span>, <span class="math notranslate nohighlight">\(L_{ox}\)</span> and <span class="math notranslate nohighlight">\(b\)</span>, and reports
+a validity window.</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Test</p></th>
+<th class="head"><p>Relaxed model</p></th>
+<th class="head"><p>Status</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>surface equilibrium (L1)</p></td>
+<td><p>L1L6</p></td>
+<td><p>exists</p></td>
+</tr>
+<tr class="row-odd"><td><p>Henry vs Sieverts oxide (L2, L6)</p></td>
+<td><p>Model 1 vs Model 2 oxide</p></td>
+<td><p>exists</p></td>
+</tr>
+<tr class="row-even"><td><p>absorption equilibrium (all levels)</p></td>
+<td><p>four-step solver (section 7)</p></td>
+<td><p>new</p></td>
+</tr>
+<tr class="row-odd"><td><p>ideal exit surface (all levels)</p></td>
+<td><p>exit surface pair</p></td>
+<td><p>new</p></td>
+</tr>
+<tr class="row-even"><td><p>interface equilibrium (L2b)</p></td>
+<td><p>interface kinetic step</p></td>
+<td><p>new</p></td>
+</tr>
+<tr class="row-odd"><td><p>independent parallel paths (L3)</p></td>
+<td><p>2D pinhole unit cell</p></td>
+<td><p>new</p></td>
+</tr>
+<tr class="row-even"><td><p>trapping in the steady flux (L1, the metal)</p></td>
+<td><p>1D diffusion-trapping transient</p></td>
+<td><p>new</p></td>
+</tr>
+<tr class="row-odd"><td><p>ideal Langmuir surface (L6)</p></td>
+<td><p>Cantera coverages with the <span class="math notranslate nohighlight">\(f\)</span> mapping</p></td>
+<td><p>new</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The output has one row per assumption: the largest <span class="math notranslate nohighlight">\(|\Delta J/J|\)</span> over the grid, and the
+part of the grid where it exceeds the tolerance.</p>
+</section>
+</section>
+<section class="tex2jax_ignore mathjax_ignore" id="a-separate-module-that-calls-the-existing-code">
+<h1>10. A separate module that calls the existing code<a class="headerlink" href="#a-separate-module-that-calls-the-existing-code" title="Link to this heading">¶</a></h1>
+<p>Proposed layout for the module, with no edits to <code class="docutils literal notranslate"><span class="pre">calculations/</span></code>. This note itself sits
+in <code class="docutils literal notranslate"><span class="pre">docs/surface_subsurface/</span></code>; the code would go in a folder of its own, for example
+<code class="docutils literal notranslate"><span class="pre">surface_subsurface/</span></code> at the repository root.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>surface_subsurface/
+  four_step.py            bare-metal and oxide solvers with the absorption pair;
+                          resistances in sqrt(P) units
+  relaxed.py              the other relaxed models: exit surface pair, interface step,
+                          1D trap transient, 2D pinhole cell
+  inputs.py               read the Cantera and MLMD outputs; unit and counting conversions
+  checks.py               fast-limit tests, cycle closure, W_s and W_a
+  assumption_tests.ipynb  the relaxation tests of section 9.4
+  analysis.ipynb          figures and tables
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><strong>Existing functions it calls, read-only.</strong> From <code class="docutils literal notranslate"><span class="pre">calculations.surface_kinetics</span></code>:
+<code class="docutils literal notranslate"><span class="pre">surface_flux</span></code>, <code class="docutils literal notranslate"><span class="pre">g_theta</span></code>, <code class="docutils literal notranslate"><span class="pre">solve_steady_state_flux_L1L6</span></code> and
+<code class="docutils literal notranslate"><span class="pre">solve_steady_state_flux_direct</span></code>, as the fast-limit references. From
+<code class="docutils literal notranslate"><span class="pre">calculations.config.model_config</span></code>: <code class="docutils literal notranslate"><span class="pre">get_surface_kinetics_from_config</span></code>, for the
+existing study constants.</p></li>
+<li><p><strong>A study must be named before importing <code class="docutils literal notranslate"><span class="pre">calculations</span></code>.</strong> This folder has no
+<code class="docutils literal notranslate"><span class="pre">study_config.py</span></code>, so set <code class="docutils literal notranslate"><span class="pre">PERMEATION_STUDY=Guo_etal_2025/study_config.py</span></code> (or another
+study folder) before the import, or it raises.</p></li>
+<li><p><strong>Branch.</strong> The folder works on <code class="docutils literal notranslate"><span class="pre">main</span></code> or on a branch. A branch keeps <code class="docutils literal notranslate"><span class="pre">main</span></code> clean
+until the results show whether anything should move into <code class="docutils literal notranslate"><span class="pre">calculations/</span></code>.</p></li>
+</ul>
+</section>
+<section class="tex2jax_ignore mathjax_ignore" id="appendix-a-checks-already-run">
+<h1>Appendix A. Checks already run<a class="headerlink" href="#appendix-a-checks-already-run" title="Link to this heading">¶</a></h1>
+<p>These were run with throwaway scripts against the existing code and data. The module in
+section 10 should reproduce them as its tests.</p>
+<p><strong>A.1 The continuum’s Level 6 equals the master equation.</strong> The relative difference
+is <span class="math notranslate nohighlight">\(2\times10^{-16}\)</span>.</p>
+<p><strong>A.2 The impurity mapping is exact.</strong> For <span class="math notranslate nohighlight">\(\theta_H = 0.01\)</span>, 0.3 and 0.8, the full
+competitive-Langmuir rate equals the continuum rate with <span class="math notranslate nohighlight">\(f\)</span>, and <span class="math notranslate nohighlight">\(c_s\)</span> agrees to all
+printed digits.</p>
+<p><strong>A.3 The bare-metal absorption step reduces to today’s L1L6</strong> (docs example: <span class="math notranslate nohighlight">\(\theta = 0.5736\)</span>, <span class="math notranslate nohighlight">\(J = 4.722\times10^{-7}\)</span>):</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p><span class="math notranslate nohighlight">\(k_b\)</span> (m s<span class="math notranslate nohighlight">\(^{-1}\)</span>)</p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(\theta\)</span></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(J/J_{today}\)</span></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(10^{6}\)</span></p></td>
+<td><p>0.5736</p></td>
+<td><p>1.000</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(10^{-2}\)</span></p></td>
+<td><p>0.5736</p></td>
+<td><p>1.000</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(10^{-5}\)</span></p></td>
+<td><p>0.583</p></td>
+<td><p>0.957</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(10^{-6}\)</span></p></td>
+<td><p>0.646</p></td>
+<td><p>0.682</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(10^{-7}\)</span></p></td>
+<td><p>0.816</p></td>
+<td><p>0.164</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>A.4 The oxide absorption step reduces to today’s L2bL6:</strong> <span class="math notranslate nohighlight">\(J/J_{today} = 1.0000\)</span>,
+0.9998, 0.828 and 0.046 for <span class="math notranslate nohighlight">\(k_b = 10^{6}\)</span>, <span class="math notranslate nohighlight">\(10^{-6}\)</span>, <span class="math notranslate nohighlight">\(10^{-9}\)</span> and <span class="math notranslate nohighlight">\(10^{-11}\)</span> m s<span class="math notranslate nohighlight">\(^{-1}\)</span>.</p>
+<p><strong>A.5 Absorption-limited signature</strong> (fast surface, fast diffusion, slow entry):</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p><span class="math notranslate nohighlight">\(P\)</span> (Pa)</p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(\theta\)</span></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(n\)</span></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(J(0.1\,\mathrm{mm})/J(1\,\mathrm{mm})\)</span></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(10^2\)</span></p></td>
+<td><p>0.000</p></td>
+<td><p>0.500</p></td>
+<td><p>1.000</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(10^4\)</span></p></td>
+<td><p>0.003</p></td>
+<td><p>0.498</p></td>
+<td><p>1.000</p></td>
+</tr>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(10^6\)</span></p></td>
+<td><p>0.031</p></td>
+<td><p>0.485</p></td>
+<td><p>1.000</p></td>
+</tr>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(10^8\)</span></p></td>
+<td><p>0.240</p></td>
+<td><p>0.380</p></td>
+<td><p>1.000</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>A.6 Ni separation numbers</strong> (1 bar, 1 mm, MLMD vibrational route; Hop A range across
+sites; mol H m<span class="math notranslate nohighlight">\(^{-2}\)</span> s<span class="math notranslate nohighlight">\(^{-1}\)</span>):</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p><span class="math notranslate nohighlight">\(T\)</span> (K)</p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(J_{D,max}\)</span></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(2R_{0,surf}\)</span></p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(R_{0,sub}\)</span></p></th>
+<th class="head"><p>largest <span class="math notranslate nohighlight">\(W\)</span></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>800</p></td>
+<td><p><span class="math notranslate nohighlight">\(6.3\times10^{-6}\)</span></p></td>
+<td><p>310</p></td>
+<td><p>0.56 to 280</p></td>
+<td><p><span class="math notranslate nohighlight">\(1\times10^{-5}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>1000</p></td>
+<td><p><span class="math notranslate nohighlight">\(3.0\times10^{-5}\)</span></p></td>
+<td><p>490</p></td>
+<td><p>4.4 to 800</p></td>
+<td><p><span class="math notranslate nohighlight">\(7\times10^{-6}\)</span></p></td>
+</tr>
+<tr class="row-even"><td><p>1200</p></td>
+<td><p><span class="math notranslate nohighlight">\(8.4\times10^{-5}\)</span></p></td>
+<td><p>520</p></td>
+<td><p>16 to 1460</p></td>
+<td><p><span class="math notranslate nohighlight">\(5\times10^{-6}\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>A.7 Ni thermodynamic cycle.</strong> Cantera gives <span class="math notranslate nohighlight">\(\tfrac12\Delta H_{ads} = -46.7\)</span> kJ mol<span class="math notranslate nohighlight">\(^{-1}\)</span>.
+MLMD gives <span class="math notranslate nohighlight">\(\Delta H_s = 12.5\)</span> (octahedral) and 32.8 (tetrahedral) kJ mol<span class="math notranslate nohighlight">\(^{-1}\)</span>. The implied
+<span class="math notranslate nohighlight">\(\Delta H_{ss}\)</span> is 59.2 and 79.4 kJ mol<span class="math notranslate nohighlight">\(^{-1}\)</span>, against MLMD Hop A values of 63.8 and 84.0.
+The cycle closes to within about 5 kJ mol<span class="math notranslate nohighlight">\(^{-1}\)</span>.</p>
+<p><strong>A.8 Table 5, H<span class="math notranslate nohighlight">\(_2\)</span>-Ni row.</strong> <span class="math notranslate nohighlight">\(\Delta H_s = (30 - 2.5)/2 = 13.75\)</span> kJ mol<span class="math notranslate nohighlight">\(^{-1}\)</span>, and
+<span class="math notranslate nohighlight">\(K_s(1000\ \mathrm{K}) = 0.089\)</span> mol <span class="math notranslate nohighlight">\(\mathrm{H_2}\)</span> m<span class="math notranslate nohighlight">\(^{-3}\)</span> Pa<span class="math notranslate nohighlight">\(^{-1/2}\)</span> (0.178 in mol H).</p>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="../theory/level1-metal.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">Level 1 — the perfect metal</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="../theory/equations.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">Equation catalogue</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2026, Azeez Akinyemi
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer no-toc">
+      
+      
+      
+    </aside>
+  </div>
+</div><script src="../_static/documentation_options.js?v=51b770b3"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    </body>
+</html>

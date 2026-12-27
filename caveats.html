@@ -6,7 +6,7 @@
 <link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="Part IV — The sensitivity workflow" href="sensitivity/index.html"><link rel="prev" title="Parameter map" href="theory/parameter-map.html">
 
     <!-- Generated with Sphinx 7.4.7 and Furo 2025.12.19 -->
-        <title>Warnings and caveats - Hierarchical Hydrogen Permeation Model 1.1.0</title>
+        <title>Warnings and caveats - Hierarchical Hydrogen Permeation Model 2.0.0</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="_static/styles/furo-extensions.css?v=8dab3a3b" />
@@ -161,7 +161,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="index.html"><div class="brand">Hierarchical Hydrogen Permeation Model 1.1.0</div></a>
+      <a href="index.html"><div class="brand">Hierarchical Hydrogen Permeation Model 2.0.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -182,7 +182,7 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="index.html">
   
-  <span class="sidebar-brand-text">Hierarchical Hydrogen Permeation Model 1.1.0</span>
+  <span class="sidebar-brand-text">Hierarchical Hydrogen Permeation Model 2.0.0</span>
   
 </a><form class="sidebar-search-container" method="get" action="search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -197,26 +197,38 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">How-to</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="how-to/switch-study.html">How to switch material study</a></li>
+<li class="toctree-l1"><a class="reference internal" href="how-to/switch-study.html">How to choose a study, or add one</a></li>
 <li class="toctree-l1"><a class="reference internal" href="how-to/sensitivity-analysis.html">How to run a regime-stratified sensitivity analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="how-to/parameter-sweeps.html">How to read the parameter sweeps</a></li>
 <li class="toctree-l1"><a class="reference internal" href="CONTAINER.html">Hydrogen Permeation Model — Offline Analysis Environment</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Part II — Theory</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="theory/two-models.html">Two models, not six levels</a></li>
+<li class="toctree-l1"><a class="reference internal" href="theory/two-models.html">Two models of four levels each</a></li>
 <li class="toctree-l1"><a class="reference internal" href="theory/foundations.html">Foundations: chemical potential and the driving force</a></li>
 <li class="toctree-l1"><a class="reference internal" href="theory/equilibrium-models.html">Equilibrium models: Sieverts, Henry and Langmuir</a></li>
-<li class="toctree-l1"><a class="reference internal" href="STEADY_STATE.html">Steady State, Transients, and the Accumulation Model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="STEADY_STATE.html">Steady State, Transients, and Why Trapping Is Not in the Model</a></li>
 <li class="toctree-l1"><a class="reference internal" href="theory/equations.html">Equation catalogue</a></li>
+<li class="toctree-l1"><a class="reference internal" href="surface_subsurface/THEORY.html">0. What this note is for</a></li>
+<li class="toctree-l1"><a class="reference internal" href="surface_subsurface/THEORY.html#notation-and-counting">1. Notation and counting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="surface_subsurface/THEORY.html#the-four-surface-steps">2. The four surface steps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="surface_subsurface/THEORY.html#equilibrium-the-four-steps-separate-exactly">3. Equilibrium: the four steps separate exactly</a></li>
+<li class="toctree-l1"><a class="reference internal" href="surface_subsurface/THEORY.html#steady-state-with-permeation-when-the-separation-holds">4. Steady state with permeation: when the separation holds</a></li>
+<li class="toctree-l1"><a class="reference internal" href="surface_subsurface/THEORY.html#one-equation-for-all-three-descriptions">5. One equation for all three descriptions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="surface_subsurface/THEORY.html#what-the-continuum-model-does-today">6. What the continuum model does today</a></li>
+<li class="toctree-l1"><a class="reference internal" href="surface_subsurface/THEORY.html#adding-a-kinetic-absorption-step">7. Adding a kinetic absorption step</a></li>
+<li class="toctree-l1"><a class="reference internal" href="surface_subsurface/THEORY.html#conditions-for-the-transfer-to-be-valid">8. Conditions for the transfer to be valid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="surface_subsurface/THEORY.html#validating-the-assumptions">9. Validating the assumptions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="surface_subsurface/THEORY.html#a-separate-module-that-calls-the-existing-code">10. A separate module that calls the existing code</a></li>
+<li class="toctree-l1"><a class="reference internal" href="surface_subsurface/THEORY.html#appendix-a-checks-already-run">Appendix A. Checks already run</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Part III — The levels</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="theory/level1-metal.html">Level 1 — the perfect metal</a></li>
 <li class="toctree-l1"><a class="reference internal" href="theory/level2-oxide.html">Level 2 — the oxide layer</a></li>
 <li class="toctree-l1"><a class="reference internal" href="theory/level3-defective-oxide.html">Level 3 — the defective oxide</a></li>
-<li class="toctree-l1"><a class="reference internal" href="theory/level4-microstructure.html">Level 4 — metal microstructure</a></li>
-<li class="toctree-l1"><a class="reference internal" href="theory/level5-full-system.html">Level 5 — the full system</a></li>
 <li class="toctree-l1"><a class="reference internal" href="theory/level6-surface-kinetics.html">Level 6 — surface kinetics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="theory/two-sided-wall.html">The two-sided wall</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Cross-cutting</span></p>
 <ul class="current">
@@ -238,6 +250,7 @@
 <p class="caption" role="heading"><span class="caption-text">Part V — Practical</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="practical.html">Practical</a></li>
+<li class="toctree-l1"><a class="reference internal" href="figures-and-style.html">Figures and style</a></li>
 <li class="toctree-l1"><a class="reference internal" href="appendices.html">Appendices</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Reference</span></p>
@@ -251,21 +264,20 @@
 <li class="toctree-l2"><a class="reference internal" href="api/oxide_permeation.html"><code class="docutils literal notranslate"><span class="pre">oxide_permeation</span></code> — Levels 2-3: molecular transport through the oxide</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/interface_solver.html"><code class="docutils literal notranslate"><span class="pre">interface_solver</span></code> — the oxide/metal interface pressure solve</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/parallel_oxide_defect_paths.html"><code class="docutils literal notranslate"><span class="pre">parallel_oxide_defect_paths</span></code> — Level 3: defective oxide, parallel paths</a></li>
-<li class="toctree-l2"><a class="reference internal" href="api/defective_metal.html"><code class="docutils literal notranslate"><span class="pre">defective_metal</span></code> — Level 4: grain boundaries and trapping</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/surface_kinetics.html"><code class="docutils literal notranslate"><span class="pre">surface_kinetics</span></code> — Level 6: dissociation kinetics and Langmuir coverage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/two_sided.html"><code class="docutils literal notranslate"><span class="pre">two_sided</span></code> — an oxide on each face, a gas on each side</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/classify_regime.html"><code class="docutils literal notranslate"><span class="pre">classify_regime</span></code> — hierarchical regime classification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/wall_labels.html"><code class="docutils literal notranslate"><span class="pre">wall_labels</span></code> — dominant path and limiting step</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/sensitivity.html"><code class="docutils literal notranslate"><span class="pre">sensitivity</span></code> — regime-stratified sensitivity analysis</a></li>
-<li class="toctree-l2"><a class="reference internal" href="api/figures.html"><code class="docutils literal notranslate"><span class="pre">figures</span></code> — where a notebook’s figures go</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/plotting.html"><code class="docutils literal notranslate"><span class="pre">plotting</span></code> — the one plotting style</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/two_sided_figures.html"><code class="docutils literal notranslate"><span class="pre">two_sided_figures</span></code> — the figures of the two-sided wall</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/report_figures.html"><code class="docutils literal notranslate"><span class="pre">report_figures</span></code> — the report’s figure types</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/config.html"><code class="docutils literal notranslate"><span class="pre">config</span></code> — study selection</a></li>
 </ul>
 </li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Validation and release</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="TRAPPING_VALIDATION.html">Validating the Trapping Block Against TDS</a></li>
-<li class="toctree-l1"><a class="reference internal" href="TRAPPING_VALIDATION.html#appendix-a-symbols">Appendix A — Symbols</a></li>
-<li class="toctree-l1"><a class="reference internal" href="TRAPPING_VALIDATION.html#appendix-b-equation-reference">Appendix B — Equation reference</a></li>
-<li class="toctree-l1"><a class="reference internal" href="TRAPPING_VALIDATION.html#appendix-c-where-each-quantity-lives">Appendix C — Where each quantity lives</a></li>
 <li class="toctree-l1"><a class="reference internal" href="PACKAGING_1.0.0.html">Packaging decisions — <code class="docutils literal notranslate"><span class="pre">hydrogen-model:1.0.0</span></code> offline container</a></li>
 <li class="toctree-l1"><a class="reference internal" href="references.html">References</a></li>
 </ul>
@@ -322,21 +334,26 @@ a workflow.</p>
 <section id="getting-started">
 <h2>Getting started<a class="headerlink" href="#getting-started" title="Link to this heading">¶</a></h2>
 <p>Source: <a class="reference internal" href="getting-started.html"><span class="doc">Getting started</span></a></p>
-<section id="level-5-is-metal-limited-so-the-oxide-barely-matters-but-level-5l6-is-not">
-<h3>Level 5 is metal-limited, so the oxide barely matters — but Level 5L6 is not<a class="headerlink" href="#level-5-is-metal-limited-so-the-oxide-barely-matters-but-level-5l6-is-not" title="Link to this heading">¶</a></h3>
+<section id="level-3-and-l3l6-agree-at-1-bar-and-only-there">
+<h3>Level 3 and L3L6 agree at 1 bar — and only there<a class="headerlink" href="#level-3-and-l3l6-agree-at-1-bar-and-only-there" title="Link to this heading">¶</a></h3>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
-<p><strong>Level 5 is metal-limited, so the oxide barely matters — but Level 5L6 is not.</strong>
-With the 1 µm Cr₂O₃ layer on 316L at 873 K, Level 5 gives <code class="docutils literal notranslate"><span class="pre">frac_oxide</span> <span class="pre">=</span> <span class="pre">7.8e-3</span></code> and
-<code class="docutils literal notranslate"><span class="pre">PRF</span> <span class="pre">≈</span> <span class="pre">1.004</span></code>: the coating is almost invisible. Under the Level 6 family the same wall
-is <strong>oxide-limited</strong> (<code class="docutils literal notranslate"><span class="pre">frac_oxide</span> <span class="pre">=</span> <span class="pre">0.70</span></code>), because dissociation at the gas/oxide
-surface sends atomic H through the oxide under Sieverts rather than intact H₂ under
-Henry, and thickness then bites.</p>
-<p>Do not carry a conclusion from one model to the other; see
-<a class="reference internal" href="theory/equilibrium-models.html"><span class="doc">Equilibrium models: Sieverts, Henry and Langmuir</span></a> and <a class="reference internal" href="theory/two-models.html"><span class="doc">Two models, not six levels</span></a>. If you are trying to
-see oxide or defect physics under Level 5, this operating point will show you almost
-nothing — switch to a study or thickness where the oxide is actually a barrier. See
-<a class="reference internal" href="how-to/switch-study.html"><span class="doc">How to switch material study</span></a>.</p>
+<p><strong>Level 3 and L3L6 agree at 1 bar, and only there.</strong>
+With the 1 µm Cr₂O₃ layer on 316L at 873 K and 1 bar, Level 3 gives <code class="docutils literal notranslate"><span class="pre">frac_oxide</span> <span class="pre">=</span> <span class="pre">0.59</span></code>
+(with the defect bypass at 0.41) and <code class="docutils literal notranslate"><span class="pre">PRF</span> <span class="pre">≈</span> <span class="pre">35</span></code>, and the Level 6 family gives
+<code class="docutils literal notranslate"><span class="pre">frac_oxide</span> <span class="pre">=</span> <span class="pre">0.85</span></code>: both say the oxide controls the wall. That agreement is built in. Model 1’s oxide constant is an <em>equivalent</em>
+Henry constant, matched to the Sieverts data at <span class="math notranslate nohighlight">\(P_{cal} = 10^5\)</span> Pa, the pressure the data were
+taken at (see the <code class="docutils literal notranslate"><span class="pre">K_ox</span></code> section below), so the two oxide fluxes agree at 1 bar by construction.</p>
+<p>Away from 1 bar they part company. The Henry oxide flux scales as <span class="math notranslate nohighlight">\(P\)</span> and the Sieverts
+one as <span class="math notranslate nohighlight">\(\sqrt{P}\)</span>, so Model 1’s oxide is <span class="math notranslate nohighlight">\(\sqrt{P/P_{cal}}\)</span> times as permeable as Model 2’s:
+1000× less at 0.1 Pa, 10× more at 100 bar. At 10³ Pa upstream, Level 3 already calls the
+same wall defect-dominated (<code class="docutils literal notranslate"><span class="pre">frac_defect</span> <span class="pre">=</span> <span class="pre">0.86</span></code>) while L3L6 still calls it oxide-limited.
+Do not carry a conclusion from one model to the other; see
+<a class="reference internal" href="theory/equilibrium-models.html"><span class="doc">Equilibrium models: Sieverts, Henry and Langmuir</span></a> and <a class="reference internal" href="theory/two-models.html"><span class="doc">Two models of four levels each</span></a>.</p>
+<p>Before this calibration, Model 1 read the Sieverts number as a Henry constant. That made
+the oxide 316× too permeable at 1 bar; run that way today, Level 3 reports a
+metal-limited wall with <code class="docutils literal notranslate"><span class="pre">PRF</span> <span class="pre">≈</span> <span class="pre">1.09</span></code>. Results produced before the split, including
+committed notebook outputs, carry that error.</p>
 </div>
 </section>
 <section id="both-materials-are-extrapolated-at-the-default-operating-point">
@@ -355,15 +372,14 @@ print <code class="docutils literal notranslate"><span class="pre">Warning:</spa
 <code class="docutils literal notranslate"><span class="pre">print()</span></code>, not <code class="docutils literal notranslate"><span class="pre">warnings.warn</span></code>, so <code class="docutils literal notranslate"><span class="pre">simplefilter(&quot;ignore&quot;)</span></code> does <strong>not</strong>
 silence it. The metal’s window was called <code class="docutils literal notranslate"><span class="pre">temp_range</span></code> and was read by nothing,
 so until recently only the oxide warned.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">level5_model_wrapper</span></code> and <code class="docutils literal notranslate"><span class="pre">level5L6_model_wrapper</span></code> — the canonical entry
+<li><p><code class="docutils literal notranslate"><span class="pre">level3_model_wrapper</span></code> and <code class="docutils literal notranslate"><span class="pre">level3L6_model_wrapper</span></code> — the canonical entry
 points, and the ones the sensitivity analysis calls — compute <span class="math notranslate nohighlight">\(D_{ox}\)</span> and
 <span class="math notranslate nohighlight">\(K_{ox}\)</span> from raw parameters via <code class="docutils literal notranslate"><span class="pre">arrhenius</span></code> and never consult the range.
 They are <strong>silent</strong>.</p></li>
 </ul>
 <p>So the workflow that extrapolates hardest is the one that warns least. Treat
 oxide properties above 773 K as an Arrhenius extrapolation you have chosen, not
-as validated data. 873 K also sits just below the grain-boundary enhancement
-data range of [873.1, 1273.2] K.</p>
+as validated data.</p>
 </div>
 </section>
 <section id="permeability-is-apparent-and-needs-its-operating-point">
@@ -376,8 +392,8 @@ operating point.</strong> It is derived from the flux the level actually solved,
 <div class="math notranslate nohighlight">
 \[\Phi_{\text{app}} = \frac{J\,L_{\text{tot}}}{\sqrt{P_{\text{up}}} - \sqrt{P_{\text{down}}}}\]</div>
 </div>
-<p>so it carries the defect paths, the metal microstructure and the surface
-kinetics, and it can no longer disagree with <code class="docutils literal notranslate"><span class="pre">flux</span></code>, <code class="docutils literal notranslate"><span class="pre">PRF</span></code> or <code class="docutils literal notranslate"><span class="pre">regime</span></code> — all of
+<p>so it carries the defect paths and the surface kinetics, and it can no longer
+disagree with <code class="docutils literal notranslate"><span class="pre">flux</span></code>, <code class="docutils literal notranslate"><span class="pre">PRF</span></code> or <code class="docutils literal notranslate"><span class="pre">regime</span></code> — all of
 them are now functions of the same flux.</p>
 <p>What it is <em>not</em> is a material constant. It depends on the layer thicknesses, and
 under Model 2 it depends on pressure as well. Report it with
@@ -386,17 +402,18 @@ under Model 2 it depends on pressure as well. Report it with
 stack permeability to reconstruct: the Henry oxide and the Sieverts metal are
 dimensionally incommensurable, so no weighting combines them. See
 <a class="reference internal" href="theory/permeability.html"><span class="doc">Permeability — two models, four tiers</span></a> for the four tiers of permeability this model
-supports, and <a class="reference internal" href="theory/two-models.html"><span class="doc">Two models, not six levels</span></a> for why the two halves of the level ladder
+supports, and <a class="reference internal" href="theory/two-models.html"><span class="doc">Two models of four levels each</span></a> for why the two halves of the level ladder
 differ.</p>
 </div>
 </section>
-<section id="prf-is-nan-from-the-level-5l6-wrapper">
-<h3><code class="docutils literal notranslate"><span class="pre">PRF</span></code> is <code class="docutils literal notranslate"><span class="pre">nan</span></code> from the Level 5L6 wrapper<a class="headerlink" href="#prf-is-nan-from-the-level-5l6-wrapper" title="Link to this heading">¶</a></h3>
+<section id="prf-is-nan-from-the-level-3l6-wrapper">
+<h3><code class="docutils literal notranslate"><span class="pre">PRF</span></code> is <code class="docutils literal notranslate"><span class="pre">nan</span></code> from the Level 3L6 wrapper<a class="headerlink" href="#prf-is-nan-from-the-level-3l6-wrapper" title="Link to this heading">¶</a></h3>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
-<p><strong><code class="docutils literal notranslate"><span class="pre">PRF</span></code> is <code class="docutils literal notranslate"><span class="pre">nan</span></code> from the Level 5L6 wrapper</strong> at default parameters, though it is
-finite from Level 5. Use the Level 5 value when you need a coating-effectiveness
-number.</p>
+<p><strong><code class="docutils literal notranslate"><span class="pre">PRF</span></code> is <code class="docutils literal notranslate"><span class="pre">nan</span></code> from the L3L6 wrapper</strong> at default parameters, though it is
+finite from Level 3. The wrapper sets it to <code class="docutils literal notranslate"><span class="pre">nan</span></code> rather than computing a bare-metal
+flux with surface kinetics. Use the Level 3 value when you need a
+coating-effectiveness number.</p>
 </div>
 </section>
 </section>
@@ -412,71 +429,74 @@ configured values, regenerated from the running code. They are not illustrative
 placeholders. But they are also specific to <code class="docutils literal notranslate"><span class="pre">Guo_etal_2025_316L</span></code> at its default
 operating point — switching study changes them, and
 <code class="docutils literal notranslate"><span class="pre">docs/_tools/worked_values.py</span></code> is what regenerates them. See
-<a class="reference internal" href="how-to/switch-study.html"><span class="doc">How to switch material study</span></a>.</p>
+<a class="reference internal" href="how-to/switch-study.html"><span class="doc">How to choose a study, or add one</span></a>.</p>
 </div>
 </section>
 </section>
 <section id="equilibrium-models">
 <h2>Equilibrium models<a class="headerlink" href="#equilibrium-models" title="Link to this heading">¶</a></h2>
 <p>Source: <a class="reference internal" href="theory/equilibrium-models.html"><span class="doc">Equilibrium models: Sieverts, Henry and Langmuir</span></a></p>
-<section id="k-ox-serves-both-the-henry-and-sieverts-forms-which-cannot-share-units">
-<h3><code class="docutils literal notranslate"><span class="pre">K_ox</span></code> serves both the Henry and Sieverts forms, which cannot share units<a class="headerlink" href="#k-ox-serves-both-the-henry-and-sieverts-forms-which-cannot-share-units" title="Link to this heading">¶</a></h3>
+<section id="k-ox-comes-in-two-forms-and-the-henry-form-is-a-calibration-not-a-measurement">
+<h3><code class="docutils literal notranslate"><span class="pre">K_ox</span></code> comes in two forms, and the Henry form is a calibration, not a measurement<a class="headerlink" href="#k-ox-comes-in-two-forms-and-the-henry-form-is-a-calibration-not-a-measurement" title="Link to this heading">¶</a></h3>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
-<p><strong>One numerical consequence is unresolved.</strong> Both forms currently read the same
-configured constant, <code class="docutils literal notranslate"><span class="pre">K_ox_ref</span></code>, but a Henry constant and a Sieverts constant
-cannot share units:</p>
+<p>A Henry constant and a Sieverts constant cannot share units, so the configuration
+carries one of each:</p>
 <div class="table-wrapper colwidths-auto docutils container">
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>Form</p></th>
-<th class="head"><p>Required units of <span class="math notranslate nohighlight">\(K_{ox}\)</span></p></th>
+<th class="head"><p>Model</p></th>
+<th class="head"><p>Config keys</p></th>
+<th class="head"><p>Units of <span class="math notranslate nohighlight">\(K_{ox}\)</span></p></th>
 </tr>
 </thead>
 <tbody>
 <tr class="row-even"><td><p>Henry, <span class="math notranslate nohighlight">\(C = K_{ox}P\)</span></p></td>
+<td><p>1 (L2a–L3, two-sided <code class="docutils literal notranslate"><span class="pre">model=1</span></code>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">K_ox_henry_ref</span></code>, <code class="docutils literal notranslate"><span class="pre">H_sol_ox_henry</span></code></p></td>
 <td><p>mol m⁻³ Pa⁻¹</p></td>
 </tr>
 <tr class="row-odd"><td><p>Sieverts, <span class="math notranslate nohighlight">\(C = K_{ox}\sqrt{P}\)</span></p></td>
+<td><p>2 (L6 family, two-sided <code class="docutils literal notranslate"><span class="pre">model=2</span></code>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">K_ox_ref</span></code>, <code class="docutils literal notranslate"><span class="pre">H_sol_ox</span></code></p></td>
 <td><p>mol m⁻³ Pa⁻⁰·⁵</p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<p>The configuration declares <code class="docutils literal notranslate"><span class="pre">K_ox_ref</span> <span class="pre">=</span> <span class="pre">0.35417</span></code> as <strong>mol m⁻³ Pa⁻⁰·⁵</strong>, and
-<code class="docutils literal notranslate"><span class="pre">H_sol_ox</span></code> is derived as <span class="math notranslate nohighlight">\(Q_p - E_D\)</span>, which is the Sieverts decomposition
-<span class="math notranslate nohighlight">\(\Phi = D K_s\)</span>. Both point at the Sieverts calibration. The Henry path therefore
-uses a Sieverts-calibrated number, which rescales its flux by a factor of
-<span class="math notranslate nohighlight">\(\sqrt{P}\)</span> — at 1 bar, a factor of 316.</p>
-<p>At the default operating point:</p>
-<div class="table-wrapper colwidths-auto docutils container">
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Oxide flux at 873 K, 1 bar → 0, through the 1 µm layer</p></th>
-<th class="head"><p>value [mol/m²/s]</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>Henry form, as the code computes it</p></td>
-<td><p>4.001663e-04</p></td>
-</tr>
-<tr class="row-odd"><td><p>Sieverts form, same constant</p></td>
-<td><p>1.265437e-06</p></td>
-</tr>
-</tbody>
-</table>
+<p><strong>Only the Sieverts pair is a fit to data.</strong> The Cr₂O₃ data are permeation measurements
+reduced in Sieverts form: <span class="math notranslate nohighlight">\(D_{ox}\)</span>, <span class="math notranslate nohighlight">\(K_{ox}\)</span> and <span class="math notranslate nohighlight">\(\Phi_{ox}\)</span> at 673 K from Nemanič et al.
+2023 (Table 3, Sample 4), and the activation energy <span class="math notranslate nohighlight">\(Q_p\)</span> = 160 kJ/mol from a two-point fit
+through that value and Tanaka et al. 2011 at 1273 K. (Stöver et al. 1986 report apparent
+activation energies of 100–234 kJ/mol for oxidised Cr; the configuration used to take the
+234 kJ/mol maximum, which overshoots Tanaka 500×.) Stöver et al. report that
+“the transport mechanism seems to be of an atomic nature”. Tanaka et al. (2011) measure a
+½-power pressure dependence through dense Cr₂O₃. DFT (Chen et al. 2011; Connétable et al.
+2025) finds interstitial atomic H, with molecular H₂ negligible. No measured solubility of
+molecular H₂ in Cr₂O₃ was found. Where oxidised Cr or chromia-scaled alloys show flux
+linear in <span class="math notranslate nohighlight">\(P\)</span> (Nemanič et al. 2023, Fig. 5; Strehlow &amp; Savage 1974; the INL Incoloy 800H data),
+the authors attribute it to surface reactions or to defects, not to molecular dissolution.
+In this model’s terms that is Model 2 with a slow surface step.</p>
+<p>So the Henry pair is an <strong>equivalent</strong> constant. It is chosen so that Model 1’s intact oxide
+passes the same flux as the Sieverts fit at a calibration pressure <span class="math notranslate nohighlight">\(P_{cal}\)</span>:</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[K^{H}_{ox,\mathrm{ref}} = \frac{K^{S}_{ox,\mathrm{ref}}}{\sqrt{P_{cal}}}, \qquad
+\Delta H^{H}_{sol} = \Delta H^{S}_{sol}\]</div>
 </div>
-<p>For the active study this does not change the Level 5 conclusion — the 1 µm oxide is
-non-limiting under Henry, so <code class="docutils literal notranslate"><span class="pre">regime</span></code> is <code class="docutils literal notranslate"><span class="pre">metal</span></code> and <code class="docutils literal notranslate"><span class="pre">PRF</span> <span class="pre">≈</span> <span class="pre">1.004</span></code>. Under the Level 6
-family the same wall is oxide-limited, which is the clearest demonstration that the
-two models are not refinements of each other. It <em>would</em> matter for a thicker or less
-permeable oxide, and it means a Level 3 defect result is not directly comparable
-against a Level 5L6 one.</p>
-<p><strong>The fix is to split the symbol</strong> into two separately calibrated constants —
-one Henry, one Sieverts — rather than to change either flux law. That requires a
-calibration decision (what is the molecular solubility of H₂ in Cr₂O₃?) which is
-not recoverable from the current configuration, so it is recorded here rather
-than guessed at.</p>
+<p><span class="math notranslate nohighlight">\(D_{ox}\)</span> is shared, and only <span class="math notranslate nohighlight">\(D_{ox}K_{ox}\)</span> enters a steady-state flux, so matching <span class="math notranslate nohighlight">\(K\)</span>
+matches the permeability at every temperature.</p>
+<p><strong><span class="math notranslate nohighlight">\(P_{cal} = 10^5\)</span> Pa is the pressure of the data.</strong> Nemanič et al. measured at 25–1000 mbar,
+but after oxidation only the ~1 bar point rose above background, and their oxide permeabilities
+(Table 3) are that flux normalised by <span class="math notranslate nohighlight">\(\sqrt{p}\)</span>. This gives
+<span class="math notranslate nohighlight">\(K^{H}_{ox,\mathrm{ref}} = 1.12\times10^{-3}\)</span> mol m⁻³ Pa⁻¹ at 673 K. The Level 3 SA range for
+<code class="docutils literal notranslate"><span class="pre">K_ox_henry_ref</span></code> still spans <span class="math notranslate nohighlight">\(P_{cal}\)</span> from <span class="math notranslate nohighlight">\(10^3\)</span> to <span class="math notranslate nohighlight">\(10^5\)</span> Pa. That keeps room for a different
+source and for the sample-to-sample scatter, which Nemanič et al. put at a factor of 5 in
+oxide permeability (Samples 3 and 4).</p>
+<p>The evidence favours atomic transport, so for Cr₂O₃ Model 2 is the physically preferred
+description. Model 1 remains useful as a limiting case and for comparison with earlier
+Model 1 results.</p>
 </div>
 </section>
 </section>
@@ -504,17 +524,15 @@ configuration asserts the invariant in its own notes field — <code class="docu
 <td><p>1.0920e-12</p></td>
 <td><p>9.2%</p></td>
 </tr>
-<tr class="row-odd"><td><p>Cr₂O₃ oxide</p></td>
-<td><p>3.4000e-19</p></td>
-<td><p>2.7625e-19</p></td>
-<td><p>18.7%</p></td>
-</tr>
 </tbody>
 </table>
 </div>
+<p>The oxide used to disagree too (18.7%), because its diffusivity was taken from a
+different sample (Nemanič 2023 Sample 3) than its permeability (Sample 4). It now uses
+Sample 4 throughout, and <span class="math notranslate nohighlight">\(D_{\text{ref}}K_{\text{ref}} = \Phi_{\text{ref}}\)</span> = 3.4e-19.</p>
 <p>The activation energies, by contrast, satisfy their derived relations <em>exactly</em>:
 <span class="math notranslate nohighlight">\(Q_p = E_D + \Delta H_s\)</span> (61750 = 52102 + 9648) and
-<span class="math notranslate nohighlight">\(Q_{p,ox} = E_{D,ox} + \Delta H_{sol,ox}\)</span> (234000). The energies were obtained by
+<span class="math notranslate nohighlight">\(Q_{p,ox} = E_{D,ox} + \Delta H_{sol,ox}\)</span> (160000 = 70434 + 89566). The energies were obtained by
 arithmetic; the pre-factors were taken from separately reported and independently
 rounded measurements.</p>
 <p>No computed result is affected, because <code class="docutils literal notranslate"><span class="pre">Phi_ref</span></code>, <code class="docutils literal notranslate"><span class="pre">Phi_ox_ref</span></code>, <code class="docutils literal notranslate"><span class="pre">Q_p</span></code> and
@@ -547,84 +565,46 @@ as diagnostics.</p>
 </div>
 </section>
 </section>
-<section id="level-4-metal-microstructure">
-<h2>Level 4 — metal microstructure<a class="headerlink" href="#level-4-metal-microstructure" title="Link to this heading">¶</a></h2>
-<p>Source: <a class="reference internal" href="theory/level4-microstructure.html"><span class="doc">Level 4 — metal microstructure</span></a></p>
-<section id="two-similar-sounding-diffusivities-differ-by-32">
-<h3>Two similar-sounding diffusivities differ by 32%<a class="headerlink" href="#two-similar-sounding-diffusivities-differ-by-32" title="Link to this heading">¶</a></h3>
-<div class="admonition warning">
-<p class="admonition-title">Warning</p>
-<p><strong>Two similar-sounding quantities are not the same, and confusing them is a 32%
-error.</strong> The code distinguishes:</p>
-<div class="table-wrapper colwidths-auto docutils container">
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Key</p></th>
-<th class="head"><p>Meaning</p></th>
-<th class="head"><p>Value here</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">trapping_term</span></code></p></td>
-<td><p><span class="math notranslate nohighlight">\(\sum_i N_{T,i}K_i/N_L\)</span> — the denominator</p></td>
-<td><p>0.354429</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">theta_total</span></code></p></td>
-<td><p><span class="math notranslate nohighlight">\(\sum_i \theta_i\)</span>, sum of trap <em>occupancies</em></p></td>
-<td><p>0.026371</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<p><code class="docutils literal notranslate"><span class="pre">reduction_factor</span></code> <span class="math notranslate nohighlight">\(= 1/(1 + \texttt{trapping\_term})\)</span>, verified exact. The
-occupancy sum is carried “for info” and appears in <strong>no</strong> formula.</p>
-<p>The project’s earlier design note wrote the denominator as <span class="math notranslate nohighlight">\(1 + \theta_{\text{total}}\)</span>,
-using the name the code gives the occupancy sum. Substituting the occupancy sum
-into the formula gives <span class="math notranslate nohighlight">\(D_{\text{eff}} = 2.303157\times10^{-10}\)</span> instead of the
-correct <span class="math notranslate nohighlight">\(1.745310\times10^{-10}\)</span> — <strong>32% high</strong>. If you have inherited that
-formula, check which quantity you fed it.</p>
-</div>
-</section>
-</section>
 <section id="level-6-surface-kinetics">
 <h2>Level 6 — surface kinetics<a class="headerlink" href="#level-6-surface-kinetics" title="Link to this heading">¶</a></h2>
 <p>Source: <a class="reference internal" href="theory/level6-surface-kinetics.html"><span class="doc">Level 6 — surface kinetics</span></a></p>
-<section id="rate-limiting-and-fraction-surface-do-not-measure-what-the-surface-cost">
-<h3><code class="docutils literal notranslate"><span class="pre">rate_limiting</span></code> and <code class="docutils literal notranslate"><span class="pre">fraction_surface</span></code> do not measure what the surface cost<a class="headerlink" href="#rate-limiting-and-fraction-surface-do-not-measure-what-the-surface-cost" title="Link to this heading">¶</a></h3>
+<section id="fraction-surface-is-local-it-measures-what-speeding-the-surface-up-would-gain">
+<h3><code class="docutils literal notranslate"><span class="pre">fraction_surface</span></code> is local: it measures what speeding the surface up would gain<a class="headerlink" href="#fraction-surface-is-local-it-measures-what-speeding-the-surface-up-would-gain" title="Link to this heading">¶</a></h3>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
-<p><strong><code class="docutils literal notranslate"><span class="pre">rate_limiting</span></code> and <code class="docutils literal notranslate"><span class="pre">fraction_surface</span></code> do not measure what the surface cost
-you.</strong> They are computed at the <em>solved</em> operating point, so they answer “given
-this coverage, where does the remaining driving force drop?” — not “how much flux
-was lost relative to an infinitely fast surface?”</p>
-<p>The surface acts by <strong>depressing the effective upstream pressure</strong>, and that loss
-happens before the series decomposition begins. A surface holding 2.78% of the
-resistance can still be responsible for a ninefold flux reduction.</p>
-<p>This is why <code class="docutils literal notranslate"><span class="pre">calculations.sensitivity</span></code> documents <code class="docutils literal notranslate"><span class="pre">flux</span></code> as the primary metric —
-its comment notes it is <em>the only metric that responds to surface kinetics</em>.
-<code class="docutils literal notranslate"><span class="pre">permeability</span></code> is now derived from that same flux, so it does move with the
-surface — but only as the flux moves, and it remains an apparent value that means
-nothing without its operating point (<a class="reference internal" href="theory/permeability.html"><span class="doc">Permeability — two models, four tiers</span></a>). <code class="docutils literal notranslate"><span class="pre">frac_surface</span></code> sees
-only the residual series share. If you want to know whether surface kinetics
-matter, compare fluxes with and without them, or inspect <span class="math notranslate nohighlight">\(\theta\)</span> against
-<span class="math notranslate nohighlight">\(\theta_{eq}\)</span>.</p>
+<p><strong><code class="docutils literal notranslate"><span class="pre">fraction_surface</span></code> and <code class="docutils literal notranslate"><span class="pre">rate_limiting</span></code> are local measures.</strong> Every resistance
+fraction is a degree of rate control, <span class="math notranslate nohighlight">\(X_i = \partial\ln J/\partial\ln k_i\)</span>,
+evaluated at the <em>solved</em> operating point: it answers “if this step alone were made
+a little faster, how much would the flux rise?” It does not answer “how much flux was
+lost relative to an infinitely fast surface?”, which is a global comparison.</p>
+<p>The two can differ. The surface acts by <strong>depressing the effective upstream
+pressure</strong>, and on the 316L bare metal at 873 K it costs a factor of 9.2 in flux
+while carrying 46% of the rate control, a hair less than the metal’s 54%, so
+<code class="docutils literal notranslate"><span class="pre">rate_limiting</span></code> reads <code class="docutils literal notranslate"><span class="pre">metal</span></code>. Both statements are true: the surface and the metal
+are similarly slow, and removing the surface step altogether would help a lot.</p>
+<p>If you want the global cost of surface kinetics, compare fluxes with and without
+them, or inspect <span class="math notranslate nohighlight">\(\theta\)</span> against <span class="math notranslate nohighlight">\(\theta_{eq}\)</span>, or read <code class="docutils literal notranslate"><span class="pre">eta_surf</span></code>.
+<code class="docutils literal notranslate"><span class="pre">permeability</span></code> is derived from the same flux, so it moves with the surface only as
+the flux moves, and it remains an apparent value that means nothing without its
+operating point (<a class="reference internal" href="theory/permeability.html"><span class="doc">Permeability — two models, four tiers</span></a>).</p>
 </div>
 </section>
 </section>
-<section id="two-models-not-six-levels">
-<h2>Two models, not six levels<a class="headerlink" href="#two-models-not-six-levels" title="Link to this heading">¶</a></h2>
-<p>Source: <a class="reference internal" href="theory/two-models.html"><span class="doc">Two models, not six levels</span></a></p>
-<section id="l5-vs-l5l6-differences-mix-surface-kinetics-with-a-change-of-oxide-law">
-<h3>L5-vs-L5L6 differences mix surface kinetics with a change of oxide law<a class="headerlink" href="#l5-vs-l5l6-differences-mix-surface-kinetics-with-a-change-of-oxide-law" title="Link to this heading">¶</a></h3>
+<section id="two-models-of-four-levels-each">
+<h2>Two models of four levels each<a class="headerlink" href="#two-models-of-four-levels-each" title="Link to this heading">¶</a></h2>
+<p>Source: <a class="reference internal" href="theory/two-models.html"><span class="doc">Two models of four levels each</span></a></p>
+<section id="l3-vs-l3l6-differences-mix-surface-kinetics-with-a-change-of-oxide-law">
+<h3>L3-vs-L3L6 differences mix surface kinetics with a change of oxide law<a class="headerlink" href="#l3-vs-l3l6-differences-mix-surface-kinetics-with-a-change-of-oxide-law" title="Link to this heading">¶</a></h3>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
-<p>The 15% flux difference between Level 5 and Level 5L6, and the factor-of-284 jump
-in <code class="docutils literal notranslate"><span class="pre">frac_oxide</span></code> between them, are <strong>not</strong> measurements of what surface kinetics
-cost. They are a change of surface model <em>and</em> a change of oxide sorption law,
-reported together. <a class="reference internal" href="theory/level6-surface-kinetics.html"><span class="doc">Level 6 — surface kinetics</span></a> works through the <code class="docutils literal notranslate"><span class="pre">frac_oxide</span></code>
-jump; the size of it is inflated by the <code class="docutils literal notranslate"><span class="pre">K_ox</span></code> calibration issue recorded in
-<a class="reference internal" href="theory/equilibrium-models.html"><span class="doc">Equilibrium models: Sieverts, Henry and Langmuir</span></a>.</p>
-<p>If you want the cost of finite dissociation on its own, compare L1 against L1+L6.</p>
+<p>The 30% lower flux of L3L6 against Level 3 at the default point (a factor of 1.44),
+and the rise in <code class="docutils literal notranslate"><span class="pre">frac_oxide</span></code> from 0.59 to 0.85 between them, are <strong>not</strong> measurements
+of what surface kinetics cost. They are a change of surface model <em>and</em> a change of
+oxide sorption law, reported together. <a class="reference internal" href="theory/level6-surface-kinetics.html"><span class="doc">Level 6 — surface kinetics</span></a> works
+through both, and shows that most of the flux gap is the bare-metal surface under the
+pinholes. The two oxides agree at 1 bar only because of the <code class="docutils literal notranslate"><span class="pre">K_ox</span></code> calibration recorded
+in <a class="reference internal" href="theory/equilibrium-models.html"><span class="doc">Equilibrium models: Sieverts, Henry and Langmuir</span></a>.</p>
+<p>If you want the cost of finite dissociation on its own, compare L1 against L1L6.</p>
 </div>
 </section>
 </section>
@@ -651,10 +631,12 @@ way to take something out of competition deliberately.</p>
 <p class="admonition-title">Warning</p>
 <p><strong>The default <code class="docutils literal notranslate"><span class="pre">n_dummy=3</span></code> is too small, and it inflates every margin.</strong> With
 only three dummies the maximum underestimates the true noise ceiling.</p>
-<p>Measured on the L5 clusters, raising <code class="docutils literal notranslate"><span class="pre">n_dummy</span></code> from 3 to 20 lifted the floor by
-9–34% and cut the number of parameters scoring above 1.0× the floor <strong>from 21 to
-8</strong> in the defect regime. Two thirds of the apparently significant parameters
-were noise.</p>
+<p>Measured on the defect-regime clusters of the v1.4.0 analysis, before Levels 4 and 5
+were removed, raising <code class="docutils literal notranslate"><span class="pre">n_dummy</span></code> from 3 to 20 lifted the floor by 9–34% and cut the
+number of parameters scoring above 1.0× the floor <strong>from 21 to 8</strong>. Two thirds of the
+apparently significant parameters were noise. It has not been re-measured on the
+Level 3 clusters; the mechanism — too few dummies underestimate the noise ceiling —
+does not depend on the level.</p>
 <p>Pass <code class="docutils literal notranslate"><span class="pre">n_dummy</span> <span class="pre">&gt;=</span> <span class="pre">20</span></code> for anything that will be published. The shipped default is
 convenient for exploration, not defensible for a result.</p>
 </div>
@@ -682,19 +664,19 @@ been produced.</p>
 </section>
 <section id="how-to-switch-study">
 <h2>How-to: switch study<a class="headerlink" href="#how-to-switch-study" title="Link to this heading">¶</a></h2>
-<p>Source: <a class="reference internal" href="how-to/switch-study.html"><span class="doc">How to switch material study</span></a></p>
-<section id="the-verifier-reports-four-pre-existing-problems-on-the-active-study">
-<h3>The verifier reports four pre-existing problems on the active study<a class="headerlink" href="#the-verifier-reports-four-pre-existing-problems-on-the-active-study" title="Link to this heading">¶</a></h3>
+<p>Source: <a class="reference internal" href="how-to/switch-study.html"><span class="doc">How to choose a study, or add one</span></a></p>
+<section id="what-the-verifier-reports-on-the-active-study">
+<h3>What the verifier reports on the active study<a class="headerlink" href="#what-the-verifier-reports-on-the-active-study" title="Link to this heading">¶</a></h3>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
-<p>On the 316L studies (<code class="docutils literal notranslate"><span class="pre">Guo_etal_2025/</span></code>, <code class="docutils literal notranslate"><span class="pre">Application/</span></code>) this currently reports <strong>four
-pre-existing problems</strong> — <code class="docutils literal notranslate"><span class="pre">D_ref</span></code>, <code class="docutils literal notranslate"><span class="pre">k_diss_metal_ref</span></code> and <code class="docutils literal notranslate"><span class="pre">E_diss_metal</span></code> defaults
-lying outside their own sweep ranges. They are not caused by switching; they are
-present in those studies’ files as shipped, and the Incoloy and Hastelloy N studies
-report clean.</p>
-<p>A default outside its sweep range means the sensitivity analysis never evaluates the
-nominal case, so either the default or the range is wrong. Resolve before trusting a
-sensitivity result on those parameters.</p>
+<p>On the 316L study (<code class="docutils literal notranslate"><span class="pre">Guo_etal_2025/</span></code>) <code class="docutils literal notranslate"><span class="pre">check_against_config()</span></code> currently reports
+<strong>clean</strong>. It also lists two presets that sample on purpose outside <code class="docutils literal notranslate"><span class="pre">CONDITIONS</span></code>: the
+L3 and L3L6 <code class="docutils literal notranslate"><span class="pre">oxide</span></code> presets draw <code class="docutils literal notranslate"><span class="pre">metal_thickness</span></code> from [5e-05, 5e-04] m, which extends
+below <code class="docutils literal notranslate"><span class="pre">CONDITIONS['L_metal_range']</span></code> = (1e-04, 5e-03) m. That is deliberate regime
+targeting, listed so it is seen.</p>
+<p>A default outside its sweep range would mean the sensitivity analysis never evaluates
+the nominal case, so either the default or the range is wrong. If a new study reports
+one, resolve it before trusting a sensitivity result on that parameter.</p>
 </div>
 </section>
 </section>
@@ -807,10 +789,10 @@ the rest of the file looks unchanged.</p>
             <ul>
 <li><a class="reference internal" href="#">Warnings and caveats</a><ul>
 <li><a class="reference internal" href="#getting-started">Getting started</a><ul>
-<li><a class="reference internal" href="#level-5-is-metal-limited-so-the-oxide-barely-matters-but-level-5l6-is-not">Level 5 is metal-limited, so the oxide barely matters — but Level 5L6 is not</a></li>
+<li><a class="reference internal" href="#level-3-and-l3l6-agree-at-1-bar-and-only-there">Level 3 and L3L6 agree at 1 bar — and only there</a></li>
 <li><a class="reference internal" href="#both-materials-are-extrapolated-at-the-default-operating-point">Both materials are extrapolated at the default operating point</a></li>
 <li><a class="reference internal" href="#permeability-is-apparent-and-needs-its-operating-point"><code class="docutils literal notranslate"><span class="pre">permeability</span></code> is apparent and needs its operating point</a></li>
-<li><a class="reference internal" href="#prf-is-nan-from-the-level-5l6-wrapper"><code class="docutils literal notranslate"><span class="pre">PRF</span></code> is <code class="docutils literal notranslate"><span class="pre">nan</span></code> from the Level 5L6 wrapper</a></li>
+<li><a class="reference internal" href="#prf-is-nan-from-the-level-3l6-wrapper"><code class="docutils literal notranslate"><span class="pre">PRF</span></code> is <code class="docutils literal notranslate"><span class="pre">nan</span></code> from the Level 3L6 wrapper</a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#references">References</a><ul>
@@ -818,7 +800,7 @@ the rest of the file looks unchanged.</p>
 </ul>
 </li>
 <li><a class="reference internal" href="#equilibrium-models">Equilibrium models</a><ul>
-<li><a class="reference internal" href="#k-ox-serves-both-the-henry-and-sieverts-forms-which-cannot-share-units"><code class="docutils literal notranslate"><span class="pre">K_ox</span></code> serves both the Henry and Sieverts forms, which cannot share units</a></li>
+<li><a class="reference internal" href="#k-ox-comes-in-two-forms-and-the-henry-form-is-a-calibration-not-a-measurement"><code class="docutils literal notranslate"><span class="pre">K_ox</span></code> comes in two forms, and the Henry form is a calibration, not a measurement</a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#level-1-the-perfect-metal">Level 1 — the perfect metal</a><ul>
@@ -829,16 +811,12 @@ the rest of the file looks unchanged.</p>
 <li><a class="reference internal" href="#always-check-the-converged-flag">Always check the <code class="docutils literal notranslate"><span class="pre">converged</span></code> flag</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#level-4-metal-microstructure">Level 4 — metal microstructure</a><ul>
-<li><a class="reference internal" href="#two-similar-sounding-diffusivities-differ-by-32">Two similar-sounding diffusivities differ by 32%</a></li>
-</ul>
-</li>
 <li><a class="reference internal" href="#level-6-surface-kinetics">Level 6 — surface kinetics</a><ul>
-<li><a class="reference internal" href="#rate-limiting-and-fraction-surface-do-not-measure-what-the-surface-cost"><code class="docutils literal notranslate"><span class="pre">rate_limiting</span></code> and <code class="docutils literal notranslate"><span class="pre">fraction_surface</span></code> do not measure what the surface cost</a></li>
+<li><a class="reference internal" href="#fraction-surface-is-local-it-measures-what-speeding-the-surface-up-would-gain"><code class="docutils literal notranslate"><span class="pre">fraction_surface</span></code> is local: it measures what speeding the surface up would gain</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#two-models-not-six-levels">Two models, not six levels</a><ul>
-<li><a class="reference internal" href="#l5-vs-l5l6-differences-mix-surface-kinetics-with-a-change-of-oxide-law">L5-vs-L5L6 differences mix surface kinetics with a change of oxide law</a></li>
+<li><a class="reference internal" href="#two-models-of-four-levels-each">Two models of four levels each</a><ul>
+<li><a class="reference internal" href="#l3-vs-l3l6-differences-mix-surface-kinetics-with-a-change-of-oxide-law">L3-vs-L3L6 differences mix surface kinetics with a change of oxide law</a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#how-to-sensitivity-analysis">How-to: sensitivity analysis</a><ul>
@@ -849,7 +827,7 @@ the rest of the file looks unchanged.</p>
 </ul>
 </li>
 <li><a class="reference internal" href="#how-to-switch-study">How-to: switch study</a><ul>
-<li><a class="reference internal" href="#the-verifier-reports-four-pre-existing-problems-on-the-active-study">The verifier reports four pre-existing problems on the active study</a></li>
+<li><a class="reference internal" href="#what-the-verifier-reports-on-the-active-study">What the verifier reports on the active study</a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#the-study-configuration-file">The study configuration file</a><ul>
@@ -869,7 +847,7 @@ the rest of the file looks unchanged.</p>
       
     </aside>
   </div>
-</div><script src="_static/documentation_options.js?v=fc837d61"></script>
+</div><script src="_static/documentation_options.js?v=51b770b3"></script>
     <script src="_static/doctools.js?v=9a2dae69"></script>
     <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="_static/scripts/furo.js?v=46bd48cc"></script>

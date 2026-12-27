@@ -5,7 +5,7 @@
     <meta name="color-scheme" content="light dark"><link rel="index" title="Index" href="../../genindex.html"><link rel="search" title="Search" href="../../search.html">
 
     <!-- Generated with Sphinx 7.4.7 and Furo 2025.12.19 -->
-        <title>calculations.classify_regime - Hierarchical Hydrogen Permeation Model 1.1.0</title>
+        <title>calculations.classify_regime - Hierarchical Hydrogen Permeation Model 2.0.0</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/furo-extensions.css?v=8dab3a3b" />
@@ -160,7 +160,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../index.html"><div class="brand">Hierarchical Hydrogen Permeation Model 1.1.0</div></a>
+      <a href="../../index.html"><div class="brand">Hierarchical Hydrogen Permeation Model 2.0.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -181,7 +181,7 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="../../index.html">
   
-  <span class="sidebar-brand-text">Hierarchical Hydrogen Permeation Model 1.1.0</span>
+  <span class="sidebar-brand-text">Hierarchical Hydrogen Permeation Model 2.0.0</span>
   
 </a><form class="sidebar-search-container" method="get" action="../../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -196,26 +196,38 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">How-to</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../../how-to/switch-study.html">How to switch material study</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../how-to/switch-study.html">How to choose a study, or add one</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../how-to/sensitivity-analysis.html">How to run a regime-stratified sensitivity analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../how-to/parameter-sweeps.html">How to read the parameter sweeps</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../CONTAINER.html">Hydrogen Permeation Model — Offline Analysis Environment</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Part II — Theory</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../../theory/two-models.html">Two models, not six levels</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../theory/two-models.html">Two models of four levels each</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../theory/foundations.html">Foundations: chemical potential and the driving force</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../theory/equilibrium-models.html">Equilibrium models: Sieverts, Henry and Langmuir</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../STEADY_STATE.html">Steady State, Transients, and the Accumulation Model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../STEADY_STATE.html">Steady State, Transients, and Why Trapping Is Not in the Model</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../theory/equations.html">Equation catalogue</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../surface_subsurface/THEORY.html">0. What this note is for</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../surface_subsurface/THEORY.html#notation-and-counting">1. Notation and counting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../surface_subsurface/THEORY.html#the-four-surface-steps">2. The four surface steps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../surface_subsurface/THEORY.html#equilibrium-the-four-steps-separate-exactly">3. Equilibrium: the four steps separate exactly</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../surface_subsurface/THEORY.html#steady-state-with-permeation-when-the-separation-holds">4. Steady state with permeation: when the separation holds</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../surface_subsurface/THEORY.html#one-equation-for-all-three-descriptions">5. One equation for all three descriptions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../surface_subsurface/THEORY.html#what-the-continuum-model-does-today">6. What the continuum model does today</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../surface_subsurface/THEORY.html#adding-a-kinetic-absorption-step">7. Adding a kinetic absorption step</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../surface_subsurface/THEORY.html#conditions-for-the-transfer-to-be-valid">8. Conditions for the transfer to be valid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../surface_subsurface/THEORY.html#validating-the-assumptions">9. Validating the assumptions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../surface_subsurface/THEORY.html#a-separate-module-that-calls-the-existing-code">10. A separate module that calls the existing code</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../surface_subsurface/THEORY.html#appendix-a-checks-already-run">Appendix A. Checks already run</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Part III — The levels</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../theory/level1-metal.html">Level 1 — the perfect metal</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../theory/level2-oxide.html">Level 2 — the oxide layer</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../theory/level3-defective-oxide.html">Level 3 — the defective oxide</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../theory/level4-microstructure.html">Level 4 — metal microstructure</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../theory/level5-full-system.html">Level 5 — the full system</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../theory/level6-surface-kinetics.html">Level 6 — surface kinetics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../theory/two-sided-wall.html">The two-sided wall</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Cross-cutting</span></p>
 <ul>
@@ -237,6 +249,7 @@
 <p class="caption" role="heading"><span class="caption-text">Part V — Practical</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../practical.html">Practical</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../figures-and-style.html">Figures and style</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../appendices.html">Appendices</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Reference</span></p>
@@ -250,21 +263,20 @@
 <li class="toctree-l2"><a class="reference internal" href="../../api/oxide_permeation.html"><code class="docutils literal notranslate"><span class="pre">oxide_permeation</span></code> — Levels 2-3: molecular transport through the oxide</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../api/interface_solver.html"><code class="docutils literal notranslate"><span class="pre">interface_solver</span></code> — the oxide/metal interface pressure solve</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../api/parallel_oxide_defect_paths.html"><code class="docutils literal notranslate"><span class="pre">parallel_oxide_defect_paths</span></code> — Level 3: defective oxide, parallel paths</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../api/defective_metal.html"><code class="docutils literal notranslate"><span class="pre">defective_metal</span></code> — Level 4: grain boundaries and trapping</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../api/surface_kinetics.html"><code class="docutils literal notranslate"><span class="pre">surface_kinetics</span></code> — Level 6: dissociation kinetics and Langmuir coverage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/two_sided.html"><code class="docutils literal notranslate"><span class="pre">two_sided</span></code> — an oxide on each face, a gas on each side</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../api/classify_regime.html"><code class="docutils literal notranslate"><span class="pre">classify_regime</span></code> — hierarchical regime classification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/wall_labels.html"><code class="docutils literal notranslate"><span class="pre">wall_labels</span></code> — dominant path and limiting step</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../api/sensitivity.html"><code class="docutils literal notranslate"><span class="pre">sensitivity</span></code> — regime-stratified sensitivity analysis</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../api/figures.html"><code class="docutils literal notranslate"><span class="pre">figures</span></code> — where a notebook’s figures go</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/plotting.html"><code class="docutils literal notranslate"><span class="pre">plotting</span></code> — the one plotting style</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/two_sided_figures.html"><code class="docutils literal notranslate"><span class="pre">two_sided_figures</span></code> — the figures of the two-sided wall</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/report_figures.html"><code class="docutils literal notranslate"><span class="pre">report_figures</span></code> — the report’s figure types</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../api/config.html"><code class="docutils literal notranslate"><span class="pre">config</span></code> — study selection</a></li>
 </ul>
 </li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Validation and release</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../../TRAPPING_VALIDATION.html">Validating the Trapping Block Against TDS</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../TRAPPING_VALIDATION.html#appendix-a-symbols">Appendix A — Symbols</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../TRAPPING_VALIDATION.html#appendix-b-equation-reference">Appendix B — Equation reference</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../TRAPPING_VALIDATION.html#appendix-c-where-each-quantity-lives">Appendix C — Where each quantity lives</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../PACKAGING_1.0.0.html">Packaging decisions — <code class="docutils literal notranslate"><span class="pre">hydrogen-model:1.0.0</span></code> offline container</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../references.html">References</a></li>
 </ul>
@@ -303,26 +315,22 @@
 <span></span><span class="sd">&quot;&quot;&quot;</span>
 <span class="sd">calculations/classify_regime.py</span>
 
-<span class="sd">Hierarchical regime classification utilities used by Level 1-4 models.</span>
-
-<span class="sd">This module centralizes the various ``classify_regime_*`` helper functions so</span>
-<span class="sd">that other calculation modules can import and reuse a single implementation.</span>
+<span class="sd">Hierarchical regime classification utilities used by the Level 2-3 models.</span>
 
 <span class="sd">What &quot;regime&quot; means here</span>
 <span class="sd">------------------------</span>
 <span class="sd">Hydrogen crossing an oxide-coated wall meets several resistances in series and</span>
 <span class="sd">in parallel: dissociation at the gas-facing surface, molecular diffusion through</span>
 <span class="sd">the intact oxide, short-circuit transport through oxide defects, and atomic</span>
-<span class="sd">diffusion through the metal where traps compete with grain-boundary fast paths.</span>
-<span class="sd">Only one of these usually sets the flux. Naming that one is what a &quot;regime&quot;</span>
-<span class="sd">label does, and it is the first thing to look at when a flux moves unexpectedly:</span>
-<span class="sd">a change in a parameter the regime does not depend on should do nothing.</span>
+<span class="sd">diffusion through the metal. Only one of these usually sets the flux. Naming</span>
+<span class="sd">that one is what a &quot;regime&quot; label does, and it is the first thing to look at</span>
+<span class="sd">when a flux moves unexpectedly: a change in a parameter the regime does not</span>
+<span class="sd">depend on should do nothing.</span>
 
 <span class="sd">These functions compute NO physics. Every number they inspect was already</span>
-<span class="sd">computed upstream; they only interpret it and assemble the labels. Keeping that</span>
-<span class="sd">interpretation in one place is why the module exists — the thresholds below are</span>
-<span class="sd">the project&#39;s definition of a regime boundary, and the plot legends, regime</span>
-<span class="sd">clusters and sensitivity tables all key off the strings produced here.</span>
+<span class="sd">computed upstream; they only interpret it and assemble the labels. The plot</span>
+<span class="sd">legends, regime clusters and sensitivity tables all key off the strings</span>
+<span class="sd">produced here.</span>
 
 <span class="sd">The label vocabulary</span>
 <span class="sd">--------------------</span>
@@ -331,43 +339,28 @@
 <span class="sd">``&#39;oxide_limited&#39;``, &lt; 0.5 gives ``&#39;metal_limited&#39;``, otherwise</span>
 <span class="sd">``&#39;transition&#39;``); callers pass ``&#39;unknown&#39;`` when no solve was done.</span>
 
-<span class="sd">Tier 2, ``regime_detail``, subdivides tier 1 and is the reason this module is</span>
-<span class="sd">hierarchical rather than flat:</span>
-
-<span class="sd">- under ``&#39;oxide_limited&#39;`` — ``&#39;defect_limited&#39;`` if the defect paths carry more</span>
-<span class="sd">  flux than the intact oxide, else ``&#39;regime_intact_oxide&#39;``</span>
-<span class="sd">- under ``&#39;metal_limited&#39;`` — ``&#39;traps_defect_limited&#39;`` if trapping has cut the</span>
-<span class="sd">  effective diffusivity by more than the threshold, else ``&#39;lattice_limited&#39;``</span>
+<span class="sd">Tier 2, ``regime_detail``, subdivides an ``&#39;oxide_limited&#39;`` wall:</span>
+<span class="sd">``&#39;defect_limited&#39;`` if the defect paths carry more flux than the intact oxide,</span>
+<span class="sd">else ``&#39;regime_intact_oxide&#39;``. A metal-limited wall has no second tier. (It used</span>
+<span class="sd">to be split into ``&#39;traps_defect_limited&#39;`` / ``&#39;lattice_limited&#39;`` by a</span>
+<span class="sd">trap-reduced diffusivity; trapping does not change steady-state flux and was</span>
+<span class="sd">removed, so that split no longer exists.)</span>
 
 <span class="sd">``regime_hierarchy`` joins the filled tiers with ``/`` (e.g.</span>
-<span class="sd">``&#39;metal_limited/traps_defect_limited&#39;``) and is the string to use for grouping</span>
-<span class="sd">and labelling. ``classification_depth`` says how many tiers were resolved.</span>
-<span class="sd">``regime_subdetail`` is always ``None`` — a third tier that was never defined.</span>
+<span class="sd">``&#39;oxide_limited/defect_limited&#39;``) and is the string to use for grouping and</span>
+<span class="sd">labelling. ``classification_depth`` says how many tiers were resolved.</span>
 
-<span class="sd">Which of these are live</span>
-<span class="sd">-----------------------</span>
-<span class="sd">:func:`classify_regime_level14` (from</span>
-<span class="sd">:func:`calculations.permeation_calc.calculate_defective_metal_flux`) and</span>
-<span class="sd">:func:`classify_regime_level34` (from</span>
-<span class="sd">:mod:`calculations.parallel_oxide_defect_paths`) are the two the model calls.</span>
-<span class="sd">:func:`classify_regime_level4_metal` is their shared tier-2 helper.</span>
+<span class="sd">:func:`classify_regime_level3` is called by</span>
+<span class="sd">:mod:`calculations.parallel_oxide_defect_paths` for every Level 3</span>
+<span class="sd">parallel-path assembly; :func:`classify_regime_level2` completes the matrix.</span>
 
-<span class="sd">:func:`classify_regime_level2`, :func:`classify_regime_level3` and</span>
-<span class="sd">:func:`classify_regime_level24` have no callers in the current source tree. They</span>
-<span class="sd">were reachable from the archived ``plot&amp;docs/analysis.ipynb``, and the 1.0.1</span>
-<span class="sd">release imported all six names into ``parallel_oxide_defect_paths`` while</span>
-<span class="sd">calling only ``level34`` — those unused imports were trimmed for 1.1.0. They are</span>
-<span class="sd">kept because they complete the Level 1-4 matrix and their return shapes are</span>
-<span class="sd">published in ``OUTPUTS.md``; treat them as API, not as dead code to delete</span>
-<span class="sd">silently.</span>
-
-<span class="sd">Note that Level 5 and Level 5+L6 do **not** use this module. They assign a</span>
-<span class="sd">single flat label from resistance fractions via ``assign_regime_L5`` /</span>
-<span class="sd">``assign_regime`` in :mod:`calculations.sensitivity` — ``oxide`` / ``metal`` /</span>
-<span class="sd">``defect`` without surface kinetics, ``surface`` / ``oxide`` / ``metal`` with</span>
-<span class="sd">them. So the hierarchical ``a/b`` strings built here and the flat L5 labels are</span>
-<span class="sd">two separate vocabularies; do not mix them when grouping results.</span>
+<span class="sd">Note that the Level 3 and Level 3+L6 SA regime *clusters* do **not** use this module.</span>
+<span class="sd">They assign a single flat label from resistance fractions via</span>
+<span class="sd">``assign_regime_L3`` / ``assign_regime`` in :mod:`calculations.sensitivity` --</span>
+<span class="sd">``oxide`` / ``metal`` / ``defect`` without surface kinetics, ``surface`` /</span>
+<span class="sd">``oxide`` / ``metal`` with them. Do not mix the two vocabularies when grouping.</span>
 <span class="sd">&quot;&quot;&quot;</span>
+
 
 <div class="viewcode-block" id="classify_regime_level2">
 <a class="viewcode-back" href="../../api/classify_regime.html#calculations.classify_regime.classify_regime_level2">[docs]</a>
@@ -393,9 +386,6 @@
 <span class="sd">        ``classification_depth`` (1). ``regime_hierarchy`` equals</span>
 <span class="sd">        ``base_regime``, with no ``/`` since there is no second tier.</span>
 
-<span class="sd">    Notes</span>
-<span class="sd">    -----</span>
-<span class="sd">    No caller in the current source tree — see the module docstring.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="k">return</span> <span class="p">{</span>
         <span class="s1">&#39;model_level&#39;</span><span class="p">:</span> <span class="s1">&#39;Level 2&#39;</span><span class="p">,</span>
@@ -453,9 +443,8 @@
 <span class="sd">    regardless of ``base_regime``, so it stays readable even when no second tier</span>
 <span class="sd">    was assigned.</span>
 
-<span class="sd">    No caller in the current source tree — see the module docstring. The live</span>
-<span class="sd">    Level 3 path is :func:`classify_regime_level34`, which applies this same</span>
-<span class="sd">    test.</span>
+<span class="sd">    Called by every parallel-path assembly in</span>
+<span class="sd">    :mod:`calculations.parallel_oxide_defect_paths`.</span>
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="k">if</span> <span class="n">base_regime</span> <span class="o">==</span> <span class="s1">&#39;oxide_limited&#39;</span><span class="p">:</span>
         <span class="k">if</span> <span class="n">flux_defect_contribution</span> <span class="o">&gt;</span> <span class="n">flux_intact_contribution</span><span class="p">:</span>
@@ -477,294 +466,6 @@
         <span class="s1">&#39;regime_subdetail&#39;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
         <span class="s1">&#39;classification_depth&#39;</span><span class="p">:</span> <span class="n">classification_depth</span><span class="p">,</span>
         <span class="s1">&#39;flux_ratio_defect_to_intact&#39;</span><span class="p">:</span> <span class="n">flux_defect_contribution</span> <span class="o">/</span> <span class="n">flux_intact_contribution</span> <span class="k">if</span> <span class="n">flux_intact_contribution</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="nb">float</span><span class="p">(</span><span class="s1">&#39;inf&#39;</span><span class="p">)</span>
-    <span class="p">}</span></div>
-
-
-
-<div class="viewcode-block" id="classify_regime_level4_metal">
-<a class="viewcode-back" href="../../api/classify_regime.html#calculations.classify_regime.classify_regime_level4_metal">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">classify_regime_level4_metal</span><span class="p">(</span><span class="n">modification_factor</span><span class="p">,</span> <span class="n">threshold_traps</span><span class="o">=</span><span class="mf">0.5</span><span class="p">):</span>
-<span class="w">    </span><span class="sa">r</span><span class="sd">&quot;&quot;&quot;Decide whether traps or the lattice control diffusion through the metal.</span>
-
-<span class="sd">    Two microstructural effects pull in opposite directions inside the metal.</span>
-<span class="sd">    Traps — dislocations, grain boundaries, vacancies, carbides — hold hydrogen</span>
-<span class="sd">    at binding energies of tens of kJ/mol and slow its net advance, while grain</span>
-<span class="sd">    boundaries also offer fast paths that speed it up. Their combined outcome is</span>
-<span class="sd">    the ratio of effective to lattice diffusivity, and the sign of the deviation</span>
-<span class="sd">    from 1 says which effect won.</span>
-
-<span class="sd">    This is the shared tier-2 helper for every level combination that includes</span>
-<span class="sd">    Level 4. It returns the detail fields only, not a full classification dict.</span>
-
-<span class="sd">    Parameters</span>
-<span class="sd">    ----------</span>
-<span class="sd">    modification_factor : float</span>
-<span class="sd">        :math:`D_{eff}/D_{lattice}` [-], as produced by</span>
-<span class="sd">        :mod:`calculations.defective_metal` and carried through the interface</span>
-<span class="sd">        solve. Below 1 means trapping dominates, above 1 means grain-boundary</span>
-<span class="sd">        enhancement dominates, 1 means they cancel or neither is active.</span>
-<span class="sd">    threshold_traps : float, optional</span>
-<span class="sd">        Boundary below which trapping is called controlling. Default 0.5, i.e.</span>
-<span class="sd">        trapping must have at least halved the effective diffusivity. This is a</span>
-<span class="sd">        project convention, not a physical constant — it defines the regime</span>
-<span class="sd">        boundary rather than describing one.</span>
-
-<span class="sd">    Returns</span>
-<span class="sd">    -------</span>
-<span class="sd">    dict</span>
-<span class="sd">        ``metal_regime_detail`` (&#39;traps_defect_limited&#39; or &#39;lattice_limited&#39;),</span>
-<span class="sd">        ``modification_factor`` echoed back, ``trapping_significant`` (bool) and</span>
-<span class="sd">        ``trapping_reduction_percent``.</span>
-
-<span class="sd">    Notes</span>
-<span class="sd">    -----</span>
-<span class="sd">    ``trapping_reduction_percent`` is ``(1 - modification_factor) * 100``, so it</span>
-<span class="sd">    goes **negative** when grain-boundary enhancement outweighs trapping and</span>
-<span class="sd">    ``modification_factor`` exceeds 1. Read it as a signed change in</span>
-<span class="sd">    diffusivity, not as a reduction that is always positive.</span>
-
-<span class="sd">    Not called directly outside this module; reached via</span>
-<span class="sd">    :func:`classify_regime_level14`, :func:`classify_regime_level24` and</span>
-<span class="sd">    :func:`classify_regime_level34`.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">if</span> <span class="n">modification_factor</span> <span class="o">&lt;</span> <span class="n">threshold_traps</span><span class="p">:</span>
-        <span class="n">metal_regime_detail</span> <span class="o">=</span> <span class="s1">&#39;traps_defect_limited&#39;</span>
-        <span class="n">trapping_significant</span> <span class="o">=</span> <span class="kc">True</span>
-    <span class="k">else</span><span class="p">:</span>
-        <span class="n">metal_regime_detail</span> <span class="o">=</span> <span class="s1">&#39;lattice_limited&#39;</span>
-        <span class="n">trapping_significant</span> <span class="o">=</span> <span class="kc">False</span>
-
-    <span class="k">return</span> <span class="p">{</span>
-        <span class="s1">&#39;metal_regime_detail&#39;</span><span class="p">:</span> <span class="n">metal_regime_detail</span><span class="p">,</span>
-        <span class="s1">&#39;modification_factor&#39;</span><span class="p">:</span> <span class="n">modification_factor</span><span class="p">,</span>
-        <span class="s1">&#39;trapping_significant&#39;</span><span class="p">:</span> <span class="n">trapping_significant</span><span class="p">,</span>
-        <span class="s1">&#39;trapping_reduction_percent&#39;</span><span class="p">:</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">modification_factor</span><span class="p">)</span> <span class="o">*</span> <span class="mi">100</span>
-    <span class="p">}</span></div>
-
-
-
-<div class="viewcode-block" id="classify_regime_level14">
-<a class="viewcode-back" href="../../api/classify_regime.html#calculations.classify_regime.classify_regime_level14">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">classify_regime_level14</span><span class="p">(</span><span class="n">modification_factor</span><span class="p">,</span> <span class="n">threshold_traps</span><span class="o">=</span><span class="mf">0.5</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Classify a bare defective metal (Level 1+4) — always metal-limited.</span>
-
-<span class="sd">    With no oxide on the wall there is no other resistance to compete with, so</span>
-<span class="sd">    tier 1 is fixed at &#39;metal_limited&#39; and is not inferred from anything. The</span>
-<span class="sd">    only open question is the one inside the metal: traps or lattice. That makes</span>
-<span class="sd">    this the simplest of the classifiers and the only one whose tier-1 label is</span>
-<span class="sd">    a constant.</span>
-
-<span class="sd">    Parameters</span>
-<span class="sd">    ----------</span>
-<span class="sd">    modification_factor : float</span>
-<span class="sd">        ``D_eff / D_lattice`` [-]. See :func:`classify_regime_level4_metal`.</span>
-<span class="sd">    threshold_traps : float, optional</span>
-<span class="sd">        Trapping-significance boundary, default 0.5.</span>
-
-<span class="sd">    Returns</span>
-<span class="sd">    -------</span>
-<span class="sd">    dict</span>
-<span class="sd">        The standard classification keys with ``base_regime`` always</span>
-<span class="sd">        &#39;metal_limited&#39; and ``classification_depth`` always 2, plus</span>
-<span class="sd">        ``modification_factor``, ``trapping_significant`` and</span>
-<span class="sd">        ``trapping_reduction_percent``.</span>
-
-<span class="sd">    Examples</span>
-<span class="sd">    --------</span>
-<span class="sd">    &gt;&gt;&gt; classify_regime_level14(0.2)[&#39;regime_hierarchy&#39;]</span>
-<span class="sd">    &#39;metal_limited/traps_defect_limited&#39;</span>
-<span class="sd">    &gt;&gt;&gt; classify_regime_level14(0.9)[&#39;regime_hierarchy&#39;]</span>
-<span class="sd">    &#39;metal_limited/lattice_limited&#39;</span>
-
-<span class="sd">    Notes</span>
-<span class="sd">    -----</span>
-<span class="sd">    Called by</span>
-<span class="sd">    :func:`calculations.permeation_calc.calculate_defective_metal_flux`. Both</span>
-<span class="sd">    labels above are pinned in ``container/model_smoke_test.py``, so changing</span>
-<span class="sd">    the threshold or the label strings will fail the release gate — which is the</span>
-<span class="sd">    intent, since downstream plots and regime clusters match on these strings.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="n">metal_detail</span> <span class="o">=</span> <span class="n">classify_regime_level4_metal</span><span class="p">(</span><span class="n">modification_factor</span><span class="p">,</span> <span class="n">threshold_traps</span><span class="p">)</span>
-
-    <span class="n">base_regime</span> <span class="o">=</span> <span class="s1">&#39;metal_limited&#39;</span>
-    <span class="n">regime_detail</span> <span class="o">=</span> <span class="n">metal_detail</span><span class="p">[</span><span class="s1">&#39;metal_regime_detail&#39;</span><span class="p">]</span>
-    <span class="n">regime_hierarchy</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">base_regime</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">regime_detail</span><span class="si">}</span><span class="s2">&quot;</span>
-
-    <span class="k">return</span> <span class="p">{</span>
-        <span class="s1">&#39;model_level&#39;</span><span class="p">:</span> <span class="s1">&#39;Level 1,4&#39;</span><span class="p">,</span>
-        <span class="s1">&#39;base_regime&#39;</span><span class="p">:</span> <span class="n">base_regime</span><span class="p">,</span>
-        <span class="s1">&#39;regime_hierarchy&#39;</span><span class="p">:</span> <span class="n">regime_hierarchy</span><span class="p">,</span>
-        <span class="s1">&#39;regime_detail&#39;</span><span class="p">:</span> <span class="n">regime_detail</span><span class="p">,</span>
-        <span class="s1">&#39;regime_subdetail&#39;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
-        <span class="s1">&#39;classification_depth&#39;</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span>
-        <span class="s1">&#39;modification_factor&#39;</span><span class="p">:</span> <span class="n">modification_factor</span><span class="p">,</span>
-        <span class="s1">&#39;trapping_significant&#39;</span><span class="p">:</span> <span class="n">metal_detail</span><span class="p">[</span><span class="s1">&#39;trapping_significant&#39;</span><span class="p">],</span>
-        <span class="s1">&#39;trapping_reduction_percent&#39;</span><span class="p">:</span> <span class="n">metal_detail</span><span class="p">[</span><span class="s1">&#39;trapping_reduction_percent&#39;</span><span class="p">]</span>
-    <span class="p">}</span></div>
-
-
-
-<div class="viewcode-block" id="classify_regime_level24">
-<a class="viewcode-back" href="../../api/classify_regime.html#calculations.classify_regime.classify_regime_level24">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">classify_regime_level24</span><span class="p">(</span><span class="n">base_regime</span><span class="p">,</span> <span class="n">modification_factor</span><span class="p">,</span> <span class="n">threshold_traps</span><span class="o">=</span><span class="mf">0.5</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Classify a perfect oxide over a defective metal (Level 2+4).</span>
-
-<span class="sd">    Here the oxide is intact but the metal has traps and grain boundaries, so</span>
-<span class="sd">    unlike Level 1+4 the wall may well be oxide-limited. Subdividing by</span>
-<span class="sd">    trapping is only meaningful when the metal is the bottleneck: if the oxide</span>
-<span class="sd">    controls, hydrogen barely reaches the traps in quantity and the trap</span>
-<span class="sd">    population cannot set the flux no matter how dense it is.</span>
-
-<span class="sd">    Parameters</span>
-<span class="sd">    ----------</span>
-<span class="sd">    base_regime : str</span>
-<span class="sd">        Tier-1 label: &#39;oxide_limited&#39;, &#39;metal_limited&#39;, &#39;transition&#39; or</span>
-<span class="sd">        &#39;unknown&#39;. Only &#39;metal_limited&#39; triggers subdivision.</span>
-<span class="sd">    modification_factor : float</span>
-<span class="sd">        ``D_eff / D_lattice`` [-]. See :func:`classify_regime_level4_metal`.</span>
-<span class="sd">    threshold_traps : float, optional</span>
-<span class="sd">        Trapping-significance boundary, default 0.5.</span>
-
-<span class="sd">    Returns</span>
-<span class="sd">    -------</span>
-<span class="sd">    dict</span>
-<span class="sd">        The standard classification keys plus ``modification_factor``,</span>
-<span class="sd">        ``trapping_significant`` and ``trapping_reduction_percent``.</span>
-
-<span class="sd">    Notes</span>
-<span class="sd">    -----</span>
-<span class="sd">    When ``base_regime`` is not &#39;metal_limited&#39;, ``trapping_significant`` is</span>
-<span class="sd">    forced to False and ``trapping_reduction_percent`` to 0.0 even if the traps</span>
-<span class="sd">    really did change the diffusivity. Those two fields describe whether</span>
-<span class="sd">    trapping is *controlling the flux*, not whether it is present, and</span>
-<span class="sd">    ``modification_factor`` is still echoed back unmodified if you need the</span>
-<span class="sd">    underlying number.</span>
-
-<span class="sd">    No caller in the current source tree — see the module docstring.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">if</span> <span class="n">base_regime</span> <span class="o">==</span> <span class="s1">&#39;metal_limited&#39;</span><span class="p">:</span>
-        <span class="n">metal_detail</span> <span class="o">=</span> <span class="n">classify_regime_level4_metal</span><span class="p">(</span><span class="n">modification_factor</span><span class="p">,</span> <span class="n">threshold_traps</span><span class="p">)</span>
-        <span class="n">regime_detail</span> <span class="o">=</span> <span class="n">metal_detail</span><span class="p">[</span><span class="s1">&#39;metal_regime_detail&#39;</span><span class="p">]</span>
-        <span class="n">regime_hierarchy</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">base_regime</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">regime_detail</span><span class="si">}</span><span class="s2">&quot;</span>
-        <span class="n">classification_depth</span> <span class="o">=</span> <span class="mi">2</span>
-        <span class="n">trapping_significant</span> <span class="o">=</span> <span class="n">metal_detail</span><span class="p">[</span><span class="s1">&#39;trapping_significant&#39;</span><span class="p">]</span>
-        <span class="n">trapping_reduction</span> <span class="o">=</span> <span class="n">metal_detail</span><span class="p">[</span><span class="s1">&#39;trapping_reduction_percent&#39;</span><span class="p">]</span>
-    <span class="k">else</span><span class="p">:</span>
-        <span class="n">regime_detail</span> <span class="o">=</span> <span class="kc">None</span>
-        <span class="n">regime_hierarchy</span> <span class="o">=</span> <span class="n">base_regime</span>
-        <span class="n">classification_depth</span> <span class="o">=</span> <span class="mi">1</span>
-        <span class="n">trapping_significant</span> <span class="o">=</span> <span class="kc">False</span>
-        <span class="n">trapping_reduction</span> <span class="o">=</span> <span class="mf">0.0</span>
-
-    <span class="k">return</span> <span class="p">{</span>
-        <span class="s1">&#39;model_level&#39;</span><span class="p">:</span> <span class="s1">&#39;Level 2,4&#39;</span><span class="p">,</span>
-        <span class="s1">&#39;base_regime&#39;</span><span class="p">:</span> <span class="n">base_regime</span><span class="p">,</span>
-        <span class="s1">&#39;regime_hierarchy&#39;</span><span class="p">:</span> <span class="n">regime_hierarchy</span><span class="p">,</span>
-        <span class="s1">&#39;regime_detail&#39;</span><span class="p">:</span> <span class="n">regime_detail</span><span class="p">,</span>
-        <span class="s1">&#39;regime_subdetail&#39;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
-        <span class="s1">&#39;classification_depth&#39;</span><span class="p">:</span> <span class="n">classification_depth</span><span class="p">,</span>
-        <span class="s1">&#39;modification_factor&#39;</span><span class="p">:</span> <span class="n">modification_factor</span><span class="p">,</span>
-        <span class="s1">&#39;trapping_significant&#39;</span><span class="p">:</span> <span class="n">trapping_significant</span><span class="p">,</span>
-        <span class="s1">&#39;trapping_reduction_percent&#39;</span><span class="p">:</span> <span class="n">trapping_reduction</span>
-    <span class="p">}</span></div>
-
-
-
-<div class="viewcode-block" id="classify_regime_level34">
-<a class="viewcode-back" href="../../api/classify_regime.html#calculations.classify_regime.classify_regime_level34">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">classify_regime_level34</span><span class="p">(</span><span class="n">base_regime</span><span class="p">,</span> <span class="n">flux_intact_contribution</span><span class="p">,</span> <span class="n">flux_defect_contribution</span><span class="p">,</span>
-                            <span class="n">modification_factor</span><span class="p">,</span> <span class="n">threshold_traps</span><span class="o">=</span><span class="mf">0.5</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Classify a defective oxide over a defective metal (Level 3+4).</span>
-
-<span class="sd">    This is the full picture below Level 5: defects short-circuit the oxide and</span>
-<span class="sd">    traps impede the metal at the same time. Both mechanisms are available, but</span>
-<span class="sd">    they sit on opposite sides of the wall, so only the one on the controlling</span>
-<span class="sd">    side can be the explanation. Tier 1 therefore selects which tier-2 test is</span>
-<span class="sd">    even asked — the defect/intact split if the oxide controls, the trap/lattice</span>
-<span class="sd">    split if the metal does, and neither in the transition band where the two</span>
-<span class="sd">    resistances are comparable.</span>
-
-<span class="sd">    Parameters</span>
-<span class="sd">    ----------</span>
-<span class="sd">    base_regime : str</span>
-<span class="sd">        Tier-1 label: &#39;oxide_limited&#39;, &#39;metal_limited&#39;, &#39;transition&#39; or</span>
-<span class="sd">        &#39;unknown&#39;.</span>
-<span class="sd">    flux_intact_contribution, flux_defect_contribution : float</span>
-<span class="sd">        Area-weighted flux through the intact oxide and through all defect</span>
-<span class="sd">        paths [mol/m²/s]. Used only when ``base_regime`` is &#39;oxide_limited&#39;.</span>
-<span class="sd">    modification_factor : float</span>
-<span class="sd">        ``D_eff / D_lattice`` [-]. Used only when ``base_regime`` is</span>
-<span class="sd">        &#39;metal_limited&#39;.</span>
-<span class="sd">    threshold_traps : float, optional</span>
-<span class="sd">        Trapping-significance boundary, default 0.5.</span>
-
-<span class="sd">    Returns</span>
-<span class="sd">    -------</span>
-<span class="sd">    dict</span>
-<span class="sd">        The standard classification keys plus ``modification_factor``,</span>
-<span class="sd">        ``trapping_significant``, ``trapping_reduction_percent`` and</span>
-<span class="sd">        ``flux_ratio_defect_to_intact``.</span>
-
-<span class="sd">    Notes</span>
-<span class="sd">    -----</span>
-<span class="sd">    Only the fields belonging to the branch that ran are populated, so the</span>
-<span class="sd">    unused diagnostic is blanked rather than merely stale:</span>
-
-<span class="sd">    - oxide-limited: ``flux_ratio_defect_to_intact`` is set (``inf`` if the</span>
-<span class="sd">      intact contribution is zero); ``trapping_significant`` is forced False and</span>
-<span class="sd">      ``trapping_reduction_percent`` to 0.0.</span>
-<span class="sd">    - metal-limited: the trapping fields are set;</span>
-<span class="sd">      ``flux_ratio_defect_to_intact`` is None.</span>
-<span class="sd">    - transition or unknown: depth 1, no ``regime_detail``, trapping fields</span>
-<span class="sd">      blanked and ``flux_ratio_defect_to_intact`` None.</span>
-
-<span class="sd">    ``modification_factor`` is echoed back in every branch, so a suppressed</span>
-<span class="sd">    ``trapping_significant`` can always be re-derived. Unlike</span>
-<span class="sd">    :func:`classify_regime_level3`, the flux ratio is **not** computed outside</span>
-<span class="sd">    the oxide branch — do not read a None there as &quot;no defects&quot;.</span>
-
-<span class="sd">    Called twice in :mod:`calculations.parallel_oxide_defect_paths`, for the</span>
-<span class="sd">    perfect-metal and defective-metal parallel-path assemblies.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">if</span> <span class="n">base_regime</span> <span class="o">==</span> <span class="s1">&#39;oxide_limited&#39;</span><span class="p">:</span>
-        <span class="k">if</span> <span class="n">flux_defect_contribution</span> <span class="o">&gt;</span> <span class="n">flux_intact_contribution</span><span class="p">:</span>
-            <span class="n">regime_detail</span> <span class="o">=</span> <span class="s1">&#39;defect_limited&#39;</span>
-        <span class="k">else</span><span class="p">:</span>
-            <span class="n">regime_detail</span> <span class="o">=</span> <span class="s1">&#39;regime_intact_oxide&#39;</span>
-        <span class="n">regime_hierarchy</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">base_regime</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">regime_detail</span><span class="si">}</span><span class="s2">&quot;</span>
-        <span class="n">classification_depth</span> <span class="o">=</span> <span class="mi">2</span>
-        <span class="n">trapping_significant</span> <span class="o">=</span> <span class="kc">False</span>
-        <span class="n">trapping_reduction</span> <span class="o">=</span> <span class="mf">0.0</span>
-        <span class="n">flux_ratio</span> <span class="o">=</span> <span class="n">flux_defect_contribution</span> <span class="o">/</span> <span class="n">flux_intact_contribution</span> <span class="k">if</span> <span class="n">flux_intact_contribution</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="k">else</span> <span class="nb">float</span><span class="p">(</span><span class="s1">&#39;inf&#39;</span><span class="p">)</span>
-
-    <span class="k">elif</span> <span class="n">base_regime</span> <span class="o">==</span> <span class="s1">&#39;metal_limited&#39;</span><span class="p">:</span>
-        <span class="n">metal_detail</span> <span class="o">=</span> <span class="n">classify_regime_level4_metal</span><span class="p">(</span><span class="n">modification_factor</span><span class="p">,</span> <span class="n">threshold_traps</span><span class="p">)</span>
-        <span class="n">regime_detail</span> <span class="o">=</span> <span class="n">metal_detail</span><span class="p">[</span><span class="s1">&#39;metal_regime_detail&#39;</span><span class="p">]</span>
-        <span class="n">regime_hierarchy</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">base_regime</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">regime_detail</span><span class="si">}</span><span class="s2">&quot;</span>
-        <span class="n">classification_depth</span> <span class="o">=</span> <span class="mi">2</span>
-        <span class="n">trapping_significant</span> <span class="o">=</span> <span class="n">metal_detail</span><span class="p">[</span><span class="s1">&#39;trapping_significant&#39;</span><span class="p">]</span>
-        <span class="n">trapping_reduction</span> <span class="o">=</span> <span class="n">metal_detail</span><span class="p">[</span><span class="s1">&#39;trapping_reduction_percent&#39;</span><span class="p">]</span>
-        <span class="n">flux_ratio</span> <span class="o">=</span> <span class="kc">None</span>
-
-    <span class="k">else</span><span class="p">:</span>
-        <span class="n">regime_detail</span> <span class="o">=</span> <span class="kc">None</span>
-        <span class="n">regime_hierarchy</span> <span class="o">=</span> <span class="n">base_regime</span>
-        <span class="n">classification_depth</span> <span class="o">=</span> <span class="mi">1</span>
-        <span class="n">trapping_significant</span> <span class="o">=</span> <span class="kc">False</span>
-        <span class="n">trapping_reduction</span> <span class="o">=</span> <span class="mf">0.0</span>
-        <span class="n">flux_ratio</span> <span class="o">=</span> <span class="kc">None</span>
-
-    <span class="k">return</span> <span class="p">{</span>
-        <span class="s1">&#39;model_level&#39;</span><span class="p">:</span> <span class="s1">&#39;Level 3,4&#39;</span><span class="p">,</span>
-        <span class="s1">&#39;base_regime&#39;</span><span class="p">:</span> <span class="n">base_regime</span><span class="p">,</span>
-        <span class="s1">&#39;regime_hierarchy&#39;</span><span class="p">:</span> <span class="n">regime_hierarchy</span><span class="p">,</span>
-        <span class="s1">&#39;regime_detail&#39;</span><span class="p">:</span> <span class="n">regime_detail</span><span class="p">,</span>
-        <span class="s1">&#39;regime_subdetail&#39;</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span>
-        <span class="s1">&#39;classification_depth&#39;</span><span class="p">:</span> <span class="n">classification_depth</span><span class="p">,</span>
-        <span class="s1">&#39;modification_factor&#39;</span><span class="p">:</span> <span class="n">modification_factor</span><span class="p">,</span>
-        <span class="s1">&#39;trapping_significant&#39;</span><span class="p">:</span> <span class="n">trapping_significant</span><span class="p">,</span>
-        <span class="s1">&#39;trapping_reduction_percent&#39;</span><span class="p">:</span> <span class="n">trapping_reduction</span><span class="p">,</span>
-        <span class="s1">&#39;flux_ratio_defect_to_intact&#39;</span><span class="p">:</span> <span class="n">flux_ratio</span>
     <span class="p">}</span></div>
 
 </pre></div>
@@ -799,7 +500,7 @@
       
     </aside>
   </div>
-</div><script src="../../_static/documentation_options.js?v=fc837d61"></script>
+</div><script src="../../_static/documentation_options.js?v=51b770b3"></script>
     <script src="../../_static/doctools.js?v=9a2dae69"></script>
     <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../_static/scripts/furo.js?v=46bd48cc"></script>

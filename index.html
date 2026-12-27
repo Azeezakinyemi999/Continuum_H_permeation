@@ -6,7 +6,7 @@
 <link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="Part I — Overview" href="overview.html">
 
     <!-- Generated with Sphinx 7.4.7 and Furo 2025.12.19 -->
-        <title>Hierarchical Hydrogen Permeation Model 1.1.0</title>
+        <title>Hierarchical Hydrogen Permeation Model 2.0.0</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="_static/styles/furo-extensions.css?v=8dab3a3b" />
@@ -161,7 +161,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="#"><div class="brand">Hierarchical Hydrogen Permeation Model 1.1.0</div></a>
+      <a href="#"><div class="brand">Hierarchical Hydrogen Permeation Model 2.0.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -182,7 +182,7 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="#">
   
-  <span class="sidebar-brand-text">Hierarchical Hydrogen Permeation Model 1.1.0</span>
+  <span class="sidebar-brand-text">Hierarchical Hydrogen Permeation Model 2.0.0</span>
   
 </a><form class="sidebar-search-container" method="get" action="search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -197,26 +197,38 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">How-to</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="how-to/switch-study.html">How to switch material study</a></li>
+<li class="toctree-l1"><a class="reference internal" href="how-to/switch-study.html">How to choose a study, or add one</a></li>
 <li class="toctree-l1"><a class="reference internal" href="how-to/sensitivity-analysis.html">How to run a regime-stratified sensitivity analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="how-to/parameter-sweeps.html">How to read the parameter sweeps</a></li>
 <li class="toctree-l1"><a class="reference internal" href="CONTAINER.html">Hydrogen Permeation Model — Offline Analysis Environment</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Part II — Theory</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="theory/two-models.html">Two models, not six levels</a></li>
+<li class="toctree-l1"><a class="reference internal" href="theory/two-models.html">Two models of four levels each</a></li>
 <li class="toctree-l1"><a class="reference internal" href="theory/foundations.html">Foundations: chemical potential and the driving force</a></li>
 <li class="toctree-l1"><a class="reference internal" href="theory/equilibrium-models.html">Equilibrium models: Sieverts, Henry and Langmuir</a></li>
-<li class="toctree-l1"><a class="reference internal" href="STEADY_STATE.html">Steady State, Transients, and the Accumulation Model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="STEADY_STATE.html">Steady State, Transients, and Why Trapping Is Not in the Model</a></li>
 <li class="toctree-l1"><a class="reference internal" href="theory/equations.html">Equation catalogue</a></li>
+<li class="toctree-l1"><a class="reference internal" href="surface_subsurface/THEORY.html">0. What this note is for</a></li>
+<li class="toctree-l1"><a class="reference internal" href="surface_subsurface/THEORY.html#notation-and-counting">1. Notation and counting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="surface_subsurface/THEORY.html#the-four-surface-steps">2. The four surface steps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="surface_subsurface/THEORY.html#equilibrium-the-four-steps-separate-exactly">3. Equilibrium: the four steps separate exactly</a></li>
+<li class="toctree-l1"><a class="reference internal" href="surface_subsurface/THEORY.html#steady-state-with-permeation-when-the-separation-holds">4. Steady state with permeation: when the separation holds</a></li>
+<li class="toctree-l1"><a class="reference internal" href="surface_subsurface/THEORY.html#one-equation-for-all-three-descriptions">5. One equation for all three descriptions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="surface_subsurface/THEORY.html#what-the-continuum-model-does-today">6. What the continuum model does today</a></li>
+<li class="toctree-l1"><a class="reference internal" href="surface_subsurface/THEORY.html#adding-a-kinetic-absorption-step">7. Adding a kinetic absorption step</a></li>
+<li class="toctree-l1"><a class="reference internal" href="surface_subsurface/THEORY.html#conditions-for-the-transfer-to-be-valid">8. Conditions for the transfer to be valid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="surface_subsurface/THEORY.html#validating-the-assumptions">9. Validating the assumptions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="surface_subsurface/THEORY.html#a-separate-module-that-calls-the-existing-code">10. A separate module that calls the existing code</a></li>
+<li class="toctree-l1"><a class="reference internal" href="surface_subsurface/THEORY.html#appendix-a-checks-already-run">Appendix A. Checks already run</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Part III — The levels</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="theory/level1-metal.html">Level 1 — the perfect metal</a></li>
 <li class="toctree-l1"><a class="reference internal" href="theory/level2-oxide.html">Level 2 — the oxide layer</a></li>
 <li class="toctree-l1"><a class="reference internal" href="theory/level3-defective-oxide.html">Level 3 — the defective oxide</a></li>
-<li class="toctree-l1"><a class="reference internal" href="theory/level4-microstructure.html">Level 4 — metal microstructure</a></li>
-<li class="toctree-l1"><a class="reference internal" href="theory/level5-full-system.html">Level 5 — the full system</a></li>
 <li class="toctree-l1"><a class="reference internal" href="theory/level6-surface-kinetics.html">Level 6 — surface kinetics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="theory/two-sided-wall.html">The two-sided wall</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Cross-cutting</span></p>
 <ul>
@@ -238,6 +250,7 @@
 <p class="caption" role="heading"><span class="caption-text">Part V — Practical</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="practical.html">Practical</a></li>
+<li class="toctree-l1"><a class="reference internal" href="figures-and-style.html">Figures and style</a></li>
 <li class="toctree-l1"><a class="reference internal" href="appendices.html">Appendices</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Reference</span></p>
@@ -251,21 +264,20 @@
 <li class="toctree-l2"><a class="reference internal" href="api/oxide_permeation.html"><code class="docutils literal notranslate"><span class="pre">oxide_permeation</span></code> — Levels 2-3: molecular transport through the oxide</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/interface_solver.html"><code class="docutils literal notranslate"><span class="pre">interface_solver</span></code> — the oxide/metal interface pressure solve</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/parallel_oxide_defect_paths.html"><code class="docutils literal notranslate"><span class="pre">parallel_oxide_defect_paths</span></code> — Level 3: defective oxide, parallel paths</a></li>
-<li class="toctree-l2"><a class="reference internal" href="api/defective_metal.html"><code class="docutils literal notranslate"><span class="pre">defective_metal</span></code> — Level 4: grain boundaries and trapping</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/surface_kinetics.html"><code class="docutils literal notranslate"><span class="pre">surface_kinetics</span></code> — Level 6: dissociation kinetics and Langmuir coverage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/two_sided.html"><code class="docutils literal notranslate"><span class="pre">two_sided</span></code> — an oxide on each face, a gas on each side</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/classify_regime.html"><code class="docutils literal notranslate"><span class="pre">classify_regime</span></code> — hierarchical regime classification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/wall_labels.html"><code class="docutils literal notranslate"><span class="pre">wall_labels</span></code> — dominant path and limiting step</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/sensitivity.html"><code class="docutils literal notranslate"><span class="pre">sensitivity</span></code> — regime-stratified sensitivity analysis</a></li>
-<li class="toctree-l2"><a class="reference internal" href="api/figures.html"><code class="docutils literal notranslate"><span class="pre">figures</span></code> — where a notebook’s figures go</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/plotting.html"><code class="docutils literal notranslate"><span class="pre">plotting</span></code> — the one plotting style</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/two_sided_figures.html"><code class="docutils literal notranslate"><span class="pre">two_sided_figures</span></code> — the figures of the two-sided wall</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/report_figures.html"><code class="docutils literal notranslate"><span class="pre">report_figures</span></code> — the report’s figure types</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/config.html"><code class="docutils literal notranslate"><span class="pre">config</span></code> — study selection</a></li>
 </ul>
 </li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Validation and release</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="TRAPPING_VALIDATION.html">Validating the Trapping Block Against TDS</a></li>
-<li class="toctree-l1"><a class="reference internal" href="TRAPPING_VALIDATION.html#appendix-a-symbols">Appendix A — Symbols</a></li>
-<li class="toctree-l1"><a class="reference internal" href="TRAPPING_VALIDATION.html#appendix-b-equation-reference">Appendix B — Equation reference</a></li>
-<li class="toctree-l1"><a class="reference internal" href="TRAPPING_VALIDATION.html#appendix-c-where-each-quantity-lives">Appendix C — Where each quantity lives</a></li>
 <li class="toctree-l1"><a class="reference internal" href="PACKAGING_1.0.0.html">Packaging decisions — <code class="docutils literal notranslate"><span class="pre">hydrogen-model:1.0.0</span></code> offline container</a></li>
 <li class="toctree-l1"><a class="reference internal" href="references.html">References</a></li>
 </ul>
@@ -326,8 +338,8 @@ Those are regenerated from the live model and diffed, so they cannot go quietly 
 <p><strong>Checked against</strong> Python 3.9.23, NumPy 1.26.4, SciPy 1.13.1, matplotlib 3.9.4,
 pandas 2.3.3, SALib 1.5.0, Sphinx 7.4.7 — 2026-10-09, at commit <code class="docutils literal notranslate"><span class="pre">1fcd605</span></code>.</p>
 <p>Re-check it all:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>docs/figures/check_equations.py<span class="w">     </span><span class="c1"># 44 / 44 checks passed</span>
-python<span class="w"> </span>docs/figures/make_figures.py<span class="w">        </span><span class="c1"># 20 / 20 figures written</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>docs/figures/check_equations.py<span class="w">     </span><span class="c1"># 39 / 39 checks passed</span>
+python<span class="w"> </span>docs/figures/make_figures.py<span class="w">        </span><span class="c1"># 18 / 18 figures written</span>
 python<span class="w"> </span>docs/_tools/verify_docs.py<span class="w">          </span><span class="c1"># clean</span>
 python<span class="w"> </span>docs/_tools/worked_values.py<span class="w"> </span>--check
 <span class="nb">cd</span><span class="w"> </span>docs<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>make<span class="w"> </span>html<span class="w">                       </span><span class="c1"># -W: warnings are errors</span>
@@ -352,29 +364,33 @@ for.</p>
 <tbody>
 <tr class="row-even"><td><p>Understand what the model is for</p></td>
 <td><p><a class="reference internal" href="overview.html"><span class="doc">Part I — Overview</span></a></p></td>
-<td><p><a class="reference internal" href="theory/two-models.html"><span class="doc">Two models, not six levels</span></a></p></td>
+<td><p><a class="reference internal" href="theory/two-models.html"><span class="doc">Two models of four levels each</span></a></p></td>
 </tr>
 <tr class="row-odd"><td><p>Run something today</p></td>
 <td><p><a class="reference internal" href="getting-started.html"><span class="doc">Getting started</span></a></p></td>
-<td><p><a class="reference internal" href="how-to/switch-study.html"><span class="doc">How to switch material study</span></a></p></td>
+<td><p><a class="reference internal" href="how-to/switch-study.html"><span class="doc">How to choose a study, or add one</span></a></p></td>
 </tr>
-<tr class="row-even"><td><p>Understand the physics properly</p></td>
+<tr class="row-even"><td><p>Read a temperature, pressure, thickness or pinhole sweep</p></td>
+<td><p><a class="reference internal" href="how-to/parameter-sweeps.html"><span class="doc">How to read the parameter sweeps</span></a></p></td>
+<td><p><a class="reference internal" href="theory/permeability.html"><span class="doc">Permeability — two models, four tiers</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p>Understand the physics properly</p></td>
 <td><p><a class="reference internal" href="theory/foundations.html"><span class="doc">Foundations: chemical potential and the driving force</span></a></p></td>
 <td><p>the level chapters, in order</p></td>
 </tr>
-<tr class="row-odd"><td><p>Look up one equation</p></td>
+<tr class="row-even"><td><p>Look up one equation</p></td>
 <td><p><a class="reference internal" href="theory/equations.html"><span class="doc">Equation catalogue</span></a></p></td>
 <td><p>the level chapter that derives it</p></td>
 </tr>
-<tr class="row-even"><td><p>Know which parameters matter</p></td>
+<tr class="row-odd"><td><p>Know which parameters matter</p></td>
 <td><p><a class="reference internal" href="sensitivity/index.html"><span class="doc">Part IV — The sensitivity workflow</span></a></p></td>
 <td><p>stages 1–5 in order</p></td>
 </tr>
-<tr class="row-odd"><td><p>Fix something that broke</p></td>
+<tr class="row-even"><td><p>Fix something that broke</p></td>
 <td><p><a class="reference internal" href="practical.html"><span class="doc">Practical</span></a></p></td>
 <td><p><a class="reference internal" href="caveats.html"><span class="doc">Warnings and caveats</span></a></p></td>
 </tr>
-<tr class="row-even"><td><p>Look up a symbol, setting or column</p></td>
+<tr class="row-odd"><td><p>Look up a symbol, setting or column</p></td>
 <td><p><a class="reference internal" href="appendices.html"><span class="doc">Appendices</span></a></p></td>
 <td><p><a class="reference internal" href="PARAMETERS.html"><span class="doc">Complete Parameter Reference</span></a>, <a class="reference internal" href="OUTPUTS.html"><span class="doc">Complete Output Reference</span></a></p></td>
 </tr>
@@ -383,7 +399,7 @@ for.</p>
 </div>
 <div class="admonition important">
 <p class="admonition-title">Important</p>
-<p>Read <a class="reference internal" href="theory/two-models.html"><span class="doc">Two models, not six levels</span></a> before comparing any two levels. Levels 1–5 and the L6
+<p>Read <a class="reference internal" href="theory/two-models.html"><span class="doc">Two models of four levels each</span></a> before comparing any two levels. Levels 1–3 and the L6
 family describe the same wall under different physics, and a conclusion does not carry
 across that fork. It is the most common way to misread this model.</p>
 </div>
@@ -436,7 +452,7 @@ map, and examples.</p>
 <section id="units">
 <h3>Units<a class="headerlink" href="#units" title="Link to this heading">¶</a></h3>
 <p>SI throughout, matching the configuration. Full table in <a class="reference internal" href="appendices.html"><span class="doc">Appendices</span></a> A; the
-model-dependent ones in <a class="reference internal" href="theory/two-models.html"><span class="doc">Two models, not six levels</span></a>.</p>
+model-dependent ones in <a class="reference internal" href="theory/two-models.html"><span class="doc">Two models of four levels each</span></a>.</p>
 <div class="table-wrapper colwidths-auto docutils container">
 <table class="docutils align-default">
 <thead>
@@ -513,12 +529,13 @@ see <a class="reference internal" href="practical.html"><span class="doc">Practi
 <div class="toctree-wrapper compound">
 <p class="caption" role="heading"><span class="caption-text">How-to</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="how-to/switch-study.html">How to switch material study</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="how-to/switch-study.html#the-switch">The switch</a></li>
+<li class="toctree-l1"><a class="reference internal" href="how-to/switch-study.html">How to choose a study, or add one</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="how-to/switch-study.html#how-the-study-is-chosen">How the study is chosen</a></li>
+<li class="toctree-l2"><a class="reference internal" href="how-to/switch-study.html#add-a-study">Add a study</a></li>
 <li class="toctree-l2"><a class="reference internal" href="how-to/switch-study.html#then-validate">Then validate</a></li>
 <li class="toctree-l2"><a class="reference internal" href="how-to/switch-study.html#do-not-hardcode-material-keys">Do not hardcode material keys</a></li>
-<li class="toctree-l2"><a class="reference internal" href="how-to/switch-study.html#reading-a-non-active-study-without-switching">Reading a non-active study without switching</a></li>
-<li class="toctree-l2"><a class="reference internal" href="how-to/switch-study.html#when-to-switch">When to switch</a></li>
+<li class="toctree-l2"><a class="reference internal" href="how-to/switch-study.html#reading-another-study-without-making-it-active">Reading another study without making it active</a></li>
+<li class="toctree-l2"><a class="reference internal" href="how-to/switch-study.html#when-another-study-helps">When another study helps</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="how-to/sensitivity-analysis.html">How to run a regime-stratified sensitivity analysis</a><ul>
@@ -531,6 +548,19 @@ see <a class="reference internal" href="practical.html"><span class="doc">Practi
 <li class="toctree-l2"><a class="reference internal" href="how-to/sensitivity-analysis.html#validate-the-configuration-first">Validate the configuration first</a></li>
 <li class="toctree-l2"><a class="reference internal" href="how-to/sensitivity-analysis.html#stage-to-code-map">Stage-to-code map</a></li>
 <li class="toctree-l2"><a class="reference internal" href="how-to/sensitivity-analysis.html#notebooks-and-outputs">Notebooks and outputs</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="how-to/parameter-sweeps.html">How to read the parameter sweeps</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="how-to/parameter-sweeps.html#what-the-four-notebooks-sweep">What the four notebooks sweep</a></li>
+<li class="toctree-l2"><a class="reference internal" href="how-to/parameter-sweeps.html#regimes-and-why-each-fit-covers-one-regime">Regimes, and why each fit covers one regime</a></li>
+<li class="toctree-l2"><a class="reference internal" href="how-to/parameter-sweeps.html#the-pressure-exponent-regime-n-and-net-n">The pressure exponent: regime n and net n</a></li>
+<li class="toctree-l2"><a class="reference internal" href="how-to/parameter-sweeps.html#the-temperature-sweep-regime-fits-and-the-single-fit">The temperature sweep: regime fits and the single fit</a></li>
+<li class="toctree-l2"><a class="reference internal" href="how-to/parameter-sweeps.html#the-thickness-sweep-one-figure-per-swept-layer">The thickness sweep: one figure per swept layer</a></li>
+<li class="toctree-l2"><a class="reference internal" href="how-to/parameter-sweeps.html#the-pinhole-sweep-prf-and-the-half-flux-fraction">The pinhole sweep: PRF and the half-flux fraction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="how-to/parameter-sweeps.html#reading-a-figure">Reading a figure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="how-to/parameter-sweeps.html#reading-a-table">Reading a table</a></li>
+<li class="toctree-l2"><a class="reference internal" href="how-to/parameter-sweeps.html#files">Files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="how-to/parameter-sweeps.html#running-the-sweeps">Running the sweeps</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="CONTAINER.html">Hydrogen Permeation Model — Offline Analysis Environment</a><ul>
@@ -549,7 +579,7 @@ see <a class="reference internal" href="practical.html"><span class="doc">Practi
 <div class="toctree-wrapper compound">
 <p class="caption" role="heading"><span class="caption-text">Part II — Theory</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="theory/two-models.html">Two models, not six levels</a><ul>
+<li class="toctree-l1"><a class="reference internal" href="theory/two-models.html">Two models of four levels each</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="theory/two-models.html#the-fork">The fork</a></li>
 <li class="toctree-l2"><a class="reference internal" href="theory/two-models.html#which-model-each-level-belongs-to">Which model each level belongs to</a></li>
 <li class="toctree-l2"><a class="reference internal" href="theory/two-models.html#what-may-be-compared-with-what">What may be compared with what</a></li>
@@ -574,12 +604,12 @@ see <a class="reference internal" href="practical.html"><span class="doc">Practi
 <li class="toctree-l2"><a class="reference internal" href="theory/equilibrium-models.html#the-pinhole-special-case-a-third-surface-to-worry-about">The pinhole special case: a third surface to worry about</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="STEADY_STATE.html">Steady State, Transients, and the Accumulation Model</a><ul>
+<li class="toctree-l1"><a class="reference internal" href="STEADY_STATE.html">Steady State, Transients, and Why Trapping Is Not in the Model</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="STEADY_STATE.html#the-three-model-classes">1. The three model classes</a></li>
 <li class="toctree-l2"><a class="reference internal" href="STEADY_STATE.html#what-the-model-has-today">2. What the model has today</a></li>
 <li class="toctree-l2"><a class="reference internal" href="STEADY_STATE.html#the-argument-at-steady-state-time-is-not-needed">3. The argument: at steady state, time is not needed</a></li>
-<li class="toctree-l2"><a class="reference internal" href="STEADY_STATE.html#the-two-conditions-that-would-break-the-argument">4. The two conditions that would break the argument</a></li>
-<li class="toctree-l2"><a class="reference internal" href="STEADY_STATE.html#when-a-time-axis-would-still-be-worth-adding">5. When a time axis would still be worth adding</a></li>
+<li class="toctree-l2"><a class="reference internal" href="STEADY_STATE.html#the-conditions-that-would-break-the-argument">4. The conditions that would break the argument</a></li>
+<li class="toctree-l2"><a class="reference internal" href="STEADY_STATE.html#when-a-time-axis-would-be-worth-adding">5. When a time axis would be worth adding</a></li>
 <li class="toctree-l2"><a class="reference internal" href="STEADY_STATE.html#bottom-line">6. Bottom line</a></li>
 </ul>
 </li>
@@ -588,6 +618,40 @@ see <a class="reference internal" href="practical.html"><span class="doc">Practi
 <li class="toctree-l2"><a class="reference internal" href="theory/equations.html#quick-index-of-the-central-results">Quick index of the central results</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="surface_subsurface/THEORY.html">0. What this note is for</a></li>
+<li class="toctree-l1"><a class="reference internal" href="surface_subsurface/THEORY.html#notation-and-counting">1. Notation and counting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="surface_subsurface/THEORY.html#the-four-surface-steps">2. The four surface steps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="surface_subsurface/THEORY.html#equilibrium-the-four-steps-separate-exactly">3. Equilibrium: the four steps separate exactly</a></li>
+<li class="toctree-l1"><a class="reference internal" href="surface_subsurface/THEORY.html#steady-state-with-permeation-when-the-separation-holds">4. Steady state with permeation: when the separation holds</a></li>
+<li class="toctree-l1"><a class="reference internal" href="surface_subsurface/THEORY.html#one-equation-for-all-three-descriptions">5. One equation for all three descriptions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="surface_subsurface/THEORY.html#what-the-continuum-model-does-today">6. What the continuum model does today</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="surface_subsurface/THEORY.html#two-models">6.1 Two models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="surface_subsurface/THEORY.html#the-coverage-is-the-surface-coverage">6.2 The coverage is the surface coverage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="surface_subsurface/THEORY.html#recombination-is-surface-recombination">6.3 Recombination is surface recombination</a></li>
+<li class="toctree-l2"><a class="reference internal" href="surface_subsurface/THEORY.html#the-hidden-partition-and-the-316l-constants">6.4 The hidden partition, and the 316L constants</a></li>
+<li class="toctree-l2"><a class="reference internal" href="surface_subsurface/THEORY.html#putting-cantera-results-into-model-2-bare-metal">6.5 Putting Cantera results into Model 2 (bare metal)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="surface_subsurface/THEORY.html#other-points-in-the-current-code">6.6 Other points in the current code</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="surface_subsurface/THEORY.html#adding-a-kinetic-absorption-step">7. Adding a kinetic absorption step</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="surface_subsurface/THEORY.html#bare-metal">7.1 Bare metal</a></li>
+<li class="toctree-l2"><a class="reference internal" href="surface_subsurface/THEORY.html#oxide-surface-model-2">7.2 Oxide surface (Model 2)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="surface_subsurface/THEORY.html#impurities-in-the-extension">7.3 Impurities in the extension</a></li>
+<li class="toctree-l2"><a class="reference internal" href="surface_subsurface/THEORY.html#resistances-in-consistent-units">7.4 Resistances in consistent units</a></li>
+<li class="toctree-l2"><a class="reference internal" href="surface_subsurface/THEORY.html#how-to-recognise-the-limiting-step">7.5 How to recognise the limiting step</a></li>
+<li class="toctree-l2"><a class="reference internal" href="surface_subsurface/THEORY.html#inputs-and-decisions">7.6 Inputs and decisions</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="surface_subsurface/THEORY.html#conditions-for-the-transfer-to-be-valid">8. Conditions for the transfer to be valid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="surface_subsurface/THEORY.html#validating-the-assumptions">9. Validating the assumptions</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="surface_subsurface/THEORY.html#assumption-register">9.1 Assumption register</a></li>
+<li class="toctree-l2"><a class="reference internal" href="surface_subsurface/THEORY.html#the-metal-trapping-and-the-steady-state-flux">9.2 The metal: trapping and the steady-state flux</a></li>
+<li class="toctree-l2"><a class="reference internal" href="surface_subsurface/THEORY.html#decisive-experiments">9.3 Decisive experiments</a></li>
+<li class="toctree-l2"><a class="reference internal" href="surface_subsurface/THEORY.html#the-numerical-experiments-as-a-notebook">9.4 The numerical experiments as a notebook</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="surface_subsurface/THEORY.html#a-separate-module-that-calls-the-existing-code">10. A separate module that calls the existing code</a></li>
+<li class="toctree-l1"><a class="reference internal" href="surface_subsurface/THEORY.html#appendix-a-checks-already-run">Appendix A. Checks already run</a></li>
 </ul>
 </div>
 <div class="toctree-wrapper compound">
@@ -619,25 +683,7 @@ see <a class="reference internal" href="practical.html"><span class="doc">Practi
 <li class="toctree-l2"><a class="reference internal" href="theory/level3-defective-oxide.html#procedure">Procedure</a></li>
 <li class="toctree-l2"><a class="reference internal" href="theory/level3-defective-oxide.html#design-choices">Design choices</a></li>
 <li class="toctree-l2"><a class="reference internal" href="theory/level3-defective-oxide.html#checks-and-failure-modes">Checks and failure modes</a></li>
-<li class="toctree-l2"><a class="reference internal" href="theory/level3-defective-oxide.html#level-4-metal-underneath">Level 4 metal underneath</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="theory/level4-microstructure.html">Level 4 — metal microstructure</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="theory/level4-microstructure.html#purpose">Purpose</a></li>
-<li class="toctree-l2"><a class="reference internal" href="theory/level4-microstructure.html#at-a-glance">At a glance</a></li>
-<li class="toctree-l2"><a class="reference internal" href="theory/level4-microstructure.html#concepts">Concepts</a></li>
-<li class="toctree-l2"><a class="reference internal" href="theory/level4-microstructure.html#procedure">Procedure</a></li>
-<li class="toctree-l2"><a class="reference internal" href="theory/level4-microstructure.html#design-choices">Design choices</a></li>
-<li class="toctree-l2"><a class="reference internal" href="theory/level4-microstructure.html#checks-and-failure-modes">Checks and failure modes</a></li>
-<li class="toctree-l2"><a class="reference internal" href="theory/level4-microstructure.html#what-level-4-cannot-tell-you">What Level 4 cannot tell you</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="theory/level5-full-system.html">Level 5 — the full system</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="theory/level5-full-system.html#purpose">Purpose</a></li>
-<li class="toctree-l2"><a class="reference internal" href="theory/level5-full-system.html#at-a-glance">At a glance</a></li>
-<li class="toctree-l2"><a class="reference internal" href="theory/level5-full-system.html#concepts">Concepts</a></li>
-<li class="toctree-l2"><a class="reference internal" href="theory/level5-full-system.html#checks-and-failure-modes">Checks and failure modes</a></li>
-<li class="toctree-l2"><a class="reference internal" href="theory/level5-full-system.html#what-level-5-still-cannot-tell-you">What Level 5 still cannot tell you</a></li>
+<li class="toctree-l2"><a class="reference internal" href="theory/level3-defective-oxide.html#what-level-3-still-cannot-tell-you">What Level 3 still cannot tell you</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="theory/level6-surface-kinetics.html">Level 6 — surface kinetics</a><ul>
@@ -647,6 +693,16 @@ see <a class="reference internal" href="practical.html"><span class="doc">Practi
 <li class="toctree-l2"><a class="reference internal" href="theory/level6-surface-kinetics.html#procedure">Procedure</a></li>
 <li class="toctree-l2"><a class="reference internal" href="theory/level6-surface-kinetics.html#checks-and-failure-modes">Checks and failure modes</a></li>
 <li class="toctree-l2"><a class="reference internal" href="theory/level6-surface-kinetics.html#what-the-hierarchy-still-does-not-include">What the hierarchy still does not include</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="theory/two-sided-wall.html">The two-sided wall</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="theory/two-sided-wall.html#purpose">Purpose</a></li>
+<li class="toctree-l2"><a class="reference internal" href="theory/two-sided-wall.html#at-a-glance">At a glance</a></li>
+<li class="toctree-l2"><a class="reference internal" href="theory/two-sided-wall.html#one-1-d-stack">One 1-D stack</a></li>
+<li class="toctree-l2"><a class="reference internal" href="theory/two-sided-wall.html#two-faces-of-defects-two-limits">Two faces of defects: two limits</a></li>
+<li class="toctree-l2"><a class="reference internal" href="theory/two-sided-wall.html#other-gases-not-modelled-yet">Other gases: not modelled yet</a></li>
+<li class="toctree-l2"><a class="reference internal" href="theory/two-sided-wall.html#degrees-of-rate-control">Degrees of rate control</a></li>
+<li class="toctree-l2"><a class="reference internal" href="theory/two-sided-wall.html#what-the-shipped-studies-show-at-their-operating-points">What the shipped studies show (at their operating points)</a></li>
 </ul>
 </li>
 </ul>
@@ -674,7 +730,7 @@ see <a class="reference internal" href="practical.html"><span class="doc">Practi
 <li class="toctree-l2"><a class="reference internal" href="theory/parameter-map.html#b-oxide-bulk-transport">B. Oxide bulk transport</a></li>
 <li class="toctree-l2"><a class="reference internal" href="theory/parameter-map.html#c-operating-point-and-sweep-ranges">C. Operating point and sweep ranges</a></li>
 <li class="toctree-l2"><a class="reference internal" href="theory/parameter-map.html#d-surface-kinetics-model-2-only">D. Surface kinetics — Model 2 only</a></li>
-<li class="toctree-l2"><a class="reference internal" href="theory/parameter-map.html#e-metal-microstructure-and-traps">E. Metal microstructure and traps</a></li>
+<li class="toctree-l2"><a class="reference internal" href="theory/parameter-map.html#e-metal-microstructure-removed">E. Metal microstructure — removed</a></li>
 <li class="toctree-l2"><a class="reference internal" href="theory/parameter-map.html#f-oxide-defects">F. Oxide defects</a></li>
 <li class="toctree-l2"><a class="reference internal" href="theory/parameter-map.html#g-model-switches-and-numerics">G. Model switches and numerics</a></li>
 <li class="toctree-l2"><a class="reference internal" href="theory/parameter-map.html#h-provenance-not-physics">H. Provenance — not physics</a></li>
@@ -689,9 +745,8 @@ see <a class="reference internal" href="practical.html"><span class="doc">Practi
 <li class="toctree-l2"><a class="reference internal" href="caveats.html#equilibrium-models">Equilibrium models</a></li>
 <li class="toctree-l2"><a class="reference internal" href="caveats.html#level-1-the-perfect-metal">Level 1 — the perfect metal</a></li>
 <li class="toctree-l2"><a class="reference internal" href="caveats.html#level-2-the-oxide-layer">Level 2 — the oxide layer</a></li>
-<li class="toctree-l2"><a class="reference internal" href="caveats.html#level-4-metal-microstructure">Level 4 — metal microstructure</a></li>
 <li class="toctree-l2"><a class="reference internal" href="caveats.html#level-6-surface-kinetics">Level 6 — surface kinetics</a></li>
-<li class="toctree-l2"><a class="reference internal" href="caveats.html#two-models-not-six-levels">Two models, not six levels</a></li>
+<li class="toctree-l2"><a class="reference internal" href="caveats.html#two-models-of-four-levels-each">Two models of four levels each</a></li>
 <li class="toctree-l2"><a class="reference internal" href="caveats.html#how-to-sensitivity-analysis">How-to: sensitivity analysis</a></li>
 <li class="toctree-l2"><a class="reference internal" href="caveats.html#how-to-switch-study">How-to: switch study</a></li>
 <li class="toctree-l2"><a class="reference internal" href="caveats.html#the-study-configuration-file">The study configuration file</a></li>
@@ -725,6 +780,16 @@ see <a class="reference internal" href="practical.html"><span class="doc">Practi
 <li class="toctree-l2"><a class="reference internal" href="practical.html#where-to-go-next">Where to go next</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="figures-and-style.html">Figures and style</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="figures-and-style.html#the-numbers">The numbers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="figures-and-style.html#what-each-colour-means">What each colour means</a></li>
+<li class="toctree-l2"><a class="reference internal" href="figures-and-style.html#labels-and-axes">Labels and axes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="figures-and-style.html#choices-for-particular-figures">Choices for particular figures</a></li>
+<li class="toctree-l2"><a class="reference internal" href="figures-and-style.html#interactive-pages">Interactive pages</a></li>
+<li class="toctree-l2"><a class="reference internal" href="figures-and-style.html#diagrams">Diagrams</a></li>
+<li class="toctree-l2"><a class="reference internal" href="figures-and-style.html#captions">Captions</a></li>
+</ul>
+</li>
 <li class="toctree-l1"><a class="reference internal" href="appendices.html">Appendices</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="appendices.html#a-notation">A. Notation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="appendices.html#b-settings-reference">B. Settings reference</a></li>
@@ -755,28 +820,25 @@ see <a class="reference internal" href="practical.html"><span class="doc">Practi
 <li class="toctree-l2"><a class="reference internal" href="PARAMETERS.html#c-geometry-2">C. Geometry — 2</a></li>
 <li class="toctree-l2"><a class="reference internal" href="PARAMETERS.html#d-operating-conditions-3">D. Operating conditions — 3</a></li>
 <li class="toctree-l2"><a class="reference internal" href="PARAMETERS.html#e-oxide-defects-level-3-5">E. Oxide defects (Level 3) — 5</a></li>
-<li class="toctree-l2"><a class="reference internal" href="PARAMETERS.html#f-metal-grain-structure-level-4-5">F. Metal grain structure (Level 4) — 5</a></li>
-<li class="toctree-l2"><a class="reference internal" href="PARAMETERS.html#g-traps-level-4-8">G. Traps (Level 4) — 8</a></li>
-<li class="toctree-l2"><a class="reference internal" href="PARAMETERS.html#h-model-options-3">H. Model options — 3</a></li>
-<li class="toctree-l2"><a class="reference internal" href="PARAMETERS.html#i-oxide-surface-kinetics-level-6-5">I. Oxide surface kinetics (Level 6) — 5</a></li>
-<li class="toctree-l2"><a class="reference internal" href="PARAMETERS.html#j-metal-surface-kinetics-level-6-5">J. Metal surface kinetics (Level 6) — 5</a></li>
-<li class="toctree-l2"><a class="reference internal" href="PARAMETERS.html#k-never-sampled-in-the-sa-10">K. Never sampled in the SA — 10</a></li>
-<li class="toctree-l2"><a class="reference internal" href="PARAMETERS.html#l-additional-inputs-not-in-the-flat-dict">L. Additional inputs not in the flat dict</a></li>
-<li class="toctree-l2"><a class="reference internal" href="PARAMETERS.html#m-outputs-not-inputs">M. Outputs — not inputs</a></li>
-<li class="toctree-l2"><a class="reference internal" href="PARAMETERS.html#n-minimum-set-per-level">N. Minimum set per level</a></li>
+<li class="toctree-l2"><a class="reference internal" href="PARAMETERS.html#f-oxide-surface-kinetics-level-6-5">F. Oxide surface kinetics (Level 6) — 5</a></li>
+<li class="toctree-l2"><a class="reference internal" href="PARAMETERS.html#g-metal-surface-kinetics-level-6-5">G. Metal surface kinetics (Level 6) — 5</a></li>
+<li class="toctree-l2"><a class="reference internal" href="PARAMETERS.html#h-never-sampled-in-the-sa-5">H. Never sampled in the SA — 5</a></li>
+<li class="toctree-l2"><a class="reference internal" href="PARAMETERS.html#i-additional-inputs-not-in-the-flat-dict">I. Additional inputs not in the flat dict</a></li>
+<li class="toctree-l2"><a class="reference internal" href="PARAMETERS.html#i2-two-sided-wall-two-sided-model-wrapper">I2. Two-sided wall (<code class="docutils literal notranslate"><span class="pre">two_sided_model_wrapper</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="PARAMETERS.html#j-outputs-not-inputs">J. Outputs — not inputs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="PARAMETERS.html#k-minimum-set-per-level">K. Minimum set per level</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="OUTPUTS.html">Complete Output Reference</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="OUTPUTS.html#the-headline-outputs-what-a-full-run-gives-you">1. The headline outputs — what a full run gives you</a></li>
-<li class="toctree-l2"><a class="reference internal" href="OUTPUTS.html#permeation-calc-py-bulk-transport-levels-14">2. <code class="docutils literal notranslate"><span class="pre">permeation_calc.py</span></code> — bulk transport (Levels 1–4)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="OUTPUTS.html#defective-metal-py-microstructure-level-4">3. <code class="docutils literal notranslate"><span class="pre">defective_metal.py</span></code> — microstructure (Level 4)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="OUTPUTS.html#oxide-permeation-py-oxide-transport-levels-23">4. <code class="docutils literal notranslate"><span class="pre">oxide_permeation.py</span></code> — oxide transport (Levels 2–3)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="OUTPUTS.html#interface-solver-py-oxide-metal-coupling">5. <code class="docutils literal notranslate"><span class="pre">interface_solver.py</span></code> — oxide/metal coupling</a></li>
-<li class="toctree-l2"><a class="reference internal" href="OUTPUTS.html#parallel-oxide-defect-paths-py-defect-paths-level-3">6. <code class="docutils literal notranslate"><span class="pre">parallel_oxide_defect_paths.py</span></code> — defect paths (Level 3)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="OUTPUTS.html#surface-kinetics-py-surface-steps-level-6">7. <code class="docutils literal notranslate"><span class="pre">surface_kinetics.py</span></code> — surface steps (Level 6)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="OUTPUTS.html#classify-regime-py-regime-labels">8. <code class="docutils literal notranslate"><span class="pre">classify_regime.py</span></code> — regime labels</a></li>
-<li class="toctree-l2"><a class="reference internal" href="OUTPUTS.html#sensitivity-py-sa-outputs">9. <code class="docutils literal notranslate"><span class="pre">sensitivity.py</span></code> — SA outputs</a></li>
-<li class="toctree-l2"><a class="reference internal" href="OUTPUTS.html#quick-index-where-to-get-a-given-quantity">10. Quick index — where to get a given quantity</a></li>
+<li class="toctree-l2"><a class="reference internal" href="OUTPUTS.html#permeation-calc-py-bulk-metal-transport-level-1">2. <code class="docutils literal notranslate"><span class="pre">permeation_calc.py</span></code> — bulk metal transport (Level 1)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="OUTPUTS.html#oxide-permeation-py-oxide-transport-levels-23">3. <code class="docutils literal notranslate"><span class="pre">oxide_permeation.py</span></code> — oxide transport (Levels 2–3)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="OUTPUTS.html#interface-solver-py-oxide-metal-coupling">4. <code class="docutils literal notranslate"><span class="pre">interface_solver.py</span></code> — oxide/metal coupling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="OUTPUTS.html#parallel-oxide-defect-paths-py-defect-paths-level-3">5. <code class="docutils literal notranslate"><span class="pre">parallel_oxide_defect_paths.py</span></code> — defect paths (Level 3)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="OUTPUTS.html#surface-kinetics-py-surface-steps-level-6">6. <code class="docutils literal notranslate"><span class="pre">surface_kinetics.py</span></code> — surface steps (Level 6)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="OUTPUTS.html#classify-regime-py-regime-labels">7. <code class="docutils literal notranslate"><span class="pre">classify_regime.py</span></code> — regime labels</a></li>
+<li class="toctree-l2"><a class="reference internal" href="OUTPUTS.html#sensitivity-py-sa-outputs">8. <code class="docutils literal notranslate"><span class="pre">sensitivity.py</span></code> — SA outputs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="OUTPUTS.html#quick-index-where-to-get-a-given-quantity">9. Quick index — where to get a given quantity</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="api/index.html">API Reference</a><ul>
@@ -785,11 +847,14 @@ see <a class="reference internal" href="practical.html"><span class="doc">Practi
 <li class="toctree-l2"><a class="reference internal" href="api/oxide_permeation.html"><code class="docutils literal notranslate"><span class="pre">oxide_permeation</span></code> — Levels 2-3: molecular transport through the oxide</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/interface_solver.html"><code class="docutils literal notranslate"><span class="pre">interface_solver</span></code> — the oxide/metal interface pressure solve</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/parallel_oxide_defect_paths.html"><code class="docutils literal notranslate"><span class="pre">parallel_oxide_defect_paths</span></code> — Level 3: defective oxide, parallel paths</a></li>
-<li class="toctree-l2"><a class="reference internal" href="api/defective_metal.html"><code class="docutils literal notranslate"><span class="pre">defective_metal</span></code> — Level 4: grain boundaries and trapping</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/surface_kinetics.html"><code class="docutils literal notranslate"><span class="pre">surface_kinetics</span></code> — Level 6: dissociation kinetics and Langmuir coverage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/two_sided.html"><code class="docutils literal notranslate"><span class="pre">two_sided</span></code> — an oxide on each face, a gas on each side</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/classify_regime.html"><code class="docutils literal notranslate"><span class="pre">classify_regime</span></code> — hierarchical regime classification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/wall_labels.html"><code class="docutils literal notranslate"><span class="pre">wall_labels</span></code> — dominant path and limiting step</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/sensitivity.html"><code class="docutils literal notranslate"><span class="pre">sensitivity</span></code> — regime-stratified sensitivity analysis</a></li>
-<li class="toctree-l2"><a class="reference internal" href="api/figures.html"><code class="docutils literal notranslate"><span class="pre">figures</span></code> — where a notebook’s figures go</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/plotting.html"><code class="docutils literal notranslate"><span class="pre">plotting</span></code> — the one plotting style</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/two_sided_figures.html"><code class="docutils literal notranslate"><span class="pre">two_sided_figures</span></code> — the figures of the two-sided wall</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/report_figures.html"><code class="docutils literal notranslate"><span class="pre">report_figures</span></code> — the report’s figure types</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/config.html"><code class="docutils literal notranslate"><span class="pre">config</span></code> — study selection</a></li>
 </ul>
 </li>
@@ -798,23 +863,6 @@ see <a class="reference internal" href="practical.html"><span class="doc">Practi
 <div class="toctree-wrapper compound">
 <p class="caption" role="heading"><span class="caption-text">Validation and release</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="TRAPPING_VALIDATION.html">Validating the Trapping Block Against TDS</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="TRAPPING_VALIDATION.html#the-mechanism">1. The mechanism</a></li>
-<li class="toctree-l2"><a class="reference internal" href="TRAPPING_VALIDATION.html#the-problem-this-test-solves">2. The problem this test solves</a></li>
-<li class="toctree-l2"><a class="reference internal" href="TRAPPING_VALIDATION.html#the-four-steps">3. The four steps</a></li>
-<li class="toctree-l2"><a class="reference internal" href="TRAPPING_VALIDATION.html#why-the-temperature-sweep-is-the-real-test">4. Why the temperature sweep is the real test</a></li>
-<li class="toctree-l2"><a class="reference internal" href="TRAPPING_VALIDATION.html#two-caveats-before-trusting-a-pass">5. Two caveats before trusting a pass</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="TRAPPING_VALIDATION.html#appendix-a-symbols">Appendix A — Symbols</a></li>
-<li class="toctree-l1"><a class="reference internal" href="TRAPPING_VALIDATION.html#appendix-b-equation-reference">Appendix B — Equation reference</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="TRAPPING_VALIDATION.html#b-1-trapping-oriani-local-equilibrium">B.1 Trapping (Oriani local equilibrium)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="TRAPPING_VALIDATION.html#b-2-permeation">B.2 Permeation</a></li>
-<li class="toctree-l2"><a class="reference internal" href="TRAPPING_VALIDATION.html#b-3-accumulation-sofronismcmeeking">B.3 Accumulation (Sofronis–McMeeking)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="TRAPPING_VALIDATION.html#b-4-embrittlement-index">B.4 Embrittlement index</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="TRAPPING_VALIDATION.html#appendix-c-where-each-quantity-lives">Appendix C — Where each quantity lives</a></li>
 <li class="toctree-l1"><a class="reference internal" href="PACKAGING_1.0.0.html">Packaging decisions — <code class="docutils literal notranslate"><span class="pre">hydrogen-model:1.0.0</span></code> offline container</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="PACKAGING_1.0.0.html#target-environment">Target environment</a></li>
 <li class="toctree-l2"><a class="reference internal" href="PACKAGING_1.0.0.html#dependencies">Dependencies</a></li>
@@ -829,11 +877,16 @@ see <a class="reference internal" href="practical.html"><span class="doc">Practi
 <li class="toctree-l2"><a class="reference internal" href="PACKAGING_1.0.0.html#linux-ownership-tested-2026-08-24-and-it-forced-1-0-1">Linux ownership — TESTED 2026-08-24, and it forced 1.0.1</a></li>
 <li class="toctree-l2"><a class="reference internal" href="PACKAGING_1.0.0.html#release-record-2026-09-26">1.2.0 release record — 2026-09-26</a></li>
 <li class="toctree-l2"><a class="reference internal" href="PACKAGING_1.0.0.html#release-record-2026-10-08">1.3.0 release record — 2026-10-08</a></li>
+<li class="toctree-l2"><a class="reference internal" href="PACKAGING_1.0.0.html#release-record-2026-12-01">1.4.0 release record — 2026-12-01</a></li>
+<li class="toctree-l2"><a class="reference internal" href="PACKAGING_1.0.0.html#since-1-4-0">Since 1.4.0</a></li>
+<li class="toctree-l2"><a class="reference internal" href="PACKAGING_1.0.0.html#release-record-2026-12-27">2.0.0 release record — 2026-12-27</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="references.html">References</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="references.html#foundational-theory">Foundational theory</a></li>
 <li class="toctree-l2"><a class="reference internal" href="references.html#material-property-sources">Material property sources</a></li>
+<li class="toctree-l2"><a class="reference internal" href="references.html#species-of-hydrogen-in-cr2o3-the-k-ox-calibration-caveats">Species of hydrogen in Cr₂O₃ (the <code class="docutils literal notranslate"><span class="pre">K_ox</span></code> calibration, <span class="xref std std-doc">caveats</span>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="references.html#temperature-dependence-of-cr2o3-permeability-the-oxide-s-q-p">Temperature dependence of Cr₂O₃ permeability (the oxide’s <span class="math notranslate nohighlight">\(Q_p\)</span>)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="references.html#sensitivity-analysis-methodology">Sensitivity analysis methodology</a></li>
 <li class="toctree-l2"><a class="reference internal" href="references.html#where-the-numbers-actually-live">Where the numbers actually live</a></li>
 </ul>
@@ -850,7 +903,7 @@ see <a class="reference internal" href="practical.html"><span class="doc">Practi
 notes, with every factual claim re-checked against the current code. That absorption is
 complete — the original notes have been retired.</p>
 <p>The pages with uppercase filenames (<a class="reference internal" href="PARAMETERS.html"><span class="doc">Complete Parameter Reference</span></a>, <a class="reference internal" href="OUTPUTS.html"><span class="doc">Complete Output Reference</span></a>,
-<a class="reference internal" href="STEADY_STATE.html"><span class="doc">Steady State, Transients, and the Accumulation Model</span></a>, <a class="reference internal" href="TRAPPING_VALIDATION.html"><span class="doc">Validating the Trapping Block Against TDS</span></a>, <a class="reference internal" href="PACKAGING_1.0.0.html"><span class="doc">Packaging decisions — hydrogen-model:1.0.0 offline container</span></a>,
+<a class="reference internal" href="STEADY_STATE.html"><span class="doc">Steady State, Transients, and Why Trapping Is Not in the Model</span></a>, <a class="reference internal" href="PACKAGING_1.0.0.html"><span class="doc">Packaging decisions — hydrogen-model:1.0.0 offline container</span></a>,
 <a class="reference internal" href="CONTAINER.html"><span class="doc">Hydrogen Permeation Model — Offline Analysis Environment</span></a>) are generated or release-record documents. They stay at the repository
 root so they remain readable on GitHub, and are included here by reference rather than
 copied, so there is one source of truth for each.</p>
@@ -929,7 +982,7 @@ settled, progress, what is still open. It is deliberately not part of this site.
       
     </aside>
   </div>
-</div><script src="_static/documentation_options.js?v=fc837d61"></script>
+</div><script src="_static/documentation_options.js?v=51b770b3"></script>
     <script src="_static/doctools.js?v=9a2dae69"></script>
     <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="_static/scripts/furo.js?v=46bd48cc"></script>

@@ -16,21 +16,27 @@ a workflow.
 
 Source: {doc}`getting-started`
 
-### Level 5 is metal-limited, so the oxide barely matters — but Level 5L6 is not
+### Level 3 and L3L6 agree at 1 bar — and only there
 
 ```{warning}
-**Level 5 is metal-limited, so the oxide barely matters — but Level 5L6 is not.**
-With the 1 µm Cr₂O₃ layer on 316L at 873 K, Level 5 gives `frac_oxide = 7.8e-3` and
-`PRF ≈ 1.004`: the coating is almost invisible. Under the Level 6 family the same wall
-is **oxide-limited** (`frac_oxide = 0.70`), because dissociation at the gas/oxide
-surface sends atomic H through the oxide under Sieverts rather than intact H₂ under
-Henry, and thickness then bites.
+**Level 3 and L3L6 agree at 1 bar, and only there.**
+With the 1 µm Cr₂O₃ layer on 316L at 873 K and 1 bar, Level 3 gives `frac_oxide = 0.59`
+(with the defect bypass at 0.41) and `PRF ≈ 35`, and the Level 6 family gives
+`frac_oxide = 0.85`: both say the oxide controls the wall. That agreement is built in. Model 1's oxide constant is an *equivalent*
+Henry constant, matched to the Sieverts data at $P_{cal} = 10^5$ Pa, the pressure the data were
+taken at (see the `K_ox` section below), so the two oxide fluxes agree at 1 bar by construction.
 
+Away from 1 bar they part company. The Henry oxide flux scales as $P$ and the Sieverts
+one as $\sqrt{P}$, so Model 1's oxide is $\sqrt{P/P_{cal}}$ times as permeable as Model 2's:
+1000× less at 0.1 Pa, 10× more at 100 bar. At 10³ Pa upstream, Level 3 already calls the
+same wall defect-dominated (`frac_defect = 0.86`) while L3L6 still calls it oxide-limited.
 Do not carry a conclusion from one model to the other; see
-{doc}`theory/equilibrium-models` and {doc}`theory/two-models`. If you are trying to
-see oxide or defect physics under Level 5, this operating point will show you almost
-nothing — switch to a study or thickness where the oxide is actually a barrier. See
-{doc}`how-to/switch-study`.
+{doc}`theory/equilibrium-models` and {doc}`theory/two-models`.
+
+Before this calibration, Model 1 read the Sieverts number as a Henry constant. That made
+the oxide 316× too permeable at 1 bar; run that way today, Level 3 reports a
+metal-limited wall with `PRF ≈ 1.09`. Results produced before the split, including
+committed notebook outputs, carry that error.
 ```
 
 ### Both materials are extrapolated at the default operating point
@@ -49,15 +55,14 @@ Whether you are told depends on which entry point you use:
   `print()`, not `warnings.warn`, so `simplefilter("ignore")` does **not**
   silence it. The metal's window was called `temp_range` and was read by nothing,
   so until recently only the oxide warned.
-- `level5_model_wrapper` and `level5L6_model_wrapper` — the canonical entry
+- `level3_model_wrapper` and `level3L6_model_wrapper` — the canonical entry
   points, and the ones the sensitivity analysis calls — compute $D_{ox}$ and
   $K_{ox}$ from raw parameters via `arrhenius` and never consult the range.
   They are **silent**.
 
 So the workflow that extrapolates hardest is the one that warns least. Treat
 oxide properties above 773 K as an Arrhenius extrapolation you have chosen, not
-as validated data. 873 K also sits just below the grain-boundary enhancement
-data range of [873.1, 1273.2] K.
+as validated data.
 ```
 
 ### `permeability` is apparent and needs its operating point
@@ -68,8 +73,8 @@ operating point.** It is derived from the flux the level actually solved,
 
 $$\Phi_{\text{app}} = \frac{J\,L_{\text{tot}}}{\sqrt{P_{\text{up}}} - \sqrt{P_{\text{down}}}}$$
 
-so it carries the defect paths, the metal microstructure and the surface
-kinetics, and it can no longer disagree with `flux`, `PRF` or `regime` — all of
+so it carries the defect paths and the surface kinetics, and it can no longer
+disagree with `flux`, `PRF` or `regime` — all of
 them are now functions of the same flux.
 
 What it is *not* is a material constant. It depends on the layer thicknesses, and
@@ -84,12 +89,13 @@ supports, and {doc}`theory/two-models` for why the two halves of the level ladde
 differ.
 ```
 
-### `PRF` is `nan` from the Level 5L6 wrapper
+### `PRF` is `nan` from the Level 3L6 wrapper
 
 ```{warning}
-**`PRF` is `nan` from the Level 5L6 wrapper** at default parameters, though it is
-finite from Level 5. Use the Level 5 value when you need a coating-effectiveness
-number.
+**`PRF` is `nan` from the L3L6 wrapper** at default parameters, though it is
+finite from Level 3. The wrapper sets it to `nan` rather than computing a bare-metal
+flux with surface kinetics. Use the Level 3 value when you need a
+coating-effectiveness number.
 ```
 
 ## References
@@ -111,43 +117,51 @@ operating point — switching study changes them, and
 
 Source: {doc}`theory/equilibrium-models`
 
-### `K_ox` serves both the Henry and Sieverts forms, which cannot share units
+### `K_ox` comes in two forms, and the Henry form is a calibration, not a measurement
 
 ```{warning}
-**One numerical consequence is unresolved.** Both forms currently read the same
-configured constant, `K_ox_ref`, but a Henry constant and a Sieverts constant
-cannot share units:
+A Henry constant and a Sieverts constant cannot share units, so the configuration
+carries one of each:
 
-| Form | Required units of $K_{ox}$ |
-|---|---|
-| Henry, $C = K_{ox}P$ | mol m⁻³ Pa⁻¹ |
-| Sieverts, $C = K_{ox}\sqrt{P}$ | mol m⁻³ Pa⁻⁰·⁵ |
+| Form | Model | Config keys | Units of $K_{ox}$ |
+|---|---|---|---|
+| Henry, $C = K_{ox}P$ | 1 (L2a–L3, two-sided `model=1`) | `K_ox_henry_ref`, `H_sol_ox_henry` | mol m⁻³ Pa⁻¹ |
+| Sieverts, $C = K_{ox}\sqrt{P}$ | 2 (L6 family, two-sided `model=2`) | `K_ox_ref`, `H_sol_ox` | mol m⁻³ Pa⁻⁰·⁵ |
 
-The configuration declares `K_ox_ref = 0.35417` as **mol m⁻³ Pa⁻⁰·⁵**, and
-`H_sol_ox` is derived as $Q_p - E_D$, which is the Sieverts decomposition
-$\Phi = D K_s$. Both point at the Sieverts calibration. The Henry path therefore
-uses a Sieverts-calibrated number, which rescales its flux by a factor of
-$\sqrt{P}$ — at 1 bar, a factor of 316.
+**Only the Sieverts pair is a fit to data.** The Cr₂O₃ data are permeation measurements
+reduced in Sieverts form: $D_{ox}$, $K_{ox}$ and $\Phi_{ox}$ at 673 K from Nemanič et al.
+2023 (Table 3, Sample 4), and the activation energy $Q_p$ = 160 kJ/mol from a two-point fit
+through that value and Tanaka et al. 2011 at 1273 K. (Stöver et al. 1986 report apparent
+activation energies of 100–234 kJ/mol for oxidised Cr; the configuration used to take the
+234 kJ/mol maximum, which overshoots Tanaka 500×.) Stöver et al. report that
+"the transport mechanism seems to be of an atomic nature". Tanaka et al. (2011) measure a
+½-power pressure dependence through dense Cr₂O₃. DFT (Chen et al. 2011; Connétable et al.
+2025) finds interstitial atomic H, with molecular H₂ negligible. No measured solubility of
+molecular H₂ in Cr₂O₃ was found. Where oxidised Cr or chromia-scaled alloys show flux
+linear in $P$ (Nemanič et al. 2023, Fig. 5; Strehlow & Savage 1974; the INL Incoloy 800H data),
+the authors attribute it to surface reactions or to defects, not to molecular dissolution.
+In this model's terms that is Model 2 with a slow surface step.
 
-At the default operating point:
+So the Henry pair is an **equivalent** constant. It is chosen so that Model 1's intact oxide
+passes the same flux as the Sieverts fit at a calibration pressure $P_{cal}$:
 
-| Oxide flux at 873 K, 1 bar → 0, through the 1 µm layer | value [mol/m²/s] |
-|---|---|
-| Henry form, as the code computes it | 4.001663e-04 |
-| Sieverts form, same constant | 1.265437e-06 |
+$$K^{H}_{ox,\mathrm{ref}} = \frac{K^{S}_{ox,\mathrm{ref}}}{\sqrt{P_{cal}}}, \qquad
+\Delta H^{H}_{sol} = \Delta H^{S}_{sol}$$
 
-For the active study this does not change the Level 5 conclusion — the 1 µm oxide is
-non-limiting under Henry, so `regime` is `metal` and `PRF ≈ 1.004`. Under the Level 6
-family the same wall is oxide-limited, which is the clearest demonstration that the
-two models are not refinements of each other. It *would* matter for a thicker or less
-permeable oxide, and it means a Level 3 defect result is not directly comparable
-against a Level 5L6 one.
+$D_{ox}$ is shared, and only $D_{ox}K_{ox}$ enters a steady-state flux, so matching $K$
+matches the permeability at every temperature.
 
-**The fix is to split the symbol** into two separately calibrated constants —
-one Henry, one Sieverts — rather than to change either flux law. That requires a
-calibration decision (what is the molecular solubility of H₂ in Cr₂O₃?) which is
-not recoverable from the current configuration, so it is recorded here rather
-than guessed at.
+**$P_{cal} = 10^5$ Pa is the pressure of the data.** Nemanič et al. measured at 25–1000 mbar,
+but after oxidation only the ~1 bar point rose above background, and their oxide permeabilities
+(Table 3) are that flux normalised by $\sqrt{p}$. This gives
+$K^{H}_{ox,\mathrm{ref}} = 1.12\times10^{-3}$ mol m⁻³ Pa⁻¹ at 673 K. The Level 3 SA range for
+`K_ox_henry_ref` still spans $P_{cal}$ from $10^3$ to $10^5$ Pa. That keeps room for a different
+source and for the sample-to-sample scatter, which Nemanič et al. put at a factor of 5 in
+oxide permeability (Samples 3 and 4).
+
+The evidence favours atomic transport, so for Cr₂O₃ Model 2 is the physically preferred
+description. Model 1 remains useful as a limiting case and for comparison with earlier
+Model 1 results.
 ```
 
 ## Level 1 — the perfect metal
@@ -164,11 +178,14 @@ Ks_ref` — but the values do not satisfy it:
 | | stored $\Phi_{\text{ref}}$ | $D_{\text{ref}}K_{\text{ref}}$ | disagreement |
 |---|---|---|---|
 | 316L metal | 1.0000e-12 | 1.0920e-12 | 9.2% |
-| Cr₂O₃ oxide | 3.4000e-19 | 2.7625e-19 | 18.7% |
+
+The oxide used to disagree too (18.7%), because its diffusivity was taken from a
+different sample (Nemanič 2023 Sample 3) than its permeability (Sample 4). It now uses
+Sample 4 throughout, and $D_{\text{ref}}K_{\text{ref}} = \Phi_{\text{ref}}$ = 3.4e-19.
 
 The activation energies, by contrast, satisfy their derived relations *exactly*:
 $Q_p = E_D + \Delta H_s$ (61750 = 52102 + 9648) and
-$Q_{p,ox} = E_{D,ox} + \Delta H_{sol,ox}$ (234000). The energies were obtained by
+$Q_{p,ox} = E_{D,ox} + \Delta H_{sol,ox}$ (160000 = 70434 + 89566). The energies were obtained by
 arithmetic; the pre-factors were taken from separately reported and independently
 rounded measurements.
 
@@ -200,72 +217,48 @@ silently use a fabricated answer, so treat `converged` as part of the result, no
 as diagnostics.
 ```
 
-## Level 4 — metal microstructure
-
-Source: {doc}`theory/level4-microstructure`
-
-### Two similar-sounding diffusivities differ by 32%
-
-```{warning}
-**Two similar-sounding quantities are not the same, and confusing them is a 32%
-error.** The code distinguishes:
-
-| Key | Meaning | Value here |
-|---|---|---|
-| `trapping_term` | $\sum_i N_{T,i}K_i/N_L$ — the denominator | 0.354429 |
-| `theta_total` | $\sum_i \theta_i$, sum of trap *occupancies* | 0.026371 |
-
-`reduction_factor` $= 1/(1 + \texttt{trapping\_term})$, verified exact. The
-occupancy sum is carried "for info" and appears in **no** formula.
-
-The project's earlier design note wrote the denominator as $1 + \theta_{\text{total}}$,
-using the name the code gives the occupancy sum. Substituting the occupancy sum
-into the formula gives $D_{\text{eff}} = 2.303157\times10^{-10}$ instead of the
-correct $1.745310\times10^{-10}$ — **32% high**. If you have inherited that
-formula, check which quantity you fed it.
-```
-
 ## Level 6 — surface kinetics
 
 Source: {doc}`theory/level6-surface-kinetics`
 
-### `rate_limiting` and `fraction_surface` do not measure what the surface cost
+### `fraction_surface` is local: it measures what speeding the surface up would gain
 
 ```{warning}
-**`rate_limiting` and `fraction_surface` do not measure what the surface cost
-you.** They are computed at the *solved* operating point, so they answer "given
-this coverage, where does the remaining driving force drop?" — not "how much flux
-was lost relative to an infinitely fast surface?"
+**`fraction_surface` and `rate_limiting` are local measures.** Every resistance
+fraction is a degree of rate control, $X_i = \partial\ln J/\partial\ln k_i$,
+evaluated at the *solved* operating point: it answers "if this step alone were made
+a little faster, how much would the flux rise?" It does not answer "how much flux was
+lost relative to an infinitely fast surface?", which is a global comparison.
 
-The surface acts by **depressing the effective upstream pressure**, and that loss
-happens before the series decomposition begins. A surface holding 2.78% of the
-resistance can still be responsible for a ninefold flux reduction.
+The two can differ. The surface acts by **depressing the effective upstream
+pressure**, and on the 316L bare metal at 873 K it costs a factor of 9.2 in flux
+while carrying 46% of the rate control, a hair less than the metal's 54%, so
+`rate_limiting` reads `metal`. Both statements are true: the surface and the metal
+are similarly slow, and removing the surface step altogether would help a lot.
 
-This is why `calculations.sensitivity` documents `flux` as the primary metric —
-its comment notes it is *the only metric that responds to surface kinetics*.
-`permeability` is now derived from that same flux, so it does move with the
-surface — but only as the flux moves, and it remains an apparent value that means
-nothing without its operating point ({doc}`theory/permeability`). `frac_surface` sees
-only the residual series share. If you want to know whether surface kinetics
-matter, compare fluxes with and without them, or inspect $\theta$ against
-$\theta_{eq}$.
+If you want the global cost of surface kinetics, compare fluxes with and without
+them, or inspect $\theta$ against $\theta_{eq}$, or read `eta_surf`.
+`permeability` is derived from the same flux, so it moves with the surface only as
+the flux moves, and it remains an apparent value that means nothing without its
+operating point ({doc}`theory/permeability`).
 ```
 
-## Two models, not six levels
+## Two models of four levels each
 
 Source: {doc}`theory/two-models`
 
-### L5-vs-L5L6 differences mix surface kinetics with a change of oxide law
+### L3-vs-L3L6 differences mix surface kinetics with a change of oxide law
 
 ```{warning}
-The 15% flux difference between Level 5 and Level 5L6, and the factor-of-284 jump
-in `frac_oxide` between them, are **not** measurements of what surface kinetics
-cost. They are a change of surface model *and* a change of oxide sorption law,
-reported together. {doc}`theory/level6-surface-kinetics` works through the `frac_oxide`
-jump; the size of it is inflated by the `K_ox` calibration issue recorded in
-{doc}`theory/equilibrium-models`.
+The 30% lower flux of L3L6 against Level 3 at the default point (a factor of 1.44),
+and the rise in `frac_oxide` from 0.59 to 0.85 between them, are **not** measurements
+of what surface kinetics cost. They are a change of surface model *and* a change of
+oxide sorption law, reported together. {doc}`theory/level6-surface-kinetics` works
+through both, and shows that most of the flux gap is the bare-metal surface under the
+pinholes. The two oxides agree at 1 bar only because of the `K_ox` calibration recorded
+in {doc}`theory/equilibrium-models`.
 
-If you want the cost of finite dissociation on its own, compare L1 against L1+L6.
+If you want the cost of finite dissociation on its own, compare L1 against L1L6.
 ```
 
 ## How-to: sensitivity analysis
@@ -292,10 +285,12 @@ way to take something out of competition deliberately.
 **The default `n_dummy=3` is too small, and it inflates every margin.** With
 only three dummies the maximum underestimates the true noise ceiling.
 
-Measured on the L5 clusters, raising `n_dummy` from 3 to 20 lifted the floor by
-9–34% and cut the number of parameters scoring above 1.0× the floor **from 21 to
-8** in the defect regime. Two thirds of the apparently significant parameters
-were noise.
+Measured on the defect-regime clusters of the v1.4.0 analysis, before Levels 4 and 5
+were removed, raising `n_dummy` from 3 to 20 lifted the floor by 9–34% and cut the
+number of parameters scoring above 1.0× the floor **from 21 to 8**. Two thirds of the
+apparently significant parameters were noise. It has not been re-measured on the
+Level 3 clusters; the mechanism — too few dummies underestimate the noise ceiling —
+does not depend on the level.
 
 Pass `n_dummy >= 20` for anything that will be published. The shipped default is
 convenient for exploration, not defensible for a result.
@@ -323,18 +318,18 @@ been produced.
 
 Source: {doc}`how-to/switch-study`
 
-### The verifier reports four pre-existing problems on the active study
+### What the verifier reports on the active study
 
 ```{warning}
-On the 316L studies (`Guo_etal_2025/`, `Application/`) this currently reports **four
-pre-existing problems** — `D_ref`, `k_diss_metal_ref` and `E_diss_metal` defaults
-lying outside their own sweep ranges. They are not caused by switching; they are
-present in those studies' files as shipped, and the Incoloy and Hastelloy N studies
-report clean.
+On the 316L study (`Guo_etal_2025/`) `check_against_config()` currently reports
+**clean**. It also lists two presets that sample on purpose outside `CONDITIONS`: the
+L3 and L3L6 `oxide` presets draw `metal_thickness` from [5e-05, 5e-04] m, which extends
+below `CONDITIONS['L_metal_range']` = (1e-04, 5e-03) m. That is deliberate regime
+targeting, listed so it is seen.
 
-A default outside its sweep range means the sensitivity analysis never evaluates the
-nominal case, so either the default or the range is wrong. Resolve before trusting a
-sensitivity result on those parameters.
+A default outside its sweep range would mean the sensitivity analysis never evaluates
+the nominal case, so either the default or the range is wrong. If a new study reports
+one, resolve it before trusting a sensitivity result on that parameter.
 ```
 
 ## The study configuration file

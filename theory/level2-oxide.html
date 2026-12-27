@@ -6,7 +6,7 @@
 <link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="Level 3 — the defective oxide" href="level3-defective-oxide.html"><link rel="prev" title="Level 1 — the perfect metal" href="level1-metal.html">
 
     <!-- Generated with Sphinx 7.4.7 and Furo 2025.12.19 -->
-        <title>Level 2 — the oxide layer - Hierarchical Hydrogen Permeation Model 1.1.0</title>
+        <title>Level 2 — the oxide layer - Hierarchical Hydrogen Permeation Model 2.0.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
@@ -161,7 +161,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">Hierarchical Hydrogen Permeation Model 1.1.0</div></a>
+      <a href="../index.html"><div class="brand">Hierarchical Hydrogen Permeation Model 2.0.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -182,7 +182,7 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
   
-  <span class="sidebar-brand-text">Hierarchical Hydrogen Permeation Model 1.1.0</span>
+  <span class="sidebar-brand-text">Hierarchical Hydrogen Permeation Model 2.0.0</span>
   
 </a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -197,26 +197,38 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">How-to</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../how-to/switch-study.html">How to switch material study</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../how-to/switch-study.html">How to choose a study, or add one</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../how-to/sensitivity-analysis.html">How to run a regime-stratified sensitivity analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../how-to/parameter-sweeps.html">How to read the parameter sweeps</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../CONTAINER.html">Hydrogen Permeation Model — Offline Analysis Environment</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Part II — Theory</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="two-models.html">Two models, not six levels</a></li>
+<li class="toctree-l1"><a class="reference internal" href="two-models.html">Two models of four levels each</a></li>
 <li class="toctree-l1"><a class="reference internal" href="foundations.html">Foundations: chemical potential and the driving force</a></li>
 <li class="toctree-l1"><a class="reference internal" href="equilibrium-models.html">Equilibrium models: Sieverts, Henry and Langmuir</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../STEADY_STATE.html">Steady State, Transients, and the Accumulation Model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../STEADY_STATE.html">Steady State, Transients, and Why Trapping Is Not in the Model</a></li>
 <li class="toctree-l1"><a class="reference internal" href="equations.html">Equation catalogue</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../surface_subsurface/THEORY.html">0. What this note is for</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../surface_subsurface/THEORY.html#notation-and-counting">1. Notation and counting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../surface_subsurface/THEORY.html#the-four-surface-steps">2. The four surface steps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../surface_subsurface/THEORY.html#equilibrium-the-four-steps-separate-exactly">3. Equilibrium: the four steps separate exactly</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../surface_subsurface/THEORY.html#steady-state-with-permeation-when-the-separation-holds">4. Steady state with permeation: when the separation holds</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../surface_subsurface/THEORY.html#one-equation-for-all-three-descriptions">5. One equation for all three descriptions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../surface_subsurface/THEORY.html#what-the-continuum-model-does-today">6. What the continuum model does today</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../surface_subsurface/THEORY.html#adding-a-kinetic-absorption-step">7. Adding a kinetic absorption step</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../surface_subsurface/THEORY.html#conditions-for-the-transfer-to-be-valid">8. Conditions for the transfer to be valid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../surface_subsurface/THEORY.html#validating-the-assumptions">9. Validating the assumptions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../surface_subsurface/THEORY.html#a-separate-module-that-calls-the-existing-code">10. A separate module that calls the existing code</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../surface_subsurface/THEORY.html#appendix-a-checks-already-run">Appendix A. Checks already run</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Part III — The levels</span></p>
 <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="level1-metal.html">Level 1 — the perfect metal</a></li>
 <li class="toctree-l1 current current-page"><a class="current reference internal" href="#">Level 2 — the oxide layer</a></li>
 <li class="toctree-l1"><a class="reference internal" href="level3-defective-oxide.html">Level 3 — the defective oxide</a></li>
-<li class="toctree-l1"><a class="reference internal" href="level4-microstructure.html">Level 4 — metal microstructure</a></li>
-<li class="toctree-l1"><a class="reference internal" href="level5-full-system.html">Level 5 — the full system</a></li>
 <li class="toctree-l1"><a class="reference internal" href="level6-surface-kinetics.html">Level 6 — surface kinetics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="two-sided-wall.html">The two-sided wall</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Cross-cutting</span></p>
 <ul>
@@ -238,6 +250,7 @@
 <p class="caption" role="heading"><span class="caption-text">Part V — Practical</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../practical.html">Practical</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../figures-and-style.html">Figures and style</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../appendices.html">Appendices</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Reference</span></p>
@@ -251,21 +264,20 @@
 <li class="toctree-l2"><a class="reference internal" href="../api/oxide_permeation.html"><code class="docutils literal notranslate"><span class="pre">oxide_permeation</span></code> — Levels 2-3: molecular transport through the oxide</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../api/interface_solver.html"><code class="docutils literal notranslate"><span class="pre">interface_solver</span></code> — the oxide/metal interface pressure solve</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../api/parallel_oxide_defect_paths.html"><code class="docutils literal notranslate"><span class="pre">parallel_oxide_defect_paths</span></code> — Level 3: defective oxide, parallel paths</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../api/defective_metal.html"><code class="docutils literal notranslate"><span class="pre">defective_metal</span></code> — Level 4: grain boundaries and trapping</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../api/surface_kinetics.html"><code class="docutils literal notranslate"><span class="pre">surface_kinetics</span></code> — Level 6: dissociation kinetics and Langmuir coverage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/two_sided.html"><code class="docutils literal notranslate"><span class="pre">two_sided</span></code> — an oxide on each face, a gas on each side</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../api/classify_regime.html"><code class="docutils literal notranslate"><span class="pre">classify_regime</span></code> — hierarchical regime classification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/wall_labels.html"><code class="docutils literal notranslate"><span class="pre">wall_labels</span></code> — dominant path and limiting step</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../api/sensitivity.html"><code class="docutils literal notranslate"><span class="pre">sensitivity</span></code> — regime-stratified sensitivity analysis</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../api/figures.html"><code class="docutils literal notranslate"><span class="pre">figures</span></code> — where a notebook’s figures go</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/plotting.html"><code class="docutils literal notranslate"><span class="pre">plotting</span></code> — the one plotting style</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/two_sided_figures.html"><code class="docutils literal notranslate"><span class="pre">two_sided_figures</span></code> — the figures of the two-sided wall</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../api/report_figures.html"><code class="docutils literal notranslate"><span class="pre">report_figures</span></code> — the report’s figure types</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../api/config.html"><code class="docutils literal notranslate"><span class="pre">config</span></code> — study selection</a></li>
 </ul>
 </li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Validation and release</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../TRAPPING_VALIDATION.html">Validating the Trapping Block Against TDS</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../TRAPPING_VALIDATION.html#appendix-a-symbols">Appendix A — Symbols</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../TRAPPING_VALIDATION.html#appendix-b-equation-reference">Appendix B — Equation reference</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../TRAPPING_VALIDATION.html#appendix-c-where-each-quantity-lives">Appendix C — Where each quantity lives</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../PACKAGING_1.0.0.html">Packaging decisions — <code class="docutils literal notranslate"><span class="pre">hydrogen-model:1.0.0</span></code> offline container</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../references.html">References</a></li>
 </ul>
@@ -312,7 +324,7 @@
 <p class="admonition-title">Note</p>
 <p><strong>Model 1.</strong> Dissociation sits at the oxide/metal interface, so the oxide carries
 intact H₂ under Henry’s law. The Level 6 family makes a different choice — see
-<a class="reference internal" href="two-models.html"><span class="doc">Two models, not six levels</span></a> before comparing results across the two.</p>
+<a class="reference internal" href="two-models.html"><span class="doc">Two models of four levels each</span></a> before comparing results across the two.</p>
 </div>
 <section id="purpose">
 <h2>Purpose<a class="headerlink" href="#purpose" title="Link to this heading">¶</a></h2>
@@ -324,8 +336,8 @@ be solved for.</p>
 unbroken. Real oxides crack, contain pinholes and have grain boundaries, and because the
 intact oxide is such a good barrier in most systems, those defects tend to dominate
 transport even at tiny area fractions. That is Level 3. It also assumes the metal is a
-<strong>perfect lattice</strong>, with no traps and no grain-boundary fast paths — Level 4. Finally
-it assumes dissociation at the gas-facing surface is infinitely fast, so the surface
+<strong>perfect lattice</strong>, with no grain-boundary fast paths; every level keeps that
+assumption. Finally it assumes dissociation at the gas-facing surface is infinitely fast, so the surface
 imposes no resistance at all — Level 6.</p>
 </section>
 <section id="at-a-glance">
@@ -369,8 +381,8 @@ pressure:</p>
 <p>This is Henry’s law, and it is the single most important difference between the oxide
 and the metal. Everything downstream follows from it. (Once Level 6 models dissociation
 explicitly the species entering the oxide becomes atomic and this changes — see
-<a class="reference internal" href="equilibrium-models.html"><span class="doc">Equilibrium models: Sieverts, Henry and Langmuir</span></a>, which also records an unresolved consequence for the shared
-<code class="docutils literal notranslate"><span class="pre">K_ox</span></code> constant.)</p>
+<a class="reference internal" href="equilibrium-models.html"><span class="doc">Equilibrium models: Sieverts, Henry and Langmuir</span></a>. The two models therefore read different oxide constants,
+<code class="docutils literal notranslate"><span class="pre">K_ox_henry_ref</span></code> here and <code class="docutils literal notranslate"><span class="pre">K_ox_ref</span></code> under Level 6; see <a class="reference internal" href="../caveats.html"><span class="doc">Warnings and caveats</span></a>.)</p>
 <p>The bulk treatment is identical to Level 1 — steady state, so <span class="math notranslate nohighlight">\(d^2C/dz^2 = 0\)</span>, so a
 linear profile and a constant gradient. Substituting the Henry boundary conditions:</p>
 <div class="math-wrapper docutils container">
@@ -383,7 +395,7 @@ linear profile and a constant gradient. Substituting the Henry boundary conditio
 <p><strong>A different diagnostic slope.</strong> With <span class="math notranslate nohighlight">\(P_{\text{down}} = 0\)</span>, <span class="math notranslate nohighlight">\(J \propto P\)</span>, so a
 log–log plot of flux against pressure has <strong>slope 1.0</strong>, against 0.5 for the metal.
 Measuring that slope tells you which layer is in control without needing to know either
-material’s properties — see Figure 4 in <a class="reference internal" href="two-models.html"><span class="doc">Two models, not six levels</span></a>, and <a class="reference internal" href="permeability.html"><span class="doc">Permeability — two models, four tiers</span></a> for
+material’s properties — see Figure 4 in <a class="reference internal" href="two-models.html"><span class="doc">Two models of four levels each</span></a>, and <a class="reference internal" href="permeability.html"><span class="doc">Permeability — two models, four tiers</span></a> for
 the exponent as a general diagnostic.</p>
 <p><strong>A pressure-independent resistance.</strong> Defining</p>
 <div class="math-wrapper docutils container">
@@ -397,13 +409,14 @@ nonlinear. That asymmetry matters as soon as the two are put in series.</p>
 <section id="the-coupling">
 <h3>The coupling<a class="headerlink" href="#the-coupling" title="Link to this heading">¶</a></h3>
 <figure class="align-default" id="id1">
-<a class="reference internal image-reference" href="../_images/fig-06-interface-root.svg"><img alt="Oxide flux falling and metal flux rising with interface pressure, crossing at the solution." src="../_images/fig-06-interface-root.svg" style="width: 90%;" /></a>
+<a class="reference internal image-reference" href="../_images/fig-06-interface-root.svg"><img alt="Oxide flux falling and metal flux rising with interface pressure, crossing at the solution." src="../_images/fig-06-interface-root.svg" style="width: 100%;" /></a>
 <figcaption>
 <p><span class="caption-text"><strong>Figure 6.</strong> Look at the single crossing. The oxide flux falls as the interface
 pressure rises and the metal flux rises, so they meet at exactly one interface
 pressure — and that crossing is the answer. The curve shapes differ because the laws
-differ: the oxide line is straight in <span class="math notranslate nohighlight">\(P\)</span>, the metal curve goes as <span class="math notranslate nohighlight">\(\sqrt{P}\)</span>. The
-shaded band is the bracket <code class="docutils literal notranslate"><span class="pre">brentq</span></code> searches, and the root is guaranteed to lie in it.</span><a class="headerlink" href="#id1" title="Link to this image">¶</a></p>
+differ: the oxide flux is linear in <span class="math notranslate nohighlight">\(P\)</span>, the metal flux goes as <span class="math notranslate nohighlight">\(\sqrt{P}\)</span>. <code class="docutils literal notranslate"><span class="pre">brentq</span></code>
+searches the whole physical range, <span class="math notranslate nohighlight">\([P_{down}, P_{up}]\)</span>, and the root is guaranteed to lie
+in it.</span><a class="headerlink" href="#id1" title="Link to this image">¶</a></p>
 </figcaption>
 </figure>
 <p>Two layers in series must pass the same flux at steady state, because hydrogen cannot
@@ -561,11 +574,11 @@ would have to pick a pressure anyway and would hide that it had.</p>
 <section id="checks-and-failure-modes">
 <h2>Checks and failure modes<a class="headerlink" href="#checks-and-failure-modes" title="Link to this heading">¶</a></h2>
 <figure class="align-default" id="id2">
-<a class="reference internal image-reference" href="../_images/fig-10-level2-limit.svg"><img alt="Series flux rising to the bare-metal value as the oxide is thinned to nothing." src="../_images/fig-10-level2-limit.svg" style="width: 90%;" /></a>
+<a class="reference internal image-reference" href="../_images/fig-10-level2-limit.svg"><img alt="Series flux rising to the bare-metal value as the oxide is thinned to nothing." src="../_images/fig-10-level2-limit.svg" style="width: 100%;" /></a>
 <figcaption>
-<p><span class="caption-text"><strong>Figure 10.</strong> The limit check, in the notebooks’ panel (D) idiom. Look at where the
-curve flattens: as the oxide is thinned the series wall must climb to the bare-metal
-flux, and it does. A solver that failed to recover the level below would flatten at the
+<p><span class="caption-text"><strong>Figure 10.</strong> The limit check, in the notebooks’ limit-check idiom: the oxide thins
+from left to right. Look at where the curve flattens: as the oxide is thinned the series
+wall must climb to the bare-metal flux, and it does. A solver that failed to recover the level below would flatten at the
 wrong value — which is why this is drawn rather than asserted.</span><a class="headerlink" href="#id2" title="Link to this image">¶</a></p>
 </figcaption>
 </figure>
@@ -622,7 +635,7 @@ wrong value — which is why this is drawn rather than asserted.</span><a class=
 <td><p>Expected near a threshold; read the ratio, not only the label</p></td>
 </tr>
 <tr class="row-even"><td><p>log–log slope near 1.0 rather than 0.5</p></td>
-<td><p>The oxide is in control — a different study, or a much thicker coating</p></td>
+<td><p>The oxide is in control — as in the active study (1.00 at 1 bar)</p></td>
 </tr>
 </tbody>
 </table>
@@ -632,40 +645,48 @@ wrong value — which is why this is drawn rather than asserted.</span><a class=
 <p><strong>Worked values.</strong> Real numbers from the active study — 316L / Cr₂O₃ at 873 K, 1 bar →
 vacuum, 1 mm wall, 1 µm coating. Regenerated by <code class="docutils literal notranslate"><span class="pre">docs/_tools/worked_values.py</span></code>.</p>
 <p>Level 2a, the oxide alone:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>D_ox        1.394877e-17  m²/s
-K_ox        2.868829e+02  (see the units warning in equilibrium-models)
-R_oxide     2.498961e+08  Pa·s·m²/mol
-flux        4.001663e-04  mol/m²/s
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>D_ox        1.716771e-17  m²/s
+K_ox        4.383830e-02  mol/m³/Pa  (Henry form, K_ox_henry_ref)
+R_oxide     1.328721e+12  Pa·s·m²/mol
+flux        7.526033e-08  mol/m²/s
 </pre></div>
 </div>
-<p>Against Level 1’s <code class="docutils literal notranslate"><span class="pre">4.327598e-06</span></code> for the same conditions, the oxide taken alone is
-roughly <strong>92× more permeable than the metal</strong>. A 1 µm Cr₂O₃ layer at this temperature is
-still not a barrier under Model 1, and that is what makes the study metal-limited
-through Level 5. Worth absorbing early: it explains why coating parameters barely move a
-Level 5 answer — and why they move a Level 5L6 answer a great deal, the oxide there
-carrying atomic H under Sieverts.</p>
+<p>Against Level 1’s <code class="docutils literal notranslate"><span class="pre">4.327598e-06</span></code> for the same conditions, the oxide taken alone passes
+<strong>58× less hydrogen than the metal</strong>. A 1 µm Cr₂O₃ layer at this temperature is a strong
+barrier under Model 1, and the oxide takes most of the rate control from here through
+Level 3. (The oxide’s activation energy, <span class="math notranslate nohighlight">\(Q_p = E_{D,ox} + \Delta H_{sol,ox}\)</span> = 160 kJ/mol,
+comes from a two-point fit through Nemanič et al. 2023 at 673 K and Tanaka et al. 2011 at
+1273 K; <span class="math notranslate nohighlight">\(D_{ox}\)</span>, <span class="math notranslate nohighlight">\(K_{ox}\)</span> and <span class="math notranslate nohighlight">\(\Phi_{ox}\)</span> at 673 K are all Nemanič’s Sample 4.)</p>
+<p>This <code class="docutils literal notranslate"><span class="pre">K_ox</span></code> is not a measured molecular solubility; none exists for H₂ in Cr₂O₃. It is
+an <em>equivalent</em> Henry constant, matched to the Sieverts-form data at
+<span class="math notranslate nohighlight">\(P_{cal} = 10^5\)</span> Pa (<span class="math notranslate nohighlight">\(K_{ox}^{H} = K_{ox}^{S}/\sqrt{P_{cal}}\)</span>), so that at 1 bar this
+oxide-alone flux equals the Sieverts one. 1 bar is the pressure the oxide data were
+taken at; see <a class="reference internal" href="../caveats.html"><span class="doc">Warnings and caveats</span></a>.</p>
 <p>Level 2b, the series wall:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>alpha (oxide permeance)   4.001663e-09  mol/m²/s/Pa
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>alpha (oxide permeance)   7.526033e-13  mol/m²/s/Pa
 beta  (metal permeance)   1.368507e-08  mol/m²/s/Pa^0.5
 converged                 True
-P_interface               9.892438e+04  Pa   — 98.924% of P_up
-flux                      4.304261e-06  mol/m²/s
-flux_error                2.287e-19
-R_ox                      2.498961e+08
-R_metal                   4.596579e+10
-resistance_ratio          5.436567e-03
-regime                    metal_limited
+P_interface               3.022567e+01  Pa   — 0.030% of P_up
+flux                      7.523759e-08  mol/m²/s
+flux_error                1.759e-16
+R_ox                      1.328721e+12
+R_metal                   8.034725e+08
+resistance_ratio          1.653723e+03
+regime                    oxide_limited
 </pre></div>
 </div>
-<p>The interface pressure sits at 98.9% of upstream, so the oxide consumes about 1.1% of
-the available driving force and the metal takes the rest. The composite flux is 0.5%
-below the bare-metal Level 1 value — the coating is very nearly invisible.</p>
-<p>Log–log slope of flux against <span class="math notranslate nohighlight">\(P_{\text{up}}\)</span>, measured at <span class="math notranslate nohighlight">\(10^4\)</span>, <span class="math notranslate nohighlight">\(10^5\)</span> and <span class="math notranslate nohighlight">\(10^6\)</span> Pa:
-<code class="docutils literal notranslate"><span class="pre">0.5085</span></code>, <code class="docutils literal notranslate"><span class="pre">0.5027</span></code>, <code class="docutils literal notranslate"><span class="pre">0.5009</span></code>. <strong>This is the most informative line in the chapter.</strong> The
-composite system reproduces the <em>metal’s</em> slope of 0.5, not the oxide’s 1.0 — an
-independent confirmation that the metal is in control, arrived at without consulting a
-single resistance value. The slight excess over 0.5, shrinking with pressure, is the
-oxide’s small linear contribution.</p>
+<p>The interface pressure sits at 0.03% of upstream, so the oxide consumes almost all of
+the available driving force. The composite flux is 98% below the bare-metal Level 1
+value: the coating cuts the flux by a factor of 57.5. The ratio, 1.7×10³, is far above the
+threshold of 10, so the label is <code class="docutils literal notranslate"><span class="pre">oxide_limited</span></code>. (<code class="docutils literal notranslate"><span class="pre">R_metal</span></code> is the linearised resistance
+at <span class="math notranslate nohighlight">\(P_{int}\)</span>, so it falls with the interface pressure; it is not a fixed property of the metal.)</p>
+<p>Local log–log slope of flux against <span class="math notranslate nohighlight">\(P_{\text{up}}\)</span> at <span class="math notranslate nohighlight">\(10^4\)</span>, <span class="math notranslate nohighlight">\(10^5\)</span>, <span class="math notranslate nohighlight">\(10^6\)</span> and <span class="math notranslate nohighlight">\(10^7\)</span> Pa:
+<code class="docutils literal notranslate"><span class="pre">0.99997</span></code>, <code class="docutils literal notranslate"><span class="pre">0.9997</span></code>, <code class="docutils literal notranslate"><span class="pre">0.9970</span></code>, <code class="docutils literal notranslate"><span class="pre">0.9722</span></code>. <strong>This is the most informative line in the chapter.</strong>
+The composite system reproduces the <em>oxide’s</em> slope of 1.0; only above about <span class="math notranslate nohighlight">\(10^6\)</span> Pa does
+the metal’s <span class="math notranslate nohighlight">\(\sqrt{P}\)</span> law begin to take a share and pull the slope toward 0.5.
+That is the hand-over between the layers, read without consulting a single resistance
+value. Because a Henry layer’s flux grows faster with pressure than a Sieverts layer’s,
+the oxide controls at low pressure and the metal at high pressure.</p>
 </div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
@@ -756,7 +777,7 @@ now 1 µm. If you have inherited those figures, they are from that older geometr
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=fc837d61"></script>
+</div><script src="../_static/documentation_options.js?v=51b770b3"></script>
     <script src="../_static/doctools.js?v=9a2dae69"></script>
     <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

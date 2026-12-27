@@ -5,7 +5,7 @@
     <meta name="color-scheme" content="light dark"><link rel="index" title="Index" href="../../genindex.html"><link rel="search" title="Search" href="../../search.html">
 
     <!-- Generated with Sphinx 7.4.7 and Furo 2025.12.19 -->
-        <title>calculations.oxide_permeation - Hierarchical Hydrogen Permeation Model 1.1.0</title>
+        <title>calculations.oxide_permeation - Hierarchical Hydrogen Permeation Model 2.0.0</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/furo-extensions.css?v=8dab3a3b" />
@@ -160,7 +160,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../index.html"><div class="brand">Hierarchical Hydrogen Permeation Model 1.1.0</div></a>
+      <a href="../../index.html"><div class="brand">Hierarchical Hydrogen Permeation Model 2.0.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -181,7 +181,7 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="../../index.html">
   
-  <span class="sidebar-brand-text">Hierarchical Hydrogen Permeation Model 1.1.0</span>
+  <span class="sidebar-brand-text">Hierarchical Hydrogen Permeation Model 2.0.0</span>
   
 </a><form class="sidebar-search-container" method="get" action="../../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -196,26 +196,38 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">How-to</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../../how-to/switch-study.html">How to switch material study</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../how-to/switch-study.html">How to choose a study, or add one</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../how-to/sensitivity-analysis.html">How to run a regime-stratified sensitivity analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../how-to/parameter-sweeps.html">How to read the parameter sweeps</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../CONTAINER.html">Hydrogen Permeation Model — Offline Analysis Environment</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Part II — Theory</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../../theory/two-models.html">Two models, not six levels</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../theory/two-models.html">Two models of four levels each</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../theory/foundations.html">Foundations: chemical potential and the driving force</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../theory/equilibrium-models.html">Equilibrium models: Sieverts, Henry and Langmuir</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../STEADY_STATE.html">Steady State, Transients, and the Accumulation Model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../STEADY_STATE.html">Steady State, Transients, and Why Trapping Is Not in the Model</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../theory/equations.html">Equation catalogue</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../surface_subsurface/THEORY.html">0. What this note is for</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../surface_subsurface/THEORY.html#notation-and-counting">1. Notation and counting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../surface_subsurface/THEORY.html#the-four-surface-steps">2. The four surface steps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../surface_subsurface/THEORY.html#equilibrium-the-four-steps-separate-exactly">3. Equilibrium: the four steps separate exactly</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../surface_subsurface/THEORY.html#steady-state-with-permeation-when-the-separation-holds">4. Steady state with permeation: when the separation holds</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../surface_subsurface/THEORY.html#one-equation-for-all-three-descriptions">5. One equation for all three descriptions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../surface_subsurface/THEORY.html#what-the-continuum-model-does-today">6. What the continuum model does today</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../surface_subsurface/THEORY.html#adding-a-kinetic-absorption-step">7. Adding a kinetic absorption step</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../surface_subsurface/THEORY.html#conditions-for-the-transfer-to-be-valid">8. Conditions for the transfer to be valid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../surface_subsurface/THEORY.html#validating-the-assumptions">9. Validating the assumptions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../surface_subsurface/THEORY.html#a-separate-module-that-calls-the-existing-code">10. A separate module that calls the existing code</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../surface_subsurface/THEORY.html#appendix-a-checks-already-run">Appendix A. Checks already run</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Part III — The levels</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../theory/level1-metal.html">Level 1 — the perfect metal</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../theory/level2-oxide.html">Level 2 — the oxide layer</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../theory/level3-defective-oxide.html">Level 3 — the defective oxide</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../theory/level4-microstructure.html">Level 4 — metal microstructure</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../theory/level5-full-system.html">Level 5 — the full system</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../theory/level6-surface-kinetics.html">Level 6 — surface kinetics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../theory/two-sided-wall.html">The two-sided wall</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Cross-cutting</span></p>
 <ul>
@@ -237,6 +249,7 @@
 <p class="caption" role="heading"><span class="caption-text">Part V — Practical</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../../practical.html">Practical</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../figures-and-style.html">Figures and style</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../appendices.html">Appendices</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Reference</span></p>
@@ -250,21 +263,20 @@
 <li class="toctree-l2"><a class="reference internal" href="../../api/oxide_permeation.html"><code class="docutils literal notranslate"><span class="pre">oxide_permeation</span></code> — Levels 2-3: molecular transport through the oxide</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../api/interface_solver.html"><code class="docutils literal notranslate"><span class="pre">interface_solver</span></code> — the oxide/metal interface pressure solve</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../api/parallel_oxide_defect_paths.html"><code class="docutils literal notranslate"><span class="pre">parallel_oxide_defect_paths</span></code> — Level 3: defective oxide, parallel paths</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../api/defective_metal.html"><code class="docutils literal notranslate"><span class="pre">defective_metal</span></code> — Level 4: grain boundaries and trapping</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../api/surface_kinetics.html"><code class="docutils literal notranslate"><span class="pre">surface_kinetics</span></code> — Level 6: dissociation kinetics and Langmuir coverage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/two_sided.html"><code class="docutils literal notranslate"><span class="pre">two_sided</span></code> — an oxide on each face, a gas on each side</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../api/classify_regime.html"><code class="docutils literal notranslate"><span class="pre">classify_regime</span></code> — hierarchical regime classification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/wall_labels.html"><code class="docutils literal notranslate"><span class="pre">wall_labels</span></code> — dominant path and limiting step</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../api/sensitivity.html"><code class="docutils literal notranslate"><span class="pre">sensitivity</span></code> — regime-stratified sensitivity analysis</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../api/figures.html"><code class="docutils literal notranslate"><span class="pre">figures</span></code> — where a notebook’s figures go</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/plotting.html"><code class="docutils literal notranslate"><span class="pre">plotting</span></code> — the one plotting style</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/two_sided_figures.html"><code class="docutils literal notranslate"><span class="pre">two_sided_figures</span></code> — the figures of the two-sided wall</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../api/report_figures.html"><code class="docutils literal notranslate"><span class="pre">report_figures</span></code> — the report’s figure types</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../api/config.html"><code class="docutils literal notranslate"><span class="pre">config</span></code> — study selection</a></li>
 </ul>
 </li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Validation and release</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../../TRAPPING_VALIDATION.html">Validating the Trapping Block Against TDS</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../TRAPPING_VALIDATION.html#appendix-a-symbols">Appendix A — Symbols</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../TRAPPING_VALIDATION.html#appendix-b-equation-reference">Appendix B — Equation reference</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../TRAPPING_VALIDATION.html#appendix-c-where-each-quantity-lives">Appendix C — Where each quantity lives</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../PACKAGING_1.0.0.html">Packaging decisions — <code class="docutils literal notranslate"><span class="pre">hydrogen-model:1.0.0</span></code> offline container</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../references.html">References</a></li>
 </ul>
@@ -307,7 +319,7 @@
 <span class="c1"># from model_config and then from fuerst_etal_2024_model_config — so the second</span>
 <span class="c1"># silently shadowed the first and MATERIALS held only the Fuerst alloy. That made</span>
 <span class="c1"># model_config&#39;s own active metal unreachable by name.</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">calculations.config.model_config</span><span class="w"> </span><span class="kn">import</span> <span class="n">CONDITIONS</span><span class="p">,</span> <span class="n">METALS</span><span class="p">,</span> <span class="n">OXIDES</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">calculations.config.model_config</span><span class="w"> </span><span class="kn">import</span> <span class="n">CONDITIONS</span><span class="p">,</span> <span class="n">METALS</span><span class="p">,</span> <span class="n">OXIDES</span><span class="p">,</span> <span class="n">_henry_solubility</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">calculations.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">arrhenius</span>
 
 <div class="viewcode-block" id="molecular_diffusion_flux">
@@ -467,8 +479,9 @@
 
 <span class="sd">    Both materials carry a &#39;temperature_range&#39;; the metal&#39;s was called &#39;temp_range&#39; and</span>
 <span class="sd">    was read by nothing, so a metal extrapolation was silent while an oxide one warned.</span>
-<span class="sd">    Two of the three studies operate 150 K BELOW their metal&#39;s measured floor, which is</span>
-<span class="sd">    the least forgiving direction for an Arrhenius extrapolation.</span>
+<span class="sd">    The 316L study operates 50 K above its metal&#39;s measured ceiling; the Hastelloy N and</span>
+<span class="sd">    Incoloy 802 studies, archived at tag studies-2026-final, ran 150 K below their metals&#39;</span>
+<span class="sd">    floor, the least forgiving direction for an Arrhenius extrapolation.</span>
 
 <span class="sd">    print(), not warnings.warn: the model is usually called with warnings silenced, and</span>
 <span class="sd">    an extrapolation is exactly what should still get through. A material with no window</span>
@@ -487,7 +500,12 @@
 <a class="viewcode-back" href="../../api/oxide_permeation.html#calculations.oxide_permeation.get_oxide_properties_at_T">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">get_oxide_properties_at_T</span><span class="p">(</span><span class="n">oxide_name</span><span class="p">,</span> <span class="n">temperature_K</span><span class="p">,</span> <span class="n">oxides</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;</span>
-<span class="sd">    Calculate temperature-dependent oxide properties.</span>
+<span class="sd">    Calculate temperature-dependent oxide properties for MODEL 1 (Levels 2-3).</span>
+
+<span class="sd">    ``K_ox`` is the Henry-form solubility of molecular H2, mol/m³/Pa, from</span>
+<span class="sd">    ``K_ox_henry_ref``/``H_sol_ox_henry``. It is not the Sieverts ``K_ox_ref`` that</span>
+<span class="sd">    Model 2 reads (``surface_kinetics.get_all_properties``): the two constants have</span>
+<span class="sd">    different units and are calibrated separately (see docs/caveats.md).</span>
 
 <span class="sd">    Uses reference-temperature Arrhenius format:</span>
 <span class="sd">        k(T) = k_ref × exp((-E/R) × (1/T - 1/T_ref))</span>
@@ -505,7 +523,7 @@
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
 <span class="sd">    dict</span>
-<span class="sd">        Contains D_ox, K_ox, thickness at specified temperature</span>
+<span class="sd">        D_ox [m²/s] and K_ox [mol/m³/Pa, Henry] at the specified temperature</span>
 <span class="sd">    &quot;&quot;&quot;</span>
     <span class="n">oxides</span> <span class="o">=</span> <span class="n">OXIDES</span> <span class="k">if</span> <span class="n">oxides</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">oxides</span>
     <span class="k">if</span> <span class="n">oxide_name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">oxides</span><span class="p">:</span>
@@ -521,13 +539,9 @@
     <span class="n">_warn_if_extrapolating</span><span class="p">(</span><span class="n">oxide_data</span><span class="p">,</span> <span class="n">temperature_K</span><span class="p">)</span>
     
     <span class="c1"># Calculate temperature-dependent properties</span>
-    <span class="c1"># D_ox = oxide_data[&#39;D_ox_0&#39;] * np.exp(-oxide_data[&#39;E_D_ox&#39;] / (R * temperature_K))</span>
-    <span class="c1"># K_ox = oxide_data[&#39;K_ox_0&#39;] * np.exp(-oxide_data[&#39;H_sol_ox&#39;] / (R * temperature_K))</span>
-    
-    <span class="c1"># D_ox = oxide_data[&#39;D_ox_ref&#39;] * np.exp((-oxide_data[&#39;E_D_ox&#39;] / R) * (1/temperature_K - 1/T_ref))</span>
-    <span class="c1"># K_ox = oxide_data[&#39;K_ox_ref&#39;] * np.exp((-oxide_data[&#39;H_sol_ox&#39;] / R) * (1/temperature_K - 1/T_ref))</span>
+    <span class="n">K_henry_ref</span><span class="p">,</span> <span class="n">H_henry</span> <span class="o">=</span> <span class="n">_henry_solubility</span><span class="p">(</span><span class="n">oxide_data</span><span class="p">,</span> <span class="n">oxide_name</span><span class="p">)</span>
     <span class="n">D_ox</span> <span class="o">=</span> <span class="n">arrhenius</span><span class="p">(</span><span class="n">oxide_data</span><span class="p">[</span><span class="s1">&#39;D_ox_ref&#39;</span><span class="p">],</span> <span class="n">oxide_data</span><span class="p">[</span><span class="s1">&#39;E_D_ox&#39;</span><span class="p">],</span> <span class="n">temperature_K</span><span class="p">,</span> <span class="n">T_ref</span><span class="p">)</span>
-    <span class="n">K_ox</span> <span class="o">=</span> <span class="n">arrhenius</span><span class="p">(</span><span class="n">oxide_data</span><span class="p">[</span><span class="s1">&#39;K_ox_ref&#39;</span><span class="p">],</span> <span class="n">oxide_data</span><span class="p">[</span><span class="s1">&#39;H_sol_ox&#39;</span><span class="p">],</span> <span class="n">temperature_K</span><span class="p">,</span> <span class="n">T_ref</span><span class="p">)</span>
+    <span class="n">K_ox</span> <span class="o">=</span> <span class="n">arrhenius</span><span class="p">(</span><span class="n">K_henry_ref</span><span class="p">,</span> <span class="n">H_henry</span><span class="p">,</span> <span class="n">temperature_K</span><span class="p">,</span> <span class="n">T_ref</span><span class="p">)</span>
 
     <span class="k">return</span> <span class="p">{</span>
         <span class="s1">&#39;D_ox&#39;</span><span class="p">:</span> <span class="n">D_ox</span><span class="p">,</span>
@@ -551,7 +565,7 @@
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
 <span class="sd">    metal_name : str</span>
-<span class="sd">        Name of metal (e.g., &#39;Incoloy800&#39;)</span>
+<span class="sd">        Name of metal (e.g., &#39;316L_Guo_2025&#39;)</span>
 <span class="sd">    temperature_K : float</span>
 <span class="sd">        Temperature in Kelvin</span>
 <span class="sd">    metals : dict, optional</span>
@@ -765,7 +779,7 @@
       
     </aside>
   </div>
-</div><script src="../../_static/documentation_options.js?v=fc837d61"></script>
+</div><script src="../../_static/documentation_options.js?v=51b770b3"></script>
     <script src="../../_static/doctools.js?v=9a2dae69"></script>
     <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../../_static/scripts/furo.js?v=46bd48cc"></script>

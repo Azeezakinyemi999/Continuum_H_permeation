@@ -1,0 +1,706 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="sensitivity — regime-stratified sensitivity analysis" href="sensitivity.html"><link rel="prev" title="classify_regime — hierarchical regime classification" href="classify_regime.html">
+
+    <!-- Generated with Sphinx 7.4.7 and Furo 2025.12.19 -->
+        <title>wall_labels — dominant path and limiting step - Hierarchical Hydrogen Permeation Model 2.0.0</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../index.html"><div class="brand">Hierarchical Hydrogen Permeation Model 2.0.0</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
+  
+  <span class="sidebar-brand-text">Hierarchical Hydrogen Permeation Model 2.0.0</span>
+  
+</a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Overview</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../overview.html">Part I — Overview</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../getting-started.html">Getting started</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">How-to</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../how-to/switch-study.html">How to choose a study, or add one</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../how-to/sensitivity-analysis.html">How to run a regime-stratified sensitivity analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../how-to/parameter-sweeps.html">How to read the parameter sweeps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../CONTAINER.html">Hydrogen Permeation Model — Offline Analysis Environment</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Part II — Theory</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../theory/two-models.html">Two models of four levels each</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../theory/foundations.html">Foundations: chemical potential and the driving force</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../theory/equilibrium-models.html">Equilibrium models: Sieverts, Henry and Langmuir</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../STEADY_STATE.html">Steady State, Transients, and Why Trapping Is Not in the Model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../theory/equations.html">Equation catalogue</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../surface_subsurface/THEORY.html">0. What this note is for</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../surface_subsurface/THEORY.html#notation-and-counting">1. Notation and counting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../surface_subsurface/THEORY.html#the-four-surface-steps">2. The four surface steps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../surface_subsurface/THEORY.html#equilibrium-the-four-steps-separate-exactly">3. Equilibrium: the four steps separate exactly</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../surface_subsurface/THEORY.html#steady-state-with-permeation-when-the-separation-holds">4. Steady state with permeation: when the separation holds</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../surface_subsurface/THEORY.html#one-equation-for-all-three-descriptions">5. One equation for all three descriptions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../surface_subsurface/THEORY.html#what-the-continuum-model-does-today">6. What the continuum model does today</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../surface_subsurface/THEORY.html#adding-a-kinetic-absorption-step">7. Adding a kinetic absorption step</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../surface_subsurface/THEORY.html#conditions-for-the-transfer-to-be-valid">8. Conditions for the transfer to be valid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../surface_subsurface/THEORY.html#validating-the-assumptions">9. Validating the assumptions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../surface_subsurface/THEORY.html#a-separate-module-that-calls-the-existing-code">10. A separate module that calls the existing code</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../surface_subsurface/THEORY.html#appendix-a-checks-already-run">Appendix A. Checks already run</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Part III — The levels</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../theory/level1-metal.html">Level 1 — the perfect metal</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../theory/level2-oxide.html">Level 2 — the oxide layer</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../theory/level3-defective-oxide.html">Level 3 — the defective oxide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../theory/level6-surface-kinetics.html">Level 6 — surface kinetics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../theory/two-sided-wall.html">The two-sided wall</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Cross-cutting</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../theory/permeability.html">Permeability — two models, four tiers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../theory/parameter-map.html">Parameter map</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../caveats.html">Warnings and caveats</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Part IV — Sensitivity</span></p>
+<ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../sensitivity/index.html">Part IV — The sensitivity workflow</a><input aria-label="Toggle navigation of Part IV — The sensitivity workflow" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../sensitivity/01-validate.html">Stage 1 — Validate the configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../sensitivity/02-scan.html">Stage 2 — The global scan</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../sensitivity/03-partition.html">Stage 3 — Partition by regime</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../sensitivity/04-target.html">Stage 4 — Aim the sampling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../sensitivity/05-indices.html">Stage 5 — Indices, and reading them</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Part V — Practical</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../practical.html">Practical</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../figures-and-style.html">Figures and style</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../appendices.html">Appendices</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../config-file.html">The study configuration file</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../PARAMETERS.html">Complete Parameter Reference</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../OUTPUTS.html">Complete Output Reference</a></li>
+<li class="toctree-l1 current has-children"><a class="reference internal" href="index.html">API Reference</a><input aria-label="Toggle navigation of API Reference" checked="" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="utils.html"><code class="docutils literal notranslate"><span class="pre">utils</span></code> — shared Arrhenius helpers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="permeation_calc.html"><code class="docutils literal notranslate"><span class="pre">permeation_calc</span></code> — Levels 1-2: Sieverts solubility and bulk diffusion</a></li>
+<li class="toctree-l2"><a class="reference internal" href="oxide_permeation.html"><code class="docutils literal notranslate"><span class="pre">oxide_permeation</span></code> — Levels 2-3: molecular transport through the oxide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="interface_solver.html"><code class="docutils literal notranslate"><span class="pre">interface_solver</span></code> — the oxide/metal interface pressure solve</a></li>
+<li class="toctree-l2"><a class="reference internal" href="parallel_oxide_defect_paths.html"><code class="docutils literal notranslate"><span class="pre">parallel_oxide_defect_paths</span></code> — Level 3: defective oxide, parallel paths</a></li>
+<li class="toctree-l2"><a class="reference internal" href="surface_kinetics.html"><code class="docutils literal notranslate"><span class="pre">surface_kinetics</span></code> — Level 6: dissociation kinetics and Langmuir coverage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="two_sided.html"><code class="docutils literal notranslate"><span class="pre">two_sided</span></code> — an oxide on each face, a gas on each side</a></li>
+<li class="toctree-l2"><a class="reference internal" href="classify_regime.html"><code class="docutils literal notranslate"><span class="pre">classify_regime</span></code> — hierarchical regime classification</a></li>
+<li class="toctree-l2 current current-page"><a class="current reference internal" href="#"><code class="docutils literal notranslate"><span class="pre">wall_labels</span></code> — dominant path and limiting step</a></li>
+<li class="toctree-l2"><a class="reference internal" href="sensitivity.html"><code class="docutils literal notranslate"><span class="pre">sensitivity</span></code> — regime-stratified sensitivity analysis</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plotting.html"><code class="docutils literal notranslate"><span class="pre">plotting</span></code> — the one plotting style</a></li>
+<li class="toctree-l2"><a class="reference internal" href="two_sided_figures.html"><code class="docutils literal notranslate"><span class="pre">two_sided_figures</span></code> — the figures of the two-sided wall</a></li>
+<li class="toctree-l2"><a class="reference internal" href="report_figures.html"><code class="docutils literal notranslate"><span class="pre">report_figures</span></code> — the report’s figure types</a></li>
+<li class="toctree-l2"><a class="reference internal" href="config.html"><code class="docutils literal notranslate"><span class="pre">config</span></code> — study selection</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Validation and release</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../PACKAGING_1.0.0.html">Packaging decisions — <code class="docutils literal notranslate"><span class="pre">hydrogen-model:1.0.0</span></code> offline container</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../references.html">References</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="../_sources/api/wall_labels.md.txt" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div>
+<div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section class="tex2jax_ignore mathjax_ignore" id="module-calculations.wall_labels">
+<span id="wall-labels-dominant-path-and-limiting-step"></span><h1><code class="docutils literal notranslate"><span class="pre">wall_labels</span></code> — dominant path and limiting step<a class="headerlink" href="#module-calculations.wall_labels" title="Link to this heading">¶</a></h1>
+<p>Regime labels that say which path a wall’s hydrogen takes and which process controls its rate.</p>
+<p>A wall with a defective oxide is several paths side by side: the intact oxide, pinholes,
+cracks and oxide grain boundaries. They exchange no hydrogen, so their fluxes add, and two
+questions describe a point:</p>
+<ul class="simple">
+<li><p><strong>Which path dominates?</strong> The one carrying more than half the wall’s flux
+(<a class="reference internal" href="#calculations.wall_labels.DOMINANCE" title="calculations.wall_labels.DOMINANCE"><code class="xref py py-data docutils literal notranslate"><span class="pre">DOMINANCE</span></code></a>). Parallel paths add, so the dominant path is the fastest route, not the
+slowest. If no path carries more than half, the point is <code class="docutils literal notranslate"><span class="pre">mixed</span> <span class="pre">paths</span></code>. This sets the
+marker: filled for the intact oxide, hollow for a defect path.</p></li>
+<li><p><strong>Which process controls the rate?</strong> The one with the largest degree of rate control
+(Campbell) for the <em>whole wall</em>, <span class="math notranslate nohighlight">\(X_k = \partial\ln J/\partial\ln k\)</span>: how much the
+wall’s flux rises when process <em>k</em> alone is made faster. It controls when
+<span class="math notranslate nohighlight">\(X_k &gt;\)</span> <a class="reference internal" href="#calculations.wall_labels.CONTROL" title="calculations.wall_labels.CONTROL"><code class="xref py py-data docutils literal notranslate"><span class="pre">CONTROL</span></code></a>; otherwise the point is <code class="docutils literal notranslate"><span class="pre">mixed</span> <span class="pre">control</span></code>. This sets the colour.</p></li>
+</ul>
+<p>The processes are the gas-facing surfaces and the two layers: <code class="docutils literal notranslate"><span class="pre">oxide</span> <span class="pre">surface</span></code> (H2
+dissociation on the oxide, on the intact area, under cracks and over oxide grain boundaries),
+<code class="docutils literal notranslate"><span class="pre">metal</span> <span class="pre">surface</span></code> (on the bare metal under pinholes, or a wall with no oxide), <code class="docutils literal notranslate"><span class="pre">oxide</span>
+<span class="pre">diffusion</span></code> and <code class="docutils literal notranslate"><span class="pre">metal</span> <span class="pre">diffusion</span></code>. Model 1 has no surface process: its surfaces are at
+equilibrium.</p>
+<p>The paths are independent, <span class="math notranslate nohighlight">\(J = \sum_p a_p J_p\)</span> with area fractions <span class="math notranslate nohighlight">\(a_p\)</span>, so the
+wall’s rate control is exactly the flux-weighted sum of each path’s own,</p>
+<div class="math-wrapper docutils container">
+<div class="math notranslate nohighlight">
+\[X_k = \sum_p \frac{a_p J_p}{J}\,X_{k,p}\]</div>
+</div>
+<p>with <span class="math notranslate nohighlight">\(X_{k,p} = 0\)</span> on a path that lacks process <em>k</em>. A process shared by several paths
+(metal diffusion on all of them, oxide diffusion on the intact, crack and GB paths, the oxide
+surface on the same three) is perturbed on all of them at once, so its terms add. Each path’s
+<span class="math notranslate nohighlight">\(X_{k,p}\)</span> sum to one, so the wall’s do too. The per-path values are the solvers’ own:</p>
+<ul class="simple">
+<li><p>Model 1: <span class="math notranslate nohighlight">\(X_{ox} = R_{ox}/(R_{ox}+R_m)\)</span> with <span class="math notranslate nohighlight">\(R_m = 2L\sqrt{P_{int}}/(DK_s)\)</span>, the
+metal’s differential resistance in pressure at the solved interface. This is
+<a class="reference internal" href="sensitivity.html#calculations.sensitivity.series_rate_control_L3" title="calculations.sensitivity.series_rate_control_L3"><code class="xref py py-func docutils literal notranslate"><span class="pre">calculations.sensitivity.series_rate_control_L3()</span></code></a>, the split the L3 SA uses.</p></li>
+<li><p>Model 2: the solver’s <code class="docutils literal notranslate"><span class="pre">fraction_surface</span></code>, <code class="docutils literal notranslate"><span class="pre">fraction_oxide</span></code> and <code class="docutils literal notranslate"><span class="pre">fraction_metal</span></code>
+(see <a class="reference internal" href="surface_kinetics.html#calculations.surface_kinetics.surface_resistance" title="calculations.surface_kinetics.surface_resistance"><code class="xref py py-func docutils literal notranslate"><span class="pre">calculations.surface_kinetics.surface_resistance()</span></code></a>); the surface is perturbed
+through <code class="docutils literal notranslate"><span class="pre">k_diss</span></code> at fixed <code class="docutils literal notranslate"><span class="pre">K_eq</span></code>.</p></li>
+</ul>
+<p>Labels read <code class="docutils literal notranslate"><span class="pre">&lt;path&gt;/&lt;process&gt;</span></code> for a wall with defects, e.g. <code class="docutils literal notranslate"><span class="pre">pinholes/metal</span> <span class="pre">surface</span></code>,
+<code class="docutils literal notranslate"><span class="pre">intact/oxide</span> <span class="pre">diffusion</span></code> or <code class="docutils literal notranslate"><span class="pre">mixed</span> <span class="pre">paths/metal</span> <span class="pre">diffusion</span></code>, and <code class="docutils literal notranslate"><span class="pre">&lt;process&gt;</span></code> for a wall that
+is a single path. <code class="docutils literal notranslate"><span class="pre">undefined</span></code> marks a point whose solve failed.</p>
+<p>The area fraction of a defect is geometry, not a rate, and is not one of the processes.</p>
+<dl class="py data">
+<dt class="sig sig-object py" id="calculations.wall_labels.DOMINANCE">
+<span class="sig-prename descclassname"><span class="pre">calculations.wall_labels.</span></span><span class="sig-name descname"><span class="pre">DOMINANCE</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0.5</span></em><a class="headerlink" href="#calculations.wall_labels.DOMINANCE" title="Link to this definition">¶</a></dt>
+<dd><p>A path dominates when it carries more than this share of the wall’s flux.</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="calculations.wall_labels.CONTROL">
+<span class="sig-prename descclassname"><span class="pre">calculations.wall_labels.</span></span><span class="sig-name descname"><span class="pre">CONTROL</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0.5</span></em><a class="headerlink" href="#calculations.wall_labels.CONTROL" title="Link to this definition">¶</a></dt>
+<dd><p>A process controls the wall’s rate when its degree of rate control exceeds this.</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="calculations.wall_labels.PROCESSES">
+<span class="sig-prename descclassname"><span class="pre">calculations.wall_labels.</span></span><span class="sig-name descname"><span class="pre">PROCESSES</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('oxide</span> <span class="pre">surface',</span> <span class="pre">'metal</span> <span class="pre">surface',</span> <span class="pre">'oxide</span> <span class="pre">diffusion',</span> <span class="pre">'metal</span> <span class="pre">diffusion')</span></em><a class="headerlink" href="#calculations.wall_labels.PROCESSES" title="Link to this definition">¶</a></dt>
+<dd><p>The rate processes, in display order.</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="calculations.wall_labels.X_KEYS">
+<span class="sig-prename descclassname"><span class="pre">calculations.wall_labels.</span></span><span class="sig-name descname"><span class="pre">X_KEYS</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{'metal</span> <span class="pre">diffusion':</span> <span class="pre">'X_metal_diffusion',</span> <span class="pre">'metal</span> <span class="pre">surface':</span> <span class="pre">'X_metal_surface',</span> <span class="pre">'oxide</span> <span class="pre">diffusion':</span> <span class="pre">'X_oxide_diffusion',</span> <span class="pre">'oxide</span> <span class="pre">surface':</span> <span class="pre">'X_oxide_surface'}</span></em><a class="headerlink" href="#calculations.wall_labels.X_KEYS" title="Link to this definition">¶</a></dt>
+<dd><p>Process -&gt; the column holding its degree of rate control in a path or wall record.</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="calculations.wall_labels.PATH_NAMES">
+<span class="sig-prename descclassname"><span class="pre">calculations.wall_labels.</span></span><span class="sig-name descname"><span class="pre">PATH_NAMES</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{'crack':</span> <span class="pre">'cracks',</span> <span class="pre">'grain_boundary':</span> <span class="pre">'oxide</span> <span class="pre">GBs',</span> <span class="pre">'intact':</span> <span class="pre">'intact',</span> <span class="pre">'pinhole':</span> <span class="pre">'pinholes'}</span></em><a class="headerlink" href="#calculations.wall_labels.PATH_NAMES" title="Link to this definition">¶</a></dt>
+<dd><p>Solver path key -&gt; the path’s name in a label.</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="calculations.wall_labels.NO_DOMINANT_PATH">
+<span class="sig-prename descclassname"><span class="pre">calculations.wall_labels.</span></span><span class="sig-name descname"><span class="pre">NO_DOMINANT_PATH</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'mixed</span> <span class="pre">paths'</span></em><a class="headerlink" href="#calculations.wall_labels.NO_DOMINANT_PATH" title="Link to this definition">¶</a></dt>
+<dd><p>Path part of a label when no path carries more than half the flux.</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="calculations.wall_labels.MIXED_CONTROL">
+<span class="sig-prename descclassname"><span class="pre">calculations.wall_labels.</span></span><span class="sig-name descname"><span class="pre">MIXED_CONTROL</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'mixed</span> <span class="pre">control'</span></em><a class="headerlink" href="#calculations.wall_labels.MIXED_CONTROL" title="Link to this definition">¶</a></dt>
+<dd><p>Step part of a label when no process has X above CONTROL.</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="calculations.wall_labels.SURFACE_OF">
+<span class="sig-prename descclassname"><span class="pre">calculations.wall_labels.</span></span><span class="sig-name descname"><span class="pre">SURFACE_OF</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{'crack':</span> <span class="pre">'oxide</span> <span class="pre">surface',</span> <span class="pre">'grain_boundary':</span> <span class="pre">'oxide</span> <span class="pre">surface',</span> <span class="pre">'intact':</span> <span class="pre">'oxide</span> <span class="pre">surface',</span> <span class="pre">'pinhole':</span> <span class="pre">'metal</span> <span class="pre">surface'}</span></em><a class="headerlink" href="#calculations.wall_labels.SURFACE_OF" title="Link to this definition">¶</a></dt>
+<dd><p>The surface the gas meets on each path of a wall with defects.</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="calculations.wall_labels.SINGLE_PATH_SURFACE">
+<span class="sig-prename descclassname"><span class="pre">calculations.wall_labels.</span></span><span class="sig-name descname"><span class="pre">SINGLE_PATH_SURFACE</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{'L1L6':</span> <span class="pre">'metal</span> <span class="pre">surface',</span> <span class="pre">'L2aL6':</span> <span class="pre">'oxide</span> <span class="pre">surface',</span> <span class="pre">'L2bL6':</span> <span class="pre">'oxide</span> <span class="pre">surface'}</span></em><a class="headerlink" href="#calculations.wall_labels.SINGLE_PATH_SURFACE" title="Link to this definition">¶</a></dt>
+<dd><p>The surface of each Model 2 level that is a single path.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="calculations.wall_labels.compose">
+<span class="sig-prename descclassname"><span class="pre">calculations.wall_labels.</span></span><span class="sig-name descname"><span class="pre">compose</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">step</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/calculations/wall_labels.html#compose"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#calculations.wall_labels.compose" title="Link to this definition">¶</a></dt>
+<dd><p><code class="docutils literal notranslate"><span class="pre">'pinholes/metal</span> <span class="pre">surface'</span></code> from its parts; <code class="docutils literal notranslate"><span class="pre">path</span></code> is a solver key, <code class="docutils literal notranslate"><span class="pre">NO_DOMINANT_PATH</span></code> or None.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="calculations.wall_labels.parse">
+<span class="sig-prename descclassname"><span class="pre">calculations.wall_labels.</span></span><span class="sig-name descname"><span class="pre">parse</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">label</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/calculations/wall_labels.html#parse"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#calculations.wall_labels.parse" title="Link to this definition">¶</a></dt>
+<dd><p><code class="docutils literal notranslate"><span class="pre">(path</span> <span class="pre">name</span> <span class="pre">or</span> <span class="pre">None,</span> <span class="pre">step)</span></code> from a label: the inverse of <a class="reference internal" href="#calculations.wall_labels.compose" title="calculations.wall_labels.compose"><code class="xref py py-func docutils literal notranslate"><span class="pre">compose()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="calculations.wall_labels.rate_control">
+<span class="sig-prename descclassname"><span class="pre">calculations.wall_labels.</span></span><span class="sig-name descname"><span class="pre">rate_control</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">X</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/calculations/wall_labels.html#rate_control"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#calculations.wall_labels.rate_control" title="Link to this definition">¶</a></dt>
+<dd><p>A record of degrees of rate control, keyed by <a class="reference internal" href="#calculations.wall_labels.X_KEYS" title="calculations.wall_labels.X_KEYS"><code class="xref py py-data docutils literal notranslate"><span class="pre">X_KEYS</span></code></a>; absent processes are 0.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="calculations.wall_labels.controlling">
+<span class="sig-prename descclassname"><span class="pre">calculations.wall_labels.</span></span><span class="sig-name descname"><span class="pre">controlling</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">record</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/calculations/wall_labels.html#controlling"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#calculations.wall_labels.controlling" title="Link to this definition">¶</a></dt>
+<dd><p>The process whose X exceeds <a class="reference internal" href="#calculations.wall_labels.CONTROL" title="calculations.wall_labels.CONTROL"><code class="xref py py-data docutils literal notranslate"><span class="pre">CONTROL</span></code></a>, <code class="docutils literal notranslate"><span class="pre">MIXED_CONTROL</span></code> if none, <code class="docutils literal notranslate"><span class="pre">'undefined'</span></code> if X is NaN.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="calculations.wall_labels.wall_from_paths">
+<span class="sig-prename descclassname"><span class="pre">calculations.wall_labels.</span></span><span class="sig-name descname"><span class="pre">wall_from_paths</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">paths</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">J_total</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/calculations/wall_labels.html#wall_from_paths"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#calculations.wall_labels.wall_from_paths" title="Link to this definition">¶</a></dt>
+<dd><p>The wall’s record: label, dominant path, controlling process and whole-wall X.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>paths</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></a>) – <code class="docutils literal notranslate"><span class="pre">{solver</span> <span class="pre">path</span> <span class="pre">key:</span> <span class="pre">{'contribution',</span> <span class="pre">'flux',</span> <span class="pre">'step',</span> <span class="pre">X_KEYS...}}</span></code>, as returned by
+<a class="reference internal" href="#calculations.wall_labels.model1_paths" title="calculations.wall_labels.model1_paths"><code class="xref py py-func docutils literal notranslate"><span class="pre">model1_paths()</span></code></a> or <a class="reference internal" href="#calculations.wall_labels.model2_paths" title="calculations.wall_labels.model2_paths"><code class="xref py py-func docutils literal notranslate"><span class="pre">model2_paths()</span></code></a>.</p></li>
+<li><p><strong>J_total</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>) – The wall’s flux, which the contributions add up to.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">label</span></code>, <code class="docutils literal notranslate"><span class="pre">dominant_path</span></code> (a path name or <code class="docutils literal notranslate"><span class="pre">NO_DOMINANT_PATH</span></code>), <code class="docutils literal notranslate"><span class="pre">step</span></code> and
+the wall’s X, keyed by <a class="reference internal" href="#calculations.wall_labels.X_KEYS" title="calculations.wall_labels.X_KEYS"><code class="xref py py-data docutils literal notranslate"><span class="pre">X_KEYS</span></code></a>. All NaN / <code class="docutils literal notranslate"><span class="pre">'undefined'</span></code> if the wall has no
+positive finite flux.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="calculations.wall_labels.single_path">
+<span class="sig-prename descclassname"><span class="pre">calculations.wall_labels.</span></span><span class="sig-name descname"><span class="pre">single_path</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">X</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/calculations/wall_labels.html#single_path"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#calculations.wall_labels.single_path" title="Link to this definition">¶</a></dt>
+<dd><p>The record of a wall that is one path, from that path’s X.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="calculations.wall_labels.undefined">
+<span class="sig-prename descclassname"><span class="pre">calculations.wall_labels.</span></span><span class="sig-name descname"><span class="pre">undefined</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/calculations/wall_labels.html#undefined"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#calculations.wall_labels.undefined" title="Link to this definition">¶</a></dt>
+<dd><p>The record of a point whose solve failed.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="calculations.wall_labels.label_from_paths">
+<span class="sig-prename descclassname"><span class="pre">calculations.wall_labels.</span></span><span class="sig-name descname"><span class="pre">label_from_paths</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">paths</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">J_total</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/calculations/wall_labels.html#label_from_paths"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#calculations.wall_labels.label_from_paths" title="Link to this definition">¶</a></dt>
+<dd><p>Label of a wall with defects; see <a class="reference internal" href="#calculations.wall_labels.wall_from_paths" title="calculations.wall_labels.wall_from_paths"><code class="xref py py-func docutils literal notranslate"><span class="pre">wall_from_paths()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="calculations.wall_labels.defect_fractions">
+<span class="sig-prename descclassname"><span class="pre">calculations.wall_labels.</span></span><span class="sig-name descname"><span class="pre">defect_fractions</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">defects</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/calculations/wall_labels.html#defect_fractions"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#calculations.wall_labels.defect_fractions" title="Link to this definition">¶</a></dt>
+<dd><p>Area fraction of each defect type, read the way the Level 3 solvers read an OXIDE_DEFECTS dict.</p>
+<p>A single type carries the whole <code class="docutils literal notranslate"><span class="pre">area_fraction</span></code>. <code class="docutils literal notranslate"><span class="pre">'mixed'</span></code> splits it in proportion to
+<code class="docutils literal notranslate"><span class="pre">components</span></code>; with no components the solvers treat the whole area as pinholes.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="calculations.wall_labels.model1_layer_X">
+<span class="sig-prename descclassname"><span class="pre">calculations.wall_labels.</span></span><span class="sig-name descname"><span class="pre">model1_layer_X</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">r</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/calculations/wall_labels.html#model1_layer_X"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#calculations.wall_labels.model1_layer_X" title="Link to this definition">¶</a></dt>
+<dd><p>X of oxide and metal diffusion on one Model 1 oxide + metal path, from its solver result.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="calculations.wall_labels.model1_paths">
+<span class="sig-prename descclassname"><span class="pre">calculations.wall_labels.</span></span><span class="sig-name descname"><span class="pre">model1_paths</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">level</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">P_up</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">P_down</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">oxide_props</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">metal_props</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">defects</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/calculations/wall_labels.html#model1_paths"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#calculations.wall_labels.model1_paths" title="Link to this definition">¶</a></dt>
+<dd><p>Every path of a Model 1 wall with defects (L3), each solved on its own.</p>
+<p>The parallel-path solvers return the wall’s flux and a label for the intact path only, so
+each path is re-solved here with the solver those modules use for it, with the same defaults:
+the intact, crack and grain-boundary paths with the oxide + metal system (thin oxide for a
+crack, faster oxide diffusion for a grain boundary), and a pinhole with the metal alone.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>level</strong> (<code class="docutils literal notranslate"><span class="pre">{'L3'}</span></code>)</p></li>
+<li><p><strong>P_up</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>) – Upstream and downstream pressure [Pa].</p></li>
+<li><p><strong>P_down</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>) – Upstream and downstream pressure [Pa].</p></li>
+<li><p><strong>oxide_props</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></a>) – The layer properties the wall was solved with, <code class="docutils literal notranslate"><span class="pre">thickness</span></code> included.</p></li>
+<li><p><strong>metal_props</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></a>) – The layer properties the wall was solved with, <code class="docutils literal notranslate"><span class="pre">thickness</span></code> included.</p></li>
+<li><p><strong>defects</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></a>) – The OXIDE_DEFECTS-format dict the wall was solved with.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">{path</span> <span class="pre">key:</span> <span class="pre">{'contribution',</span> <span class="pre">'flux',</span> <span class="pre">'step',</span> <span class="pre">X_KEYS...}}</span></code>: the path’s area-weighted
+flux (the contributions add up to the wall’s flux), its flux per unit area, the
+process controlling that path alone, and its degrees of rate control.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="calculations.wall_labels.wall_model1">
+<span class="sig-prename descclassname"><span class="pre">calculations.wall_labels.</span></span><span class="sig-name descname"><span class="pre">wall_model1</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">level</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">result</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">P_up</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">P_down</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">oxide_props</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">metal_props</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">defects</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/calculations/wall_labels.html#wall_model1"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#calculations.wall_labels.wall_model1" title="Link to this definition">¶</a></dt>
+<dd><p>The record (label, dominant path, controlling process, X) of one Model 1 point.</p>
+<p>L1 and L2a need no result: a bare metal is wholly controlled by metal diffusion and an
+oxide alone by oxide diffusion. L2b is one path, read
+from its solver’s result. L3 re-solves each path (<a class="reference internal" href="#calculations.wall_labels.model1_paths" title="calculations.wall_labels.model1_paths"><code class="xref py py-func docutils literal notranslate"><span class="pre">model1_paths()</span></code></a>, which takes
+the remaining arguments) and raise if the paths do not add up to the wall flux the
+parallel-path solver returned in <code class="docutils literal notranslate"><span class="pre">result</span></code>.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="calculations.wall_labels.label_model1">
+<span class="sig-prename descclassname"><span class="pre">calculations.wall_labels.</span></span><span class="sig-name descname"><span class="pre">label_model1</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/calculations/wall_labels.html#label_model1"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#calculations.wall_labels.label_model1" title="Link to this definition">¶</a></dt>
+<dd><p>Label of one Model 1 point; takes the arguments of <a class="reference internal" href="#calculations.wall_labels.wall_model1" title="calculations.wall_labels.wall_model1"><code class="xref py py-func docutils literal notranslate"><span class="pre">wall_model1()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="calculations.wall_labels.model2_X">
+<span class="sig-prename descclassname"><span class="pre">calculations.wall_labels.</span></span><span class="sig-name descname"><span class="pre">model2_X</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path_result</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">surface</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/calculations/wall_labels.html#model2_X"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#calculations.wall_labels.model2_X" title="Link to this definition">¶</a></dt>
+<dd><p>X of one Model 2 path from the solver’s fractions, its surface named for that path’s surface.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="calculations.wall_labels.model2_paths">
+<span class="sig-prename descclassname"><span class="pre">calculations.wall_labels.</span></span><span class="sig-name descname"><span class="pre">model2_paths</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">level</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">result</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/calculations/wall_labels.html#model2_paths"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#calculations.wall_labels.model2_paths" title="Link to this definition">¶</a></dt>
+<dd><p>Every path of a Model 2 wall with defects (L3+L6), from the solver’s own breakdown.</p>
+<p>Returns the same structure as <a class="reference internal" href="#calculations.wall_labels.model1_paths" title="calculations.wall_labels.model1_paths"><code class="xref py py-func docutils literal notranslate"><span class="pre">model1_paths()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="calculations.wall_labels.wall_model2">
+<span class="sig-prename descclassname"><span class="pre">calculations.wall_labels.</span></span><span class="sig-name descname"><span class="pre">wall_model2</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">level</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">result</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">defects</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/calculations/wall_labels.html#wall_model2"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#calculations.wall_labels.wall_model2" title="Link to this definition">¶</a></dt>
+<dd><p>The record (label, dominant path, controlling process, X) of one Model 2 point.</p>
+<p>For L3+L6 pass the <code class="docutils literal notranslate"><span class="pre">defect_config</span></code> the wall was solved with: the solver
+drops a defect path whose solve failed, which would make the point look defect-free, so a
+point missing a requested path is <code class="docutils literal notranslate"><span class="pre">undefined</span></code> instead.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="calculations.wall_labels.label_model2">
+<span class="sig-prename descclassname"><span class="pre">calculations.wall_labels.</span></span><span class="sig-name descname"><span class="pre">label_model2</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">level</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">result</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">defects</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/calculations/wall_labels.html#label_model2"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#calculations.wall_labels.label_model2" title="Link to this definition">¶</a></dt>
+<dd><p>Label of one Model 2 point; see <a class="reference internal" href="#calculations.wall_labels.wall_model2" title="calculations.wall_labels.wall_model2"><code class="xref py py-func docutils literal notranslate"><span class="pre">wall_model2()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="calculations.wall_labels.STEP_STYLE">
+<span class="sig-prename descclassname"><span class="pre">calculations.wall_labels.</span></span><span class="sig-name descname"><span class="pre">STEP_STYLE</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{'metal</span> <span class="pre">diffusion':</span> <span class="pre">('metal-diffusion</span> <span class="pre">controlled',</span> <span class="pre">'#0072B2',</span> <span class="pre">'o'),</span> <span class="pre">'metal</span> <span class="pre">surface':</span> <span class="pre">('metal-surface</span> <span class="pre">controlled</span> <span class="pre">(H$_2$</span> <span class="pre">dissociation</span> <span class="pre">on</span> <span class="pre">the</span> <span class="pre">bare</span> <span class="pre">metal)',</span> <span class="pre">'#B4508C',</span> <span class="pre">'P'),</span> <span class="pre">'mixed</span> <span class="pre">control':</span> <span class="pre">('mixed</span> <span class="pre">control,</span> <span class="pre">no</span> <span class="pre">process</span> <span class="pre">with</span> <span class="pre">X</span> <span class="pre">&gt;</span> <span class="pre">0.5</span> <span class="pre">(not</span> <span class="pre">fitted)',</span> <span class="pre">'#5A5A5A',</span> <span class="pre">'X'),</span> <span class="pre">'oxide</span> <span class="pre">diffusion':</span> <span class="pre">('oxide-diffusion</span> <span class="pre">controlled',</span> <span class="pre">'#D55E00',</span> <span class="pre">'s'),</span> <span class="pre">'oxide</span> <span class="pre">surface':</span> <span class="pre">('oxide-surface</span> <span class="pre">controlled</span> <span class="pre">(H$_2$</span> <span class="pre">dissociation</span> <span class="pre">on</span> <span class="pre">the</span> <span class="pre">oxide)',</span> <span class="pre">'#009E73',</span> <span class="pre">'P'),</span> <span class="pre">'undefined':</span> <span class="pre">('undefined</span> <span class="pre">(solve</span> <span class="pre">failed,</span> <span class="pre">not</span> <span class="pre">fitted)',</span> <span class="pre">'#5A5A5A',</span> <span class="pre">'x')}</span></em><a class="headerlink" href="#calculations.wall_labels.STEP_STYLE" title="Link to this definition">¶</a></dt>
+<dd><p>the
+house colours of calculations/plotting/colours.py (Okabe-Ito; mixed and undefined grey, marks only;
+tests/test_figures.py checks the two agree).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Controlling process -&gt; (words, colour, marker). Colour means the process on every figure</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="calculations.wall_labels.describe">
+<span class="sig-prename descclassname"><span class="pre">calculations.wall_labels.</span></span><span class="sig-name descname"><span class="pre">describe</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">label</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/calculations/wall_labels.html#describe"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#calculations.wall_labels.describe" title="Link to this definition">¶</a></dt>
+<dd><p><code class="docutils literal notranslate"><span class="pre">(legend</span> <span class="pre">name,</span> <span class="pre">colour,</span> <span class="pre">marker,</span> <span class="pre">fill)</span></code> for one label.</p>
+<p>Colour and marker are the controlling process, and a hollow marker means a defect path
+(pinholes, cracks or oxide grain boundaries) carries most of the flux.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="calculations.wall_labels.fitted">
+<span class="sig-prename descclassname"><span class="pre">calculations.wall_labels.</span></span><span class="sig-name descname"><span class="pre">fitted</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">label</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/calculations/wall_labels.html#fitted"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#calculations.wall_labels.fitted" title="Link to this definition">¶</a></dt>
+<dd><p>Points with no controlling process, no dominant path, or a failed solve are drawn but not fitted.</p>
+<p>A fit needs a window with one mechanism; where no path carries the majority the flux is the
+crossover between two, and not a power law in anything.</p>
+</dd></dl>
+
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="sensitivity.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title"><code class="docutils literal notranslate"><span class="pre">sensitivity</span></code> — regime-stratified sensitivity analysis</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="classify_regime.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title"><code class="docutils literal notranslate"><span class="pre">classify_regime</span></code> — hierarchical regime classification</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2026, Azeez Akinyemi
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#"><code class="docutils literal notranslate"><span class="pre">wall_labels</span></code> — dominant path and limiting step</a><ul>
+<li><a class="reference internal" href="#calculations.wall_labels.DOMINANCE"><code class="docutils literal notranslate"><span class="pre">DOMINANCE</span></code></a></li>
+<li><a class="reference internal" href="#calculations.wall_labels.CONTROL"><code class="docutils literal notranslate"><span class="pre">CONTROL</span></code></a></li>
+<li><a class="reference internal" href="#calculations.wall_labels.PROCESSES"><code class="docutils literal notranslate"><span class="pre">PROCESSES</span></code></a></li>
+<li><a class="reference internal" href="#calculations.wall_labels.X_KEYS"><code class="docutils literal notranslate"><span class="pre">X_KEYS</span></code></a></li>
+<li><a class="reference internal" href="#calculations.wall_labels.PATH_NAMES"><code class="docutils literal notranslate"><span class="pre">PATH_NAMES</span></code></a></li>
+<li><a class="reference internal" href="#calculations.wall_labels.NO_DOMINANT_PATH"><code class="docutils literal notranslate"><span class="pre">NO_DOMINANT_PATH</span></code></a></li>
+<li><a class="reference internal" href="#calculations.wall_labels.MIXED_CONTROL"><code class="docutils literal notranslate"><span class="pre">MIXED_CONTROL</span></code></a></li>
+<li><a class="reference internal" href="#calculations.wall_labels.SURFACE_OF"><code class="docutils literal notranslate"><span class="pre">SURFACE_OF</span></code></a></li>
+<li><a class="reference internal" href="#calculations.wall_labels.SINGLE_PATH_SURFACE"><code class="docutils literal notranslate"><span class="pre">SINGLE_PATH_SURFACE</span></code></a></li>
+<li><a class="reference internal" href="#calculations.wall_labels.compose"><code class="docutils literal notranslate"><span class="pre">compose()</span></code></a></li>
+<li><a class="reference internal" href="#calculations.wall_labels.parse"><code class="docutils literal notranslate"><span class="pre">parse()</span></code></a></li>
+<li><a class="reference internal" href="#calculations.wall_labels.rate_control"><code class="docutils literal notranslate"><span class="pre">rate_control()</span></code></a></li>
+<li><a class="reference internal" href="#calculations.wall_labels.controlling"><code class="docutils literal notranslate"><span class="pre">controlling()</span></code></a></li>
+<li><a class="reference internal" href="#calculations.wall_labels.wall_from_paths"><code class="docutils literal notranslate"><span class="pre">wall_from_paths()</span></code></a></li>
+<li><a class="reference internal" href="#calculations.wall_labels.single_path"><code class="docutils literal notranslate"><span class="pre">single_path()</span></code></a></li>
+<li><a class="reference internal" href="#calculations.wall_labels.undefined"><code class="docutils literal notranslate"><span class="pre">undefined()</span></code></a></li>
+<li><a class="reference internal" href="#calculations.wall_labels.label_from_paths"><code class="docutils literal notranslate"><span class="pre">label_from_paths()</span></code></a></li>
+<li><a class="reference internal" href="#calculations.wall_labels.defect_fractions"><code class="docutils literal notranslate"><span class="pre">defect_fractions()</span></code></a></li>
+<li><a class="reference internal" href="#calculations.wall_labels.model1_layer_X"><code class="docutils literal notranslate"><span class="pre">model1_layer_X()</span></code></a></li>
+<li><a class="reference internal" href="#calculations.wall_labels.model1_paths"><code class="docutils literal notranslate"><span class="pre">model1_paths()</span></code></a></li>
+<li><a class="reference internal" href="#calculations.wall_labels.wall_model1"><code class="docutils literal notranslate"><span class="pre">wall_model1()</span></code></a></li>
+<li><a class="reference internal" href="#calculations.wall_labels.label_model1"><code class="docutils literal notranslate"><span class="pre">label_model1()</span></code></a></li>
+<li><a class="reference internal" href="#calculations.wall_labels.model2_X"><code class="docutils literal notranslate"><span class="pre">model2_X()</span></code></a></li>
+<li><a class="reference internal" href="#calculations.wall_labels.model2_paths"><code class="docutils literal notranslate"><span class="pre">model2_paths()</span></code></a></li>
+<li><a class="reference internal" href="#calculations.wall_labels.wall_model2"><code class="docutils literal notranslate"><span class="pre">wall_model2()</span></code></a></li>
+<li><a class="reference internal" href="#calculations.wall_labels.label_model2"><code class="docutils literal notranslate"><span class="pre">label_model2()</span></code></a></li>
+<li><a class="reference internal" href="#calculations.wall_labels.STEP_STYLE"><code class="docutils literal notranslate"><span class="pre">STEP_STYLE</span></code></a></li>
+<li><a class="reference internal" href="#calculations.wall_labels.describe"><code class="docutils literal notranslate"><span class="pre">describe()</span></code></a></li>
+<li><a class="reference internal" href="#calculations.wall_labels.fitted"><code class="docutils literal notranslate"><span class="pre">fitted()</span></code></a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../_static/documentation_options.js?v=51b770b3"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    </body>
+</html>

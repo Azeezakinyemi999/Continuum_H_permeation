@@ -7,9 +7,9 @@ an operating point (temperature, upstream and downstream hydrogen pressure), the
 model returns the steady-state hydrogen flux through that wall, together with a
 breakdown of **where the resistance to that flux actually sits**.
 
-That breakdown is the point. A flux on its own is hard to act on; knowing that
-94% of the resistance is in the metal and 0.04% in the oxide tells you that
-improving the coating is wasted effort at this operating point.
+That breakdown is the point. A flux on its own is hard to act on; knowing that,
+say, 94% of the resistance is in the metal and 0.04% in the oxide tells you that
+improving the coating is wasted effort at that operating point.
 
 ## Install
 
@@ -27,36 +27,37 @@ live in `container/requirements.lock.txt`.
 ## The model hierarchy
 
 Each level adds one physical effect to the one before it. The levels are
-cumulative, not alternatives.
+cumulative, not alternatives. The metal is a perfect lattice at every level: hydrogen
+crosses it by lattice diffusion alone.
 
 | Level | Adds | Chapter |
 |---|---|---|
 | 1 | Bulk metal: Fickian diffusion with Sieverts' law boundaries | Level 1 |
 | 2a | A perfect oxide layer, treated as molecular (Henry's law) transport | Level 2 |
 | 2b | Oxide and metal in series, coupled through an interface pressure | Level 2 |
-| 3 | Defects short-circuiting the oxide — pinholes, cracks, grain boundaries | Level 3 |
-| 4 | Metal microstructure: grain-boundary fast paths and trapping | Level 4 |
-| 5 | The full wall — defective oxide over defective metal | Level 5 |
+| 3 | Defects short-circuiting the oxide — pinholes, cracks, oxide grain boundaries | Level 3 |
 | 6 | Finite-rate surface dissociation, with Langmuir coverage | Level 6 |
 
 Level 6 composes with the others rather than sitting on top of them, so you will
-see combinations written `L1+L6`, `L2a+L6` and `L5L6`. `L5L6` — the full wall
-with surface kinetics — is the most complete configuration.
+see combinations written `L1L6`, `L2aL6`, `L2bL6` and `L3L6`. Level 3 — a defective
+oxide on a perfect metal — is the highest level, and `L3L6`, the same wall with surface
+kinetics, is the most complete configuration. Levels 1, 2a, 2b and 3 make up Model 1;
+their four L6 counterparts make up Model 2 ({doc}`theory/two-models`).
 
 ## First run
 
-The one-call entry point is the Level 5 wrapper, which assembles the whole wall
+The one-call entry point is the Level 3 wrapper, which assembles the whole wall
 from the active study's configuration:
 
 ```python
 import warnings
 warnings.simplefilter("ignore")
 
-from calculations.config.model_config import ACTIVE_STUDY, DEFAULT_PARAMS_LEVEL5
-from calculations.sensitivity import level5_model_wrapper
+from calculations.config.model_config import ACTIVE_STUDY, DEFAULT_PARAMS_LEVEL3
+from calculations.sensitivity import level3_model_wrapper
 
 print(ACTIVE_STUDY)
-r = level5_model_wrapper(DEFAULT_PARAMS_LEVEL5)
+r = level3_model_wrapper(DEFAULT_PARAMS_LEVEL3)
 for k in ("flux", "regime", "PRF", "frac_oxide", "frac_metal", "frac_defect"):
     print(f"{k:<12} {r[k]}")
 ```
@@ -65,19 +66,22 @@ For the active study this prints:
 
 ```text
 Guo_etal_2025_316L
-flux         3.182694...e-06
-regime       metal
-PRF          1.003924...
-frac_oxide   0.007793...
-frac_metal   0.972132...
-frac_defect  0.020074...
+flux         1.243200...e-07
+regime       oxide
+PRF          34.81014...
+frac_oxide   0.592730...
+frac_metal   0.000358...
+frac_defect  0.406911...
 ```
 
-Read that as: 3.2 µmol/m²/s of hydrogen crosses the wall; the metal carries 97%
-of the resistance; and the coating reduces the flux by a factor of 1.004, which
-is to say **almost not at all** — at Level 5. Level 5L6, which dissociates at the
-gas/oxide surface and sends atomic H through the oxide, is oxide-limited at the same
-operating point. See {doc}`theory/equilibrium-models`.
+Read that as: 0.12 µmol/m²/s of hydrogen crosses the wall; the oxide carries 59%
+of the rate control and the defect bypass 41%, leaving the metal almost none; and the
+coating reduces the flux by a factor of 35. L3L6,
+which dissociates at the gas/oxide surface and sends atomic H through the oxide, is
+oxide-limited at the same operating point too. The agreement is partly built in:
+Level 3's oxide constant is an *equivalent* Henry constant, matched to the
+Sieverts-form data at $P_{cal} = 10^5$ Pa, the pressure the data were taken at (see {doc}`caveats`). See
+{doc}`theory/equilibrium-models`.
 
 ## Read these caveats before trusting a number
 
@@ -85,14 +89,16 @@ Three behaviours will mislead you if you meet them without warning. None is a bu
 all are consequences of how the model is defined, and each is written up in
 {doc}`caveats`:
 
-- **Level 5 is metal-limited, so the oxide barely matters — but Level 5L6 is
-  not.** The same wall is oxide-limited under the Level 6 family, because
-  dissociation sends atomic H through the oxide under Sieverts rather than intact
-  H₂ under Henry. Do not carry a conclusion from one model to the other.
+- **Level 3 and L3L6 are different models, even where they agree.** Level 3
+  sends intact H₂ through the oxide under Henry's law; the Level 6 family dissociates
+  at the surface and sends atomic H under Sieverts. Both are oxide-limited at the
+  default point, but only because Level 3's oxide constant is matched to the Sieverts
+  data at 1 bar; at other pressures they part. Do not carry a conclusion from one
+  model to the other.
 - **Both materials are extrapolated at the default operating point**, and the
   sensitivity analysis extrapolates much further — with the canonical wrappers
   silent about it.
-- **`PRF` is `nan` from the Level 5L6 wrapper**, though it is finite from Level 5.
+- **`PRF` is `nan` from the L3L6 wrapper**, though it is finite from Level 3.
 
 ```{note}
 An earlier version of this page carried a fourth warning: that `permeability` was
@@ -104,17 +110,15 @@ wall. It no longer describes what is computed; see {doc}`theory/permeability`.
 
 ## Which material system is active
 
-All material data resolve through a single switch, so exactly one study is active
-at a time:
+A study is a folder with its own `study_config.py`, and exactly one is active per
+process: the one in the folder you run from, or the one `$PERMEATION_STUDY` names.
 
-| Study | System | Status |
-|---|---|---|
-| `Guo_etal_2025_316L` | 316L stainless / Cr₂O₃ | active |
-| `fuerst_etal_2024_model_config` | Hastelloy N / Cr₂O₃ | available |
-| `incoloy802_cr2o3` | Incoloy 802 / Cr₂O₃ | available |
+| Study | System |
+|---|---|
+| `Guo_etal_2025_316L` | 316L stainless / Cr₂O₃ |
 
-Changing it is a one-line edit followed by a validation step — see
-{doc}`how-to/switch-study`.
+The Hastelloy N and Incoloy 802 studies are at tag `studies-2026-final`. To choose a study,
+add one and validate it, see {doc}`how-to/switch-study`.
 
 ## Where to go next
 

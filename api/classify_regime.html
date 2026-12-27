@@ -3,10 +3,10 @@
   <head><meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
-<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="sensitivity — regime-stratified sensitivity analysis" href="sensitivity.html"><link rel="prev" title="surface_kinetics — Level 6: dissociation kinetics and Langmuir coverage" href="surface_kinetics.html">
+<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="wall_labels — dominant path and limiting step" href="wall_labels.html"><link rel="prev" title="two_sided — an oxide on each face, a gas on each side" href="two_sided.html">
 
     <!-- Generated with Sphinx 7.4.7 and Furo 2025.12.19 -->
-        <title>classify_regime — hierarchical regime classification - Hierarchical Hydrogen Permeation Model 1.1.0</title>
+        <title>classify_regime — hierarchical regime classification - Hierarchical Hydrogen Permeation Model 2.0.0</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
@@ -161,7 +161,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">Hierarchical Hydrogen Permeation Model 1.1.0</div></a>
+      <a href="../index.html"><div class="brand">Hierarchical Hydrogen Permeation Model 2.0.0</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -182,7 +182,7 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
   
-  <span class="sidebar-brand-text">Hierarchical Hydrogen Permeation Model 1.1.0</span>
+  <span class="sidebar-brand-text">Hierarchical Hydrogen Permeation Model 2.0.0</span>
   
 </a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -197,26 +197,38 @@
 </ul>
 <p class="caption" role="heading"><span class="caption-text">How-to</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../how-to/switch-study.html">How to switch material study</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../how-to/switch-study.html">How to choose a study, or add one</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../how-to/sensitivity-analysis.html">How to run a regime-stratified sensitivity analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../how-to/parameter-sweeps.html">How to read the parameter sweeps</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../CONTAINER.html">Hydrogen Permeation Model — Offline Analysis Environment</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Part II — Theory</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../theory/two-models.html">Two models, not six levels</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../theory/two-models.html">Two models of four levels each</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../theory/foundations.html">Foundations: chemical potential and the driving force</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../theory/equilibrium-models.html">Equilibrium models: Sieverts, Henry and Langmuir</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../STEADY_STATE.html">Steady State, Transients, and the Accumulation Model</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../STEADY_STATE.html">Steady State, Transients, and Why Trapping Is Not in the Model</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../theory/equations.html">Equation catalogue</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../surface_subsurface/THEORY.html">0. What this note is for</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../surface_subsurface/THEORY.html#notation-and-counting">1. Notation and counting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../surface_subsurface/THEORY.html#the-four-surface-steps">2. The four surface steps</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../surface_subsurface/THEORY.html#equilibrium-the-four-steps-separate-exactly">3. Equilibrium: the four steps separate exactly</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../surface_subsurface/THEORY.html#steady-state-with-permeation-when-the-separation-holds">4. Steady state with permeation: when the separation holds</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../surface_subsurface/THEORY.html#one-equation-for-all-three-descriptions">5. One equation for all three descriptions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../surface_subsurface/THEORY.html#what-the-continuum-model-does-today">6. What the continuum model does today</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../surface_subsurface/THEORY.html#adding-a-kinetic-absorption-step">7. Adding a kinetic absorption step</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../surface_subsurface/THEORY.html#conditions-for-the-transfer-to-be-valid">8. Conditions for the transfer to be valid</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../surface_subsurface/THEORY.html#validating-the-assumptions">9. Validating the assumptions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../surface_subsurface/THEORY.html#a-separate-module-that-calls-the-existing-code">10. A separate module that calls the existing code</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../surface_subsurface/THEORY.html#appendix-a-checks-already-run">Appendix A. Checks already run</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Part III — The levels</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../theory/level1-metal.html">Level 1 — the perfect metal</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../theory/level2-oxide.html">Level 2 — the oxide layer</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../theory/level3-defective-oxide.html">Level 3 — the defective oxide</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../theory/level4-microstructure.html">Level 4 — metal microstructure</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../theory/level5-full-system.html">Level 5 — the full system</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../theory/level6-surface-kinetics.html">Level 6 — surface kinetics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../theory/two-sided-wall.html">The two-sided wall</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Cross-cutting</span></p>
 <ul>
@@ -238,6 +250,7 @@
 <p class="caption" role="heading"><span class="caption-text">Part V — Practical</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../practical.html">Practical</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../figures-and-style.html">Figures and style</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../appendices.html">Appendices</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Reference</span></p>
@@ -251,21 +264,20 @@
 <li class="toctree-l2"><a class="reference internal" href="oxide_permeation.html"><code class="docutils literal notranslate"><span class="pre">oxide_permeation</span></code> — Levels 2-3: molecular transport through the oxide</a></li>
 <li class="toctree-l2"><a class="reference internal" href="interface_solver.html"><code class="docutils literal notranslate"><span class="pre">interface_solver</span></code> — the oxide/metal interface pressure solve</a></li>
 <li class="toctree-l2"><a class="reference internal" href="parallel_oxide_defect_paths.html"><code class="docutils literal notranslate"><span class="pre">parallel_oxide_defect_paths</span></code> — Level 3: defective oxide, parallel paths</a></li>
-<li class="toctree-l2"><a class="reference internal" href="defective_metal.html"><code class="docutils literal notranslate"><span class="pre">defective_metal</span></code> — Level 4: grain boundaries and trapping</a></li>
 <li class="toctree-l2"><a class="reference internal" href="surface_kinetics.html"><code class="docutils literal notranslate"><span class="pre">surface_kinetics</span></code> — Level 6: dissociation kinetics and Langmuir coverage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="two_sided.html"><code class="docutils literal notranslate"><span class="pre">two_sided</span></code> — an oxide on each face, a gas on each side</a></li>
 <li class="toctree-l2 current current-page"><a class="current reference internal" href="#"><code class="docutils literal notranslate"><span class="pre">classify_regime</span></code> — hierarchical regime classification</a></li>
+<li class="toctree-l2"><a class="reference internal" href="wall_labels.html"><code class="docutils literal notranslate"><span class="pre">wall_labels</span></code> — dominant path and limiting step</a></li>
 <li class="toctree-l2"><a class="reference internal" href="sensitivity.html"><code class="docutils literal notranslate"><span class="pre">sensitivity</span></code> — regime-stratified sensitivity analysis</a></li>
-<li class="toctree-l2"><a class="reference internal" href="figures.html"><code class="docutils literal notranslate"><span class="pre">figures</span></code> — where a notebook’s figures go</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plotting.html"><code class="docutils literal notranslate"><span class="pre">plotting</span></code> — the one plotting style</a></li>
+<li class="toctree-l2"><a class="reference internal" href="two_sided_figures.html"><code class="docutils literal notranslate"><span class="pre">two_sided_figures</span></code> — the figures of the two-sided wall</a></li>
+<li class="toctree-l2"><a class="reference internal" href="report_figures.html"><code class="docutils literal notranslate"><span class="pre">report_figures</span></code> — the report’s figure types</a></li>
 <li class="toctree-l2"><a class="reference internal" href="config.html"><code class="docutils literal notranslate"><span class="pre">config</span></code> — study selection</a></li>
 </ul>
 </li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Validation and release</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../TRAPPING_VALIDATION.html">Validating the Trapping Block Against TDS</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../TRAPPING_VALIDATION.html#appendix-a-symbols">Appendix A — Symbols</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../TRAPPING_VALIDATION.html#appendix-b-equation-reference">Appendix B — Equation reference</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../TRAPPING_VALIDATION.html#appendix-c-where-each-quantity-lives">Appendix C — Where each quantity lives</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../PACKAGING_1.0.0.html">Packaging decisions — <code class="docutils literal notranslate"><span class="pre">hydrogen-model:1.0.0</span></code> offline container</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../references.html">References</a></li>
 </ul>
@@ -309,23 +321,20 @@
           <section class="tex2jax_ignore mathjax_ignore" id="module-calculations.classify_regime">
 <span id="classify-regime-hierarchical-regime-classification"></span><h1><code class="docutils literal notranslate"><span class="pre">classify_regime</span></code> — hierarchical regime classification<a class="headerlink" href="#module-calculations.classify_regime" title="Link to this heading">¶</a></h1>
 <p>calculations/classify_regime.py</p>
-<p>Hierarchical regime classification utilities used by Level 1-4 models.</p>
-<p>This module centralizes the various <code class="docutils literal notranslate"><span class="pre">classify_regime_*</span></code> helper functions so
-that other calculation modules can import and reuse a single implementation.</p>
+<p>Hierarchical regime classification utilities used by the Level 2-3 models.</p>
 <section id="what-regime-means-here">
 <h2>What “regime” means here<a class="headerlink" href="#what-regime-means-here" title="Link to this heading">¶</a></h2>
 <p>Hydrogen crossing an oxide-coated wall meets several resistances in series and
 in parallel: dissociation at the gas-facing surface, molecular diffusion through
 the intact oxide, short-circuit transport through oxide defects, and atomic
-diffusion through the metal where traps compete with grain-boundary fast paths.
-Only one of these usually sets the flux. Naming that one is what a “regime”
-label does, and it is the first thing to look at when a flux moves unexpectedly:
-a change in a parameter the regime does not depend on should do nothing.</p>
+diffusion through the metal. Only one of these usually sets the flux. Naming
+that one is what a “regime” label does, and it is the first thing to look at
+when a flux moves unexpectedly: a change in a parameter the regime does not
+depend on should do nothing.</p>
 <p>These functions compute NO physics. Every number they inspect was already
-computed upstream; they only interpret it and assemble the labels. Keeping that
-interpretation in one place is why the module exists — the thresholds below are
-the project’s definition of a regime boundary, and the plot legends, regime
-clusters and sensitivity tables all key off the strings produced here.</p>
+computed upstream; they only interpret it and assemble the labels. The plot
+legends, regime clusters and sensitivity tables all key off the strings
+produced here.</p>
 </section>
 <section id="the-label-vocabulary">
 <h2>The label vocabulary<a class="headerlink" href="#the-label-vocabulary" title="Link to this heading">¶</a></h2>
@@ -333,40 +342,23 @@ clusters and sensitivity tables all key off the strings produced here.</p>
 <a class="reference internal" href="interface_solver.html#module-calculations.interface_solver" title="calculations.interface_solver"><code class="xref py py-mod docutils literal notranslate"><span class="pre">calculations.interface_solver</span></code></a> (<code class="docutils literal notranslate"><span class="pre">R_oxide/R_metal</span></code> &gt; 10 gives
 <code class="docutils literal notranslate"><span class="pre">'oxide_limited'</span></code>, &lt; 0.5 gives <code class="docutils literal notranslate"><span class="pre">'metal_limited'</span></code>, otherwise
 <code class="docutils literal notranslate"><span class="pre">'transition'</span></code>); callers pass <code class="docutils literal notranslate"><span class="pre">'unknown'</span></code> when no solve was done.</p>
-<p>Tier 2, <code class="docutils literal notranslate"><span class="pre">regime_detail</span></code>, subdivides tier 1 and is the reason this module is
-hierarchical rather than flat:</p>
-<ul class="simple">
-<li><p>under <code class="docutils literal notranslate"><span class="pre">'oxide_limited'</span></code> — <code class="docutils literal notranslate"><span class="pre">'defect_limited'</span></code> if the defect paths carry more
-flux than the intact oxide, else <code class="docutils literal notranslate"><span class="pre">'regime_intact_oxide'</span></code></p></li>
-<li><p>under <code class="docutils literal notranslate"><span class="pre">'metal_limited'</span></code> — <code class="docutils literal notranslate"><span class="pre">'traps_defect_limited'</span></code> if trapping has cut the
-effective diffusivity by more than the threshold, else <code class="docutils literal notranslate"><span class="pre">'lattice_limited'</span></code></p></li>
-</ul>
+<p>Tier 2, <code class="docutils literal notranslate"><span class="pre">regime_detail</span></code>, subdivides an <code class="docutils literal notranslate"><span class="pre">'oxide_limited'</span></code> wall:
+<code class="docutils literal notranslate"><span class="pre">'defect_limited'</span></code> if the defect paths carry more flux than the intact oxide,
+else <code class="docutils literal notranslate"><span class="pre">'regime_intact_oxide'</span></code>. A metal-limited wall has no second tier. (It used
+to be split into <code class="docutils literal notranslate"><span class="pre">'traps_defect_limited'</span></code> / <code class="docutils literal notranslate"><span class="pre">'lattice_limited'</span></code> by a
+trap-reduced diffusivity; trapping does not change steady-state flux and was
+removed, so that split no longer exists.)</p>
 <p><code class="docutils literal notranslate"><span class="pre">regime_hierarchy</span></code> joins the filled tiers with <code class="docutils literal notranslate"><span class="pre">/</span></code> (e.g.
-<code class="docutils literal notranslate"><span class="pre">'metal_limited/traps_defect_limited'</span></code>) and is the string to use for grouping
-and labelling. <code class="docutils literal notranslate"><span class="pre">classification_depth</span></code> says how many tiers were resolved.
-<code class="docutils literal notranslate"><span class="pre">regime_subdetail</span></code> is always <code class="docutils literal notranslate"><span class="pre">None</span></code> — a third tier that was never defined.</p>
-</section>
-<section id="which-of-these-are-live">
-<h2>Which of these are live<a class="headerlink" href="#which-of-these-are-live" title="Link to this heading">¶</a></h2>
-<p><a class="reference internal" href="#calculations.classify_regime.classify_regime_level14" title="calculations.classify_regime.classify_regime_level14"><code class="xref py py-func docutils literal notranslate"><span class="pre">classify_regime_level14()</span></code></a> (from
-<a class="reference internal" href="permeation_calc.html#calculations.permeation_calc.calculate_defective_metal_flux" title="calculations.permeation_calc.calculate_defective_metal_flux"><code class="xref py py-func docutils literal notranslate"><span class="pre">calculations.permeation_calc.calculate_defective_metal_flux()</span></code></a>) and
-<a class="reference internal" href="#calculations.classify_regime.classify_regime_level34" title="calculations.classify_regime.classify_regime_level34"><code class="xref py py-func docutils literal notranslate"><span class="pre">classify_regime_level34()</span></code></a> (from
-<a class="reference internal" href="parallel_oxide_defect_paths.html#module-calculations.parallel_oxide_defect_paths" title="calculations.parallel_oxide_defect_paths"><code class="xref py py-mod docutils literal notranslate"><span class="pre">calculations.parallel_oxide_defect_paths</span></code></a>) are the two the model calls.
-<a class="reference internal" href="#calculations.classify_regime.classify_regime_level4_metal" title="calculations.classify_regime.classify_regime_level4_metal"><code class="xref py py-func docutils literal notranslate"><span class="pre">classify_regime_level4_metal()</span></code></a> is their shared tier-2 helper.</p>
-<p><a class="reference internal" href="#calculations.classify_regime.classify_regime_level2" title="calculations.classify_regime.classify_regime_level2"><code class="xref py py-func docutils literal notranslate"><span class="pre">classify_regime_level2()</span></code></a>, <a class="reference internal" href="#calculations.classify_regime.classify_regime_level3" title="calculations.classify_regime.classify_regime_level3"><code class="xref py py-func docutils literal notranslate"><span class="pre">classify_regime_level3()</span></code></a> and
-<a class="reference internal" href="#calculations.classify_regime.classify_regime_level24" title="calculations.classify_regime.classify_regime_level24"><code class="xref py py-func docutils literal notranslate"><span class="pre">classify_regime_level24()</span></code></a> have no callers in the current source tree. They
-were reachable from the archived <code class="docutils literal notranslate"><span class="pre">plot&amp;docs/analysis.ipynb</span></code>, and the 1.0.1
-release imported all six names into <code class="docutils literal notranslate"><span class="pre">parallel_oxide_defect_paths</span></code> while
-calling only <code class="docutils literal notranslate"><span class="pre">level34</span></code> — those unused imports were trimmed for 1.1.0. They are
-kept because they complete the Level 1-4 matrix and their return shapes are
-published in <code class="docutils literal notranslate"><span class="pre">OUTPUTS.md</span></code>; treat them as API, not as dead code to delete
-silently.</p>
-<p>Note that Level 5 and Level 5+L6 do <strong>not</strong> use this module. They assign a
-single flat label from resistance fractions via <code class="docutils literal notranslate"><span class="pre">assign_regime_L5</span></code> /
-<code class="docutils literal notranslate"><span class="pre">assign_regime</span></code> in <a class="reference internal" href="sensitivity.html#module-calculations.sensitivity" title="calculations.sensitivity"><code class="xref py py-mod docutils literal notranslate"><span class="pre">calculations.sensitivity</span></code></a> — <code class="docutils literal notranslate"><span class="pre">oxide</span></code> / <code class="docutils literal notranslate"><span class="pre">metal</span></code> /
-<code class="docutils literal notranslate"><span class="pre">defect</span></code> without surface kinetics, <code class="docutils literal notranslate"><span class="pre">surface</span></code> / <code class="docutils literal notranslate"><span class="pre">oxide</span></code> / <code class="docutils literal notranslate"><span class="pre">metal</span></code> with
-them. So the hierarchical <code class="docutils literal notranslate"><span class="pre">a/b</span></code> strings built here and the flat L5 labels are
-two separate vocabularies; do not mix them when grouping results.</p>
+<code class="docutils literal notranslate"><span class="pre">'oxide_limited/defect_limited'</span></code>) and is the string to use for grouping and
+labelling. <code class="docutils literal notranslate"><span class="pre">classification_depth</span></code> says how many tiers were resolved.</p>
+<p><a class="reference internal" href="#calculations.classify_regime.classify_regime_level3" title="calculations.classify_regime.classify_regime_level3"><code class="xref py py-func docutils literal notranslate"><span class="pre">classify_regime_level3()</span></code></a> is called by
+<a class="reference internal" href="parallel_oxide_defect_paths.html#module-calculations.parallel_oxide_defect_paths" title="calculations.parallel_oxide_defect_paths"><code class="xref py py-mod docutils literal notranslate"><span class="pre">calculations.parallel_oxide_defect_paths</span></code></a> for every Level 3
+parallel-path assembly; <a class="reference internal" href="#calculations.classify_regime.classify_regime_level2" title="calculations.classify_regime.classify_regime_level2"><code class="xref py py-func docutils literal notranslate"><span class="pre">classify_regime_level2()</span></code></a> completes the matrix.</p>
+<p>Note that the Level 3 and Level 3+L6 SA regime <em>clusters</em> do <strong>not</strong> use this module.
+They assign a single flat label from resistance fractions via
+<code class="docutils literal notranslate"><span class="pre">assign_regime_L3</span></code> / <code class="docutils literal notranslate"><span class="pre">assign_regime</span></code> in <a class="reference internal" href="sensitivity.html#module-calculations.sensitivity" title="calculations.sensitivity"><code class="xref py py-mod docutils literal notranslate"><span class="pre">calculations.sensitivity</span></code></a> –
+<code class="docutils literal notranslate"><span class="pre">oxide</span></code> / <code class="docutils literal notranslate"><span class="pre">metal</span></code> / <code class="docutils literal notranslate"><span class="pre">defect</span></code> without surface kinetics, <code class="docutils literal notranslate"><span class="pre">surface</span></code> /
+<code class="docutils literal notranslate"><span class="pre">oxide</span></code> / <code class="docutils literal notranslate"><span class="pre">metal</span></code> with them. Do not mix the two vocabularies when grouping.</p>
 </section>
 <dl class="py function">
 <dt class="sig sig-object py" id="calculations.classify_regime.classify_regime_level2">
@@ -391,10 +383,6 @@ results carry the same dict shape as the deeper levels.</p>
 <dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></a></p>
 </dd>
 </dl>
-<div class="admonition-notes admonition">
-<p class="admonition-title">Notes</p>
-<p>No caller in the current source tree — see the module docstring.</p>
-</div>
 </dd></dl>
 
 <dl class="py function">
@@ -438,194 +426,8 @@ None and depth is 1.</p>
 zero — a fully short-circuited oxide, not an error. It is reported
 regardless of <code class="docutils literal notranslate"><span class="pre">base_regime</span></code>, so it stays readable even when no second tier
 was assigned.</p>
-<p>No caller in the current source tree — see the module docstring. The live
-Level 3 path is <a class="reference internal" href="#calculations.classify_regime.classify_regime_level34" title="calculations.classify_regime.classify_regime_level34"><code class="xref py py-func docutils literal notranslate"><span class="pre">classify_regime_level34()</span></code></a>, which applies this same
-test.</p>
-</div>
-</dd></dl>
-
-<dl class="py function">
-<dt class="sig sig-object py" id="calculations.classify_regime.classify_regime_level4_metal">
-<span class="sig-prename descclassname"><span class="pre">calculations.classify_regime.</span></span><span class="sig-name descname"><span class="pre">classify_regime_level4_metal</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">modification_factor</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">threshold_traps</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.5</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/calculations/classify_regime.html#classify_regime_level4_metal"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#calculations.classify_regime.classify_regime_level4_metal" title="Link to this definition">¶</a></dt>
-<dd><p>Decide whether traps or the lattice control diffusion through the metal.</p>
-<p>Two microstructural effects pull in opposite directions inside the metal.
-Traps — dislocations, grain boundaries, vacancies, carbides — hold hydrogen
-at binding energies of tens of kJ/mol and slow its net advance, while grain
-boundaries also offer fast paths that speed it up. Their combined outcome is
-the ratio of effective to lattice diffusivity, and the sign of the deviation
-from 1 says which effect won.</p>
-<p>This is the shared tier-2 helper for every level combination that includes
-Level 4. It returns the detail fields only, not a full classification dict.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>modification_factor</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>) – <span class="math notranslate nohighlight">\(D_{eff}/D_{lattice}\)</span> [-], as produced by
-<a class="reference internal" href="defective_metal.html#module-calculations.defective_metal" title="calculations.defective_metal"><code class="xref py py-mod docutils literal notranslate"><span class="pre">calculations.defective_metal</span></code></a> and carried through the interface
-solve. Below 1 means trapping dominates, above 1 means grain-boundary
-enhancement dominates, 1 means they cancel or neither is active.</p></li>
-<li><p><strong>threshold_traps</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>, <em>optional</em>) – Boundary below which trapping is called controlling. Default 0.5, i.e.
-trapping must have at least halved the effective diffusivity. This is a
-project convention, not a physical constant — it defines the regime
-boundary rather than describing one.</p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">metal_regime_detail</span></code> (‘traps_defect_limited’ or ‘lattice_limited’),
-<code class="docutils literal notranslate"><span class="pre">modification_factor</span></code> echoed back, <code class="docutils literal notranslate"><span class="pre">trapping_significant</span></code> (bool) and
-<code class="docutils literal notranslate"><span class="pre">trapping_reduction_percent</span></code>.</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></a></p>
-</dd>
-</dl>
-<div class="admonition-notes admonition">
-<p class="admonition-title">Notes</p>
-<p><code class="docutils literal notranslate"><span class="pre">trapping_reduction_percent</span></code> is <code class="docutils literal notranslate"><span class="pre">(1</span> <span class="pre">-</span> <span class="pre">modification_factor)</span> <span class="pre">*</span> <span class="pre">100</span></code>, so it
-goes <strong>negative</strong> when grain-boundary enhancement outweighs trapping and
-<code class="docutils literal notranslate"><span class="pre">modification_factor</span></code> exceeds 1. Read it as a signed change in
-diffusivity, not as a reduction that is always positive.</p>
-<p>Not called directly outside this module; reached via
-<a class="reference internal" href="#calculations.classify_regime.classify_regime_level14" title="calculations.classify_regime.classify_regime_level14"><code class="xref py py-func docutils literal notranslate"><span class="pre">classify_regime_level14()</span></code></a>, <a class="reference internal" href="#calculations.classify_regime.classify_regime_level24" title="calculations.classify_regime.classify_regime_level24"><code class="xref py py-func docutils literal notranslate"><span class="pre">classify_regime_level24()</span></code></a> and
-<a class="reference internal" href="#calculations.classify_regime.classify_regime_level34" title="calculations.classify_regime.classify_regime_level34"><code class="xref py py-func docutils literal notranslate"><span class="pre">classify_regime_level34()</span></code></a>.</p>
-</div>
-</dd></dl>
-
-<dl class="py function">
-<dt class="sig sig-object py" id="calculations.classify_regime.classify_regime_level14">
-<span class="sig-prename descclassname"><span class="pre">calculations.classify_regime.</span></span><span class="sig-name descname"><span class="pre">classify_regime_level14</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">modification_factor</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">threshold_traps</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.5</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/calculations/classify_regime.html#classify_regime_level14"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#calculations.classify_regime.classify_regime_level14" title="Link to this definition">¶</a></dt>
-<dd><p>Classify a bare defective metal (Level 1+4) — always metal-limited.</p>
-<p>With no oxide on the wall there is no other resistance to compete with, so
-tier 1 is fixed at ‘metal_limited’ and is not inferred from anything. The
-only open question is the one inside the metal: traps or lattice. That makes
-this the simplest of the classifiers and the only one whose tier-1 label is
-a constant.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>modification_factor</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>) – <code class="docutils literal notranslate"><span class="pre">D_eff</span> <span class="pre">/</span> <span class="pre">D_lattice</span></code> [-]. See <a class="reference internal" href="#calculations.classify_regime.classify_regime_level4_metal" title="calculations.classify_regime.classify_regime_level4_metal"><code class="xref py py-func docutils literal notranslate"><span class="pre">classify_regime_level4_metal()</span></code></a>.</p></li>
-<li><p><strong>threshold_traps</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>, <em>optional</em>) – Trapping-significance boundary, default 0.5.</p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>The standard classification keys with <code class="docutils literal notranslate"><span class="pre">base_regime</span></code> always
-‘metal_limited’ and <code class="docutils literal notranslate"><span class="pre">classification_depth</span></code> always 2, plus
-<code class="docutils literal notranslate"><span class="pre">modification_factor</span></code>, <code class="docutils literal notranslate"><span class="pre">trapping_significant</span></code> and
-<code class="docutils literal notranslate"><span class="pre">trapping_reduction_percent</span></code>.</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></a></p>
-</dd>
-</dl>
-<div class="admonition-examples admonition">
-<p class="admonition-title">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">classify_regime_level14</span><span class="p">(</span><span class="mf">0.2</span><span class="p">)[</span><span class="s1">&#39;regime_hierarchy&#39;</span><span class="p">]</span>
-<span class="go">&#39;metal_limited/traps_defect_limited&#39;</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">classify_regime_level14</span><span class="p">(</span><span class="mf">0.9</span><span class="p">)[</span><span class="s1">&#39;regime_hierarchy&#39;</span><span class="p">]</span>
-<span class="go">&#39;metal_limited/lattice_limited&#39;</span>
-</pre></div>
-</div>
-</div>
-<div class="admonition-notes admonition">
-<p class="admonition-title">Notes</p>
-<p>Called by
-<a class="reference internal" href="permeation_calc.html#calculations.permeation_calc.calculate_defective_metal_flux" title="calculations.permeation_calc.calculate_defective_metal_flux"><code class="xref py py-func docutils literal notranslate"><span class="pre">calculations.permeation_calc.calculate_defective_metal_flux()</span></code></a>. Both
-labels above are pinned in <code class="docutils literal notranslate"><span class="pre">container/model_smoke_test.py</span></code>, so changing
-the threshold or the label strings will fail the release gate — which is the
-intent, since downstream plots and regime clusters match on these strings.</p>
-</div>
-</dd></dl>
-
-<dl class="py function">
-<dt class="sig sig-object py" id="calculations.classify_regime.classify_regime_level24">
-<span class="sig-prename descclassname"><span class="pre">calculations.classify_regime.</span></span><span class="sig-name descname"><span class="pre">classify_regime_level24</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">base_regime</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">modification_factor</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">threshold_traps</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.5</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/calculations/classify_regime.html#classify_regime_level24"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#calculations.classify_regime.classify_regime_level24" title="Link to this definition">¶</a></dt>
-<dd><p>Classify a perfect oxide over a defective metal (Level 2+4).</p>
-<p>Here the oxide is intact but the metal has traps and grain boundaries, so
-unlike Level 1+4 the wall may well be oxide-limited. Subdividing by
-trapping is only meaningful when the metal is the bottleneck: if the oxide
-controls, hydrogen barely reaches the traps in quantity and the trap
-population cannot set the flux no matter how dense it is.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>base_regime</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>) – Tier-1 label: ‘oxide_limited’, ‘metal_limited’, ‘transition’ or
-‘unknown’. Only ‘metal_limited’ triggers subdivision.</p></li>
-<li><p><strong>modification_factor</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>) – <code class="docutils literal notranslate"><span class="pre">D_eff</span> <span class="pre">/</span> <span class="pre">D_lattice</span></code> [-]. See <a class="reference internal" href="#calculations.classify_regime.classify_regime_level4_metal" title="calculations.classify_regime.classify_regime_level4_metal"><code class="xref py py-func docutils literal notranslate"><span class="pre">classify_regime_level4_metal()</span></code></a>.</p></li>
-<li><p><strong>threshold_traps</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>, <em>optional</em>) – Trapping-significance boundary, default 0.5.</p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>The standard classification keys plus <code class="docutils literal notranslate"><span class="pre">modification_factor</span></code>,
-<code class="docutils literal notranslate"><span class="pre">trapping_significant</span></code> and <code class="docutils literal notranslate"><span class="pre">trapping_reduction_percent</span></code>.</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></a></p>
-</dd>
-</dl>
-<div class="admonition-notes admonition">
-<p class="admonition-title">Notes</p>
-<p>When <code class="docutils literal notranslate"><span class="pre">base_regime</span></code> is not ‘metal_limited’, <code class="docutils literal notranslate"><span class="pre">trapping_significant</span></code> is
-forced to False and <code class="docutils literal notranslate"><span class="pre">trapping_reduction_percent</span></code> to 0.0 even if the traps
-really did change the diffusivity. Those two fields describe whether
-trapping is <em>controlling the flux</em>, not whether it is present, and
-<code class="docutils literal notranslate"><span class="pre">modification_factor</span></code> is still echoed back unmodified if you need the
-underlying number.</p>
-<p>No caller in the current source tree — see the module docstring.</p>
-</div>
-</dd></dl>
-
-<dl class="py function">
-<dt class="sig sig-object py" id="calculations.classify_regime.classify_regime_level34">
-<span class="sig-prename descclassname"><span class="pre">calculations.classify_regime.</span></span><span class="sig-name descname"><span class="pre">classify_regime_level34</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">base_regime</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">flux_intact_contribution</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">flux_defect_contribution</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">modification_factor</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">threshold_traps</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.5</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/calculations/classify_regime.html#classify_regime_level34"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#calculations.classify_regime.classify_regime_level34" title="Link to this definition">¶</a></dt>
-<dd><p>Classify a defective oxide over a defective metal (Level 3+4).</p>
-<p>This is the full picture below Level 5: defects short-circuit the oxide and
-traps impede the metal at the same time. Both mechanisms are available, but
-they sit on opposite sides of the wall, so only the one on the controlling
-side can be the explanation. Tier 1 therefore selects which tier-2 test is
-even asked — the defect/intact split if the oxide controls, the trap/lattice
-split if the metal does, and neither in the transition band where the two
-resistances are comparable.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>base_regime</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>) – Tier-1 label: ‘oxide_limited’, ‘metal_limited’, ‘transition’ or
-‘unknown’.</p></li>
-<li><p><strong>flux_intact_contribution</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>) – Area-weighted flux through the intact oxide and through all defect
-paths [mol/m²/s]. Used only when <code class="docutils literal notranslate"><span class="pre">base_regime</span></code> is ‘oxide_limited’.</p></li>
-<li><p><strong>flux_defect_contribution</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>) – Area-weighted flux through the intact oxide and through all defect
-paths [mol/m²/s]. Used only when <code class="docutils literal notranslate"><span class="pre">base_regime</span></code> is ‘oxide_limited’.</p></li>
-<li><p><strong>modification_factor</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>) – <code class="docutils literal notranslate"><span class="pre">D_eff</span> <span class="pre">/</span> <span class="pre">D_lattice</span></code> [-]. Used only when <code class="docutils literal notranslate"><span class="pre">base_regime</span></code> is
-‘metal_limited’.</p></li>
-<li><p><strong>threshold_traps</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a>, <em>optional</em>) – Trapping-significance boundary, default 0.5.</p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>The standard classification keys plus <code class="docutils literal notranslate"><span class="pre">modification_factor</span></code>,
-<code class="docutils literal notranslate"><span class="pre">trapping_significant</span></code>, <code class="docutils literal notranslate"><span class="pre">trapping_reduction_percent</span></code> and
-<code class="docutils literal notranslate"><span class="pre">flux_ratio_defect_to_intact</span></code>.</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">dict</span></code></a></p>
-</dd>
-</dl>
-<div class="admonition-notes admonition">
-<p class="admonition-title">Notes</p>
-<p>Only the fields belonging to the branch that ran are populated, so the
-unused diagnostic is blanked rather than merely stale:</p>
-<ul class="simple">
-<li><p>oxide-limited: <code class="docutils literal notranslate"><span class="pre">flux_ratio_defect_to_intact</span></code> is set (<code class="docutils literal notranslate"><span class="pre">inf</span></code> if the
-intact contribution is zero); <code class="docutils literal notranslate"><span class="pre">trapping_significant</span></code> is forced False and
-<code class="docutils literal notranslate"><span class="pre">trapping_reduction_percent</span></code> to 0.0.</p></li>
-<li><p>metal-limited: the trapping fields are set;
-<code class="docutils literal notranslate"><span class="pre">flux_ratio_defect_to_intact</span></code> is None.</p></li>
-<li><p>transition or unknown: depth 1, no <code class="docutils literal notranslate"><span class="pre">regime_detail</span></code>, trapping fields
-blanked and <code class="docutils literal notranslate"><span class="pre">flux_ratio_defect_to_intact</span></code> None.</p></li>
-</ul>
-<p><code class="docutils literal notranslate"><span class="pre">modification_factor</span></code> is echoed back in every branch, so a suppressed
-<code class="docutils literal notranslate"><span class="pre">trapping_significant</span></code> can always be re-derived. Unlike
-<a class="reference internal" href="#calculations.classify_regime.classify_regime_level3" title="calculations.classify_regime.classify_regime_level3"><code class="xref py py-func docutils literal notranslate"><span class="pre">classify_regime_level3()</span></code></a>, the flux ratio is <strong>not</strong> computed outside
-the oxide branch — do not read a None there as “no defects”.</p>
-<p>Called twice in <a class="reference internal" href="parallel_oxide_defect_paths.html#module-calculations.parallel_oxide_defect_paths" title="calculations.parallel_oxide_defect_paths"><code class="xref py py-mod docutils literal notranslate"><span class="pre">calculations.parallel_oxide_defect_paths</span></code></a>, for the
-perfect-metal and defective-metal parallel-path assemblies.</p>
+<p>Called by every parallel-path assembly in
+<a class="reference internal" href="parallel_oxide_defect_paths.html#module-calculations.parallel_oxide_defect_paths" title="calculations.parallel_oxide_defect_paths"><code class="xref py py-mod docutils literal notranslate"><span class="pre">calculations.parallel_oxide_defect_paths</span></code></a>.</p>
 </div>
 </dd></dl>
 
@@ -636,23 +438,23 @@ perfect-metal and defective-metal parallel-path assemblies.</p>
       <footer>
         
         <div class="related-pages">
-          <a class="next-page" href="sensitivity.html">
+          <a class="next-page" href="wall_labels.html">
               <div class="page-info">
                 <div class="context">
                   <span>Next</span>
                 </div>
-                <div class="title"><code class="docutils literal notranslate"><span class="pre">sensitivity</span></code> — regime-stratified sensitivity analysis</div>
+                <div class="title"><code class="docutils literal notranslate"><span class="pre">wall_labels</span></code> — dominant path and limiting step</div>
               </div>
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
             </a>
-          <a class="prev-page" href="surface_kinetics.html">
+          <a class="prev-page" href="two_sided.html">
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
               <div class="page-info">
                 <div class="context">
                   <span>Previous</span>
                 </div>
                 
-                <div class="title"><code class="docutils literal notranslate"><span class="pre">surface_kinetics</span></code> — Level 6: dissociation kinetics and Langmuir coverage</div>
+                <div class="title"><code class="docutils literal notranslate"><span class="pre">two_sided</span></code> — an oxide on each face, a gas on each side</div>
                 
               </div>
             </a>
@@ -689,13 +491,8 @@ perfect-metal and defective-metal parallel-path assemblies.</p>
 <li><a class="reference internal" href="#"><code class="docutils literal notranslate"><span class="pre">classify_regime</span></code> — hierarchical regime classification</a><ul>
 <li><a class="reference internal" href="#what-regime-means-here">What “regime” means here</a></li>
 <li><a class="reference internal" href="#the-label-vocabulary">The label vocabulary</a></li>
-<li><a class="reference internal" href="#which-of-these-are-live">Which of these are live</a></li>
 <li><a class="reference internal" href="#calculations.classify_regime.classify_regime_level2"><code class="docutils literal notranslate"><span class="pre">classify_regime_level2()</span></code></a></li>
 <li><a class="reference internal" href="#calculations.classify_regime.classify_regime_level3"><code class="docutils literal notranslate"><span class="pre">classify_regime_level3()</span></code></a></li>
-<li><a class="reference internal" href="#calculations.classify_regime.classify_regime_level4_metal"><code class="docutils literal notranslate"><span class="pre">classify_regime_level4_metal()</span></code></a></li>
-<li><a class="reference internal" href="#calculations.classify_regime.classify_regime_level14"><code class="docutils literal notranslate"><span class="pre">classify_regime_level14()</span></code></a></li>
-<li><a class="reference internal" href="#calculations.classify_regime.classify_regime_level24"><code class="docutils literal notranslate"><span class="pre">classify_regime_level24()</span></code></a></li>
-<li><a class="reference internal" href="#calculations.classify_regime.classify_regime_level34"><code class="docutils literal notranslate"><span class="pre">classify_regime_level34()</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -707,11 +504,9 @@ perfect-metal and defective-metal parallel-path assemblies.</p>
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=fc837d61"></script>
+</div><script src="../_static/documentation_options.js?v=51b770b3"></script>
     <script src="../_static/doctools.js?v=9a2dae69"></script>
     <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
-    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
-    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     </body>
 </html>
