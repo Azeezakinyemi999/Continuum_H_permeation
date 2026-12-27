@@ -130,7 +130,7 @@ A result is reproducible when every line below can be answered.
 | [`calculations/permeability.py`](https://github.com/Azeezakinyemi999/Continuum_H_permeation/blob/main/calculations/permeability.py) | Tiered permeability reporting, the unit refusal, and the pressure exponent. Changes no flux. |
 | [`calculations/classify_regime.py`](https://github.com/Azeezakinyemi999/Continuum_H_permeation/blob/main/calculations/classify_regime.py) | Turns resistance fractions into regime labels, hierarchically by level. |
 | [`calculations/sensitivity.py`](https://github.com/Azeezakinyemi999/Continuum_H_permeation/blob/main/calculations/sensitivity.py) | The whole sensitivity workflow, plus the model wrappers the sampler calls. |
-| [`calculations/figures.py`](https://github.com/Azeezakinyemi999/Continuum_H_permeation/blob/main/calculations/figures.py) | Where a notebook's figures go, and the house text and frame style. |
+| [`calculations/plotting/`](https://github.com/Azeezakinyemi999/Continuum_H_permeation/tree/main/calculations/plotting) | The one plotting style, the colour of each level and regime, and where a notebook's figures go. |
 
 ### 4.2 The documentation's own tooling
 

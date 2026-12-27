@@ -1,14 +1,14 @@
 """The figures of the Surface_proposal notebook: the surface-kinetics (+L6) levels, one figure per panel.
 
 Each function takes the arrays the notebook computed (the physics stays in the notebook) and returns
-a list of ``calculations.figures.Panel``; the notebook writes them with ``figures.save_panels``. Every
-figure is in the house style (``calculations/house_style.py``): 180 mm wide, black text, no titles,
-labels next to the data, or a key below the plot where they do not fit beside it (house_style.labels_or_key).
+a list of ``calculations.plotting.output.Panel``; the notebook writes them with ``save_panels``. Every
+figure is in the house style (``calculations/plotting/``): 180 mm wide, black text, no titles,
+labels next to the data, or a key below the plot where they do not fit beside it (``plotting.axes.labels_or_key``).
 
 Colours keep their meaning from the other figures of the project:
-  - a rate-limiting step has its step colour (``house_style.STEP_COLOURS``): oxide surface green,
+  - a rate-limiting step has its step colour (``plotting.colours.STEP_COLOURS``): oxide surface green,
     metal surface purple, oxide diffusion vermillion, metal diffusion blue, mixed grey;
-  - a model level has its level hue (``house_style.level_style``); a +L6 level keeps its base level's
+  - a model level has its level hue (``plotting.colours.level_style``); a +L6 level keeps its base level's
     hue (L2+L6 is L2b, L3+L6 is L3);
   - defect types and other conditions are black, told apart by marker and line style;
   - fits, theory lines, limits and thresholds are grey dashed or dotted lines that step back.
@@ -29,13 +29,18 @@ import numpy as np
 from matplotlib.lines import Line2D
 from scipy import stats
 
-from calculations import house_style as hs
-from calculations.figures import Panel
+from calculations.plotting.axes import (
+    bbox_frac, celsius_top_axis, labels_or_key, log_limits, log_ticks, reference_line,
+    set_celsius_ticks, set_log_y, to_axes)
+from calculations.plotting.captions import kj, sci, tex_join, tex_kj, tex_num
+from calculations.plotting.colours import GREY, STEP_COLOURS, level_style
+from calculations.plotting.style import ANNOT_PT, CURVE_PT, OUTLINE_PT, new_figure
+from calculations.wall_labels import MIXED_CONTROL
+from calculations.plotting.output import Panel
 
 MODULE = "calculations/surface_figures.py"
 P_LABEL = r"Upstream pressure $P_\mathrm{up}$ (Pa)"
 J_UNIT = r"mol m$^{-2}$ s$^{-1}$"
-GREY = hs.GREY
 DOTTED = (0, (1, 1.6))
 DASHDOT = (0, (6, 2, 1.5, 2))
 REF_DASHED = dict(color=GREY, lw=2.4, ls=(0, (5, 3)))
@@ -46,8 +51,8 @@ STEP_NAMES = {"oxide surface": "Oxide-surface limited", "metal surface": "Metal-
               "oxide diffusion": "Oxide-diffusion limited", "metal diffusion": "Metal-diffusion limited",
               "mixed": "Mixed"}
 STEP_WORDS = {k: v.lower() for k, v in STEP_NAMES.items()}
-#: house_style keys the no-majority regime as wall_labels.MIXED_CONTROL; here it is "mixed"
-STEP_COLOURS = {**hs.STEP_COLOURS, "mixed": hs.STEP_COLOURS[hs.MIXED_CONTROL]}
+#: plotting.colours keys the no-majority regime as wall_labels.MIXED_CONTROL; here it is "mixed"
+SURFACE_STEP_COLOURS = {**STEP_COLOURS, "mixed": STEP_COLOURS[MIXED_CONTROL]}
 STEP_MARKERS = {"oxide surface": "P", "metal surface": "P", "oxide diffusion": "s", "metal diffusion": "o",
                 "mixed": "X"}
 #: resistance fractions: the step's colour, and a line style and marker each, so colour is not the only cue
@@ -63,20 +68,20 @@ CONDITION_MARKS = [("-", "o"), ("--", "s"), (DOTTED, "^"), (DASHDOT, "D"), ((0, 
 
 def _pa(v):
     """'1e-7 Pa' style pressure for captions: $10^{-7}$~Pa, 13~Pa."""
-    return f"{hs.tex_num(v, 2)}~Pa"
+    return f"{tex_num(v, 2)}~Pa"
 
 
 def _pa_key(v):
-    return f"{hs.sci(v, 2)} Pa"
+    return f"{sci(v, 2)} Pa"
 
 
 def _pct(v):
     """A percentage for a figure: 79, 0.49, 2.8x10^-14 (mathtext)."""
-    return hs.sci(v, 2) + " %"
+    return sci(v, 2) + " %"
 
 
 def _tex_pct(v):
-    return hs.tex_num(v, 2) + r"~\%"
+    return tex_num(v, 2) + r"~\%"
 
 
 def _steps(surface):
@@ -144,7 +149,7 @@ def coincide_words(P, curves, names, tol=0.02):
             worst = max(worst, d)
     if not close:
         return ""
-    return (f" The curve{'s' if len(close) > 1 else ''} of {hs.tex_join(close)} lie{'' if len(close) > 1 else 's'} "
+    return (f" The curve{'s' if len(close) > 1 else ''} of {tex_join(close)} lie{'' if len(close) > 1 else 's'} "
             f"on that of {names[0]} to within {_tex_pct(100 * worst) if worst > 0 else 'rounding'}, so the "
             "markers are staggered to show each.")
 
@@ -172,11 +177,11 @@ def _place_note(ax, lines, points, avoid=()):
     fig = ax.figure
     fig.canvas.draw()
     renderer = fig.canvas.get_renderer()
-    pts = np.vstack([hs._to_axes(ax, x, y) for x, y in points if len(x)]) if points else np.empty((0, 2))
+    pts = np.vstack([to_axes(ax, x, y) for x, y in points if len(x)]) if points else np.empty((0, 2))
     pts = pts[np.isfinite(pts).all(axis=1)] if len(pts) else pts
-    taken = [hs.bbox_frac(ax, a, renderer) for a in avoid]
+    taken = [bbox_frac(ax, a, renderer) for a in avoid]
     text = "\n".join(lines)
-    t = ax.text(0, 0, text, transform=ax.transAxes, fontsize=hs.ANNOT_PT, fontweight="bold", color="black",
+    t = ax.text(0, 0, text, transform=ax.transAxes, fontsize=ANNOT_PT, fontweight="bold", color="black",
                 linespacing=1.25, zorder=7)
     best = None
     for x, y, ha, va in ((0.03, 0.96, "left", "top"), (0.97, 0.04, "right", "bottom"),
@@ -184,7 +189,7 @@ def _place_note(ax, lines, points, avoid=()):
                          (0.97, 0.5, "right", "center"), (0.03, 0.5, "left", "center"),
                          (0.5, 0.96, "center", "top"), (0.5, 0.04, "center", "bottom")):
         t.set_position((x, y)); t.set_ha(ha); t.set_va(va)
-        b = hs.bbox_frac(ax, t, renderer)
+        b = bbox_frac(ax, t, renderer)
         covered = int(((pts[:, 0] > b.x0 - 0.01) & (pts[:, 0] < b.x1 + 0.01)
                        & (pts[:, 1] > b.y0 - 0.01) & (pts[:, 1] < b.y1 + 0.01)).sum()) if len(pts) else 0
         clash = sum(not (b.x1 < o.x0 or b.x0 > o.x1 or b.y1 < o.y0 or b.y0 > o.y1) for o in taken)
@@ -199,21 +204,21 @@ def _place_note(ax, lines, points, avoid=()):
 
 def _log_axes(ax, x, y, xlog=True, ylog=True, x_pad=0.1):
     if xlog:
-        lo, hi = hs.log_limits(x, x_pad, frac=0.03)
+        lo, hi = log_limits(x, x_pad, frac=0.03)
         ax.set_xscale("log")
         ax.set_xlim(lo, hi)
-        hs.log_ticks(ax.xaxis, lo, hi)
+        log_ticks(ax.xaxis, lo, hi)
     if ylog:
-        hs.set_log_y(ax, y)
+        set_log_y(ax, y)
 
 
 def _style(level=None, **over):
-    s = hs.level_style(level) if level else dict(color="black", ls="-", marker="o")
+    s = level_style(level) if level else dict(color="black", ls="-", marker="o")
     s.update(over)
     return s
 
 
-def _plot(ax, x, y, style, lw=hs.CURVE_PT, ms=8, n_marks=14, zorder=3, stagger=(0, 1)):
+def _plot(ax, x, y, style, lw=CURVE_PT, ms=8, n_marks=14, zorder=3, stagger=(0, 1)):
     """A line with sparse markers, in one style dict (color, ls, marker). stagger=(k, n): the k-th of n
     curves that may lie on top of each other puts its markers between the others', so each shows."""
     x, y = np.asarray(x, float), np.asarray(y, float)
@@ -227,7 +232,7 @@ def _plot(ax, x, y, style, lw=hs.CURVE_PT, ms=8, n_marks=14, zorder=3, stagger=(
                    markevery=every, mfc=mfc, mec=style["color"], mew=1.5, zorder=zorder)[0]
 
 
-def _handle(style, lw=hs.CURVE_PT, ms=9, line=True):
+def _handle(style, lw=CURVE_PT, ms=9, line=True):
     return Line2D([], [], color=style["color"], ls=style.get("ls", "-") if line else "none", lw=lw,
                   marker=style.get("marker") or "None", ms=ms, mfc=style.get("mfc", style["color"]),
                   mec=style["color"], mew=1.5)
@@ -251,23 +256,23 @@ def regime_flux_panel(P, J, frac_surface, frac_oxide=None, frac_metal=None, surf
         return None, ""
     rl = regimes(frac_surface, frac_oxide, frac_metal)
     steps = _steps(surface)
-    fig, ax = hs.new_figure()
+    fig, ax = new_figure()
     slopes = segment_slopes(P, J, rl)
     order = [r for r in ("surface", "oxide", "metal", "mixed") if np.any(ok & (rl == r))]
     handles, labels, colours = [], [], []
     idx = np.flatnonzero(ok)
     for regime in order:
         step = steps[regime]
-        style = dict(color=STEP_COLOURS[step], ls="-", marker=STEP_MARKERS[step])
+        style = dict(color=SURFACE_STEP_COLOURS[step], ls="-", marker=STEP_MARKERS[step])
         sel = idx[rl[idx] == regime]
         for _, g in groupby(enumerate(sel), lambda t: t[0] - t[1]):
             grp = [k for _, k in g]
             ext = grp + ([grp[-1] + 1] if grp[-1] + 1 < len(P) and ok[grp[-1] + 1] else [])
-            ax.plot(P[ext], J[ext], color=style["color"], lw=hs.OUTLINE_PT, solid_capstyle="butt", zorder=3)
+            ax.plot(P[ext], J[ext], color=style["color"], lw=OUTLINE_PT, solid_capstyle="butt", zorder=3)
             marks = grp[:: max(1, len(idx) // 14)]
             ax.plot(P[marks], J[marks], ls="none", marker=style["marker"], ms=9, color=style["color"],
                     mec="white", mew=0.8, zorder=4)
-        handles.append(_handle(style, lw=hs.OUTLINE_PT))
+        handles.append(_handle(style, lw=OUTLINE_PT))
         lab = STEP_NAMES[step]
         if slopes.get(regime) and regime != "mixed":
             lab += f"\nslope {_slope_text(slopes[regime])}"
@@ -287,7 +292,7 @@ def regime_flux_panel(P, J, frac_surface, frac_oxide=None, frac_metal=None, surf
     ax.set_ylabel(rf"Flux $J$ ({J_UNIT})")
     ns = net_slope(P, J)
     _place_note(ax, [f"net slope {ns:.2f}"], [(P[ok], J[ok])])
-    hs.labels_or_key(fig, ax, handles, labels, ncol=3, colours=colours)
+    labels_or_key(fig, ax, handles, labels, ncol=3, colours=colours)
     words = "; ".join(f"{STEP_WORDS[steps[r]]} slope {_slope_text(s)}" for r, s in slopes.items() if r != "mixed")
     caption = (f"Steady-state flux of {model} against upstream pressure{what}, drawn in the colour of the "
                f"rate-limiting step at each pressure (the step that holds more than half of the total "
@@ -302,7 +307,7 @@ def resistance_panel(P, fractions, crossovers=(), surface="oxide surface", model
     crossover pressures. fractions: {'surface'|'oxide'|'metal': array}; crossovers: [(name, P)]."""
     P = np.asarray(P, float)
     steps = _steps(surface)
-    fig, ax = hs.new_figure()
+    fig, ax = new_figure()
     handles, labels, colours, xs, ys = [], [], [], [], []
     for key in ("surface", "oxide", "metal"):
         if key not in fractions or fractions[key] is None:
@@ -312,7 +317,7 @@ def resistance_panel(P, fractions, crossovers=(), surface="oxide surface", model
         if not ok.any():
             continue
         ls, marker = FRACTION_STYLE[key]
-        style = dict(color=STEP_COLOURS[steps[key]], ls=ls, marker=marker)
+        style = dict(color=SURFACE_STEP_COLOURS[steps[key]], ls=ls, marker=marker)
         _plot(ax, P[ok], f[ok], style)
         handles.append(_handle(style))
         labels.append(FRACTION_NAMES[key])
@@ -322,11 +327,11 @@ def resistance_panel(P, fractions, crossovers=(), surface="oxide surface", model
     _log_axes(ax, x_all, None, ylog=False)
     ax.set_ylim(-3, 105)
     ax.set_yticks(np.arange(0, 101, 20))
-    hs.reference_line(ax, 50, **REF_DASHED)
+    reference_line(ax, 50, **REF_DASHED)
     handles.append(_ref_handle(REF_DASHED)); labels.append("50 % threshold"); colours.append("black")
     shown = [(n, p) for n, p in crossovers if p is not None and np.isfinite(p)]
     for name, p in shown:
-        hs.reference_line(ax, p, vertical=True, **REF_DOTTED)
+        reference_line(ax, p, vertical=True, **REF_DOTTED)
     if shown:
         handles.append(_ref_handle(REF_DOTTED))
         labels.append("Crossover: " + ", ".join(f"{n} {_pa_key(p)}" for n, p in shown))
@@ -339,11 +344,11 @@ def resistance_panel(P, fractions, crossovers=(), surface="oxide surface", model
         lines.append(f"no crossover: {STEP_WORDS[steps[dominant]]} throughout" if dominant else "no crossover")
     guides = [(np.full(40, p), np.linspace(0, 100, 40)) for _, p in shown] + [(x_all, np.full(len(x_all), 50.0))]
     _place_note(ax, lines, list(zip(xs, ys)) + guides)
-    hs.labels_or_key(fig, ax, handles, labels, ncol=2, colours=colours)
+    labels_or_key(fig, ax, handles, labels, ncol=2, colours=colours)
     cross_words = ("; ".join(f"{n} at {_pa(p)}" for n, p in shown) if shown
                    else "no crossover in the range")
     caption = (f"Share of the total resistance of {model} held by each step against upstream pressure: "
-               + hs.tex_join([FRACTION_NAMES[k].lower() for k in ("surface", "oxide", "metal") if k in fractions])
+               + tex_join([FRACTION_NAMES[k].lower() for k in ("surface", "oxide", "metal") if k in fractions])
                + f". The grey dashed line is the 50~\\% threshold; crossovers (grey dotted): {cross_words}.")
     return Panel("resistance", fig, ax, caption, np.concatenate(xs) if xs else None,
                  np.concatenate(ys) if ys else None, keyed=True)
@@ -363,7 +368,7 @@ def _dominant(fractions):
 def parity_panel(series, x_label, y_label, note, words):
     """A parity plot: each series' model flux against the reference flux it must recover, with the
     perfect-agreement line. series: [(x_ref, y_model, label, style)]."""
-    fig, ax = hs.new_figure()
+    fig, ax = new_figure()
     xs, ys, handles, labels, colours = [], [], [], [], []
     several = len(series) > 1
     for k, (x, y, label, style) in enumerate(series):
@@ -381,16 +386,16 @@ def parity_panel(series, x_label, y_label, note, words):
         colours.append(style["color"])
     if xs:
         allv = np.concatenate(xs + ys)
-        lo, hi = hs.log_limits(allv, 0.3, frac=0.04)
+        lo, hi = log_limits(allv, 0.3, frac=0.04)
         ax.set_xscale("log"); ax.set_yscale("log")
         ax.set_xlim(lo, hi); ax.set_ylim(lo, hi)
-        hs.log_ticks(ax.xaxis, lo, hi); hs.log_ticks(ax.yaxis, lo, hi)
+        log_ticks(ax.xaxis, lo, hi); log_ticks(ax.yaxis, lo, hi)
         ax.plot([lo, hi], [lo, hi], zorder=2, **REF_DASHED)
     handles.append(_ref_handle(REF_DASHED)); labels.append("Perfect agreement"); colours.append("black")
     ax.set_xlabel(x_label)
     ax.set_ylabel(y_label)
     _place_note(ax, note, list(zip(xs, ys)))
-    hs.labels_or_key(fig, ax, handles, labels, ncol=2, colours=colours)
+    labels_or_key(fig, ax, handles, labels, ncol=2, colours=colours)
     caption = words + " The grey dashed line is perfect agreement."
     return Panel("limit", fig, ax, caption, np.concatenate(xs) if xs else None,
                  np.concatenate(ys) if ys else None, keyed=True)
@@ -445,10 +450,10 @@ def two_resistance_panels(P, J, theta, frac_surface, frac_diffusion, K_eq, P_cro
     ref_name = "Sieverts (L1)" if layer == "metal" else "L2a"
     style = _style(level)
     panels.append(parity_panel(
-        [(J_reference, J_fast, f"{name}, $k_\\mathrm{{diss}}$ = {hs.sci(k_fast, 1)}", style)],
+        [(J_reference, J_fast, f"{name}, $k_\\mathrm{{diss}}$ = {sci(k_fast, 1)}", style)],
         rf"{ref_name} flux ({J_UNIT})", rf"{name} flux ({J_UNIT})",
-        [f"$k_\\mathrm{{diss}} \\to \\infty$ ({hs.sci(k_fast, 1)})"] + _check_lines(mx, mn),
-        f"Limit check{cond}: with fast dissociation ($k_\\mathrm{{diss}}$ = {hs.tex_num(k_fast, 1)}) the {name} "
+        [f"$k_\\mathrm{{diss}} \\to \\infty$ ({sci(k_fast, 1)})"] + _check_lines(mx, mn),
+        f"Limit check{cond}: with fast dissociation ($k_\\mathrm{{diss}}$ = {tex_num(k_fast, 1)}) the {name} "
         f"flux must recover the {ref_name} flux without surface kinetics, "
         + ("$J = \\beta(\\sqrt{P_\\mathrm{up}} - \\sqrt{P_\\mathrm{down}})$" if layer == "metal" else
            "$J = \\alpha(\\sqrt{P_\\mathrm{up}} - \\sqrt{P_\\mathrm{down}})$")
@@ -461,7 +466,7 @@ def _coverage_panel(P, theta, K_eq, P_crossover, level, name, cond):
     ok = np.isfinite(P) & np.isfinite(theta) & (P > 0)
     if not ok.any():
         return None
-    fig, ax = hs.new_figure()
+    fig, ax = new_figure()
     style = _style(level)
     _plot(ax, P[ok], theta[ok], style)
     theta_eq = np.sqrt(K_eq * P) / (1 + np.sqrt(K_eq * P))
@@ -472,19 +477,19 @@ def _coverage_panel(P, theta, K_eq, P_crossover, level, name, cond):
     labels = [r"$\theta$ at steady state", r"$\theta_\mathrm{eq}$, Langmuir isotherm"]
     colours = [style["color"], "black"]
     if P_crossover is not None and np.isfinite(P_crossover):
-        hs.reference_line(ax, P_crossover, vertical=True, **REF_DOTTED)
+        reference_line(ax, P_crossover, vertical=True, **REF_DOTTED)
         handles.append(_ref_handle(REF_DOTTED)); labels.append(f"Crossover, {_pa_key(P_crossover)}")
         colours.append("black")
     ax.set_xlabel(P_LABEL)
     ax.set_ylabel(r"Surface coverage $\theta$")
-    hs.labels_or_key(fig, ax, handles, labels, ncol=3, colours=colours)
+    labels_or_key(fig, ax, handles, labels, ncol=3, colours=colours)
     gap = np.nanmax(theta_eq[ok] - theta[ok])
     caption = (f"Surface coverage of {name}{cond} against upstream pressure: the steady-state coverage and the "
                r"Langmuir isotherm $\theta_\mathrm{eq} = \sqrt{K_\mathrm{eq}P}/(1+\sqrt{K_\mathrm{eq}P})$ "
-               f"(grey dash-dot, $K_\\mathrm{{eq}}$ = {hs.tex_num(K_eq, 3)}~Pa$^{{-1}}$). Where the two coincide the "
+               f"(grey dash-dot, $K_\\mathrm{{eq}}$ = {tex_num(K_eq, 3)}~Pa$^{{-1}}$). Where the two coincide the "
                "surface is in local equilibrium (diffusion-limited); below it, fast diffusion depletes the surface. "
-               f"The coverage runs from {hs.tex_num(np.nanmin(theta[ok]), 2)} to {hs.tex_num(np.nanmax(theta[ok]), 2)}; "
-               f"the largest shortfall below the isotherm is {hs.tex_num(gap, 2)}."
+               f"The coverage runs from {tex_num(np.nanmin(theta[ok]), 2)} to {tex_num(np.nanmax(theta[ok]), 2)}; "
+               f"the largest shortfall below the isotherm is {tex_num(gap, 2)}."
                + (f" Crossover (grey dotted) at {_pa(P_crossover)}." if P_crossover is not None and
                   np.isfinite(P_crossover) else ""))
     return Panel("coverage", fig, ax, caption, P[ok], theta[ok], keyed=True)
@@ -509,10 +514,10 @@ def l2l6_panels(P, J, frac_surface, frac_oxide, frac_metal, crossovers, arrheniu
                                    crossovers, model=f"{name}{cond}"))
     mx, mn = _errors(J_reference, J_fast)
     panels.append(parity_panel(
-        [(J_reference, J_fast, f"{name}, $k_\\mathrm{{diss}}$ = {hs.sci(k_fast, 1)}", _style("L2bL6"))],
+        [(J_reference, J_fast, f"{name}, $k_\\mathrm{{diss}}$ = {sci(k_fast, 1)}", _style("L2bL6"))],
         rf"Series-resistance flux ({J_UNIT})", rf"{name} flux ({J_UNIT})",
-        [f"$k_\\mathrm{{diss}} \\to \\infty$ ({hs.sci(k_fast, 1)})"] + _check_lines(mx, mn),
-        f"Limit check{cond}: with fast dissociation ($k_\\mathrm{{diss}}$ = {hs.tex_num(k_fast, 1)}) the {name} flux "
+        [f"$k_\\mathrm{{diss}} \\to \\infty$ ({sci(k_fast, 1)})"] + _check_lines(mx, mn),
+        f"Limit check{cond}: with fast dissociation ($k_\\mathrm{{diss}}$ = {tex_num(k_fast, 1)}) the {name} flux "
         r"must recover the series-resistance flux $J = (\sqrt{P_\mathrm{up}} - \sqrt{P_\mathrm{down}})/(1/\alpha + "
         f"1/\\beta)$ at every pressure. {_limit_words(mx, mn)}"))
     return [p for p in panels if p is not None]
@@ -534,7 +539,7 @@ def arrhenius_panel(arrhenius, name, surface="oxide surface"):
     if not cases:
         return None
     steps = _steps(surface)
-    fig, ax = hs.new_figure()
+    fig, ax = new_figure()
     handles, labels, colours, xs, ys = [], [], [], [], []
     open_used = mixed_used = False
     words = []
@@ -542,13 +547,13 @@ def arrhenius_panel(arrhenius, name, surface="oxide surface"):
         Jt = np.asarray(c["J"], float)
         classes = np.asarray(c["classes"])
         step = steps[c["regime"]]
-        colour = STEP_COLOURS[step]
+        colour = SURFACE_STEP_COLOURS[step]
         for cls, (reg, filled) in ARRHENIUS_CLASSES.items():
             m = (classes == cls) & _ok(Jt)
             if not m.any():
                 continue
             st = steps[reg]
-            col = STEP_COLOURS[st]
+            col = SURFACE_STEP_COLOURS[st]
             ax.plot(inv_T[m], Jt[m], ls="none", marker=STEP_MARKERS[st], ms=10 if filled else 8,
                     color=col, mfc=col if filled else "white", mec=col, mew=2.0, zorder=4)
             xs.append(inv_T[m]); ys.append(Jt[m])
@@ -561,9 +566,9 @@ def arrhenius_panel(arrhenius, name, surface="oxide surface"):
             xf = inv_T[pure]
             ax.plot(xf, np.exp(fit["slope"] * xf + fit["intercept"]), color=colour, ls=(0, (5, 3)), lw=2.6,
                     zorder=3)
-            lab += (f"\n$E_a$ = {hs.kj(fit['E_a'] / 1000, 1)} (expected {fit_ref(c)}), $R^2$ = {fit['r_sq']:.3f}")
-            words.append(f"{STEP_WORDS[step]} at {_pa(c['P_fixed'])}: $E_a$ = {hs.tex_kj(fit['E_a'] / 1000, 1)} "
-                         f"against {hs.tex_kj(c['E_ref'] / 1000, 1)} expected ($R^2$ = {fit['r_sq']:.4f}, "
+            lab += (f"\n$E_a$ = {kj(fit['E_a'] / 1000, 1)} (expected {fit_ref(c)}), $R^2$ = {fit['r_sq']:.3f}")
+            words.append(f"{STEP_WORDS[step]} at {_pa(c['P_fixed'])}: $E_a$ = {tex_kj(fit['E_a'] / 1000, 1)} "
+                         f"against {tex_kj(c['E_ref'] / 1000, 1)} expected ($R^2$ = {fit['r_sq']:.4f}, "
                          f"{fit.get('n_pure', int(pure.sum()))} points)")
         else:
             lab += "\nnot extractable (under 3 pure points)"
@@ -575,9 +580,9 @@ def arrhenius_panel(arrhenius, name, surface="oxide surface"):
     for c in arrhenius["cases"]:
         if c.get("J") is None:
             step = steps[c["regime"]]
-            handles.append(Line2D([], [], ls="none", marker=STEP_MARKERS[step], ms=9, color=STEP_COLOURS[step]))
+            handles.append(Line2D([], [], ls="none", marker=STEP_MARKERS[step], ms=9, color=SURFACE_STEP_COLOURS[step]))
             labels.append(f"{STEP_NAMES[step]}: no pressure where it dominates")
-            colours.append(STEP_COLOURS[step])
+            colours.append(SURFACE_STEP_COLOURS[step])
             words.append(f"{STEP_WORDS[step]}: no pressure where it holds 90~\\% of the resistance")
     if open_used:
         handles.append(Line2D([], [], ls="none", marker="o", ms=9, mfc="white", mec="black", mew=2.0))
@@ -585,12 +590,12 @@ def arrhenius_panel(arrhenius, name, surface="oxide surface"):
     x_all, y_all = np.concatenate(xs), np.concatenate(ys)
     pad = 0.05 * (x_all.max() - x_all.min())
     ax.set_xlim(x_all.min() - pad, x_all.max() + pad)
-    hs.set_log_y(ax, y_all)
+    set_log_y(ax, y_all)
     ax.set_xlabel(r"1000/$T$ (K$^{-1}$)")
     ax.set_ylabel(rf"Flux $J$ ({J_UNIT})")
-    top = hs.celsius_top_axis(ax)
-    hs.set_celsius_ticks(ax, top)
-    hs.labels_or_key(fig, ax, handles, labels, ncol=1, colours=colours)
+    top = celsius_top_axis(ax)
+    set_celsius_ticks(ax, top)
+    labels_or_key(fig, ax, handles, labels, ncol=1, colours=colours)
     T_lo, T_hi = 1000 / x_all.max() - 273.15, 1000 / x_all.min() - 273.15
     caption = (f"Arrhenius plot of {name}: flux against inverse temperature ({T_lo:.0f} to {T_hi:.0f}~\\textdegree C) "
                "at one fixed pressure per regime, the median pressure of the range where that step holds over 90~\\% "
@@ -602,7 +607,7 @@ def arrhenius_panel(arrhenius, name, surface="oxide surface"):
 
 
 def fit_ref(case):
-    return hs.kj(case["E_ref"] / 1000, 1).replace(" kJ mol$^{-1}$", "")
+    return kj(case["E_ref"] / 1000, 1).replace(" kJ mol$^{-1}$", "")
 
 
 # --------------------------------------------------------------------------------------------------
@@ -624,17 +629,17 @@ def l3l6_panels(P, curves, slope_baseline, frac_surface, frac_oxide, frac_metal,
         note=["dominant path"]))
     mx, mn = _errors(J_reference, J_limit)
     panels.append(parity_panel(
-        [(J_reference, J_limit, f"{name}, every defect fraction {hs.sci(f_limit, 1)}", _style("L3L6"))],
+        [(J_reference, J_limit, f"{name}, every defect fraction {sci(f_limit, 1)}", _style("L3L6"))],
         rf"L2+L6 flux ({J_UNIT})", rf"{name} flux ({J_UNIT})",
-        [f"$f \\to 0$ ({hs.sci(f_limit, 1)}, all paths)"] + _check_lines(mx, mn),
-        f"Limit check{cond}: with every defect fraction set to {hs.tex_num(f_limit, 1)} the {name} flux must recover "
+        [f"$f \\to 0$ ({sci(f_limit, 1)}, all paths)"] + _check_lines(mx, mn),
+        f"Limit check{cond}: with every defect fraction set to {tex_num(f_limit, 1)} the {name} flux must recover "
         f"the L2+L6 flux of the intact oxide at every pressure. {_limit_words(mx, mn)}"))
     return [p for p in panels if p is not None]
 
 
 def _fraction_flux_panel(P, curves, slope_baseline, cond, total_fraction):
     P = np.asarray(P, float)
-    fig, ax = hs.new_figure()
+    fig, ax = new_figure()
     handles, labels, colours, xs, ys = [], [], [], [], []
     k = 0
     words, drawn, names = [], [], []
@@ -656,7 +661,7 @@ def _fraction_flux_panel(P, curves, slope_baseline, cond, total_fraction):
             ls, marker = CONDITION_MARKS[k % len(CONDITION_MARKS)]
             k += 1
             style = _style("L3", ls=ls, marker=marker)
-            lab = f"f = {hs.sci(100 * f, 2)} %"
+            lab = f"f = {sci(100 * f, 2)} %"
         _plot(ax, P[ok], J[ok], style, stagger=(len(drawn), n))
         handles.append(_handle(style)); labels.append(lab); colours.append(style["color"])
         xs.append(P[ok]); ys.append(J[ok])
@@ -665,10 +670,10 @@ def _fraction_flux_panel(P, curves, slope_baseline, cond, total_fraction):
     _log_axes(ax, np.concatenate(xs), np.concatenate(ys))
     ax.set_xlabel(P_LABEL)
     ax.set_ylabel(rf"Flux $J$ ({J_UNIT})")
-    hs.labels_or_key(fig, ax, handles, labels, ncol=3, colours=colours)
+    labels_or_key(fig, ax, handles, labels, ncol=3, colours=colours)
     caption = (f"Flux of L3+L6 (defective oxide on a perfect metal, with surface kinetics){cond} against upstream "
                f"pressure for several total defect fractions (the configured mix of defect types, "
-               f"{hs.tex_num(100 * total_fraction, 2)}~\\% in total, scaled): " + hs.tex_join(words)
+               f"{tex_num(100 * total_fraction, 2)}~\\% in total, scaled): " + tex_join(words)
                + f". Net log--log slope of the intact-oxide curve: {slope_baseline:.2f}."
                + (coincide_words(P, drawn, names) if drawn else ""))
     return Panel("flux", fig, ax, caption, np.concatenate(xs), np.concatenate(ys), keyed=True)
@@ -679,7 +684,7 @@ DEFECT_NAMES = {"pinhole": "Pinholes", "crack": "Cracks", "grain_boundary": "Oxi
 
 def _defect_panel(defects, cond):
     f = np.asarray(defects["f"], float) * 100
-    fig, ax = hs.new_figure()
+    fig, ax = new_figure()
     handles, labels, colours, xs, ys = [], [], [], [], []
     words = []
     for k, (dtype, J) in enumerate(defects["types"]):
@@ -692,27 +697,27 @@ def _defect_panel(defects, cond):
         _plot(ax, f[ok], J[ok], style, stagger=(k, len(defects["types"])))
         fc = defects.get("f_cross", {}).get(dtype)
         lab = DEFECT_NAMES.get(dtype, dtype)
-        lab += f"\nabove the baseline from {hs.sci(100 * fc, 2)} %" if fc is not None else "\nnever above the baseline"
+        lab += f"\nabove the baseline from {sci(100 * fc, 2)} %" if fc is not None else "\nnever above the baseline"
         handles.append(_handle(style)); labels.append(lab); colours.append("black")
         xs.append(f[ok]); ys.append(J[ok])
         words.append(f"{DEFECT_NAMES.get(dtype, dtype).lower()} "
-                     + (f"from {hs.tex_num(100 * fc, 2)}~\\%" if fc is not None else "never"))
+                     + (f"from {tex_num(100 * fc, 2)}~\\%" if fc is not None else "never"))
     x_all, y_all = np.concatenate(xs), np.concatenate(ys)
     J_ref = defects.get("J_ref")
     _log_axes(ax, x_all, np.r_[y_all, J_ref] if J_ref is not None and np.isfinite(J_ref) else y_all)
     if J_ref is not None and np.isfinite(J_ref):
-        hs.reference_line(ax, J_ref, **REF_DASHED)
+        reference_line(ax, J_ref, **REF_DASHED)
         handles.append(_ref_handle(REF_DASHED)); labels.append("L2+L6 baseline, f = 0"); colours.append("black")
     ax.set_xlabel("Defect fraction (%)")
     ax.set_ylabel(rf"Flux $J$ ({J_UNIT})")
     cap = 100.0
     lo, hi = ax.get_xlim()
-    hs.log_ticks(ax.xaxis, lo, min(hi, cap))
-    hs.labels_or_key(fig, ax, handles, labels, ncol=2, colours=colours)
+    log_ticks(ax.xaxis, lo, min(hi, cap))
+    labels_or_key(fig, ax, handles, labels, ncol=2, colours=colours)
     caption = (f"Flux of L3+L6 against the area fraction of one defect type{cond} and {_pa(defects['P'])}, each "
-               "type alone (the others set to zero): " + hs.tex_join(DEFECT_NAMES.get(t, t).lower()
+               "type alone (the others set to zero): " + tex_join(DEFECT_NAMES.get(t, t).lower()
                                                                      for t, _ in defects["types"])
                + ". The grey dashed line is the L2+L6 flux of the intact oxide"
-               + (f", {hs.tex_num(J_ref, 3)}~{J_UNIT.replace(' ', '~')}" if J_ref is not None and np.isfinite(J_ref) else "")
+               + (f", {tex_num(J_ref, 3)}~{J_UNIT.replace(' ', '~')}" if J_ref is not None and np.isfinite(J_ref) else "")
                + ". The flux rises above it: " + "; ".join(words) + ".")
     return Panel("defects", fig, ax, caption, x_all, y_all, keyed=True)

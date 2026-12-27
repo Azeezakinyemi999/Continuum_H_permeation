@@ -1536,9 +1536,9 @@ def partition_by_regime(df, regime_col='regime', min_cluster=300,
 # -----------------------------------------------------------------------------
 # Phase 1 — Step 5: Descriptive plots
 # -----------------------------------------------------------------------------
-# Figures: the house style (calculations/house_style.py), one figure per panel.
-# Every plotter returns a list of calculations.figures.Panel, written by
-# calculations.figures.save_panels as <name>-<panel>.pdf, .png and _caption.tex.
+# Figures: the house style (calculations/plotting/), one figure per panel.
+# Every plotter returns a list of calculations.plotting.output.Panel, written by
+# calculations.plotting.output.save_panels as <name>-<panel>.pdf, .png and _caption.tex.
 # -----------------------------------------------------------------------------
 
 #: Parameter -> its name on a figure. Reference values carry a "ref" subscript (the user's rule).
@@ -1587,12 +1587,12 @@ def _regime_order(regimes):
 
 
 def _regime_name(r):
-    from calculations.house_style import SA_REGIME_STYLE
+    from calculations.plotting.colours import SA_REGIME_STYLE
     return SA_REGIME_STYLE[r][2] if r in SA_REGIME_STYLE else str(r).capitalize()
 
 
 def _regime_colour(r):
-    from calculations.house_style import GREY, SA_REGIME_STYLE
+    from calculations.plotting.colours import GREY, SA_REGIME_STYLE
     return SA_REGIME_STYLE[r][0] if r in SA_REGIME_STYLE else GREY
 
 
@@ -1637,14 +1637,14 @@ def _count(n):
 
 
 def _counts_text(counts):
-    from calculations.house_style import tex_join
+    from calculations.plotting.captions import tex_join
     return tex_join([f"{_regime_name(r).lower()} {_count(counts[r])}" for r in _regime_order(counts)])
 
 
 def _bold_num(v, sig=3):
     """A number for a bold label on a figure: '0.0283', or a bold '1.29 x 10^3' in mathtext."""
     import re
-    from calculations.house_style import sci
+    from calculations.plotting.captions import sci
     return re.sub(r'\$(.+?)\$', lambda m: '$\\mathbf{' + m.group(1) + '}$', sci(v, sig))
 
 
@@ -1661,7 +1661,7 @@ def plot_regime_exploration(partition, output_metrics=('flux', 'permeability', '
     given) a printed cross-tab of the argmax regime against the solver's own categorical
     verdict.
 
-    Returns a list of calculations.figures.Panel, one per metric, named after the metric.
+    Returns a list of calculations.plotting.output.Panel, one per metric, named after the metric.
     temperature : the pinned scan temperature for the captions; read from the clusters'
     'temperature' column when not given.
 
@@ -1669,8 +1669,10 @@ def plot_regime_exploration(partition, output_metrics=('flux', 'permeability', '
         Column holding that verdict. Defaults to whichever of
         'system_rate_limiting' (L3L6) / 'regime_hierarchy' (L3) is present.
     """
-    from calculations import house_style as hs
-    from calculations.figures import Panel
+    from calculations.plotting.axes import log_ticks, set_linear_y, set_log_y
+    from calculations.plotting.captions import tex_join
+    from calculations.plotting.style import ANNOT_PT, OUTLINE_PT, new_figure
+    from calculations.plotting.output import Panel
     regs = _regime_order(partition) + [r for r in partition if r not in _regime_order(partition)]
     if temperature is None:
         temperature = _pinned_temperature(partition.values())
@@ -1687,10 +1689,10 @@ def plot_regime_exploration(partition, output_metrics=('flux', 'permeability', '
         shown = [(r, d) for r, d in zip(regs, data) if len(d)]
         if not shown:
             continue
-        fig, ax = hs.new_figure()
+        fig, ax = new_figure()
         pos = np.arange(len(shown))
         bp = ax.boxplot([d for _, d in shown], positions=pos, widths=0.55, whis=(5, 95), showfliers=False,
-                        patch_artist=True, medianprops=dict(color="black", lw=hs.OUTLINE_PT),
+                        patch_artist=True, medianprops=dict(color="black", lw=OUTLINE_PT),
                         whiskerprops=dict(color="black", lw=2.2), capprops=dict(color="black", lw=2.2),
                         boxprops=dict(edgecolor="black", lw=2.2))
         for patch, (r, _) in zip(bp["boxes"], shown):
@@ -1698,27 +1700,27 @@ def plot_regime_exploration(partition, output_metrics=('flux', 'permeability', '
         lo = min(np.percentile(d, 5) for _, d in shown)
         hi = max(np.percentile(d, 95) for _, d in shown)
         if log:
-            hs.set_log_y(ax, [lo, hi], pad_decades=0.3, frac=0.08)
+            set_log_y(ax, [lo, hi], pad_decades=0.3, frac=0.08)
             log = ax.get_yscale() == "log"          # values within a factor of 1.5 get a linear axis
         elif m == "theta":
             ax.set_ylim(-0.04, 1.08)
         else:
-            hs.set_linear_y(ax, [lo, hi], frac=0.12)
+            set_linear_y(ax, [lo, hi], frac=0.12)
         for x, (r, d) in zip(pos, shown):          # each median written above its box's upper whisker
             top = np.percentile(d, 95)
             ax.annotate(_bold_num(np.median(d)), (x, top), xytext=(0, 6), textcoords="offset points",
-                        ha="center", va="bottom", fontsize=hs.ANNOT_PT, fontweight="bold", color="black", zorder=6)
+                        ha="center", va="bottom", fontsize=ANNOT_PT, fontweight="bold", color="black", zorder=6)
         y0, y1 = ax.get_ylim()                     # room above the tallest median label
         if log:
             ax.set_ylim(y0, 10 ** (np.log10(y1) + 0.12 * (np.log10(y1) - np.log10(y0))))
-            hs.log_ticks(ax.yaxis, *ax.get_ylim())
+            log_ticks(ax.yaxis, *ax.get_ylim())
         else:
             ax.set_ylim(y0, y1 + 0.1 * (y1 - y0))
         ax.set_xlim(-0.6, len(shown) - 0.4)
         ax.set_xticks(pos, [_regime_name(r) for r, _ in shown])
         ax.tick_params(axis="x", which="both", length=0)
         ax.set_ylabel(METRIC_LABELS.get(m, m))
-        med = hs.tex_join([f"{_regime_name(r).lower()} {_tnum(np.median(d), 3)}" for r, d in shown])
+        med = tex_join([f"{_regime_name(r).lower()} {_tnum(np.median(d), 3)}" for r, d in shown])
         caption = (rf"The {METRIC_WORDS.get(m, m)} of every sample in each regime cluster, for {wall}{_at(temperature)}. "
                    r"Boxes span the 25th to 75th percentile with the median as a thick line, written above the box; "
                    rf"whiskers span the 5th to 95th percentile; points beyond them are not drawn. Medians: {med}. "
@@ -2097,15 +2099,15 @@ def plot_givendata_results(results, regime, output_metric, param_names, top_n=15
     """Bars of Borgonovo delta (with its 95 % confidence interval) and of the PAWN median for one
     regime and metric, the top_n parameters by delta, each value written at its bar's end.
 
-    Returns a list of calculations.figures.Panel: 'delta' and 'pawn' (whichever were computed);
+    Returns a list of calculations.plotting.output.Panel: 'delta' and 'pawn' (whichever were computed);
     an empty list for a skipped regime. temperature: the scan temperature, for the captions.
 
     An undefined index (NaN: not computed, or a delta outside [0, 1], which
     givendata_sensitivity_by_regime blanks) is not a zero: it is left out of the ranking and the
     bars, and the caption says how many were. A panel with no defined value is not drawn.
     """
-    from calculations import house_style as hs
-    from calculations.figures import Panel
+    from calculations.plotting.style import ANNOT_PT, new_figure
+    from calculations.plotting.output import Panel
     entry = results[regime][output_metric]
     if 'skipped' in entry:
         print(f"[{regime}/{output_metric}] skipped: {entry['skipped']}")
@@ -2136,7 +2138,7 @@ def plot_givendata_results(results, regime, output_metric, param_names, top_n=15
             print(f"[{regime}/{output_metric}] {name}: no defined value, not drawn")
             continue
         n_undefined = int((~np.isfinite(values)).sum())
-        fig, ax = hs.new_figure()
+        fig, ax = new_figure()
         y = np.arange(len(rows))
         ax.barh(y, values[rows], height=0.65, color=colour, edgecolor="black", linewidth=1.5, zorder=3,
                 xerr=err[rows] if err is not None else None,
@@ -2144,7 +2146,7 @@ def plot_givendata_results(results, regime, output_metric, param_names, top_n=15
         ends = values[rows] + (np.nan_to_num(err[rows]) if err is not None else 0)
         for yi, v, e in zip(y, values[rows], ends):
             ax.annotate(f"{v:.3f}", (e, yi), xytext=(6, 0), textcoords="offset points", ha="left", va="center",
-                        fontsize=hs.ANNOT_PT, fontweight="bold", color="black", zorder=6)
+                        fontsize=ANNOT_PT, fontweight="bold", color="black", zorder=6)
         ax.set_yticks(y, [param_label(names[i]) for i in rows])
         ax.tick_params(axis="y", which="both", length=0)
         ax.set_ylim(-0.6, len(rows) - 0.4)
@@ -2234,12 +2236,13 @@ def plot_regime_comparison_heatmap(givendata_results, output_metric, param_names
     show_raw : when normalizing, also write the raw value small in each cell's upper-right corner,
         so absolute magnitude is not lost.
 
-    Returns a list with one calculations.figures.Panel, named after the metric; an empty list
+    Returns a list with one calculations.plotting.output.Panel, named after the metric; an empty list
     when there is nothing to draw. temperature: the scan temperature, for the caption.
     """
     from matplotlib.colors import LinearSegmentedColormap
-    from calculations import house_style as hs
-    from calculations.figures import Panel
+    from calculations.plotting.captions import tex_join
+    from calculations.plotting.style import ANNOT_PT, COLOURS, MM, use_style
+    from calculations.plotting.output import Panel
     raw = regime_comparison_matrix(givendata_results, output_metric, param_names,
                                    index=index, top_union=top_union)
     if raw.empty:
@@ -2259,10 +2262,10 @@ def plot_regime_comparison_heatmap(givendata_results, output_metric, param_names
         top = np.nanmax(raw.values)
         shade = raw.values / top if np.isfinite(top) and top > 0 else raw.values
         show_raw = False
-    heat = LinearSegmentedColormap.from_list("white_to_blue", ["#FFFFFF", hs.COLOURS["sky"], hs.COLOURS["blue"]])
+    heat = LinearSegmentedColormap.from_list("white_to_blue", ["#FFFFFF", COLOURS["sky"], COLOURS["blue"]])
     n_rows = colour_mat.shape[0]
-    hs.use_style()
-    fig, ax = plt.subplots(figsize=(180 * hs.MM, max(110, 22 + 13 * n_rows) * hs.MM))
+    use_style()
+    fig, ax = plt.subplots(figsize=(180 * MM, max(110, 22 + 13 * n_rows) * MM))
     ax.imshow(shade, cmap=heat, vmin=0, vmax=1, aspect="auto")
     for i in range(n_rows):
         for j in range(len(regs)):
@@ -2270,7 +2273,7 @@ def plot_regime_comparison_heatmap(givendata_results, output_metric, param_names
             if not np.isfinite(v):
                 continue
             ax.text(j - (0.04 if show_raw else 0), i + (0.08 if show_raw else 0), f"{v:.2f}" if normalized else f"{v:.3f}",
-                    ha="center", va="center", fontsize=hs.ANNOT_PT, fontweight="bold", color="black")
+                    ha="center", va="center", fontsize=ANNOT_PT, fontweight="bold", color="black")
             if show_raw and np.isfinite(raw.values[i, j]):
                 ax.text(j + 0.46, i - 0.44, f"{raw.values[i, j]:.3f}", ha="right", va="top", fontsize=14,
                         color="black")
@@ -2299,7 +2302,7 @@ def plot_regime_comparison_heatmap(givendata_results, output_metric, param_names
         how = "Numbers: the index itself; shading: the index as a fraction of the largest in the figure."
     caption = (rf"{words} of {quantity} through {_wall(regs)}{_at(temperature)}, for the {n_rows} parameters among "
                rf"the top {top_union} of any regime. {how} Columns: "
-               + hs.tex_join([f"{r} ({_regime_name(r).lower()})" for r in regs]) + "."
+               + tex_join([f"{r} ({_regime_name(r).lower()})" for r in regs]) + "."
                + (f" Samples per regime: {_counts_text(counts)}." if counts else ""))
     _show(show)
     return [Panel(output_metric, fig, ax, caption)]
@@ -2512,7 +2515,7 @@ def plot_regime_geometry(clusters, *, axes, log_x=False, log_y=False, drivers_of
     temperature : float, optional
         The scan temperature, for the caption; read from the clusters when pinned.
 
-    Returns a list with one calculations.figures.Panel, named 'clusters'.
+    Returns a list with one calculations.plotting.output.Panel, named 'clusters'.
 
     Examples
     --------
@@ -2521,14 +2524,15 @@ def plot_regime_geometry(clusters, *, axes, log_x=False, log_y=False, drivers_of
     """
     from matplotlib.lines import Line2D
     from matplotlib.patches import Rectangle
-    from calculations import house_style as hs
-    from calculations.figures import Panel
+    from calculations.plotting.axes import labels_or_key, set_linear_y, set_log_x, set_log_y
+    from calculations.plotting.style import new_figure
+    from calculations.plotting.output import Panel
     # 'surface' only occurs at L3L6, 'defect' only at L3; regimes absent from `clusters` are skipped.
     regs = _regime_order(clusters) + [r for r in clusters if r not in _regime_order(clusters)]
     P1, P2 = axes
     if temperature is None:
         temperature = _pinned_temperature(clusters.values())
-    fig, ax = hs.new_figure()
+    fig, ax = new_figure()
     handles, labels, colours, xs, ys = [], [], [], [], []
     for r in regs:
         sub = clusters[r]
@@ -2546,17 +2550,17 @@ def plot_regime_geometry(clusters, *, axes, log_x=False, log_y=False, drivers_of
     x, y = np.concatenate(xs), np.concatenate(ys)
     # room around the data, so a box edge on a sampled range's end never hides under the frame
     if log_x and np.all(x[np.isfinite(x)] > 0):
-        hs.set_log_x(ax, x, pad_decades=0.15, frac=0.06)
+        set_log_x(ax, x, pad_decades=0.15, frac=0.06)
     else:
         span = np.nanmax(x) - np.nanmin(x) or 1.0
         ax.set_xlim(np.nanmin(x) - 0.06 * span, np.nanmax(x) + 0.06 * span)
     if log_y and np.all(y[np.isfinite(y)] > 0):
-        hs.set_log_y(ax, y, pad_decades=0.15, frac=0.06)
+        set_log_y(ax, y, pad_decades=0.15, frac=0.06)
     else:
-        hs.set_linear_y(ax, y, frac=0.06)
+        set_linear_y(ax, y, frac=0.06)
     ax.set_xlabel(param_label(P1, unit=True))
     ax.set_ylabel(param_label(P2, unit=True))
-    hs.labels_or_key(fig, ax, handles, labels, ncol=len(labels), colours=colours)
+    labels_or_key(fig, ax, handles, labels, ncol=len(labels), colours=colours)
     whose = (f", the two parameters with the largest $\\delta$ for the flux of the "
              f"{_regime_name(drivers_of).lower()} samples" if drivers_of else "")
     units_note = ("" if (P1 in PARAM_UNITS and P2 in PARAM_UNITS) else

@@ -329,7 +329,8 @@ def label_model2(level, result, defects=None):
 # =============================================================================
 
 #: Controlling process -> (words, colour, marker). Colour means the process on every figure: the
-#: house colours of calculations/house_style.py (Okabe-Ito; mixed and undefined grey, marks only).
+#: house colours of calculations/plotting/colours.py (Okabe-Ito; mixed and undefined grey, marks only;
+#: tests/test_figures.py checks the two agree).
 STEP_STYLE = {
     'oxide surface':   ('oxide-surface controlled (H$_2$ dissociation on the oxide)',      '#009E73', 'P'),
     'metal surface':   ('metal-surface controlled (H$_2$ dissociation on the bare metal)', '#B4508C', 'P'),

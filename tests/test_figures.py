@@ -1,6 +1,6 @@
 """Where a notebook's figures are written, and that they are written at all.
 
-`calculations.figures` is small, but it sits between every notebook and its output:
+`calculations.plotting.output` is small, but it sits between every notebook and its output:
 if `save_figure` raised on a skipped plot, or quietly wrote to the working directory
 instead of the results folder, a whole notebook run would produce nothing where it was
 expected. The last test guards the convention itself against drifting back.
@@ -15,7 +15,7 @@ matplotlib.use("Agg")                     # no window server in a test run
 import matplotlib.pyplot as plt           # noqa: E402
 import pytest                             # noqa: E402
 
-from calculations.figures import RESULTS_SUFFIX, Panel, results_dir, save_figure, save_panels  # noqa: E402
+from calculations.plotting.output import RESULTS_SUFFIX, Panel, results_dir, save_figure, save_panels  # noqa: E402
 from conftest import ROOT                 # noqa: E402
 
 def _not_ignored(paths):
@@ -136,13 +136,13 @@ def test_save_panels_writes_each_panel_and_clears_what_an_earlier_run_left(tmp_p
     """Each panel becomes <name>-<panel>.pdf, .png (180 mm wide at 600 dpi) and _caption.tex; the
     old one-file figure and panels no longer drawn go; other figures stay."""
     from PIL import Image
-    from calculations import house_style as hs
+    from calculations.plotting.style import new_figure
     for name in ("L3_arrhenius.png", "L3_arrhenius.pdf", "L3_arrhenius-gone.png", "L3_arrhenius-gone_caption.tex",
                  "L3_arrhenius_3P.png", "L1_arrhenius-flux.png"):
         (tmp_path / name).write_text("")
     panels = []
     for name in ("flux", "1e-7Pa-phi"):
-        fig, ax = hs.new_figure()
+        fig, ax = new_figure()
         ax.plot([1, 2], [1, 3])
         panels.append(Panel(name, fig, ax, "The caption, 600~K.", [1, 2], [1, 3]))
     printed = []
@@ -167,38 +167,40 @@ def test_save_panels_tolerates_a_plot_that_drew_nothing(tmp_path):
 
 def test_house_colours_keep_one_meaning():
     """A +L6 level keeps its level's hue; the limiting-step colours of wall_labels are the house ones."""
-    from calculations import house_style as hs
+    from calculations.plotting.colours import STEP_COLOURS, level_style
     from calculations.wall_labels import STEP_STYLE
-    assert hs.level_style("L3L6")["color"] == hs.level_style("L3")["color"] and hs.level_style("L3L6")["ls"] == "--"
-    for step, colour in hs.STEP_COLOURS.items():
+    assert level_style("L3L6")["color"] == level_style("L3")["color"] and level_style("L3L6")["ls"] == "--"
+    for step, colour in STEP_COLOURS.items():
         assert STEP_STYLE[step][1].lower() == colour.lower(), step
 
 
 def _two_curves():
     import numpy as np
     from matplotlib.lines import Line2D
-    from calculations import house_style as hs
-    hs.use_style()
-    fig, ax = hs.new_figure()
+    from calculations.plotting.colours import STEP_COLOURS
+    from calculations.plotting.style import new_figure, use_style
+    use_style()
+    fig, ax = new_figure()
     x = np.linspace(0, 1, 40)
-    ax.plot(x, 0.2 + 0.1 * x, color=hs.STEP_COLOURS["metal diffusion"], lw=3)
-    ax.plot(x, 0.8 - 0.1 * x, color=hs.STEP_COLOURS["oxide diffusion"], lw=3, ls="--")
+    ax.plot(x, 0.2 + 0.1 * x, color=STEP_COLOURS["metal diffusion"], lw=3)
+    ax.plot(x, 0.8 - 0.1 * x, color=STEP_COLOURS["oxide diffusion"], lw=3, ls="--")
     ax.set_xlim(0, 1)
     ax.set_ylim(0, 1)
-    handles = [Line2D([], [], color=hs.STEP_COLOURS["metal diffusion"], lw=3),
-               Line2D([], [], color=hs.STEP_COLOURS["oxide diffusion"], lw=3, ls="--")]
-    return hs, fig, ax, handles
+    handles = [Line2D([], [], color=STEP_COLOURS["metal diffusion"], lw=3),
+               Line2D([], [], color=STEP_COLOURS["oxide diffusion"], lw=3, ls="--")]
+    return fig, ax, handles
 
 
 def test_labels_go_inside_the_plot_next_to_their_data():
     """Each entry is written next to its own curve, in its colour, with no key below the plot."""
-    hs, fig, ax, handles = _two_curves()
-    kind, artists = hs.labels_or_key(fig, ax, handles, ["Metal diffusion", "Oxide diffusion"],
-                                     colours=[h.get_color() for h in handles])
+    from calculations.plotting.axes import bbox_frac, labels_or_key
+    fig, ax, handles = _two_curves()
+    kind, artists = labels_or_key(fig, ax, handles, ["Metal diffusion", "Oxide diffusion"],
+                                  colours=[h.get_color() for h in handles])
     assert kind == "inside" and not fig.legends
     fig.canvas.draw()
     renderer = fig.canvas.get_renderer()
-    low, high = (hs.bbox_frac(ax, t, renderer) for t in artists[:2])
+    low, high = (bbox_frac(ax, t, renderer) for t in artists[:2])
     assert low.y1 < 0.55 < high.y0, "each label sits on its own curve's side of the plot"
     plt.close(fig)
 
@@ -206,11 +208,12 @@ def test_labels_go_inside_the_plot_next_to_their_data():
 def test_labels_fall_back_to_a_key_when_the_plot_is_full():
     """With no free space (a dense cloud of points over the whole plot) the key goes below the plot."""
     import numpy as np
-    hs, fig, ax, handles = _two_curves()
+    from calculations.plotting.axes import labels_or_key
+    fig, ax, handles = _two_curves()
     g = np.linspace(0.01, 0.99, 120)
     gx, gy = np.meshgrid(g, g)
     ax.plot(gx.ravel(), gy.ravel(), ls="none", marker=".", ms=2, color="0.5")
-    kind, legend = hs.labels_or_key(fig, ax, handles, ["Metal diffusion", "Oxide diffusion"])
+    kind, legend = labels_or_key(fig, ax, handles, ["Metal diffusion", "Oxide diffusion"])
     assert kind == "key" and fig.legends and not [t for t in ax.texts if t.get_text()]
     plt.close(fig)
 
@@ -263,7 +266,7 @@ def test_no_notebook_writes_a_figure_to_a_bare_filename(nb_path):
 @pytest.mark.parametrize("nb_path", NOTEBOOKS, ids=lambda p: f"{p.parent.name}/{p.name}")
 def test_every_notebook_declares_its_results_folder(nb_path):
     code = _code(nb_path)
-    assert "from calculations.figures import" in code
+    assert "from calculations.plotting.output import" in code
     match = re.search(r'results_dir\(\s*"([^"]+)"\s*\)', code)
     assert match, "no results_dir(...) call"
     assert match.group(1) == nb_path.stem, (
@@ -273,7 +276,7 @@ def test_every_notebook_declares_its_results_folder(nb_path):
 
 @pytest.mark.parametrize("nb_path", NOTEBOOKS, ids=lambda p: f"{p.parent.name}/{p.name}")
 def test_no_notebook_sets_its_own_style(nb_path):
-    """Every figure takes the house style from calculations/house_style.py: no notebook brings back
+    """Every figure takes its style from calculations/plotting/: no notebook brings back
     its own rcParams, palettes or the old PLOT_STYLE / COLORS / CURVE_STYLES settings."""
     code = _code(nb_path)
     old = re.findall(r"\b(PLOT_STYLE|CURVE_STYLES|apply_style|rcParams\.update|INK, GREY)\b|\bCOLORS\[", code)
@@ -405,10 +408,10 @@ def test_report_orders_panels_by_the_recorded_order_not_timestamps(tmp_path):
     from calculations import report
     folder = tmp_path / "effect-of-pressure-results"
     folder.mkdir()
-    from calculations import house_style as hs
+    from calculations.plotting.style import new_figure
     panels = []
     for n in ("flux", "phi"):
-        fig, ax = hs.new_figure()
+        fig, ax = new_figure()
         ax.plot([1, 2], [1, 3])
         panels.append(Panel(n, fig, ax, f"{n}.", [1, 2], [1, 3]))
     save_panels(panels, "L1_pressure", folder, log=lambda *_: None)

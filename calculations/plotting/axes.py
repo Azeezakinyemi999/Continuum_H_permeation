@@ -1,153 +1,19 @@
-"""The house plotting style of every figure the package and its notebooks draw.
+"""Axes, limits and labels placed next to the data.
 
-The research-plots rules (180 x 128 mm at final size, TeX Gyre Heros or its URW original Nimbus
-Sans, 17 pt ticks and 20 pt axis titles, a 2.2 pt black frame with ticks inside on all four sides,
-curves of 3 pt or more, black text, no grid, no titles), colours that keep one meaning in every
-figure of the project, and every figure written as PDF, 600 dpi PNG and a LaTeX caption whose
-numbers come from the results (``calculations.figures.save_panels``). Each panel of a multi-panel
-figure is its own figure.
-
-Colours (confirmed by the user on 2026-11-24):
-  controlling    oxide diffusion vermillion, metal diffusion blue, metal surface purple, oxide surface
-  process        green, mixed control and undefined grey (marks only; their labels are black); marker
-                 shape and open/filled come from ``wall_labels.describe``
-  model level    L1 black, L2a orange, L2b blue, L3 green; a +L6 level keeps its level's hue, dashed
-                 with squares
-  The two maps reuse hues (blue is metal diffusion and L2b, green oxide surface and L3), so one
-  figure never uses both.
-Fits, theory lines, limits and thresholds are grey dashed lines that step back; conditions
-(temperatures, defect types) are black, told apart by marker and line style.
+Log ticks (plain numbers up to about six decades, powers of ten beyond), a Celsius axis on top of a
+1000/T axis, limits that keep every point inside, and labels beside the data that move into a
+frameless key below the plot when they do not fit (``labels_or_key``).
 """
 import math
-import os
 import re
 
 import numpy as np
-from matplotlib import font_manager
 from matplotlib.lines import Line2D
 from matplotlib.ticker import FixedLocator, FuncFormatter, LogLocator, MaxNLocator, NullFormatter
-
 import matplotlib as mpl
 
-from calculations.research_style import (ANNOT_PT, COLOURS, CURVE_PT, MM, OUTLINE_PT,  # noqa: F401
-                                         check_figure, use_research_style)
-from calculations.wall_labels import MIXED_CONTROL, NO_DOMINANT_PATH, describe, fitted, parse
-
-# --------------------------------------------------------------------------------------------------
-# Names
-# --------------------------------------------------------------------------------------------------
-
-#: Metal key in a study_config.py -> the alloy's name on a figure.
-ALLOY_NAMES = {
-    "316L_Guo_2025": "316L",
-}
-
-#: Model level -> what the wall is, for captions.
-LEVEL_WALLS = {
-    "L1": "a perfect metal (lattice diffusion)",
-    "L2a": "a perfect oxide alone (molecular H$_2$)",
-    "L2b": "a perfect oxide on a perfect metal",
-    "L3": "a defective oxide on a perfect metal",
-}
-
-
-def level_wall(level):
-    """Caption words for a level key such as 'L3' or 'L3L6'."""
-    base, surface = (level[:-2], True) if level.endswith("L6") else (level, False)
-    return LEVEL_WALLS[base] + (", with surface kinetics" if surface else "")
-
-
-# --------------------------------------------------------------------------------------------------
-# Colours: one meaning each, in every paper figure
-# --------------------------------------------------------------------------------------------------
-
-#: Controlling process -> colour. Used where colour means the process that controls the wall's rate
-#: (regime figures); the same colours as ``wall_labels.STEP_STYLE``.
-STEP_COLOURS = {
-    "oxide diffusion": COLOURS["vermilion"],
-    "metal diffusion": COLOURS["blue"],
-    "metal surface": COLOURS["purple"],
-    "oxide surface": COLOURS["green"],
-    MIXED_CONTROL: COLOURS["grey_points"],    # not fitted: the marks step back
-    "undefined": COLOURS["grey_points"],
-}
-
-#: Model level -> line and marker style. Used where colour means the level (level figures).
-#: One hue per level; a +L6 (surface kinetics) variant keeps its level's hue and is dashed with
-#: square markers.
-LEVEL_STYLE = {
-    "L1": dict(color=COLOURS["black"], ls="-", marker="o"),
-    "L2a": dict(color=COLOURS["orange"], ls="-", marker="o"),
-    "L2b": dict(color=COLOURS["blue"], ls="-", marker="o"),
-    "L3": dict(color=COLOURS["green"], ls="-", marker="o"),
-}
-
-
-#: Sensitivity-analysis regime (the cluster a sample falls in) -> (colour, marker, name). The colours
-#: follow STEP_COLOURS: oxide-limited is vermilion, metal-limited blue, surface-limited green;
-#: defect-dominated (L3 only) takes orange, which no limiting step uses.
-SA_REGIME_STYLE = {
-    "oxide": (COLOURS["vermilion"], "s", "Oxide-limited"),
-    "metal": (COLOURS["blue"], "o", "Metal-limited"),
-    "surface": (COLOURS["green"], "P", "Surface-limited"),
-    "defect": (COLOURS["orange"], "D", "Defect-dominated"),
-    # two-sided wall (calculations/two_sided.py): each face has its own oxide and surface
-    "oxide_up": (COLOURS["vermilion"], "s", "Upstream-oxide-limited"),
-    "oxide_dn": (COLOURS["purple"], "v", "Downstream-oxide-limited"),
-    "surface_up": (COLOURS["green"], "P", "Upstream-surface-limited"),
-    "surface_dn": (COLOURS["sky"], "X", "Downstream-surface-limited"),
-}
-
-def level_style(level):
-    """Line and marker style for a level key; '+L6' variants are dashed with squares."""
-    if level.endswith("L6") and level[:-2] in LEVEL_STYLE:
-        return {**LEVEL_STYLE[level[:-2]], "ls": "--", "marker": "s"}
-    return dict(LEVEL_STYLE[level])
-
-
-# --------------------------------------------------------------------------------------------------
-# Regimes (the controlling process, and the dominant path)
-# --------------------------------------------------------------------------------------------------
-
-_PATH_WORDS = {"intact": "Intact oxide", "pinholes": "Pinholes", "cracks": "Cracks", "oxide GBs": "Oxide GBs",
-               NO_DOMINANT_PATH: "No dominant path"}
-_STEP_WORDS = {
-    "oxide diffusion": "oxide-diffusion controlled", "metal diffusion": "metal-diffusion controlled",
-    "oxide surface": "oxide-surface controlled", "metal surface": "metal-surface controlled",
-    MIXED_CONTROL: "mixed control", "undefined": "solve failed",
-}
-MARKER_WORDS = {"o": "circles", "s": "squares", "X": "crosses", "x": "crosses", "P": "plus signs",
-                "D": "diamonds", "^": "triangles", "v": "triangles"}
-
-
-def regime_mark(label):
-    """(colour, marker, hollow) for a regime label from wall_labels."""
-    _, _, marker, fill = describe(label)
-    step = parse(label)[1]
-    return STEP_COLOURS.get(step, COLOURS["grey_points"]), marker, fill == "hollow"
-
-
-def regime_short(label):
-    """A short label for the figure: 'Pinholes\\nmetal-surface controlled', 'Oxide-diffusion controlled'."""
-    path, step = parse(label)
-    if step == MIXED_CONTROL:      # no controlling process, whichever path dominates: one group
-        return "Mixed control"
-    words = _STEP_WORDS.get(step, step)
-    if path:
-        return f"{_PATH_WORDS.get(path, path)}\n{words}"
-    return words[0].upper() + words[1:]
-
-
-def regime_long(label):
-    """The full regime name, for captions (wall_labels.describe's words)."""
-    return describe(label)[0]
-
-
-is_fitted = fitted
-
-# --------------------------------------------------------------------------------------------------
-# Axes
-# --------------------------------------------------------------------------------------------------
+from calculations.plotting.colours import GREY, REF_LINE, level_style, line_kw
+from calculations.plotting.style import ANNOT_PT, COLOURS, MM
 
 
 def log_ticks(axis, lo, hi):
@@ -230,15 +96,10 @@ def assert_inside(ax, x, y):
     assert inside.all(), f"{(~inside).sum()} data points fall outside the axes"
 
 
-def _to_axes(ax, x, y):
+def to_axes(ax, x, y):
     """Data coordinates -> axes fractions."""
     pts = ax.transData.transform(np.column_stack([x, y]))
     return ax.transAxes.inverted().transform(pts)
-
-
-# --------------------------------------------------------------------------------------------------
-# Labels next to the data
-# --------------------------------------------------------------------------------------------------
 
 
 def room_for_end_labels(ax, names, renderer, offset_pt=10, log=True, side="right"):
@@ -266,7 +127,7 @@ def end_labels(ax, ends, gap=0.075, offset_pt=10, floor=0.045, ceiling=0.95, sid
     data). Returns the text artists.
     """
     def stack():
-        frac = sorted(((_to_axes(ax, [x], [y])[0], name) for x, y, name in ends), key=lambda t: -t[0][1])
+        frac = sorted(((to_axes(ax, [x], [y])[0], name) for x, y, name in ends), key=lambda t: -t[0][1])
         placed = []
         for (_, yf), _ in frac:
             placed.append(yf if not placed else min(yf, placed[-1] - gap))
@@ -603,101 +464,6 @@ def labels_or_key(fig, ax, handles, labels, ncol=4, colours=None, fallback=True)
     return "key", key_below(fig, handles, labels, ncol=ncol, colours=colours)
 
 
-# --------------------------------------------------------------------------------------------------
-# Captions
-# --------------------------------------------------------------------------------------------------
-
-
-def tex_num(v, sig=2):
-    """A number for a LaTeX caption: 0.66, 18, 490, or $10^{-7}$ and $2.5\\times10^{4}$ outside 0.01-1000;
-    true minus signs."""
-    v = float(v)
-    if not np.isfinite(v):
-        return "n/a"
-    if v == 0:
-        return "0"
-    if 0.01 <= abs(v) < 1000:
-        return f"{float(f'{v:.{sig}g}'):g}".replace("-", "$-$")
-    k = int(np.floor(np.log10(abs(v))))
-    a = float(f"{v / 10 ** k:.{sig}g}")
-    if abs(a) >= 10:                                   # 9.996e-14 rounds to 10: write 1e-13
-        a, k = a / 10, k + 1
-    body = f"10^{{{k}}}" if abs(a) == 1 else f"{abs(a):g}\\times10^{{{k}}}"
-    return f"${'-' if a < 0 else ''}{body}$"
-
-
-def value_range(values, fmt="{:.2f}"):
-    """'1.00', '0.51–0.52', or '−0.99 to −0.62' (true minus signs; 'to' when a value is negative)."""
-    vals = sorted({float(fmt.format(v + 0.0)) for v in values})
-    vals = [0.0 if v == 0 else v for v in vals]                    # no '−0.00'
-    text = [fmt.format(v).replace("-", "\u2212") for v in vals]
-    if len(text) == 1:
-        return text[0]
-    return f"{text[0]} to {text[-1]}" if vals[0] < 0 else f"{text[0]}–{text[-1]}"
-
-
-def tex_join(items):
-    """'a', 'a and b', 'a, b and c'."""
-    items = list(items)
-    return items[0] if len(items) == 1 else ", ".join(items[:-1]) + " and " + items[-1]
-
-
-# --------------------------------------------------------------------------------------------------
-# Figures, keys, limits and captions
-# --------------------------------------------------------------------------------------------------
-
-FIGSIZE = (180 * MM, 128 * MM)
-FALLBACK_FACE = "Nimbus Sans"          # URW's Helvetica design; TeX Gyre Heros is built from it
-_FACE = None
-GREY = COLOURS["grey_points"]
-#: Fits, theory lines, limits and thresholds: grey dashed, stepping back behind the data.
-REF_LINE = dict(color=GREY, lw=2.4, ls=(0, (5, 3)))
-
-
-def use_style():
-    """The research style, once per process. Where neither TeX Gyre Heros, Helvetica nor Arial is
-    installed (a cluster without TeX), the same design from URW, Nimbus Sans, instead of DejaVu Sans."""
-    global _FACE
-    if _FACE is not None:
-        use_research_style()
-        if _FACE == FALLBACK_FACE:
-            _fallback_rc(_FACE)
-        return _FACE
-    face = use_research_style()
-    if face == "DejaVu Sans":
-        for root in ("/usr/share/fonts", "/usr/local/share/fonts"):
-            for dirpath, _dirs, files in os.walk(root):
-                for f in files:
-                    if f.startswith("NimbusSans-") and f.endswith(".otf"):
-                        font_manager.fontManager.addfont(os.path.join(dirpath, f))
-        if FALLBACK_FACE in {f.name for f in font_manager.fontManager.ttflist}:
-            face = FALLBACK_FACE
-            _fallback_rc(face)
-    _FACE = face
-    return face
-
-
-def _fallback_rc(face):
-    mpl.rcParams.update({"font.sans-serif": [face, "DejaVu Sans"], "mathtext.rm": f"{face}:regular",
-                         "mathtext.it": f"{face}:italic", "mathtext.bf": f"{face}:bold"})
-
-
-def new_figure():
-    """A 180 x 128 mm figure and its axes, in the house style."""
-    import matplotlib.pyplot as plt
-    use_style()
-    return plt.subplots(figsize=FIGSIZE)
-
-
-def line_kw(level, lw=CURVE_PT, ms=9, markers=True):
-    """Keyword arguments for ax.plot of one model level."""
-    s = level_style(level)
-    kw = dict(color=s["color"], ls=s["ls"], lw=lw, zorder=3 if s["ls"] == "-" else 4)
-    if markers:
-        kw.update(marker=s["marker"], ms=ms, mfc=s["color"], mec=s["color"], mew=1.2)
-    return kw
-
-
 def set_log_y(ax, values, **kw):
     """A log y axis around the values; values all within a factor of 1.5 get a tight linear axis with
     plain numbers instead, so small differences stay visible."""
@@ -831,76 +597,3 @@ def level_key(fig, levels, names=None, values=None, extra=(), markers=True, ncol
               for lv in levels] + [lab for _, lab in extra]
     colours = [level_style(lv)["color"] for lv in levels] + ["black"] * len(extra)
     return labels_or_key(fig, fig.axes[0], handles, labels, ncol=ncol, colours=colours)
-
-
-def sci(v, sig=3):
-    """A number for a key in mathtext: '0.426', '$5.98\\times10^{-7}$', with a true minus sign."""
-    v = float(v)
-    if v == 0 or not np.isfinite(v):
-        return f"{v:g}"
-    if 0.01 <= abs(v) < 1000:
-        return f"{float(f'{v:.{sig}g}'):g}".replace("-", "−")
-    k = int(np.floor(np.log10(abs(v))))
-    a = float(f"{v / 10 ** k:.{sig}g}")
-    if abs(a) >= 10:                                   # 9.996e-14 rounds to 10: write 1e-13
-        a, k = a / 10, k + 1
-    sign = "−" if a < 0 else ""
-    return f"{sign}$10^{{{k}}}$" if abs(a) == 1 else f"{sign}${abs(a):g}\\times10^{{{k}}}$"
-
-
-def kj(v, digits=None, unit=True):
-    """'52 kJ mol$^{-1}$' for keys, from kJ/mol, with a true minus sign; one decimal below 10."""
-    if v is None or not np.isfinite(v):
-        return "n/a"
-    digits = (1 if abs(v) < 10 else 0) if digits is None else digits
-    return f"{v:.{digits}f}".replace("-", "−") + (r" kJ mol$^{-1}$" if unit else "")
-
-
-def tex_kj(v, digits=0):
-    return "n/a" if v is None or not np.isfinite(v) else f"{v:.{digits}f}".replace("-", "$-$") + r"~kJ~mol$^{-1}$"
-
-
-def caption_tex(name, module, text):
-    return rf"""% Written by {module}. Do not edit the numbers by hand.
-\begin{{figure}}
-  \centering
-  \includegraphics[width=180mm]{{{name}.pdf}}
-  \caption{{{text}}}
-  \label{{fig:{name}}}
-\end{{figure}}
-"""
-
-
-def finish(fig, ax, outstem, module, caption, x=None, y=None, keyed=False):
-    """Frame on top, the checks, then <outstem>.pdf, <outstem>.png (600 dpi) and <outstem>_caption.tex.
-    Problems are returned, never raised: a figure must not stop a notebook. Returns (files, problems)."""
-    import matplotlib.pyplot as plt
-    for a in fig.axes:
-        for spine in a.spines.values():
-            spine.set_zorder(10)
-    name = os.path.basename(outstem)
-    problems = [p for p in check_figure(fig) if not (keyed and "legend" in p)]
-    if _FACE == FALLBACK_FACE:          # the check knows only TeX Gyre Heros, Helvetica and Arial
-        problems = [p for p in problems if not (p.startswith("text not in") and "DejaVu" not in p)]
-    n_out = points_outside(ax, x, y) if ax is not None else 0
-    if n_out:
-        problems.append(f"{n_out} data points fall outside the axes")
-    os.makedirs(os.path.dirname(outstem) or ".", exist_ok=True)
-    files = []
-    for ext in ("pdf", "png"):                 # not pathlib's with_suffix: '1e-7Pa' is not an extension
-        fig.savefig(f"{outstem}.{ext}", dpi=600, facecolor="white")
-        files.append(f"{outstem}.{ext}")
-    with open(outstem + "_caption.tex", "w") as fh:
-        fh.write(caption_tex(name, module, caption))
-    files.append(outstem + "_caption.tex")
-    plt.close(fig)
-    return files, problems
-
-
-_FORMULA = re.compile(r"(?<=[A-Z])(\d+)|(?<=[A-Z][a-z])(\d+)")
-
-
-def sub(s):
-    """'H2O and Cr2O3' -> 'H$_{2}$O and Cr$_{2}$O$_{3}$' for matplotlib text; text with $ is left alone."""
-    s = str(s)
-    return s if "$" in s else _FORMULA.sub(lambda m: f"$_{{{m.group(0)}}}$", s)

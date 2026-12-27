@@ -1,6 +1,6 @@
 # API Reference
 
-Twelve modules; one class (`two_sided.FacePath`). Ordered by model Level rather than alphabetically, to
+Eleven modules and the `plotting` subpackage; one class (`two_sided.FacePath`). Ordered by model Level rather than alphabetically, to
 match the hierarchy described in {doc}`../getting-started`.
 
 ```{toctree}
@@ -16,7 +16,7 @@ two_sided
 classify_regime
 wall_labels
 sensitivity
-figures
+plotting
 config
 ```
 

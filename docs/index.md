@@ -173,6 +173,7 @@ sensitivity/index
 :caption: Part V — Practical
 
 practical
+figures-and-style
 appendices
 ```
 

@@ -1,27 +1,25 @@
-# Copied from the research-plots skill (assets/research_style.py, version 1.0.0, 2026-11-24).
-# Change the skill, then copy it here again; do not edit this copy.
-"""The research plotting style for matplotlib, and a check for a finished figure.
+"""The plotting style of this package: matplotlib settings, colours, saving, and a check.
 
-The values come from the figure the user approved on 2026-11-06 ("Keep this version"; a local,
-unpublished copy is approved_example.png beside this file): 180 mm wide, TeX Gyre Heros, 17 pt tick labels, 20 pt axis
-titles, 2.2 pt black frame and ticks (inside, four sides), 4 pt data outlines, all text black,
-Okabe-Ito colours, white background, no grid, PDF and 600 dpi PNG.
+This is the project's own style. It started as a copy of the research-plots skill 1.0.0
+(``assets/research_style.py``, 2026-11-24); it is now package code, and changes are made here, by
+pull request. Its values come from the figure the user approved on 2026-11-06 ("Keep this version"):
+180 mm wide, TeX Gyre Heros, 17 pt tick labels, 20 pt axis titles, 2.2 pt black frame and ticks
+(inside, four sides), 4 pt data outlines, all text black, Okabe-Ito colours, white background, no grid,
+PDF and 600 dpi PNG. Nothing outside ``calculations/plotting/`` sets rcParams, font sizes or colours
+(``tests/test_plot_style.py``).
 
-Copy this file into the project's figure folder and import the copy, so that figure scripts
-rebuild without the skill installed:
+A figure function starts from ``new_figure()``::
 
-    import matplotlib; matplotlib.use("Agg")
-    import matplotlib.pyplot as plt
-    from research_style import use_research_style, save, check_figure, COLOURS, MM
-
-    use_research_style()
-    fig, ax = plt.subplots(figsize=(180 * MM, 128 * MM))
+    from calculations.plotting.style import new_figure, check_figure
+    fig, ax = new_figure()          # 180 x 128 mm, the style applied
     ...
     for problem in check_figure(fig):
         print(problem)
-    save(fig, "figures/fig_name")   # fig_name.pdf and fig_name.png
+
+and returns its panels for ``calculations.plotting.output.save_panels``.
 """
 import colorsys
+import os
 import glob
 import pathlib
 import re
@@ -30,7 +28,6 @@ import subprocess
 import matplotlib as mpl
 from matplotlib import font_manager
 from matplotlib.colors import to_rgb
-from matplotlib.lines import Line2D
 from matplotlib.text import Text
 
 MM = 1 / 25.4                 # inches per millimetre; figsize=(180 * MM, 128 * MM)
@@ -220,3 +217,56 @@ def check_figure(fig, min_text_pt=MIN_TEXT_PT):
         if ax.get_legend() is not None:
             problems.append(f"{name}: has a legend; use direct labels next to the data if they fit")
     return problems
+
+
+# --------------------------------------------------------------------------------------------------
+# The figure every package plot starts from
+# --------------------------------------------------------------------------------------------------
+
+FIGSIZE = (180 * MM, 128 * MM)
+
+
+FALLBACK_FACE = "Nimbus Sans"          # URW's Helvetica design; TeX Gyre Heros is built from it
+
+
+_FACE = None
+
+
+def use_style():
+    """The research style, once per process. Where neither TeX Gyre Heros, Helvetica nor Arial is
+    installed (a cluster without TeX), the same design from URW, Nimbus Sans, instead of DejaVu Sans."""
+    global _FACE
+    if _FACE is not None:
+        use_research_style()
+        if _FACE == FALLBACK_FACE:
+            _fallback_rc(_FACE)
+        return _FACE
+    face = use_research_style()
+    if face == "DejaVu Sans":
+        for root in ("/usr/share/fonts", "/usr/local/share/fonts"):
+            for dirpath, _dirs, files in os.walk(root):
+                for f in files:
+                    if f.startswith("NimbusSans-") and f.endswith(".otf"):
+                        font_manager.fontManager.addfont(os.path.join(dirpath, f))
+        if FALLBACK_FACE in {f.name for f in font_manager.fontManager.ttflist}:
+            face = FALLBACK_FACE
+            _fallback_rc(face)
+    _FACE = face
+    return face
+
+
+def _fallback_rc(face):
+    mpl.rcParams.update({"font.sans-serif": [face, "DejaVu Sans"], "mathtext.rm": f"{face}:regular",
+                         "mathtext.it": f"{face}:italic", "mathtext.bf": f"{face}:bold"})
+
+
+def new_figure():
+    """A 180 x 128 mm figure and its axes, in the house style."""
+    import matplotlib.pyplot as plt
+    use_style()
+    return plt.subplots(figsize=FIGSIZE)
+
+
+def current_face():
+    """The typeface ``use_style`` settled on in this process, or None before the first call."""
+    return _FACE

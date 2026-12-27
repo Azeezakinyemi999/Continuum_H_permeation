@@ -2,7 +2,7 @@
 
 Every other notebook test in this suite reads notebook *source* — that the first cell
 calls the locality guard, that no cell subscripts a retired config name, that figures are
-saved through ``calculations.figures``. None of them runs a cell, so a notebook could
+saved through ``calculations.plotting.output``. None of them runs a cell, so a notebook could
 import a module that no longer exists, or divide by a value that has become zero, and the
 whole suite would stay green. Both of those have happened: a quote-nesting fix produced a
 ``SyntaxError`` that only executing the notebook revealed.

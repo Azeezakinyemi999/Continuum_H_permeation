@@ -7,7 +7,7 @@ caption whose numbers come from the data; the notebook writes them with ``figure
 
 On each figure the marks show the controlling process at every point (colour = the process whose
 whole-wall degree of rate control exceeds 0.5, an open mark = a defect path carries most of the flux;
-``house_style.regime_mark``), and each regime is fitted within each curve: an Arrhenius fit for
+``plotting.colours.regime_mark``), and each regime is fitted within each curve: an Arrhenius fit for
 temperature, a power law otherwise, drawn as a line in the process's colour (line style per curve).
 The fitted exponents are on the plot, as the second line of each regime's label, written next to its
 points in the process's colour (or in a key below the plot when the labels find no free space). Several curves are
@@ -23,8 +23,14 @@ from matplotlib.lines import Line2D
 from matplotlib.ticker import FixedLocator, FuncFormatter, MaxNLocator
 from scipy import stats
 
-from calculations import house_style as hs
-from calculations.figures import Panel
+from calculations.plotting.axes import (
+    bbox_frac, celsius_top_axis, end_labels, grow_y, labels_or_key, log_limits, log_ticks,
+    room_for_end_labels, set_celsius_ticks, set_log_y)
+from calculations.plotting.captions import sci, tex_join, tex_num, value_range
+from calculations.plotting.colours import (
+    ALLOY_NAMES, GREY, MARKER_WORDS, is_fitted, level_wall, regime_long, regime_mark, regime_short)
+from calculations.plotting.style import ANNOT_PT, CURVE_PT, new_figure
+from calculations.plotting.output import Panel
 from calculations.permeability import UNITS_HENRY, UNITS_SIEVERTS
 
 MODULE = "calculations/sweep_figures.py"
@@ -60,7 +66,7 @@ def level_layers(level):
 
 def alloy_name(metal_key):
     """The alloy's name on a figure, from a study's metal key ('316L_Guo_2025' -> '316L'); else the key."""
-    return hs.ALLOY_NAMES.get(metal_key, metal_key)
+    return ALLOY_NAMES.get(metal_key, metal_key)
 
 
 def p_label(p):
@@ -109,14 +115,14 @@ def exponent_text(sweep_key, qty, values, prefactor=None):
     """The fitted exponent(s) of one regime, for the key: 'E_a = 52 kJ mol-1', 'n = 0.50',
     'slope 0.00' (Φ_app of a pressure or thickness sweep), with a range over several curves."""
     if sweep_key == "temperature":
-        text = rf"$E_a$ = {hs.value_range(values, '{:.0f}')} kJ mol$^{{-1}}$"
+        text = rf"$E_a$ = {value_range(values, '{:.0f}')} kJ mol$^{{-1}}$"
         if prefactor is not None:
-            text += f", $A$ = {hs.sci(prefactor, 2)}"
+            text += f", $A$ = {sci(prefactor, 2)}"
         return text
     if qty == "phi" and sweep_key != "pinholes":
-        return f"slope {hs.value_range(values)}"
+        return f"slope {value_range(values)}"
     symbol = "n" if sweep_key in ("pressure", "pinholes") else "m"
-    return f"${symbol}$ = {hs.value_range(values)}"
+    return f"${symbol}$ = {value_range(values)}"
 
 
 def _tidy_linear_y(ax):
@@ -144,9 +150,9 @@ def _tidy_linear_y(ax):
 def _ticks(ax, sweep_key, xlog):
     if xlog:
         lo, hi = ax.get_xlim()
-        hs.log_ticks(ax.xaxis, lo, min(hi, 1.0) if sweep_key == "pinholes" else hi)   # f is at most 1
+        log_ticks(ax.xaxis, lo, min(hi, 1.0) if sweep_key == "pinholes" else hi)   # f is at most 1
     if ax.get_yscale() == "log":
-        hs.log_ticks(ax.yaxis, *ax.get_ylim())
+        log_ticks(ax.yaxis, *ax.get_ylim())
     else:
         _tidy_linear_y(ax)
 
@@ -163,11 +169,11 @@ def _draw(d, sweep_key, qty, phi_units, merge_word, limits=None, grow=0.0, last=
     d = d.assign(y=d[qty if qty == "phi" else "J"])
     d = d[np.isfinite(d.y) & (d.y > 0)]
     names = list(dict.fromkeys(d.series))
-    fig, ax = hs.new_figure()
+    fig, ax = new_figure()
     order = d.regime.value_counts().index                   # largest group first
     for reg in order:
         m = d.regime == reg
-        colour, marker, hollow = hs.regime_mark(reg)
+        colour, marker, hollow = regime_mark(reg)
         ax.plot(d.x[m], d.y[m], marker, ls="none", ms=9, color=colour,
                 mfc="white" if hollow else colour, mec=colour if hollow else "white",
                 mew=2.0 if hollow else 1.0, zorder=3)
@@ -178,25 +184,25 @@ def _draw(d, sweep_key, qty, phi_units, merge_word, limits=None, grow=0.0, last=
         s = d[d.series == name]
         for reg in dict.fromkeys(s.regime):
             g = s[s.regime == reg].sort_values("x")
-            if not hs.is_fitted(reg) or len(g) < 3:
+            if not is_fitted(reg) or len(g) < 3:
                 continue
             k, A, line = fit(sweep_key, g.x_si.to_numpy(), g["T"].to_numpy(), g.y.to_numpy())
             fits.setdefault(reg, []).append((k, A))
-            ax.plot(g.x, line, color=hs.regime_mark(reg)[0], ls=LINE_STYLES[ci % 3], lw=hs.CURVE_PT, zorder=2)
+            ax.plot(g.x, line, color=regime_mark(reg)[0], ls=LINE_STYLES[ci % 3], lw=CURVE_PT, zorder=2)
 
     # the no-pinhole limits (pinhole sweeps): a grey line per curve, in its line style
     ref_y = []
     for ci, (name, y0) in enumerate((limits or {}).items()):
         if y0 is not None and np.isfinite(y0) and y0 > 0:
-            ax.axhline(y0, color=hs.GREY, lw=2.4, ls=LINE_STYLES[ci % 3], zorder=1)
+            ax.axhline(y0, color=GREY, lw=2.4, ls=LINE_STYLES[ci % 3], zorder=1)
             ref_y.append(y0)
 
-    hs.set_log_y(ax, np.r_[d.y.to_numpy(), ref_y], pad_decades=0.35)
+    set_log_y(ax, np.r_[d.y.to_numpy(), ref_y], pad_decades=0.35)
     if grow:
-        hs.grow_y(ax, grow)
+        grow_y(ax, grow)
     if xlog:
         ax.set_xscale("log")
-        ax.set_xlim(*hs.log_limits(d.x, 0.15, frac=0.03))
+        ax.set_xlim(*log_limits(d.x, 0.15, frac=0.03))
     else:
         span = d.x.max() - d.x.min()
         ax.set_xlim(d.x.min() - 0.04 * span, d.x.max() + 0.04 * span)
@@ -217,23 +223,23 @@ def _draw(d, sweep_key, qty, phi_units, merge_word, limits=None, grow=0.0, last=
                 ends.append((a.x[i], a.y[i], [name]))
         ends = [(x, y, f"All {len(ns)} {merge_word}".replace("All 3 ", "All three ")
                  if len(ns) == len(names) and len(ns) > 2
-                 else ("Both " + merge_word if len(ns) == len(names) == 2 else hs.tex_join(ns)))
+                 else ("Both " + merge_word if len(ns) == len(names) == 2 else tex_join(ns)))
                 for x, y, ns in ends]
 
     _ticks(ax, sweep_key, xlog)
-    top = hs.celsius_top_axis(ax) if sweep_key == "temperature" else None
+    top = celsius_top_axis(ax) if sweep_key == "temperature" else None
     fig.canvas.draw()
     renderer = fig.canvas.get_renderer()
     end_texts = []
     if ends:
-        hs.room_for_end_labels(ax, [n for _, _, n in ends], renderer, log=xlog)
+        room_for_end_labels(ax, [n for _, _, n in ends], renderer, log=xlog)
         for _ in range(4):                                  # end labels, widening the x-axis until they fit
             _ticks(ax, sweep_key, xlog)
             fig.canvas.draw()
-            end_texts = hs.end_labels(ax, ends)
+            end_texts = end_labels(ax, ends)
             _ticks(ax, sweep_key, xlog)                     # end_labels may have extended the y-axis
             fig.canvas.draw()
-            over = max(hs.bbox_frac(ax, t, renderer).x1 for t in end_texts) - 0.985
+            over = max(bbox_frac(ax, t, renderer).x1 for t in end_texts) - 0.985
             if over <= 0:
                 break
             for t in end_texts:
@@ -245,7 +251,7 @@ def _draw(d, sweep_key, qty, phi_units, merge_word, limits=None, grow=0.0, last=
             else:
                 ax.set_xlim(x0, x1 + (over + 0.02) * (x1 - x0) * 1.15)
     if top is not None:
-        hs.set_celsius_ticks(ax, top)
+        set_celsius_ticks(ax, top)
 
     # reference slopes on the pressure figures of J: n = 1 (J ∝ P) and n = 0.5 (J ∝ √P), through the
     # middle point of the middle curve, labelled on the plot; grey, they step back from the data
@@ -262,7 +268,7 @@ def _draw(d, sweep_key, qty, phi_units, merge_word, limits=None, grow=0.0, last=
         taken = [t.get_window_extent(renderer) for t in end_texts]
         for n, dash in ((1.0, (0, (7, 3))), (0.5, (0, (2, 2)))):
             g = y_i * (xs / x_i) ** n
-            ax.plot(xs, g, color=hs.GREY, ls=dash, lw=2.4, zorder=1)
+            ax.plot(xs, g, color=GREY, ls=dash, lw=2.4, zorder=1)
             inside = np.flatnonzero((g > y0 * (1.6 if log_y else 1)) & (g < y1 / (1.6 if log_y else 1)))
             if not inside.size:
                 continue
@@ -272,7 +278,7 @@ def _draw(d, sweep_key, qty, phi_units, merge_word, limits=None, grow=0.0, last=
                 k = inside[int(frac * (inside.size - 1))]
                 for dy in ((10, 22) if n == 1 else (-18, -30)):
                     label = ax.annotate(f"slope {n:g}", (xs[k], g[k]), xytext=(6, dy), textcoords="offset points",
-                                        fontsize=hs.ANNOT_PT, fontweight="bold", color="black", zorder=5,
+                                        fontsize=ANNOT_PT, fontweight="bold", color="black", zorder=5,
                                         bbox=dict(facecolor="white", edgecolor="none", pad=1.0))
                     box = label.get_window_extent(renderer).expanded(1.05, 1.15)
                     label.remove()
@@ -289,7 +295,7 @@ def _draw(d, sweep_key, qty, phi_units, merge_word, limits=None, grow=0.0, last=
             if best is not None:                                            # else the fewest marks covered
                 _, k, dy, box = best
                 ax.annotate(f"slope {n:g}", (xs[k], g[k]), xytext=(6, dy), textcoords="offset points",
-                            fontsize=hs.ANNOT_PT, fontweight="bold", color="black", zorder=5,
+                            fontsize=ANNOT_PT, fontweight="bold", color="black", zorder=5,
                             bbox=dict(facecolor="white", edgecolor="none", pad=1.0))
                 taken.append(box)
         ax.set_xlim(x0, x1)
@@ -298,8 +304,8 @@ def _draw(d, sweep_key, qty, phi_units, merge_word, limits=None, grow=0.0, last=
     # the key: one entry per regime, its fitted exponents on the second line
     groups = {}
     for reg in order:
-        short = hs.regime_short(reg).replace("\n", ", ")
-        colour, marker, hollow = hs.regime_mark(reg)
+        short = regime_short(reg).replace("\n", ", ")
+        colour, marker, hollow = regime_mark(reg)
         g = groups.setdefault((short, colour), {"regs": [], "marker": marker, "hollow": hollow, "fits": []})
         g["regs"].append(reg)
         g["fits"] += fits.get(reg, [])
@@ -316,10 +322,10 @@ def _draw(d, sweep_key, qty, phi_units, merge_word, limits=None, grow=0.0, last=
         labels.append(text)
         colours.append(colour)
     if limits:
-        handles.append(Line2D([], [], color=hs.GREY, lw=2.4))
+        handles.append(Line2D([], [], color=GREY, lw=2.4))
         labels.append(r"No pinholes ($f \rightarrow 0$)")
         colours.append("black")
-    kind, _ = hs.labels_or_key(fig, ax, handles, labels, ncol=2, colours=colours, fallback=last)
+    kind, _ = labels_or_key(fig, ax, handles, labels, ncol=2, colours=colours, fallback=last)
     return fig, ax, d, groups, guide_series, kind
 
 
@@ -333,17 +339,17 @@ def _marks_text(groups, sweep_key, qty):
     marks = []
     for (short, _), g in groups.items():
         words = ("mixed control, no process with $X > 0.5$" if short == "Mixed control"
-                 else hs.regime_long(g["regs"][0]).replace(" (not fitted)", "").replace(": ", ", "))
+                 else regime_long(g["regs"][0]).replace(" (not fitted)", "").replace(": ", ", "))
         words = words[0].lower() + words[1:]
-        shape = ("open " if g["hollow"] else "") + hs.MARKER_WORDS.get(g["marker"], "marks")
+        shape = ("open " if g["hollow"] else "") + MARKER_WORDS.get(g["marker"], "marks")
         if len(g["values"]):
             fit_words = exponent_text(sweep_key, qty, g["values"]).replace("−", "$-$")
             marks.append(f"{words} ({shape}; {fit_words})")
-        elif any(hs.is_fitted(r) for r in g["regs"]):
+        elif any(is_fitted(r) for r in g["regs"]):
             marks.append(f"{words} ({shape}; too few points to fit)")
         else:
             marks.append(f"{words} ({shape}; not fitted)")
-    return hs.tex_join(marks)
+    return tex_join(marks)
 
 
 def _quantity_words(qty, phi_units):
@@ -358,7 +364,7 @@ def _range_words(d, sweep_key):
     if sweep_key == "temperature":                          # kelvin as computed: 573 to 1273 K
         return f"{d['T'].min():.0f} to {d['T'].max():.0f}~K"
     unit_tex = {"µm": r"\textmu m"}.get(unit, unit)
-    return f"{hs.tex_num(d.x.min())} to {hs.tex_num(d.x.max())}{('~' + unit_tex) if unit_tex else ''}"
+    return f"{tex_num(d.x.min())} to {tex_num(d.x.max())}{('~' + unit_tex) if unit_tex else ''}"
 
 
 def _conditions(d, sweep_key, variant, layers, P_down, own):
@@ -369,14 +375,14 @@ def _conditions(d, sweep_key, variant, layers, P_down, own):
         return fmt(vals[0]) if len(vals) == 1 else f"each {own} at its own {what}"
     parts = []
     if variant == "3T":
-        parts.append("at " + hs.tex_join([f"{t:.0f}" for t in sorted(d["T"].unique())]) + "~K (one curve each)")
+        parts.append("at " + tex_join([f"{t:.0f}" for t in sorted(d["T"].unique())]) + "~K (one curve each)")
     elif sweep_key != "temperature":
         parts.append(one("T", lambda v: f"at {v:.0f}~K", "temperature"))
     if variant == "3P":
-        parts.append("at upstream pressures " + hs.tex_join([hs.tex_num(p) for p in sorted(d["P"].unique())])
+        parts.append("at upstream pressures " + tex_join([tex_num(p) for p in sorted(d["P"].unique())])
                      + "~Pa (one curve each)")
     elif sweep_key != "pressure":
-        parts.append(one("P", lambda v: f"upstream pressure {hs.tex_num(v)}~Pa", "upstream pressure"))
+        parts.append(one("P", lambda v: f"upstream pressure {tex_num(v)}~Pa", "upstream pressure"))
     micron = r"~\textmu m"
     if "oxide" in layers and sweep_key not in ("oxide-thickness", "total-thickness"):
         parts.append(one("L_ox", lambda v: f"oxide {v * 1e6:g}{micron}", "oxide thickness"))
@@ -386,7 +392,7 @@ def _conditions(d, sweep_key, variant, layers, P_down, own):
         r = np.unique(np.round((d.L_m / d.L_ox).to_numpy(), 6))
         parts.append(f"oxide to metal 1:{r[0]:.0f}" if len(r) == 1 else f"each {own}'s own oxide-to-metal ratio")
     pdn = np.unique(np.atleast_1d(P_down))
-    parts.append(f"downstream {hs.tex_num(pdn[0])}~Pa" if len(pdn) == 1 else f"each {own}'s own downstream pressure")
+    parts.append(f"downstream {tex_num(pdn[0])}~Pa" if len(pdn) == 1 else f"each {own}'s own downstream pressure")
     if sweep_key == "pinholes":
         parts.append("pinholes are the only oxide defects")
     return ", ".join(parts)
@@ -400,7 +406,7 @@ def _caption(level, sweep_key, qty, d, groups, phi_units, variant, alloy, P_down
     who = f" ({alloy.replace(' ', '~')})" if alloy else ""
     fit_kind = "Arrhenius fits" if sweep_key == "temperature" else "power-law fits"
     multi = d.series.nunique() > 1
-    text = (f"{_quantity_words(qty, phi_units)} through {hs.level_wall(level)}{who}, against "
+    text = (f"{_quantity_words(qty, phi_units)} through {level_wall(level)}{who}, against "
             f"{SWEEP_AXES[sweep_key][2]} ({n_txt}, {_range_words(d, sweep_key)}); "
             f"{_conditions(d, sweep_key, variant, level_layers(level), P_down, own)}. "
             f"Marks show the process controlling the rate at each point: {_marks_text(groups, sweep_key, qty)}. "
