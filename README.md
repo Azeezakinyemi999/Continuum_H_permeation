@@ -124,12 +124,15 @@ whose numbers come from the run, and removes what an earlier run left for that f
 | --- | --- |
 | `calculations/level_figures.py` | `Proposal`: Levels 1, 2a, 2b and 3 |
 | `calculations/surface_figures.py` | `Surface_proposal`: the surface-kinetics (+L6) levels |
-| `calculations/sweep_figures.py` | the four `effect-of-*` notebooks |
-| `calculations/sensitivity.py` | `sensitivity_regime_L3` and `sensitivity_regime_L3L6` |
+| `calculations/sweep_figures.py` | the four single-wall `effect-of-*` notebooks |
+| `calculations/two_sided_figures.py` | `effect-of-downstream-oxide`: the two-sided wall |
+| `calculations/report_figures.py` | the report's figure types: regime map, SA ranking, metal permeability and defect-path pressure figures against literature, an experiment check |
+| `calculations/sensitivity.py` | `sensitivity_regime_L3` and `sensitivity_regime_L3L6`, and the parallel-coordinates pages |
 
 A new study folder gets the same figures by copying the notebooks; nothing about the style lives
 in a notebook or a study file. The interactive parallel-coordinates pages
-(`regime_parallel_coords*-results/*.html`) are plotly and keep their own look.
+(`regime_parallel_coords*-results/*.html`) are plotly; they take the same face, black text and
+colours from `calculations.plotting.style.plotly_template`.
 `calculations/plotting/style.py` started as a copy of the research-plots style module and is now
 the package's own: change the style there, by pull request.
 

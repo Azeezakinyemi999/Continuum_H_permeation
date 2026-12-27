@@ -72,13 +72,14 @@ nonlinear. That asymmetry matters as soon as the two are put in series.
 
 ```{figure} ../figures/fig-06-interface-root.svg
 :alt: Oxide flux falling and metal flux rising with interface pressure, crossing at the solution.
-:width: 90%
+:width: 100%
 
 **Figure 6.** Look at the single crossing. The oxide flux falls as the interface
 pressure rises and the metal flux rises, so they meet at exactly one interface
 pressure — and that crossing is the answer. The curve shapes differ because the laws
-differ: the oxide line is straight in $P$, the metal curve goes as $\sqrt{P}$. The
-shaded band is the bracket `brentq` searches, and the root is guaranteed to lie in it.
+differ: the oxide flux is linear in $P$, the metal flux goes as $\sqrt{P}$. `brentq`
+searches the whole physical range, $[P_{down}, P_{up}]$, and the root is guaranteed to lie
+in it.
 ```
 
 Two layers in series must pass the same flux at steady state, because hydrogen cannot
@@ -202,11 +203,11 @@ would have to pick a pressure anyway and would hide that it had.
 
 ```{figure} ../figures/fig-10-level2-limit.svg
 :alt: Series flux rising to the bare-metal value as the oxide is thinned to nothing.
-:width: 90%
+:width: 100%
 
-**Figure 10.** The limit check, in the notebooks' panel (D) idiom. Look at where the
-curve flattens: as the oxide is thinned the series wall must climb to the bare-metal
-flux, and it does. A solver that failed to recover the level below would flatten at the
+**Figure 10.** The limit check, in the notebooks' limit-check idiom: the oxide thins
+from left to right. Look at where the curve flattens: as the oxide is thinned the series
+wall must climb to the bare-metal flux, and it does. A solver that failed to recover the level below would flatten at the
 wrong value — which is why this is drawn rather than asserted.
 ```
 

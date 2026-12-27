@@ -30,9 +30,9 @@ Figure 18.
 :alt: Seven stages from validating the configuration through to ranking parameters per regime.
 :width: 100%
 
-**Figure 17.** Read top to bottom. Look at the three shaded stages: partitioning by
-regime, sizing the draws, and re-scanning per regime are what make this workflow
-different from an ordinary global sensitivity analysis.
+**Figure 17.** Read top to bottom. Look at the three stages in a thick outline:
+partitioning by regime, sizing the draws, and re-scanning per regime are what make this
+workflow different from an ordinary global sensitivity analysis.
 ```
 
 | Stage | Purpose | Code |
@@ -92,10 +92,11 @@ indistinguishable from having no effect.
 
 ```{figure} ../figures/fig-19-dummy-floor.svg
 :alt: Ranked importance indices with a dummy parameter marking the noise floor.
-:width: 90%
+:width: 100%
 
-**Figure 19.** Schematic. Look at the shaded band below the dummy: every parameter in
-it is reporting noise, however confident the bar looks.
+**Figure 19.** Schematic. Look at the grey bars, which end left of the dummy's floor
+(the dashed line): every one of them is reporting noise, however confident the bar
+looks.
 ```
 
 ### Below the floor does not mean "no physical effect"
@@ -107,8 +108,8 @@ earn no index. The number is correct and the conclusion drawn from it is wrong.
 :alt: A parameter with real leverage reading below the significance floor because the preset pinned it.
 :width: 100%
 
-**Figure 20.** Schematic. Look at the gap between the two panels: the parameter on the
-left has real leverage over its range, and on the right it reads as unimportant — purely
+**Figure 20.** Schematic. Look at the gap between the two panels: in (A) the parameter
+has real leverage over its sampled range, and in (B) it reads as unimportant — purely
 because the preset held it fixed. Always read a ranking against the preset that
 produced it.
 ```

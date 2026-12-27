@@ -268,7 +268,7 @@ python docs/figures/check_equations.py
 | Level 6 | $g(\theta)$, the closed-form $\sqrt{P_{int}}$, the rate law, flux balance at the solution, $0<\theta<1$, and that a finite surface rate costs flux |
 | permeability tiers | tier-1 values, the units each model assigns, that Model 1 **refuses** to combine, and the Model 2 series value |
 | pressure exponent | $n=\tfrac12$ for Sieverts, $n=1$ for Henry, and strictly between for the mixed wall |
-| documentation | the vendored palette matches `model_config.COLORS` |
+| documentation | every figure script takes its colours from `calculations.plotting`: no hex code, no matplotlib default colour, no named colour |
 
 Where no independent form exists — the Level 2b and Level 6 solves — the check is an
 **invariant** instead: flux balance must hold at the solution, and a limit must

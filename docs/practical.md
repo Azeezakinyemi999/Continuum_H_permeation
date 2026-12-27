@@ -136,9 +136,10 @@ A result is reproducible when every line below can be answered.
 
 | File | Role |
 |---|---|
-| `docs/figures/example_wall.py` | The fictitious wall every figure and check runs on. Also vendors the palette. |
-| `docs/figures/make_figures.py` | Regenerates all 20 figures and `captions.md`. |
-| `docs/figures/check_equations.py` | Restates every Part II equation independently and compares. 42 checks. |
+| `docs/figures/example_wall.py` | The fictitious wall every figure and check runs on. |
+| `docs/figures/make_figures.py` | Regenerates all 18 figures and `captions.md`, in the house style; fails if `check_figure` finds a problem. |
+| `docs/figures/draw_schematics.py` | Regenerates the 4 schematics (diagrams of the wall and the two models). |
+| `docs/figures/check_equations.py` | Restates every Part II equation independently and compares. 39 checks. |
 | `docs/_tools/verify_docs.py` | Fails if a page names a function, module or parameter that does not exist. |
 | `docs/_tools/worked_values.py` | Regenerates every real number quoted in the theory chapters; `--check` diffs. |
 | `docs/_tools/verify_propagation.py` | Checks that a change propagates where it should. |

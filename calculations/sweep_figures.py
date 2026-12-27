@@ -2,8 +2,8 @@
 
 Used by the four effect-of notebooks (one alloy, at the study's operating point or at three
 temperatures or pressures). Each notebook figure becomes one figure per panel (``flux`` and ``phi``; ``<layer>-flux`` and
-``<layer>-phi`` where one notebook figure held several sweeps), each a ``figures.Panel`` with a LaTeX
-caption whose numbers come from the data; the notebook writes them with ``figures.save_panels``.
+``<layer>-phi`` where one notebook figure held several sweeps), each a ``plotting.output.Panel`` with a LaTeX
+caption whose numbers come from the data; the notebook writes them with ``plotting.output.save_panels``.
 
 On each figure the marks show the controlling process at every point (colour = the process whose
 whole-wall degree of rate control exceeds 0.5, an open mark = a defect path carries most of the flux;
@@ -428,7 +428,7 @@ def _caption(level, sweep_key, qty, d, groups, phi_units, variant, alloy, P_down
 
 
 def sweep_panels(sweep_key, level, curves, phi_units, P_down, variant="op", alloy=None, group=""):
-    """The two figures of one sweep, J and Φ_app, as ``figures.Panel``s named '<group>-flux' and
+    """The two figures of one sweep, J and Φ_app, as ``plotting.output.Panel``s named '<group>-flux' and
     '<group>-phi' (just 'flux' and 'phi' without a group).
 
     sweep_key: 'temperature', 'pressure', 'oxide-thickness', 'metal-thickness', 'total-thickness' or

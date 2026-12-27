@@ -12,7 +12,10 @@ Colours keep one meaning across all figures (confirmed by the user on 2026-11-24
 The maps reuse hues (blue is metal diffusion and L2b, green oxide surface and L3), so one figure never
 uses both. Fits, theory lines, limits and thresholds are grey dashed lines that step back
 (``REF_LINE``); conditions (temperatures, defect types) are black, told apart by marker and line style.
+A heatmap shades from white through sky to blue (``HEATMAP``).
 """
+from matplotlib.colors import LinearSegmentedColormap
+
 from calculations.plotting.style import COLOURS, CURVE_PT
 from calculations.wall_labels import MIXED_CONTROL, NO_DOMINANT_PATH, describe, fitted, parse
 
@@ -48,6 +51,10 @@ STEP_COLOURS = {
     MIXED_CONTROL: COLOURS["grey_points"],    # not fitted: the marks step back
     "undefined": COLOURS["grey_points"],
 }
+
+
+#: The one colour ramp of a heatmap or a map of a number: white, then sky, then blue.
+HEATMAP = LinearSegmentedColormap.from_list("house_blue", ["white", COLOURS["sky"], COLOURS["blue"]])
 
 
 #: Model level -> line and marker style. Used where colour means the level (level figures).

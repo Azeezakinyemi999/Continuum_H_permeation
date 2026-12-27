@@ -1641,13 +1641,6 @@ def _counts_text(counts):
     return tex_join([f"{_regime_name(r).lower()} {_count(counts[r])}" for r in _regime_order(counts)])
 
 
-def _bold_num(v, sig=3):
-    """A number for a bold label on a figure: '0.0283', or a bold '1.29 x 10^3' in mathtext."""
-    import re
-    from calculations.plotting.captions import sci
-    return re.sub(r'\$(.+?)\$', lambda m: '$\\mathbf{' + m.group(1) + '}$', sci(v, sig))
-
-
 def _show(show):
     if show:
         plt.show()
@@ -1670,7 +1663,7 @@ def plot_regime_exploration(partition, output_metrics=('flux', 'permeability', '
         'system_rate_limiting' (L3L6) / 'regime_hierarchy' (L3) is present.
     """
     from calculations.plotting.axes import log_ticks, set_linear_y, set_log_y
-    from calculations.plotting.captions import tex_join
+    from calculations.plotting.captions import bold_sci, tex_join
     from calculations.plotting.style import ANNOT_PT, OUTLINE_PT, new_figure
     from calculations.plotting.output import Panel
     regs = _regime_order(partition) + [r for r in partition if r not in _regime_order(partition)]
@@ -1708,7 +1701,7 @@ def plot_regime_exploration(partition, output_metrics=('flux', 'permeability', '
             set_linear_y(ax, [lo, hi], frac=0.12)
         for x, (r, d) in zip(pos, shown):          # each median written above its box's upper whisker
             top = np.percentile(d, 95)
-            ax.annotate(_bold_num(np.median(d)), (x, top), xytext=(0, 6), textcoords="offset points",
+            ax.annotate(bold_sci(np.median(d)), (x, top), xytext=(0, 6), textcoords="offset points",
                         ha="center", va="bottom", fontsize=ANNOT_PT, fontweight="bold", color="black", zorder=6)
         y0, y1 = ax.get_ylim()                     # room above the tallest median label
         if log:
@@ -2239,9 +2232,9 @@ def plot_regime_comparison_heatmap(givendata_results, output_metric, param_names
     Returns a list with one calculations.plotting.output.Panel, named after the metric; an empty list
     when there is nothing to draw. temperature: the scan temperature, for the caption.
     """
-    from matplotlib.colors import LinearSegmentedColormap
     from calculations.plotting.captions import tex_join
-    from calculations.plotting.style import ANNOT_PT, COLOURS, MM, use_style
+    from calculations.plotting.colours import HEATMAP
+    from calculations.plotting.style import ANNOT_PT, MIN_TEXT_PT, MM, use_style
     from calculations.plotting.output import Panel
     raw = regime_comparison_matrix(givendata_results, output_metric, param_names,
                                    index=index, top_union=top_union)
@@ -2262,11 +2255,10 @@ def plot_regime_comparison_heatmap(givendata_results, output_metric, param_names
         top = np.nanmax(raw.values)
         shade = raw.values / top if np.isfinite(top) and top > 0 else raw.values
         show_raw = False
-    heat = LinearSegmentedColormap.from_list("white_to_blue", ["#FFFFFF", COLOURS["sky"], COLOURS["blue"]])
     n_rows = colour_mat.shape[0]
     use_style()
     fig, ax = plt.subplots(figsize=(180 * MM, max(110, 22 + 13 * n_rows) * MM))
-    ax.imshow(shade, cmap=heat, vmin=0, vmax=1, aspect="auto")
+    ax.imshow(shade, cmap=HEATMAP, vmin=0, vmax=1, aspect="auto")
     for i in range(n_rows):
         for j in range(len(regs)):
             v = colour_mat.values[i, j]
@@ -2275,7 +2267,7 @@ def plot_regime_comparison_heatmap(givendata_results, output_metric, param_names
             ax.text(j - (0.04 if show_raw else 0), i + (0.08 if show_raw else 0), f"{v:.2f}" if normalized else f"{v:.3f}",
                     ha="center", va="center", fontsize=ANNOT_PT, fontweight="bold", color="black")
             if show_raw and np.isfinite(raw.values[i, j]):
-                ax.text(j + 0.46, i - 0.44, f"{raw.values[i, j]:.3f}", ha="right", va="top", fontsize=14,
+                ax.text(j + 0.46, i - 0.44, f"{raw.values[i, j]:.3f}", ha="right", va="top", fontsize=MIN_TEXT_PT,
                         color="black")
     ax.set_xticks(range(len(regs)), [str(r).capitalize() for r in regs])   # short: the columns are narrow
     ax.set_xlabel("Regime cluster")
@@ -2313,10 +2305,10 @@ def plot_regime_comparison_heatmap(givendata_results, output_metric, param_names
 # Plotly is imported lazily so the module never hard-requires it.
 # =============================================================================
 
-# Canonical ordering/colour per regime across BOTH model levels: 'surface' only
-# occurs at L3L6, 'defect' only at L3.
-REGIME_COLOR_CODE   = {'surface': 0, 'oxide': 1, 'metal': 2, 'defect': 3}
-_REGIME_BAND_COLORS = ['#1f77b4', '#ff7f0e', '#2ca02c', '#d62728']
+# Canonical ordering per regime across BOTH model levels: 'surface' only occurs at L3L6,
+# 'defect' only at L3. Each regime's colour is its house colour (plotting.colours.SA_REGIME_STYLE),
+# the same as in the matplotlib figures.
+REGIME_COLOR_CODE = {'surface': 0, 'oxide': 1, 'metal': 2, 'defect': 3}
 
 
 def _regime_colorbar(labels):
@@ -2329,12 +2321,13 @@ def _regime_colorbar(labels):
     Returns (code_map, colorscale, tickvals, ticktext); pair with
     cmin=-0.5, cmax=len(tickvals)-0.5 so each code centres in its band.
     """
+    from calculations.plotting.colours import SA_REGIME_STYLE
     present = [r for r in REGIME_COLOR_CODE if r in set(labels)]
     n = max(len(present), 1)
     code, scale = {}, []
     for i, r in enumerate(present):
         code[r] = i
-        c = _REGIME_BAND_COLORS[REGIME_COLOR_CODE[r] % len(_REGIME_BAND_COLORS)]
+        c = SA_REGIME_STYLE[r][0]
         scale += [[i / n, c], [(i + 1) / n - 1e-9, c]]
     if scale:
         scale[-1][0] = 1.0
@@ -2362,7 +2355,7 @@ def _pcp_axis(df, col, log_dims):
 
 def parallel_coordinates_samples(df, dimensions, color_by='regime', log_dims=(),
                                  title='', save_html=None,
-                                 width=None, height=520, labelangle=30):
+                                 width=None, height=680, labelangle=30):
     """
     Per-sample parallel-coordinates plot (covers views A/B/D).
 
@@ -2375,9 +2368,11 @@ def parallel_coordinates_samples(df, dimensions, color_by='regime', log_dims=(),
     save_html  : optional path to write a standalone interactive HTML.
 
     width      : figure width in px; default scales with the number of axes so the
-                 axis titles don't overlap. height/labelangle tune layout.
+                 axis titles don't overlap. height/labelangle tune layout. Fonts and colours
+                 are the house style's (calculations.plotting.style.plotly_template).
     """
     import plotly.graph_objects as go
+    from calculations.plotting.style import LABEL_PT, PLOTLY_SEQUENTIAL, TICK_PT, plotly_font, plotly_template
 
     log_dims = set(log_dims)
     dims = [dict(label=lbl, values=vals)
@@ -2388,27 +2383,30 @@ def parallel_coordinates_samples(df, dimensions, color_by='regime', log_dims=(),
         codes = df['regime'].map(cmap).to_numpy(dtype=float)
         line = dict(color=codes, colorscale=cscale,
                     cmin=-0.5, cmax=len(tickvals) - 0.5, showscale=True,
-                    colorbar=dict(title='regime', tickvals=tickvals,
-                                  ticktext=ticktext))
+                    colorbar=dict(title=dict(text='Regime', font=plotly_font(LABEL_PT)),
+                                  tickvals=tickvals, ticktext=[str(t).capitalize() for t in ticktext],
+                                  tickfont=plotly_font()))
     else:
         clog = {color_by} if color_by in ('flux', 'permeability') else set()
         cvals, clbl = _pcp_axis(df, color_by, clog)
-        line = dict(color=cvals, colorscale='Viridis', showscale=True,
-                    colorbar=dict(title=clbl))
+        line = dict(color=cvals, colorscale=PLOTLY_SEQUENTIAL, showscale=True,
+                    colorbar=dict(title=dict(text=clbl, font=plotly_font(LABEL_PT)), tickfont=plotly_font()))
 
     # Only pin an explicit (wide) width when there are MANY axes (else the titles
     # collide). With few axes, leave width unset so the figure stays responsive and
     # fills the cell/page like before.
     if width is None and len(dims) > 7:
-        width = 135 * len(dims)
+        width = 175 * len(dims)
     fig = go.Figure(data=go.Parcoords(
         line=line, dimensions=dims,
         labelangle=labelangle, labelside='top',
-        labelfont=dict(size=11), tickfont=dict(size=9), rangefont=dict(size=9)))
-    layout = dict(title=title, font=dict(size=12), margin=dict(l=100, r=120, t=110, b=40))
+        labelfont=plotly_font(LABEL_PT), tickfont=plotly_font(TICK_PT), rangefont=plotly_font(TICK_PT)))
+    # the slanted axis names rise above the plot and lean left of the first axis: room for both,
+    # and the page title at the very top, above them
+    layout = dict(template=plotly_template(), title=dict(text=title, y=0.99, yanchor="top"),
+                  margin=dict(l=210, r=150, t=220, b=50), height=height)
     if width is not None:
         layout['width'] = width
-        layout['height'] = height
     fig.update_layout(**layout)
     if save_html:
         fig.write_html(save_html)
@@ -2428,6 +2426,7 @@ def parallel_coordinates_sensitivity(matrix_df, regimes=('metal', 'oxide', 'surf
     ``top_n`` keeps only the most important N parameters to reduce clutter.
     """
     import plotly.graph_objects as go
+    from calculations.plotting.style import LABEL_PT, PLOTLY_SEQUENTIAL, TICK_PT, plotly_font, plotly_template
 
     regs = [r for r in regimes if r in matrix_df.columns]
     df = matrix_df.copy()
@@ -2448,16 +2447,17 @@ def parallel_coordinates_sensitivity(matrix_df, regimes=('metal', 'oxide', 'surf
                       tickvals=list(rank), ticktext=params, range=[-0.5, n - 0.5])
     dims = [param_axis] + [dict(label=r, values=df[r].to_numpy(dtype=float),
                                 range=[lo, hi]) for r in regs]
-    line = dict(color=df['_imp'].to_numpy(dtype=float), colorscale='YlOrRd',
-                showscale=True, colorbar=dict(title='mean<br>importance'))
+    line = dict(color=df['_imp'].to_numpy(dtype=float), colorscale=PLOTLY_SEQUENTIAL, showscale=True,
+                colorbar=dict(title=dict(text='Mean<br>importance', font=plotly_font(LABEL_PT)),
+                              tickfont=plotly_font()))
 
     fig = go.Figure(data=go.Parcoords(
         line=line, dimensions=dims,
         labelangle=0, labelside='top',
-        labelfont=dict(size=12), tickfont=dict(size=9), rangefont=dict(size=9)))
-    fig.update_layout(title=title, font=dict(size=12),
-                      height=max(500, 26 * n + 150),
-                      margin=dict(l=175, r=120, t=80, b=40))
+        labelfont=plotly_font(LABEL_PT), tickfont=plotly_font(TICK_PT), rangefont=plotly_font(TICK_PT)))
+    fig.update_layout(template=plotly_template(), title=title,
+                      height=max(560, 30 * n + 180),
+                      margin=dict(l=230, r=170, t=110, b=50))
     if save_html:
         fig.write_html(save_html)
     return fig

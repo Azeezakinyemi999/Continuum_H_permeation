@@ -74,9 +74,10 @@ hierarchy. `sqrt_P_int_from_theta` performs the substitution and
 **Figure 14.** The single most consequential trap in this model. Look at panel (A)
 first: a slow surface does not throttle the flux by some efficiency factor, it
 **starves the layers behind it** by holding the interface pressure down. Panel (B)
-shows the flux following, and the marked line is where the wall changes which step
-limits it — which is how a conclusion drawn at Level 1 can reverse under L1L6
-on the very same wall.
+shows the flux following. The colour is the step that limits the wall — purple where
+dissociation on the metal does, blue where diffusion through the metal does — and the
+dotted line is where it changes, which is how a conclusion drawn at Level 1 can reverse
+under L1L6 on the very same wall.
 ```
 
 Take the bare metal with surface kinetics, `L1L6`, at 873 K and 1 bar:

@@ -43,9 +43,10 @@ otherwise.
 :alt: Resistance fractions handing over smoothly as the oxide thickens, and the Example Wall's own split.
 :width: 100%
 
-**Figure 7.** Look at the 0.5 line in panel (A). The handover between regimes is
-smooth, and the label puts a hard boundary across it — so a wall near the crossing will
-flip label under a small parameter change without anything physical having changed much.
+**Figure 7.** Look at the 0.5 line. The handover between regimes is smooth, and the
+label puts a hard boundary across it — so a wall near the crossing will flip label under
+a small parameter change without anything physical having changed much. The marked
+points are the Example Wall's own split.
 ```
 
 ## Procedure

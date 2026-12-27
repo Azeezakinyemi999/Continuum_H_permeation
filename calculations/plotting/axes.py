@@ -1,6 +1,7 @@
 """Axes, limits and labels placed next to the data.
 
-Log ticks (plain numbers up to about six decades, powers of ten beyond), a Celsius axis on top of a
+Log ticks (plain numbers when every label lies between 0.001 and 10,000 and the axis spans six
+decades or fewer, powers of ten otherwise), cell edges for a map, a Celsius axis on top of a
 1000/T axis, limits that keep every point inside, and labels beside the data that move into a
 frameless key below the plot when they do not fit (``labels_or_key``).
 """
@@ -52,6 +53,18 @@ def log_ticks(axis, lo, hi):
         axis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:,.{max(0, -int(np.floor(np.log10(v))))}f}"))
     else:
         axis.set_major_formatter(FuncFormatter(lambda v, _: rf"$10^{{{int(round(np.log10(v)))}}}$"))
+
+
+def cell_edges(v, log=False):
+    """Edges of the cells around centres ``v``, for ``pcolormesh(..., shading="flat")``. With
+    ``log`` the edges sit halfway between centres in log10, so on a log axis every cell is centred
+    on its value (``shading="nearest"`` puts them halfway in linear terms)."""
+    u = np.log10(v) if log else np.asarray(v, float)
+    if len(u) == 1:
+        e = np.array([u[0] - 0.5, u[0] + 0.5])
+    else:
+        e = np.concatenate([[u[0] - (u[1] - u[0]) / 2], (u[:-1] + u[1:]) / 2, [u[-1] + (u[-1] - u[-2]) / 2]])
+    return 10 ** e if log else e
 
 
 def celsius_top_axis(ax, label="Temperature (°C)", min_gap=0.11):

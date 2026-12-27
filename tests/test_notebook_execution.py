@@ -90,6 +90,10 @@ def test_proposal_notebook_runs_and_draws_its_figures(tmp_path):
          "--execute", "--to", "notebook", f"--output-dir={tmp_path}",
          f"--ExecutePreprocessor.kernel_name={kernel}",
          "--ExecutePreprocessor.timeout=1800",
+         # A kernel normally answers in under 10 s, but in two full-suite runs on the Mac (2026-12-27)
+         # it took over nbclient's default 60 s; started alone it never did. Five minutes keeps a
+         # slow start from failing the run without hiding a kernel that never starts.
+         "--ExecutePreprocessor.startup_timeout=300",
          NOTEBOOK],
         cwd=study_dir, capture_output=True, text=True, timeout=3600, env=env,
     )

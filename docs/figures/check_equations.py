@@ -21,10 +21,14 @@ the expected output.
 
 from __future__ import annotations
 
+import ast
+import io
 import math
 import os
 import pathlib
+import re
 import sys
+import tokenize
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]))
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
@@ -362,19 +366,84 @@ def check_pressure_exponent():
 # Documentation-integrity checks
 # -----------------------------------------------------------------------------
 
-def check_palette_in_sync():
-    """The vendored palette must match the production one in model_config."""
-    try:
-        from calculations.config.model_config import COLORS as PROD
-    except Exception as exc:  # noqa: BLE001 - no study resolvable is a skip, not a failure
-        check_true("palette matches model_config.COLORS", True, f"skipped: {type(exc).__name__}")
-        return
-    mismatched = {k: (v, PROD.get(k)) for k, v in ex.COLORS.items() if PROD.get(k) != v}
-    check_true(
-        "palette matches model_config.COLORS",
-        not mismatched,
-        "in sync" if not mismatched else f"differs: {mismatched}",
-    )
+#: Keyword arguments that take a colour, in matplotlib and in docs/figures/diagram.py.
+_COLOUR_KEYWORDS = {
+    "color", "colour", "colors", "c", "fc", "ec", "facecolor", "edgecolor", "mfc", "mec",
+    "markerfacecolor", "markeredgecolor", "fill", "edge", "textcolor", "labelcolor",
+}
+#: The only colours a figure script may write out: they are not a palette.
+_PLAIN_COLOURS = {"black", "white", "none"}
+
+
+#: A matplotlib format string that names a colour: 'r--', 'bo', 'g-'.
+_FORMAT_COLOUR = re.compile(r"[-.:o^vs*+x|_dDhHp<>,1-4]*[bgrcmy][-.:o^vs*+x|_dDhHp<>,1-4]*")
+
+
+def _colour_literals(path):
+    """Every colour written out in a script: hex codes, matplotlib's default cycle (a capital C
+    and one digit), 'tab:' and 'xkcd:' names anywhere in a string; any named colour other than
+    black, white or none given to a colour keyword or as a colour key of a dict; a colour map
+    given to ``cmap`` by its name; and a colour in a plot's format string (r-- is red, dashed)."""
+    found = []
+    source = path.read_text()
+    for tok in tokenize.generate_tokens(io.StringIO(source).readline):
+        if tok.type != tokenize.STRING:
+            continue
+        for m in re.finditer(r"#[0-9A-Fa-f]{6}(?:[0-9A-Fa-f]{2})?\b|#[0-9A-Fa-f]{3}\b|\b(?:tab|xkcd):[\w ]+",
+                             tok.string):
+            found.append((tok.start[0], m.group(0)))
+        if re.fullmatch(r"[rRbBuUfF]*(['\"])C[0-9]\1", tok.string):
+            found.append((tok.start[0], tok.string))
+    def named(value):
+        return (isinstance(value, ast.Constant) and isinstance(value.value, str)
+                and value.value.lower() not in _PLAIN_COLOURS)
+
+    for node in ast.walk(ast.parse(source)):
+        if isinstance(node, ast.Call):
+            for kw in node.keywords:
+                if kw.arg in _COLOUR_KEYWORDS and named(kw.value):
+                    found.append((kw.value.lineno, f"{kw.arg}={kw.value.value!r}"))
+                if kw.arg == "cmap" and isinstance(kw.value, ast.Constant) and isinstance(kw.value.value, str):
+                    found.append((kw.value.lineno, f"cmap={kw.value.value!r}"))
+            if isinstance(node.func, ast.Attribute) and node.func.attr == "plot":
+                for arg in node.args:
+                    if (isinstance(arg, ast.Constant) and isinstance(arg.value, str)
+                            and _FORMAT_COLOUR.fullmatch(arg.value)):
+                        found.append((arg.lineno, f"format string {arg.value!r}"))
+        elif isinstance(node, ast.Dict):
+            for key, value in zip(node.keys, node.values):
+                if (isinstance(key, ast.Constant) and key.value in _COLOUR_KEYWORDS and named(value)):
+                    found.append((value.lineno, f"{{{key.value!r}: {value.value!r}}}"))
+    return found
+
+
+def check_figure_colours():
+    """The figures take every colour from calculations.plotting; no figure script has a palette.
+
+    Every script in docs/figures/ is read. One that draws (imports matplotlib) must import
+    calculations.plotting, and no script may write a colour out: a hex code, matplotlib's default
+    cycle, a 'tab:' or 'xkcd:' name, or a named colour other than black, white and none. The check
+    fails if it finds no drawing script at all, so it cannot pass by checking nothing.
+    """
+    here = pathlib.Path(__file__).resolve().parent
+    scripts = sorted(p for p in here.glob("*.py") if p.resolve() != pathlib.Path(__file__).resolve())
+    drawing = [p for p in scripts if "matplotlib" in p.read_text()]
+    imports = re.compile(r"^\s*(from\s+calculations\.plotting(\.\w+)*\s+import|import\s+calculations\.plotting\b)",
+                         re.MULTILINE)
+    detached = [p.name for p in drawing if not imports.search(p.read_text())]
+    literals = [f"{p.name}:{line} {text}" for p in scripts for line, text in _colour_literals(p)]
+    ok = bool(drawing) and not detached and not literals
+    if ok:
+        detail = (f"{len(scripts)} scripts read, {len(drawing)} draw "
+                  f"({', '.join(p.name for p in drawing)}); no colour of their own")
+    else:
+        detail = "; ".join(filter(None, [
+            "no drawing script found" if not drawing else "",
+            f"not importing calculations.plotting: {', '.join(detached)}" if detached else "",
+            f"colours written out: {', '.join(literals[:6])}"
+            + (f" and {len(literals) - 6} more" if len(literals) > 6 else "") if literals else "",
+        ]))
+    check_true("figures take every colour from calculations.plotting", ok, detail)
 
 
 # -----------------------------------------------------------------------------
@@ -391,7 +460,7 @@ CHECKS = (
     check_level6,
     check_permeability_tiers,
     check_pressure_exponent,
-    check_palette_in_sync,
+    check_figure_colours,
 )
 
 

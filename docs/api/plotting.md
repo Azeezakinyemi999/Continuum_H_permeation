@@ -1,7 +1,8 @@
 # `plotting` — the one plotting style
 
 Every figure the package draws takes its look from `calculations/plotting/`, and nothing
-outside it sets rcParams, a font size or a colour (`tests/test_plot_style.py` enforces this).
+outside it sets rcParams, a font size or a colour (`tests/test_plot_style.py` refuses each of
+these where the code writes it out).
 The rules, and what each colour means, are on {doc}`../figures-and-style`.
 
 | Module | Holds |

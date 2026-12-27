@@ -57,6 +57,11 @@ def sci(v, sig=3):
     return f"{sign}$10^{{{k}}}$" if abs(a) == 1 else f"{sign}${abs(a):g}\\times10^{{{k}}}$"
 
 
+def bold_sci(v, sig=3):
+    """``sci`` for a bold label on a figure: the mathtext part is bold too ('$\\mathbf{5.98\\times10^{-7}}$')."""
+    return re.sub(r"\$(.+?)\$", lambda m: "$\\mathbf{" + m.group(1) + "}$", sci(v, sig))
+
+
 def kj(v, digits=None, unit=True):
     """'52 kJ mol$^{-1}$' for keys, from kJ/mol, with a true minus sign; one decimal below 10."""
     if v is None or not np.isfinite(v):

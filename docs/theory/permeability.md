@@ -85,9 +85,9 @@ what a molecular-transport barrier on an atomic-transport substrate costs you.
 
 ```{figure} ../figures/fig-16-pressure-exponent.svg
 :alt: The pressure exponent of a mixed wall sitting between one half and one across five decades of pressure.
-:width: 90%
+:width: 100%
 
-**Figure 16.** Look at where the wall's curve sits relative to the two dashed
+**Figure 16.** Look at where the wall's curve sits relative to the two grey
 references. The exponent $n = \mathrm{d}\ln J/\mathrm{d}\ln P$ is read off a wall with
 no model internals at all: ½ for a pure Sieverts step, 1 for a Henry layer, between for
 a mixed wall — and it moves as pressure shifts which step controls. This makes it an

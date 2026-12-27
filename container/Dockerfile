@@ -42,6 +42,13 @@ ENV PYTHONPATH=/workspace \
 
 WORKDIR /workspace
 
+# TeX Gyre Heros, the face of every figure. Debian's package puts it under /usr/share/texmf, where
+# calculations/plotting/style.py looks for it. Without it the figures fall back to Nimbus Sans or
+# DejaVu Sans, and check_figure reports the face.
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends fonts-texgyre && \
+    rm -rf /var/lib/apt/lists/*
+
 # Install from the lock, never from requirements.in — the lock is the validated
 # environment. `pip check` fails the build on a broken resolve.
 COPY requirements.lock.txt /opt/requirements.lock.txt

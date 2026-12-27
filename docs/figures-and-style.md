@@ -3,8 +3,19 @@
 Every figure the package draws has one look, set in one place: `calculations/plotting/`.
 A notebook computes its data and hands it to a plot function. The function returns its
 panels, and `save_panels` writes each one. No notebook, study file or script sets a font size,
-an rcParams value or a colour of its own. `tests/test_plot_style.py` fails if one does, and it
-draws every public figure function on small data and requires `check_figure` to find nothing.
+an rcParams value or a colour of its own. Two tests hold this:
+
+- `tests/test_plot_style.py` reads every `.py` file and notebook outside `calculations/plotting/`
+  and `tests/` (and `reports/`, which is pinned to its tag). It fails on rcParams, a style sheet,
+  a title in the plot, a hard-coded text size, matplotlib's default colours, or a colour written
+  out: a hex code, a named colour other than black, white or none, a colour in a format string
+  (`"r--"`), or a colour map by name (`"viridis"`). It reads the code as text, so a colour that
+  code builds for itself in a variable is beyond it; that is left to review;
+- `tests/test_figure_functions.py` draws every public figure function on small data. Each figure
+  must be 180 mm wide and `plotting.output.figure_problems` must find nothing: that is
+  `plotting.style.check_figure`, plus every data point inside the axes (a key below the plot is
+  allowed where labels did not fit). The test also finds, from the code, every module of
+  `calculations` that draws, so a new one cannot go unchecked.
 
 The rules come from the figure the user approved on 2026-11-06 and from the choices made while
 redrawing every figure in November 2026. This page is where the repository keeps them.
@@ -75,9 +86,10 @@ by marker and line style.
 - Fitted values (activation energies and pre-factors, exponents, slopes, R², crossovers) sit on
   the second line of each label.
 - No titles inside a figure: the caption carries the title.
-- Units go in parentheses: "Upstream pressure (Pa)". A log axis up to about six decades shows
-  plain numbers; a wider one shows powers of ten; one under two decades ticks at 1, 2 and 5 times
-  a power of ten. An area fraction's ticks stop at 1.
+- Units go in parentheses: "Upstream pressure (Pa)". A log axis shows plain numbers when every
+  label lies between 0.001 and 10,000 and the axis spans six decades or fewer; otherwise powers of
+  ten. One under two decades ticks at 1, 2 and 5 times a power of ten. An area fraction's ticks
+  stop at 1.
 - A Celsius axis on top of a 1000/T axis never lets two labels touch.
 - Every point that matters is inside the axes; `save_panels` reports any that are not.
 - A parameter that is a reference value in the code (`D_ref`, `K_s_ref`, `D_ox_ref`, `K_ox_ref`,
@@ -91,10 +103,37 @@ by marker and line style.
 - `Proposal` and `Surface_proposal` panels show the notebook's own check on the figure, as short
   lines in a clear corner: slope or energy against the expected value, R², limit-check errors. A
   failed check is stated as failed.
-- Sensitivity heatmaps are blue; the large number in a cell is δ over the column's maximum, and
-  the corner number the raw δ.
-- No noise floor is drawn anywhere: no hatching, no floor line, no floor in a caption.
+- Heatmaps and maps of a number shade from white through sky to blue (`plotting.colours.HEATMAP`,
+  the one ramp). In a sensitivity heatmap the large number in a cell is δ over the column's
+  maximum, and the corner number the raw δ.
+- No noise floor is drawn on a figure of results: no hatching, no floor line, no floor in a
+  caption. The documentation's diagrams of how the sensitivity analysis works (figures 18 to 20)
+  are the exception: they draw the floor to explain it, with no numbers on them.
 - Sample counts go in the box-plot captions, not in a figure of their own.
+- Curves that are conditions (upstream pressures, which faces carry oxide) are named at whichever
+  end they are further apart; where they crowd at both ends, they get a key below the plot
+  instead (`two_sided_figures`).
+
+## Interactive pages
+
+The parallel-coordinates pages (`sensitivity.parallel_coordinates_samples` and
+`parallel_coordinates_sensitivity`) are plotly, not matplotlib. They take the same face, black
+text, white page and regime colours from `plotting.style.plotly_template` and
+`plotting.style.plotly_font`. Plotly sizes text in CSS pixels; the pages use the same numbers
+(17 for numbers on an axis, 20 for axis names). A continuous colour on their lines runs from sky
+blue through blue to black (`plotting.style.PLOTLY_SEQUENTIAL`), with no white end that would hide
+a line. A page keeps a title at the top, because it has no caption.
+
+## Diagrams
+
+Schematics (the wall, the two models, the sensitivity pipeline) are drawn like plots: 180 mm wide
+at final size, the same face, black text and outlines, no text under 14 pt. Their sizes, fills and
+arrow heads are the last section of `plotting/style.py` (`DIAGRAM_PT`, `DIAGRAM_FILLS`, `tint`);
+`docs/figures/diagram.py` draws with them. A region is filled with what it is made of: gas light
+blue, oxide light vermilion, metal grey. In a diagram, blue marks hydrogen atoms and molecules and
+orange other gases; a line for a process keeps its colour from the data figures (green where H₂
+splits on the oxide, purple where it splits on the metal). A documentation figure may stack two
+panels in one SVG, since a page embeds it as one image.
 
 ## Captions
 

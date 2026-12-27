@@ -175,56 +175,6 @@ def defect_params(area_fraction=F_DEFECT, defect_type=DEFECT_TYPE):
     return {"area_fraction": area_fraction, "type": defect_type}
 
 
-# -----------------------------------------------------------------------------
-# Palette
-# -----------------------------------------------------------------------------
-#
-# The production palette lives in calculations/config/model_config.py, chosen against
-# a colour-vision validator rather than eyeballed. Importing it requires a resolved
-# study -- model_config raises when none is in scope -- and the documentation figures
-# must build with no study selected. So it is vendored here and check_equations.py
-# asserts the two agree whenever a study IS resolvable, which fails the check rather
-# than letting the docs drift to a different set of hues.
-#
-# Keep in sync with model_config.COLORS.
-
-COLORS = {
-    "L1":      "black",      # baseline reference ink
-    "L2a":     "#eb6834",    # orange
-    "L2b":     "#4a3aa7",    # violet
-    "L3":      "#1baf7a",    # aqua
-    "metal":   "#e34948",    # red: the metal layer in the schematics, and the emphasis hue
-}
-
-#: Each level carries a linestyle and marker as well as a hue, so a figure stays
-#: readable in greyscale and under colour-vision deficiency. Mirrors
-#: model_config.CURVE_STYLES for the keys the documentation actually draws.
-CURVE_STYLES = {
-    "L1":      {"color": COLORS["L1"],      "ls": "-",  "marker": "o", "lw": 2.5, "ms": 6},
-    "L1_L6":   {"color": COLORS["L1"],      "ls": "--", "marker": "s", "lw": 2.5, "ms": 6},
-    "L2a":     {"color": COLORS["L2a"],     "ls": "-",  "marker": "o", "lw": 2.5, "ms": 6},
-    "L2b":     {"color": COLORS["L2b"],     "ls": "-",  "marker": "o", "lw": 2.5, "ms": 6},
-    "L2_L6":   {"color": COLORS["L2b"],     "ls": "--", "marker": "s", "lw": 2.5, "ms": 6},
-    "L3":      {"color": COLORS["L3"],      "ls": "-",  "marker": "o", "lw": 2.5, "ms": 6},
-    "L3_L6":   {"color": COLORS["L3"],      "ls": "--", "marker": "s", "lw": 2.5, "ms": 6},
-}
-
-#: Text and frame settings. Lighter than the notebooks' ``TEXT_STYLE`` because a
-#: documentation figure is read inline at a fraction of a notebook panel's size.
-DOC_STYLE = {
-    "figsize": (7.0, 4.4),
-    "fontsize_title": 11,
-    "fontsize_axis": 10,
-    "fontsize_tick": 9,
-    "fontsize_legend": 9,
-    "fontsize_annotation": 8.5,
-    "linewidth": 2.0,
-    "markersize": 5,
-    "grid_alpha": 0.25,
-    "dpi": 200,
-}
-
-
 def summary():
     """Every derived quantity of the Example Wall, as a dict. Used by the checks."""
     alpha, beta = permeances()
