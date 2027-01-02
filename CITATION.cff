@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "Hierarchical Permeation Model: an analytical model of hydrogen permeation through oxide-coated structural alloys"
+authors:
+  - family-names: Akinyemi
+    given-names: Azeez
+    affiliation: "Northeastern University"
+    orcid: "https://orcid.org/0009-0007-2785-8348"
+    website: "https://azeezakinyemi.com"
+  - family-names: West
+    given-names: Richard
+    affiliation: "Northeastern University"
+    orcid: "https://orcid.org/0000-0003-3861-6030"
+version: 2.0.0
+date-released: 2026-12-27
+doi: 10.5281/zenodo.25694149
+repository-code: "https://github.com/Azeezakinyemi999/Continuum_H_permeation"
+keywords:
+  - hydrogen permeation
+  - tritium
+  - oxide
+  - sensitivity analysis
